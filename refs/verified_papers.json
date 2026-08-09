@@ -1,0 +1,98 @@
+{
+  "verdict": "WARN",
+  "hallucination_rate": 0.0,
+  "pending_rate": 0.8,
+  "warnings": [
+    "transient_failures_present"
+  ],
+  "papers": [
+    {
+      "id": "title-0",
+      "status": "verified",
+      "method": "s2",
+      "confidence": "medium",
+      "reason": null,
+      "identifiers": {
+        "s2_title": "RayRoPE: Projective Ray Positional Encoding for Multi-view Attention",
+        "arxiv_id": "2601.15275",
+        "doi": "10.48550/arXiv.2601.15275"
+      }
+    },
+    {
+      "id": "title-1",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-2",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-3",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-4",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-5",
+      "status": "verified",
+      "method": "s2",
+      "confidence": "medium",
+      "reason": null,
+      "identifiers": {
+        "s2_title": "DPPE: Rethinking Camera-Based Positional Encoding for Scaling Multi-View Transformers",
+        "arxiv_id": "2606.31585",
+        "doi": ""
+      }
+    },
+    {
+      "id": "title-6",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-7",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-8",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    },
+    {
+      "id": "title-9",
+      "status": "verify_pending",
+      "method": null,
+      "confidence": null,
+      "reason": "s2_verify_pending",
+      "identifiers": {}
+    }
+  ]
+}

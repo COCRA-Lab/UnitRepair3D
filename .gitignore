@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Experiment outputs
+outputs/
+checkpoints/
+
+# Read-only baseline clones (commits recorded in README)
+third_party/mvsplat/
+third_party/depthsplat/
