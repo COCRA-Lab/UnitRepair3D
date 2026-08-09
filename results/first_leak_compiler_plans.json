@@ -1,0 +1,196 @@
+{
+  "source_trace_report": "results/unittrace_first_leak_report.json",
+  "selection_rule": "first UnitTrace semantic failure -> trace_nodes contract lookup -> whole repair_group",
+  "DepthSplat": {
+    "first_leak": "residual_inv",
+    "selected_groups": [
+      "depthsplat_inverse_depth_refiner"
+    ],
+    "plan": {
+      "source": "UnitTrace first leak: residual_inv",
+      "conversion_count": 2,
+      "module_contracts": [
+        {
+          "name": "DepthSplat inverse-depth residual upsampler",
+          "module_path": "depth_predictor.upsampler",
+          "method_name": "forward",
+          "input_ports": [
+            {
+              "rules": [
+                {
+                  "exponent": -1,
+                  "start": null,
+                  "stop": null,
+                  "channel_dim": 1,
+                  "label": "coarse inverse depth"
+                }
+              ],
+              "arg_index": null,
+              "kwarg_name": "depth"
+            }
+          ],
+          "output_rules": [
+            {
+              "exponent": -1,
+              "start": null,
+              "stop": null,
+              "channel_dim": 1,
+              "label": "inverse-depth residual"
+            }
+          ],
+          "output_attributes": [],
+          "output_paths": [],
+          "trace_nodes": [
+            "low_inv",
+            "residual_inv"
+          ],
+          "repair_group": "depthsplat_inverse_depth_refiner"
+        }
+      ],
+      "literal_contracts": [],
+      "identity_certificate": {
+        "native_inverse_length_ratio": 1.0,
+        "all_factors_at_native_gauge": [
+          1.0,
+          1.0
+        ],
+        "conversions": [
+          {
+            "contract": "DepthSplat inverse-depth residual upsampler",
+            "side": "input",
+            "power_of_a": -1
+          },
+          {
+            "contract": "DepthSplat inverse-depth residual upsampler",
+            "side": "output",
+            "power_of_a": 1
+          }
+        ],
+        "exact_identity_by_construction": true
+      }
+    },
+    "expected_causal_group": "depthsplat_inverse_depth_refiner",
+    "matches_causal_group": true
+  },
+  "MVSplat": {
+    "first_leak": "refine_feature",
+    "selected_groups": [
+      "mvsplat_disparity_refiner"
+    ],
+    "plan": {
+      "source": "UnitTrace first leak: refine_feature",
+      "conversion_count": 2,
+      "module_contracts": [
+        {
+          "name": "MVSplat full-resolution disparity-refiner input",
+          "module_path": "depth_predictor.refine_unet",
+          "method_name": "forward",
+          "input_ports": [
+            {
+              "rules": [
+                {
+                  "exponent": -1,
+                  "start": 35,
+                  "stop": 36,
+                  "channel_dim": 1,
+                  "label": "coarse disparity"
+                }
+              ],
+              "arg_index": 0,
+              "kwarg_name": null
+            }
+          ],
+          "output_rules": [],
+          "output_attributes": [],
+          "output_paths": [],
+          "trace_nodes": [
+            "coarse_disparity",
+            "refine_feature"
+          ],
+          "repair_group": "mvsplat_disparity_refiner"
+        },
+        {
+          "name": "MVSplat disparity-refiner output head",
+          "module_path": "depth_predictor.to_disparity",
+          "method_name": "forward",
+          "input_ports": [],
+          "output_rules": [
+            {
+              "exponent": -1,
+              "start": 0,
+              "stop": 1,
+              "channel_dim": 1,
+              "label": "delta disparity"
+            }
+          ],
+          "output_attributes": [],
+          "output_paths": [],
+          "trace_nodes": [
+            "delta_disparity"
+          ],
+          "repair_group": "mvsplat_disparity_refiner"
+        }
+      ],
+      "literal_contracts": [],
+      "identity_certificate": {
+        "native_inverse_length_ratio": 1.0,
+        "all_factors_at_native_gauge": [
+          1.0,
+          1.0
+        ],
+        "conversions": [
+          {
+            "contract": "MVSplat full-resolution disparity-refiner input",
+            "side": "input",
+            "power_of_a": -1
+          },
+          {
+            "contract": "MVSplat disparity-refiner output head",
+            "side": "output",
+            "power_of_a": 1
+          }
+        ],
+        "exact_identity_by_construction": true
+      }
+    },
+    "released_cfg": {
+      "depth_unet_feat_dim": 32,
+      "gaussians_per_pixel": 1
+    },
+    "expected_causal_group": "mvsplat_disparity_refiner",
+    "matches_causal_group": true
+  },
+  "F4Splat": {
+    "first_failures": [
+      {
+        "contract_name": "F4Splat Gaussian metric-size postprocess",
+        "repair_group": "f4splat_gaussian_size",
+        "side": "output_path:0/*/scales",
+        "label": "Gaussian scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.6441181891884795
+      },
+      {
+        "contract_name": "F4Splat Gaussian metric-size postprocess",
+        "repair_group": "f4splat_gaussian_size",
+        "side": "output_path:0/*/scales",
+        "label": "Gaussian scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.6441181891884795
+      }
+    ],
+    "selected_groups": [
+      [
+        "f4splat_gaussian_size"
+      ],
+      [
+        "f4splat_gaussian_size"
+      ]
+    ],
+    "expected_causal_group": "f4splat_gaussian_size",
+    "matches_causal_group": true
+  },
+  "all_match_causal_groups": true
+}

@@ -1,0 +1,12 @@
+{
+  "name": "MVSplat fixed-21-scene native-identity audit",
+  "date": "2026-08-09",
+  "role": "implementation audit of the checkpoint-native identity contract",
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "num_scenes": 21,
+  "context_views": 2,
+  "checkpoint": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+  "comparison": "Run the released frozen checkpoint and then the dimensional wrapper on the identical native-gauge inputs; compare depth, Gaussian means/covariances/opacities, and rendered RGB.",
+  "expected_contract": "The wrapper is intended to be the same released function at the native checkpoint convention. Report exact observed drifts; do not threshold or drop scenes.",
+  "reporting": "All 21 fixed scenes are included. This is an implementation-identity audit, not a statistical hypothesis test."
+}

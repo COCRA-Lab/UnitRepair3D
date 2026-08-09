@@ -1,0 +1,30 @@
+{
+  "name": "MVSplat cross-architecture mechanism confirmation",
+  "status": "prospectively locked before any 21-scene refiner-only or warp-only outputs",
+  "scientific_question": "Is MVSplat's catastrophic length-unit failure primarily caused by the learned full-resolution disparity-residual interface rather than by the fixed-Z projective warp epsilon?",
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "parent_full_repair_preregistration": "experiments/mvsplat_21scene_unit_gcg_prereg.json",
+  "num_scenes": 21,
+  "context_views": 2,
+  "unit_scales": [0.5, 2.0],
+  "target_rule": "Use the same fixed 25%, 50%, 75% official target quantiles as the parent MVSplat 21-scene experiment.",
+  "modes": {
+    "refiner_only": "Convert the learned full-resolution disparity input to checkpoint units and convert its predicted delta-disparity back to current inverse-length units; leave projective warp epsilon untouched.",
+    "warp_only": "Convert only the projective warp camera-Z epsilon to current length units; leave the learned disparity residual interface untouched."
+  },
+  "predictions": {
+    "refiner_only": "Should rescue the catastrophic depth and rendered-RGB Unit-GCG, approaching the full typed repair. The projective epsilon may account only for a small residual numerical floor.",
+    "warp_only": "Should not rescue the catastrophic failure because it does not repair the learned inverse-length residual interface."
+  },
+  "confirmatory_thresholds": {
+    "refiner_only_depth_rel_l2_lt": 0.02,
+    "refiner_only_rgb_mae_lt": 0.005,
+    "warp_only_depth_rel_l2_gt": 0.20,
+    "warp_only_rgb_mae_gt": 0.02
+  },
+  "stronger_casewise_checks": [
+    "Report the casewise absolute difference between refiner-only and full-repair depth Unit-GCG.",
+    "Report refiner-only/full-repair RGB-MAE ratios and warp-only/raw ratios without thresholding them post hoc.",
+    "Report all 42 paired cases and all 21 scenes; do not drop failures."
+  ]
+}

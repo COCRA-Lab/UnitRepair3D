@@ -1,0 +1,130 @@
+{
+  "model": "DepthSplat",
+  "mode": "upsampler",
+  "components": [
+    "upsampler"
+  ],
+  "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+  "scene_index": 1,
+  "views": 2,
+  "scales": [
+    0.5,
+    2.0
+  ],
+  "unit_ratio_reference": 1.0000000023901612,
+  "unit_ratios": {
+    "0.5": 2.0000000047803224,
+    "2.0": 0.5000000011950806
+  },
+  "nodes": [
+    {
+      "node": "match0",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0001337640967965019,
+      "semantic_gap": 0.0001337640967965019,
+      "runner_up_exponent": -1,
+      "runner_up_gap": 0.7905707627222308
+    },
+    {
+      "node": "match1",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.00016898278807383148,
+      "semantic_gap": 0.00016898278807383148,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 0.7905622525615984
+    },
+    {
+      "node": "low_inv",
+      "semantic_exponent": -1,
+      "best_fit_exponent": -1,
+      "best_fit_gap": 1.8423076748627567e-05,
+      "semantic_gap": 1.8423076748627567e-05,
+      "runner_up_exponent": 0,
+      "runner_up_gap": 0.7905736559988048
+    },
+    {
+      "node": "residual_inv",
+      "semantic_exponent": -1,
+      "best_fit_exponent": -1,
+      "best_fit_gap": 0.00015075106520486198,
+      "semantic_gap": 0.00015075106520486198,
+      "runner_up_exponent": -2,
+      "runner_up_gap": 0.7905683689425009
+    },
+    {
+      "node": "metric_depth",
+      "semantic_exponent": 1,
+      "best_fit_exponent": 1,
+      "best_fit_gap": 0.00010082022320046546,
+      "semantic_gap": 0.00010082022320046548,
+      "runner_up_exponent": 2,
+      "runner_up_gap": 0.7905668704766385
+    },
+    {
+      "node": "gaussian_means",
+      "semantic_exponent": 1,
+      "best_fit_exponent": 1,
+      "best_fit_gap": 0.00037596476368670785,
+      "semantic_gap": 0.0003759647636867079,
+      "runner_up_exponent": 2,
+      "runner_up_gap": 0.7905006928874686
+    },
+    {
+      "node": "gaussian_cov",
+      "semantic_exponent": 2,
+      "best_fit_exponent": 1,
+      "best_fit_gap": 0.5130875541287068,
+      "semantic_gap": 1.0959888721794835,
+      "runner_up_exponent": 0,
+      "runner_up_gap": 0.9147893904830169
+    },
+    {
+      "node": "opacity",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.05473652518681107,
+      "semantic_gap": 0.054736525186811075,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 0.7572896664822134
+    },
+    {
+      "node": "harmonics",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.025872282443510586,
+      "semantic_gap": 0.02587228244351059,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 0.7877648753949452
+    }
+  ],
+  "final_geometry": {
+    "0.5": {
+      "depth_rel_l1_after_undo": 6.195110472617671e-05,
+      "depth_rel_l2_after_undo": 9.130613034358248e-05,
+      "depth_max_abs_after_undo": 0.1138763427734375,
+      "means_rel_l2_after_undo": 0.0003296895883977413,
+      "cov_rel_l2_after_undo": 1.340873122215271,
+      "opacity_rel_l2": 0.05140376463532448,
+      "harmonics_rel_l2": 0.023658014833927155,
+      "raw_extent_ratio_mean": 0.5215270519256592,
+      "raw_extent_ratio_median": 0.5098567008972168,
+      "ideal_raw_extent_ratio": 0.5,
+      "raw_extent_ratio_rel_to_ideal_median": 1.0197134017944336
+    },
+    "2.0": {
+      "depth_rel_l1_after_undo": 6.988547102082521e-05,
+      "depth_rel_l2_after_undo": 0.0001099108558264561,
+      "depth_max_abs_after_undo": 0.1048583984375,
+      "means_rel_l2_after_undo": 0.00041796741425059736,
+      "cov_rel_l2_after_undo": 0.647952139377594,
+      "opacity_rel_l2": 0.057903822511434555,
+      "harmonics_rel_l2": 0.027940187603235245,
+      "raw_extent_ratio_mean": 1.9001953601837158,
+      "raw_extent_ratio_median": 1.9092576503753662,
+      "ideal_raw_extent_ratio": 2.0,
+      "raw_extent_ratio_rel_to_ideal_median": 0.9546288251876831
+    }
+  }
+}

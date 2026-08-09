@@ -1,0 +1,423 @@
+{
+  "status": "PASS",
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
+      "pass": true,
+      "observed": {
+        "failures": 42,
+        "total": 42,
+        "median_mae": 0.10723917807141939
+      },
+      "evidence": "results/depthsplat_rgb_prevalence_21scene_summary.json"
+    },
+    {
+      "name": "DepthSplat typed repair passes 42/42 RGB cases",
+      "pass": true,
+      "observed": {
+        "successes": 42,
+        "total": 42,
+        "median_mae": 7.83089199103415e-05
+      },
+      "evidence": "results/depthsplat_rgb_prevalence_21scene_summary.json"
+    },
+    {
+      "name": "MVSplat raw RGB fails 42/42 fixed scene-scale cases",
+      "pass": true,
+      "observed": {
+        "failures": 42,
+        "total": 42,
+        "median_mae": 0.0714268684387207
+      },
+      "evidence": "results/mvsplat_21scene_summary.json"
+    },
+    {
+      "name": "MVSplat typed repair passes 42/42 RGB cases",
+      "pass": true,
+      "observed": {
+        "successes": 42,
+        "total": 42,
+        "median_mae": 0.0002696743952886512
+      },
+      "evidence": "results/mvsplat_21scene_summary.json"
+    },
+    {
+      "name": "DepthSplat first-leak intervention is casewise depth-identical to full repair while covariance stays failed",
+      "pass": true,
+      "observed": {
+        "depth_success": {
+          "threshold_lt": 0.002,
+          "success": 42,
+          "total": 42
+        },
+        "covariance_remains_failed": {
+          "threshold_gt": 0.05,
+          "success": 42,
+          "total": 42
+        },
+        "scene_depth_success_both_scales": {
+          "success": 21,
+          "total": 21
+        },
+        "scene_covariance_failed_both_scales": {
+          "success": 21,
+          "total": 21
+        },
+        "upsampler_depth_exactly_matches_full_metric_casewise": true,
+        "max_abs_depth_metric_difference_upsampler_vs_full": 0.0
+      },
+      "evidence": "results/depthsplat_upsampler_only_21scene_summary.json"
+    },
+    {
+      "name": "MVSplat refiner-only equals full and warp-only equals raw over 42 cases",
+      "pass": true,
+      "observed": {
+        "checks": {
+          "refiner_depth_success": {
+            "case_success": 42,
+            "case_total": 42,
+            "scene_both_scales_success": 21,
+            "scene_total": 21
+          },
+          "refiner_rgb_success": {
+            "case_success": 42,
+            "case_total": 42,
+            "scene_both_scales_success": 21,
+            "scene_total": 21
+          },
+          "warp_depth_remains_failed": {
+            "case_success": 42,
+            "case_total": 42,
+            "scene_both_scales_success": 21,
+            "scene_total": 21
+          },
+          "warp_rgb_remains_failed": {
+            "case_success": 42,
+            "case_total": 42,
+            "scene_both_scales_success": 21,
+            "scene_total": 21
+          }
+        },
+        "contrasts": {
+          "median_refiner_over_full_depth_ratio": 1.0,
+          "median_refiner_over_full_rgb_ratio": 1.0,
+          "max_abs_refiner_minus_full_depth": 0.0,
+          "median_warp_over_raw_depth_ratio": 1.0,
+          "median_warp_over_raw_rgb_ratio": 1.0
+        }
+      },
+      "evidence": "results/mvsplat_mechanism_21scene_summary.json"
+    },
+    {
+      "name": "UnitTrace localizes stable first leaks and repaired traces remove them",
+      "pass": true,
+      "observed": {
+        "DepthSplat:dimensional": {
+          "runs": 6,
+          "first_leak_counts": {
+            "None": 6
+          },
+          "all_runs_same_first_leak": true,
+          "first_leak": null,
+          "runs_with_no_flagged_leak": 6,
+          "first_leak_semantic_gap_median": null,
+          "first_leak_semantic_gap_min": null,
+          "first_leak_semantic_gap_max": null
+        },
+        "DepthSplat:raw": {
+          "runs": 6,
+          "first_leak_counts": {
+            "residual_inv": 6
+          },
+          "all_runs_same_first_leak": true,
+          "first_leak": "residual_inv",
+          "runs_with_no_flagged_leak": 0,
+          "first_leak_semantic_gap_median": 1.2150252431815112,
+          "first_leak_semantic_gap_min": 1.1852746887490264,
+          "first_leak_semantic_gap_max": 1.2343665948613742
+        },
+        "MVSplat:dimensional": {
+          "runs": 6,
+          "first_leak_counts": {
+            "None": 6
+          },
+          "all_runs_same_first_leak": true,
+          "first_leak": null,
+          "runs_with_no_flagged_leak": 6,
+          "first_leak_semantic_gap_median": null,
+          "first_leak_semantic_gap_min": null,
+          "first_leak_semantic_gap_max": null
+        },
+        "MVSplat:raw": {
+          "runs": 6,
+          "first_leak_counts": {
+            "refine_feature": 6
+          },
+          "all_runs_same_first_leak": true,
+          "first_leak": "refine_feature",
+          "runs_with_no_flagged_leak": 0,
+          "first_leak_semantic_gap_median": 0.5146907417700792,
+          "first_leak_semantic_gap_min": 0.3893268855453895,
+          "first_leak_semantic_gap_max": 0.5386110440256521
+        }
+      },
+      "evidence": "results/unittrace_first_leak_report.json"
+    },
+    {
+      "name": "Detected first leaks directly compile to the independently validated causal repair groups",
+      "pass": true,
+      "observed": {
+        "DepthSplat": {
+          "first_leak": "residual_inv",
+          "selected_groups": [
+            "depthsplat_inverse_depth_refiner"
+          ]
+        },
+        "MVSplat": {
+          "first_leak": "refine_feature",
+          "selected_groups": [
+            "mvsplat_disparity_refiner"
+          ]
+        },
+        "F4Splat": {
+          "selected_groups": [
+            [
+              "f4splat_gaussian_size"
+            ],
+            [
+              "f4splat_gaussian_size"
+            ]
+          ],
+          "matches_causal_group": true
+        }
+      },
+      "evidence": "results/first_leak_compiler_plans.json"
+    },
+    {
+      "name": "Typed audit automatically selects failing repair groups and compiler closes every audited port",
+      "pass": true,
+      "observed": {
+        "audits": 14,
+        "raw_failed_ports": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repaired_failed_ports": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "evidence": "results/audit_compile_*.json"
+    },
+    {
+      "name": "Compiler exactly reproduces established real-network repairs at native/0.5x/2x",
+      "pass": true,
+      "observed": {
+        "DepthSplat": true,
+        "MVSplat": true
+      },
+      "evidence": [
+        "results/depthsplat_unitrepair_compiler_validation.json",
+        "results/mvsplat_unitrepair_compiler_validation.json"
+      ]
+    },
+    {
+      "name": "MVSplat native wrapper identity is exact over 21 scenes and all measured outputs",
+      "pass": true,
+      "observed": {
+        "scenes": 21,
+        "metrics": 126,
+        "nonzero": 0
+      },
+      "evidence": "results/mvsplat_native_identity_*.json"
+    },
+    {
+      "name": "Camera-RMS canonicalization closes GCG but changes the frozen native mapping",
+      "pass": true,
+      "observed": {
+        "heldout_native_rgb_gt_0.01_fraction": 1.0,
+        "native_rgb_median": 0.057000744466980294,
+        "all_gcg_rgb_lt_0.002": true
+      },
+      "evidence": "results/unit_carrier_camera_rms_heldout_summary.json"
+    },
+    {
+      "name": "Unit-scale RGB drift is far larger than rigid-gauge numerical drift",
+      "pass": true,
+      "observed": {
+        "scale_rgb_median": 0.10723917807141939,
+        "translation_rgb_median": 0.0011847740194449823,
+        "ratio": 90.51445787244432,
+        "translation_rgb_lt_0.002": {
+          "threshold": 0.002,
+          "success": 19,
+          "total": 21
+        }
+      },
+      "evidence": "results/depthsplat_rigid_gauge_control_summary.json"
+    },
+    {
+      "name": "F4Splat shows a distinct absolute-Gaussian-size leak on the fixed 21-scene manifest and compiler repairs all 42 cases",
+      "pass": true,
+      "observed": {
+        "files": 7,
+        "scenes": 21,
+        "cases": 42,
+        "raw_scale_failures": 42,
+        "compiled_scale_successes": 42,
+        "raw_render_failures": 42,
+        "compiled_render_successes": 42,
+        "raw_render_mae": {
+          "min": 0.04659327492117882,
+          "median": 0.09433160349726677,
+          "max": 0.16184556484222412
+        },
+        "compiled_render_mae": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 6.619394525841926e-07
+        },
+        "raw_scales_rel_l2": {
+          "min": 0.5,
+          "median": 0.75,
+          "max": 1.0
+        },
+        "compiled_scales_rel_l2_max": 0.0,
+        "compiled_means_rel_l2_max": 0.0,
+        "native_identity_max_abs": 0.0
+      },
+      "evidence": "results/f4splat_21scene_summary.json"
+    },
+    {
+      "name": "Across three architectures, all 126 fixed scene-scale RGB metamorphic cases fail raw and pass typed repair",
+      "pass": true,
+      "observed": {
+        "cases": 126,
+        "raw_failures": 126,
+        "repair_successes": 126,
+        "DepthSplat_raw_repair_medians": [
+          0.10723917807141939,
+          7.83089199103415e-05
+        ],
+        "MVSplat_raw_repair_medians": [
+          0.0714268684387207,
+          0.0002696743952886512
+        ],
+        "F4Splat_raw_repair_medians": [
+          0.09433160349726677,
+          0.0
+        ]
+      },
+      "evidence": [
+        "results/depthsplat_rgb_prevalence_21scene_summary.json",
+        "results/mvsplat_21scene_summary.json",
+        "results/f4splat_21scene_summary.json"
+      ]
+    },
+    {
+      "name": "F4Splat typed audit automatically identifies the L1 Gaussian-size frontier and compiles the exact repair",
+      "pass": true,
+      "observed": {
+        "first_failures": [
+          {
+            "contract_name": "F4Splat Gaussian metric-size postprocess",
+            "repair_group": "f4splat_gaussian_size",
+            "side": "output_path:0/*/scales",
+            "label": "Gaussian scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "semantic_gap": 1.6441181891884795
+          },
+          {
+            "contract_name": "F4Splat Gaussian metric-size postprocess",
+            "repair_group": "f4splat_gaussian_size",
+            "side": "output_path:0/*/scales",
+            "label": "Gaussian scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "semantic_gap": 1.6441181891884795
+          }
+        ],
+        "selected_groups": [
+          [
+            "f4splat_gaussian_size"
+          ],
+          [
+            "f4splat_gaussian_size"
+          ]
+        ],
+        "repaired_failed_ports": [
+          0,
+          0
+        ]
+      },
+      "evidence": [
+        "results/audit_compile_f4splat_scene0_2v.json",
+        "results/audit_compile_f4splat_scene1_2v.json"
+      ]
+    },
+    {
+      "name": "DepthSplat compiler-generated fixed-21-scene outputs exactly match established typed repair",
+      "pass": true,
+      "observed": {
+        "compiled_files": 7,
+        "compiled_cases": 42,
+        "dimensional_files": 7,
+        "dimensional_cases": 42,
+        "max_scalar_difference": 0.0,
+        "missing_keys": []
+      },
+      "evidence": "results/rgb_prevalence/depthsplat_compiled_*.json"
+    },
+    {
+      "name": "MVSplat compiler-generated fixed-21-scene outputs exactly match established typed repair",
+      "pass": true,
+      "observed": {
+        "compiled_files": 7,
+        "compiled_cases": 42,
+        "dimensional_files": 7,
+        "dimensional_cases": 42,
+        "max_scalar_difference": 0.0,
+        "missing_keys": []
+      },
+      "evidence": "results/mvsplat_21scene/mvsplat_compiled_*.json"
+    },
+    {
+      "name": "Compiler-generated end-to-end coverage reaches 84 scene-scale cases",
+      "pass": true,
+      "observed": {
+        "cases": 84
+      },
+      "evidence": [
+        "results/rgb_prevalence/depthsplat_compiled_*.json",
+        "results/mvsplat_21scene/mvsplat_compiled_*.json"
+      ]
+    }
+  ]
+}

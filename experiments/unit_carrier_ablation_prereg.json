@@ -1,0 +1,28 @@
+{
+  "created_before_heldout_carrier_ablation": true,
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "views": 2,
+  "scale_orbit": [0.5, 2.0],
+  "camera_rms_definition": "RMS Euclidean distance of context camera centers from their context-set centroid",
+  "camera_rms_calibration": {
+    "chunk": "000021.torch",
+    "num_scenes": 3,
+    "rule": "q0 is the median native camera RMS over all three preregistered scenes in chunk 000021"
+  },
+  "heldout_evaluation": {
+    "chunks": ["000041.torch", "000009.torch", "000043.torch", "000019.torch", "000002.torch", "000025.torch"],
+    "num_scenes": 18
+  },
+  "exact_homogeneous_carriers": {
+    "near": "u = near / reference_near",
+    "far": "u = far / reference_far",
+    "inverse_depth_span": "a = (1/near - 1/far) / reference_span = 1/u",
+    "explicit_unit_token": "u = known passive world-unit conversion factor"
+  },
+  "primary_readouts": [
+    "native checkpoint drift: raw native prediction versus camera-RMS-canonicalized native prediction",
+    "camera-RMS adapted scale GCG: adapted native prediction versus adapted scaled prediction after analytic gauge undo",
+    "three fixed RGB targets selected by the existing preregistered 25/50/75-percentile rule"
+  ],
+  "interpretation_locked": "A carrier is not a checkpoint-preserving retrofit merely because it is homogeneous and closes scale GCG. For a frozen checkpoint it must also recover factor 1 at the native convention without scene-specific output calibration."
+}

@@ -1,0 +1,397 @@
+{
+  "metadata": {
+    "model": "DepthSplat",
+    "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+    "scene_index": 1,
+    "views": 6,
+    "scales": [
+      0.3,
+      0.8,
+      1.25,
+      3.0
+    ],
+    "semantic_gap_threshold": 0.05,
+    "selection_uses_hidden_activation_names": false,
+    "typed_endpoints_derived_from_module_contracts": true,
+    "selection_policy": "all repair groups touched by raw failing typed ports",
+    "literal_policy": "all declared nonzero-dimensional literals"
+  },
+  "raw": {
+    "first_failure": {
+      "execution_index": 1,
+      "contract_name": "DepthSplat inverse-depth residual upsampler",
+      "repair_group": "depthsplat_inverse_depth_refiner",
+      "module_path": "depth_predictor.upsampler",
+      "side": "output",
+      "label": "inverse-depth residual",
+      "semantic_exponent": -1,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.1825662734378125,
+      "semantic_gap": 1.1852746887490264
+    },
+    "failed_typed_ports": 4,
+    "total_typed_ports": 5,
+    "rows": [
+      {
+        "execution_index": 0,
+        "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+        "contract_name": "DepthSplat inverse-depth residual upsampler",
+        "repair_group": "depthsplat_inverse_depth_refiner",
+        "module_path": "depth_predictor.upsampler",
+        "side": "input:kw:depth",
+        "label": "coarse inverse depth",
+        "semantic_exponent": -1,
+        "best_fit_exponent": -1,
+        "best_fit_gap": 0.0010871422190539106,
+        "semantic_gap": 0.0010871422190539106,
+        "runner_up_exponent": -2,
+        "runner_up_gap": 1.0717305985092127,
+        "fit_margin": 1.0706434562901588,
+        "failed": false
+      },
+      {
+        "execution_index": 1,
+        "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+        "contract_name": "DepthSplat inverse-depth residual upsampler",
+        "repair_group": "depthsplat_inverse_depth_refiner",
+        "module_path": "depth_predictor.upsampler",
+        "side": "output",
+        "label": "inverse-depth residual",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "best_fit_gap": 0.1825662734378125,
+        "semantic_gap": 1.1852746887490264,
+        "runner_up_exponent": -1,
+        "runner_up_gap": 1.1852746887490264,
+        "fit_margin": 1.002708415311214,
+        "failed": true
+      },
+      {
+        "execution_index": 2,
+        "key": "gaussian_regressor|c0|input:arg0|metric depth",
+        "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+        "repair_group": "depthsplat_gaussian_regressor",
+        "module_path": "gaussian_regressor",
+        "side": "input:arg0",
+        "label": "metric depth",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 2,
+        "best_fit_gap": 0.7155447319073114,
+        "semantic_gap": 1.2111646729119492,
+        "runner_up_exponent": 1,
+        "runner_up_gap": 1.2111646729119492,
+        "fit_margin": 0.4956199410046378,
+        "failed": true
+      },
+      {
+        "execution_index": 3,
+        "key": "gaussian_adapter|c0|output.covariances|covariances",
+        "contract_name": "DepthSplat Gaussian metric-size output",
+        "repair_group": "depthsplat_gaussian_size",
+        "module_path": "gaussian_adapter",
+        "side": "output.covariances",
+        "label": "covariances",
+        "semantic_exponent": 2,
+        "best_fit_exponent": 2,
+        "best_fit_gap": 1.5998458809895229,
+        "semantic_gap": 1.5998458809895229,
+        "runner_up_exponent": 1,
+        "runner_up_gap": 2.762873470922325,
+        "fit_margin": 1.1630275899328022,
+        "failed": true
+      },
+      {
+        "execution_index": 4,
+        "key": "gaussian_adapter|c0|output.scales|scales",
+        "contract_name": "DepthSplat Gaussian metric-size output",
+        "repair_group": "depthsplat_gaussian_size",
+        "module_path": "gaussian_adapter",
+        "side": "output.scales",
+        "label": "scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 2,
+        "best_fit_gap": 0.8082000319235223,
+        "semantic_gap": 1.1292919614445862,
+        "runner_up_exponent": 1,
+        "runner_up_gap": 1.1292919614445862,
+        "fit_margin": 0.3210919295210639,
+        "failed": true
+      }
+    ]
+  },
+  "automatic_selection": {
+    "selected_repair_groups": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "declared_repair_groups": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "selected_all_declared_groups": true,
+    "selected_contract_names": [
+      "DepthSplat inverse-depth residual upsampler",
+      "DepthSplat Gaussian regressor metric-depth channel",
+      "DepthSplat Gaussian metric-size output"
+    ],
+    "plan": {
+      "source": "raw typed-frontier groups + declared dimensionful literals",
+      "conversion_count": 6,
+      "module_contracts": [
+        {
+          "name": "DepthSplat inverse-depth residual upsampler",
+          "module_path": "depth_predictor.upsampler",
+          "input_ports": [
+            {
+              "rules": [
+                {
+                  "exponent": -1,
+                  "start": null,
+                  "stop": null,
+                  "channel_dim": 1,
+                  "label": "coarse inverse depth"
+                }
+              ],
+              "arg_index": null,
+              "kwarg_name": "depth"
+            }
+          ],
+          "output_rules": [
+            {
+              "exponent": -1,
+              "start": null,
+              "stop": null,
+              "channel_dim": 1,
+              "label": "inverse-depth residual"
+            }
+          ],
+          "output_attributes": [],
+          "trace_nodes": [
+            "low_inv",
+            "residual_inv"
+          ],
+          "repair_group": "depthsplat_inverse_depth_refiner"
+        },
+        {
+          "name": "DepthSplat Gaussian regressor metric-depth channel",
+          "module_path": "gaussian_regressor",
+          "input_ports": [
+            {
+              "rules": [
+                {
+                  "exponent": 1,
+                  "start": 3,
+                  "stop": 4,
+                  "channel_dim": 1,
+                  "label": "metric depth"
+                }
+              ],
+              "arg_index": 0,
+              "kwarg_name": null
+            }
+          ],
+          "output_rules": [],
+          "output_attributes": [],
+          "trace_nodes": [
+            "metric_depth"
+          ],
+          "repair_group": "depthsplat_gaussian_regressor"
+        },
+        {
+          "name": "DepthSplat Gaussian metric-size output",
+          "module_path": "gaussian_adapter",
+          "input_ports": [],
+          "output_rules": [],
+          "output_attributes": [
+            {
+              "attribute": "covariances",
+              "exponent": 2,
+              "required": true
+            },
+            {
+              "attribute": "scales",
+              "exponent": 1,
+              "required": false
+            }
+          ],
+          "trace_nodes": [
+            "gaussian_cov"
+          ],
+          "repair_group": "depthsplat_gaussian_size"
+        }
+      ],
+      "literal_contracts": [
+        {
+          "name": "DepthSplat projective-warp minimum Z",
+          "module": "src.model.encoder.unimatch.mv_unimatch",
+          "function": "warp_with_pose_depth_candidates",
+          "kwarg_name": "clamp_min_depth",
+          "exponent": 1,
+          "default_value": 0.001,
+          "trace_nodes": [
+            "projective_warp"
+          ]
+        }
+      ],
+      "identity_certificate": {
+        "native_inverse_length_ratio": 1.0,
+        "all_factors_at_native_gauge": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "conversions": [
+          {
+            "contract": "DepthSplat inverse-depth residual upsampler",
+            "side": "input",
+            "power_of_a": -1
+          },
+          {
+            "contract": "DepthSplat inverse-depth residual upsampler",
+            "side": "output",
+            "power_of_a": 1
+          },
+          {
+            "contract": "DepthSplat Gaussian regressor metric-depth channel",
+            "side": "input",
+            "power_of_a": 1
+          },
+          {
+            "contract": "DepthSplat Gaussian metric-size output",
+            "side": "output.covariances",
+            "power_of_a": -2
+          },
+          {
+            "contract": "DepthSplat Gaussian metric-size output",
+            "side": "output.scales",
+            "power_of_a": -1
+          },
+          {
+            "contract": "DepthSplat projective-warp minimum Z",
+            "side": "literal.clamp_min_depth",
+            "power_of_a": -1
+          }
+        ],
+        "exact_identity_by_construction": true
+      }
+    }
+  },
+  "repaired": {
+    "first_failure": null,
+    "failed_typed_ports": 0,
+    "total_typed_ports": 5,
+    "rows": [
+      {
+        "execution_index": 0,
+        "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+        "contract_name": "DepthSplat inverse-depth residual upsampler",
+        "repair_group": "depthsplat_inverse_depth_refiner",
+        "module_path": "depth_predictor.upsampler",
+        "side": "input:kw:depth",
+        "label": "coarse inverse depth",
+        "semantic_exponent": -1,
+        "best_fit_exponent": -1,
+        "best_fit_gap": 0.0010871422190539106,
+        "semantic_gap": 0.0010871422190539106,
+        "runner_up_exponent": -2,
+        "runner_up_gap": 1.0717305985092127,
+        "fit_margin": 1.0706434562901588,
+        "failed": false
+      },
+      {
+        "execution_index": 1,
+        "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+        "contract_name": "DepthSplat inverse-depth residual upsampler",
+        "repair_group": "depthsplat_inverse_depth_refiner",
+        "module_path": "depth_predictor.upsampler",
+        "side": "output",
+        "label": "inverse-depth residual",
+        "semantic_exponent": -1,
+        "best_fit_exponent": -1,
+        "best_fit_gap": 0.0011924774770713663,
+        "semantic_gap": 0.0011924774770713663,
+        "runner_up_exponent": -2,
+        "runner_up_gap": 1.0715178071112916,
+        "fit_margin": 1.0703253296342203,
+        "failed": false
+      },
+      {
+        "execution_index": 2,
+        "key": "gaussian_regressor|c0|input:arg0|metric depth",
+        "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+        "repair_group": "depthsplat_gaussian_regressor",
+        "module_path": "gaussian_regressor",
+        "side": "input:arg0",
+        "label": "metric depth",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 1,
+        "best_fit_gap": 0.0006173624984230898,
+        "semantic_gap": 0.0006173624984230898,
+        "runner_up_exponent": 0,
+        "runner_up_gap": 1.0714807742706742,
+        "fit_margin": 1.070863411772251,
+        "failed": false
+      },
+      {
+        "execution_index": 3,
+        "key": "gaussian_adapter|c0|output.covariances|covariances",
+        "contract_name": "DepthSplat Gaussian metric-size output",
+        "repair_group": "depthsplat_gaussian_size",
+        "module_path": "gaussian_adapter",
+        "side": "output.covariances",
+        "label": "covariances",
+        "semantic_exponent": 2,
+        "best_fit_exponent": 2,
+        "best_fit_gap": 0.002108559232316544,
+        "semantic_gap": 0.002108559232316544,
+        "runner_up_exponent": 1,
+        "runner_up_gap": 1.071487403917013,
+        "fit_margin": 1.0693788446846966,
+        "failed": false
+      },
+      {
+        "execution_index": 4,
+        "key": "gaussian_adapter|c0|output.scales|scales",
+        "contract_name": "DepthSplat Gaussian metric-size output",
+        "repair_group": "depthsplat_gaussian_size",
+        "module_path": "gaussian_adapter",
+        "side": "output.scales",
+        "label": "scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 1,
+        "best_fit_gap": 0.0012265950314869578,
+        "semantic_gap": 0.0012265950314869578,
+        "runner_up_exponent": 0,
+        "runner_up_gap": 1.0715129056457051,
+        "fit_margin": 1.0702863106142182,
+        "failed": false
+      }
+    ]
+  },
+  "closure": {
+    "raw_has_failure": true,
+    "repaired_has_zero_failed_typed_ports": true,
+    "compiled_native_identity_by_construction": true
+  },
+  "unit_ratios": {
+    "raw": {
+      "1.0": 1.0,
+      "0.3": 1.0,
+      "0.8": 1.0,
+      "1.25": 1.0,
+      "3.0": 1.0
+    },
+    "repaired": {
+      "1.0": 1.0,
+      "0.3": 3.3333333731693533,
+      "0.8": 1.249999925307463,
+      "1.25": 0.8000000358524179,
+      "3.0": 0.33333334329233827
+    }
+  }
+}

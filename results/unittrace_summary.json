@@ -5,160 +5,1096 @@
         "gaussian_cov": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0012623967221020377,
+              "scene": 0,
+              "semantic_gap": 0.0012623967221020377,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0015360512823110665,
+              "scene": 1,
+              "semantic_gap": 0.0015360512823110665,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0016783443498636693,
+              "scene": 0,
+              "semantic_gap": 0.0016783443498636693,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0019339211101293747,
+              "scene": 1,
+              "semantic_gap": 0.0019339211101293747,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0018831123663447114,
+              "scene": 0,
+              "semantic_gap": 0.0018831123663447114,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0021085590480107346,
+              "scene": 1,
+              "semantic_gap": 0.0021085590480107346,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 2,
-          "semantic_gap_mean": 0.0013992240022065521
+          "semantic_gap_max": 0.0021085590480107346,
+          "semantic_gap_mean": 0.0017337308131269323,
+          "semantic_gap_min": 0.0012623967221020377
         },
         "gaussian_means": {
           "best_fit_exponents": [
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0004485752855858928,
+              "scene": 0,
+              "semantic_gap": 0.0004485752855858928,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.000628638832124856,
+              "scene": 1,
+              "semantic_gap": 0.000628638832124856,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.000505717748338124,
+              "scene": 0,
+              "semantic_gap": 0.000505717748338124,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.000562080483734916,
+              "scene": 1,
+              "semantic_gap": 0.000562080483734916,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0005876004854061758,
+              "scene": 0,
+              "semantic_gap": 0.0005876004854061758,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0006390129425958625,
+              "scene": 1,
+              "semantic_gap": 0.0006390129425958625,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 0.0005386070588553744
+          "semantic_gap_max": 0.0006390129425958625,
+          "semantic_gap_mean": 0.0005619376296309712,
+          "semantic_gap_min": 0.0004485752855858928
         },
         "harmonics": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00033323626021978793,
+              "scene": 0,
+              "semantic_gap": 0.00033323626021978793,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0004286559097913611,
+              "scene": 1,
+              "semantic_gap": 0.0004286559097913611,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0003421984283089627,
+              "scene": 0,
+              "semantic_gap": 0.0003421984283089627,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0004219120723412135,
+              "scene": 1,
+              "semantic_gap": 0.0004219120723412135,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00042795584646946965,
+              "scene": 0,
+              "semantic_gap": 0.00042795584646946965,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00041540256441671827,
+              "scene": 1,
+              "semantic_gap": 0.00041540256441671827,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00038094608500557453
+          "semantic_gap_max": 0.0004286559097913611,
+          "semantic_gap_mean": 0.00039489351359125216,
+          "semantic_gap_min": 0.00033323626021978793
         },
         "low_inv": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0002827651699858616,
+              "scene": 0,
+              "semantic_gap": 0.0002827651699858616,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.000459801026152867,
+              "scene": 1,
+              "semantic_gap": 0.000459801026152867,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0004547437839743318,
+              "scene": 0,
+              "semantic_gap": 0.0004547437839743318,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0008137002127365709,
+              "scene": 1,
+              "semantic_gap": 0.0008137002127365709,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0004737771219488939,
+              "scene": 0,
+              "semantic_gap": 0.0004737771219488939,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0010871422190539106,
+              "scene": 1,
+              "semantic_gap": 0.0010871422190539106,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 0.0003712830980693643
+          "semantic_gap_max": 0.0010871422190539106,
+          "semantic_gap_mean": 0.000595321588975406,
+          "semantic_gap_min": 0.0002827651699858616
         },
         "match0": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0025614025584633792,
+              "scene": 0,
+              "semantic_gap": 0.0025614025584633792,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.004139763953271129,
+              "scene": 1,
+              "semantic_gap": 0.004139763953271129,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.004078324262916476,
+              "scene": 0,
+              "semantic_gap": 0.004078324262916476,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0066785853507827595,
+              "scene": 1,
+              "semantic_gap": 0.0066785853507827595,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0044509439855015985,
+              "scene": 0,
+              "semantic_gap": 0.0044509439855015985,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.007491888154147176,
+              "scene": 1,
+              "semantic_gap": 0.007491888154147176,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.0033505832558672543
+          "semantic_gap_max": 0.007491888154147176,
+          "semantic_gap_mean": 0.004900151377513753,
+          "semantic_gap_min": 0.0025614025584633792
         },
         "match1": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0009444780797366251,
+              "scene": 0,
+              "semantic_gap": 0.0009444780797366251,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0029131936887134622,
+              "scene": 1,
+              "semantic_gap": 0.0029131936887134622,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0013103990620809607,
+              "scene": 0,
+              "semantic_gap": 0.0013103990620809607,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.002397952050316145,
+              "scene": 1,
+              "semantic_gap": 0.002397952050316145,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.001215033366575892,
+              "scene": 0,
+              "semantic_gap": 0.001215033366575892,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0027336763810575514,
+              "scene": 1,
+              "semantic_gap": 0.0027336763810575514,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.0019288358842250437
+          "semantic_gap_max": 0.0029131936887134622,
+          "semantic_gap_mean": 0.0019191221047467728,
+          "semantic_gap_min": 0.0009444780797366251
         },
         "metric_depth": {
           "best_fit_exponents": [
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.00042436020748230573,
+              "scene": 0,
+              "semantic_gap": 0.00042436020748230573,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0006144805062381999,
+              "scene": 1,
+              "semantic_gap": 0.0006144805062381999,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.00048595876351908095,
+              "scene": 0,
+              "semantic_gap": 0.00048595876351908095,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0005379026325148151,
+              "scene": 1,
+              "semantic_gap": 0.0005379026325148151,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0005680940493090526,
+              "scene": 0,
+              "semantic_gap": 0.0005680940493090526,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0006173624984230898,
+              "scene": 1,
+              "semantic_gap": 0.0006173624984230898,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 0.0005194203568602529
+          "semantic_gap_max": 0.0006173624984230898,
+          "semantic_gap_mean": 0.0005413597762477573,
+          "semantic_gap_min": 0.00042436020748230573
         },
         "opacity": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.000447053636615238,
+              "scene": 0,
+              "semantic_gap": 0.000447053636615238,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0012578752291932073,
+              "scene": 1,
+              "semantic_gap": 0.0012578752291932073,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0011447226386927288,
+              "scene": 0,
+              "semantic_gap": 0.0011447226386927288,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0017632474913165635,
+              "scene": 1,
+              "semantic_gap": 0.0017632474913165635,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0013442167605495646,
+              "scene": 0,
+              "semantic_gap": 0.0013442167605495646,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0030094667053780547,
+              "scene": 1,
+              "semantic_gap": 0.0030094667053780547,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.0008524644329042226
+          "semantic_gap_max": 0.0030094667053780547,
+          "semantic_gap_mean": 0.0014944304102908928,
+          "semantic_gap_min": 0.000447053636615238
         },
         "residual_inv": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.00038788439620405894,
+              "scene": 0,
+              "semantic_gap": 0.00038788439620405894,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0008847802821651985,
+              "scene": 1,
+              "semantic_gap": 0.0008847802821651985,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0005441444246893274,
+              "scene": 0,
+              "semantic_gap": 0.0005441444246893274,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0009578909782471377,
+              "scene": 1,
+              "semantic_gap": 0.0009578909782471377,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0005885864851853394,
+              "scene": 0,
+              "semantic_gap": 0.0005885864851853394,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0011924774770713663,
+              "scene": 1,
+              "semantic_gap": 0.0011924774770713663,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 0.0006363323391846287
+          "semantic_gap_max": 0.0011924774770713663,
+          "semantic_gap_mean": 0.0007592940072604047,
+          "semantic_gap_min": 0.00038788439620405894
         }
       },
       "raw": {
         "gaussian_cov": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 2.0145401470469397,
+              "scene": 0,
+              "semantic_gap": 2.0145401470469397,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 2.010561980078955,
+              "scene": 1,
+              "semantic_gap": 2.010561980078955,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.815535521740262,
+              "scene": 0,
+              "semantic_gap": 1.815535521740262,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.7279622235318743,
+              "scene": 1,
+              "semantic_gap": 1.7279622235318743,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.8374045230282292,
+              "scene": 0,
+              "semantic_gap": 1.8374045230282292,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.5998458809895229,
+              "scene": 1,
+              "semantic_gap": 1.5998458809895229,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 2,
-          "semantic_gap_mean": 2.012551063562947
+          "semantic_gap_max": 2.0145401470469397,
+          "semantic_gap_mean": 1.8343083794026305,
+          "semantic_gap_min": 1.5998458809895229
         },
         "gaussian_means": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 0,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9630542383665198,
+              "scene": 0,
+              "semantic_gap": 2.1476935786792506,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8682619449733124,
+              "scene": 1,
+              "semantic_gap": 1.8207809688091428,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9368071008283511,
+              "scene": 0,
+              "semantic_gap": 2.060435109732257,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.7514731084221185,
+              "scene": 1,
+              "semantic_gap": 1.3184230638315606,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9103243022282073,
+              "scene": 0,
+              "semantic_gap": 1.940155929313437,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.7545862202593996,
+              "scene": 1,
+              "semantic_gap": 1.2973147946467096,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 1.9842372737441967
+          "semantic_gap_max": 2.1476935786792506,
+          "semantic_gap_mean": 1.7641339075020597,
+          "semantic_gap_min": 1.2973147946467096
         },
         "harmonics": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3135243455651752,
+              "scene": 0,
+              "semantic_gap": 0.3135243455651752,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3242031151829615,
+              "scene": 1,
+              "semantic_gap": 0.3242031151829615,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3741333544378821,
+              "scene": 0,
+              "semantic_gap": 0.3741333544378821,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.32523988867776,
+              "scene": 1,
+              "semantic_gap": 0.32523988867776,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.35608645389556076,
+              "scene": 0,
+              "semantic_gap": 0.35608645389556076,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.32885084353403615,
+              "scene": 1,
+              "semantic_gap": 0.32885084353403615,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.31886373037406834
+          "semantic_gap_max": 0.3741333544378821,
+          "semantic_gap_mean": 0.337006333548896,
+          "semantic_gap_min": 0.3135243455651752
         },
         "low_inv": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0002827651699858616,
+              "scene": 0,
+              "semantic_gap": 0.0002827651699858616,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.000459801026152867,
+              "scene": 1,
+              "semantic_gap": 0.000459801026152867,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0004547437839743318,
+              "scene": 0,
+              "semantic_gap": 0.0004547437839743318,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0008137002127365709,
+              "scene": 1,
+              "semantic_gap": 0.0008137002127365709,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0004737771219488939,
+              "scene": 0,
+              "semantic_gap": 0.0004737771219488939,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0010871422190539106,
+              "scene": 1,
+              "semantic_gap": 0.0010871422190539106,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 0.0003712830980693643
+          "semantic_gap_max": 0.0010871422190539106,
+          "semantic_gap_mean": 0.000595321588975406,
+          "semantic_gap_min": 0.0002827651699858616
         },
         "match0": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0025614025584633792,
+              "scene": 0,
+              "semantic_gap": 0.0025614025584633792,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.004139763953271129,
+              "scene": 1,
+              "semantic_gap": 0.004139763953271129,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.004078324262916476,
+              "scene": 0,
+              "semantic_gap": 0.004078324262916476,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0066785853507827595,
+              "scene": 1,
+              "semantic_gap": 0.0066785853507827595,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0044509439855015985,
+              "scene": 0,
+              "semantic_gap": 0.0044509439855015985,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.007491888154147176,
+              "scene": 1,
+              "semantic_gap": 0.007491888154147176,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.0033505832558672543
+          "semantic_gap_max": 0.007491888154147176,
+          "semantic_gap_mean": 0.004900151377513753,
+          "semantic_gap_min": 0.0025614025584633792
         },
         "match1": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0009444780797366251,
+              "scene": 0,
+              "semantic_gap": 0.0009444780797366251,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0029131936887134622,
+              "scene": 1,
+              "semantic_gap": 0.0029131936887134622,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0013103990620809607,
+              "scene": 0,
+              "semantic_gap": 0.0013103990620809607,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.002397952050316145,
+              "scene": 1,
+              "semantic_gap": 0.002397952050316145,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.001215033366575892,
+              "scene": 0,
+              "semantic_gap": 0.001215033366575892,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0027336763810575514,
+              "scene": 1,
+              "semantic_gap": 0.0027336763810575514,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.0019288358842250437
+          "semantic_gap_max": 0.0029131936887134622,
+          "semantic_gap_mean": 0.0019191221047467728,
+          "semantic_gap_min": 0.0009444780797366251
         },
         "metric_depth": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 0,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9446529808665497,
+              "scene": 0,
+              "semantic_gap": 2.148480225236452,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8155471806846618,
+              "scene": 1,
+              "semantic_gap": 1.7229293853328178,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9018912863121874,
+              "scene": 0,
+              "semantic_gap": 1.9881122125082957,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.7134981744177298,
+              "scene": 1,
+              "semantic_gap": 1.2372137749114924,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8703027391791531,
+              "scene": 0,
+              "semantic_gap": 1.8277304034707296,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.7155447319073114,
+              "scene": 1,
+              "semantic_gap": 1.2111646729119492,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 1.9357048052846348
+          "semantic_gap_max": 2.148480225236452,
+          "semantic_gap_mean": 1.689271779061956,
+          "semantic_gap_min": 1.2111646729119492
         },
         "opacity": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.18136118846439944,
+              "scene": 0,
+              "semantic_gap": 0.18136118846439944,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.1921177905098309,
+              "scene": 1,
+              "semantic_gap": 0.1921177905098309,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.2225990228046439,
+              "scene": 0,
+              "semantic_gap": 0.2225990228046439,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.2161324292543075,
+              "scene": 1,
+              "semantic_gap": 0.2161324292543075,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.26345555502037393,
+              "scene": 0,
+              "semantic_gap": 0.26345555502037393,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.23547949887335795,
+              "scene": 1,
+              "semantic_gap": 0.23547949887335795,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.18673948948711516
+          "semantic_gap_max": 0.26345555502037393,
+          "semantic_gap_mean": 0.21852424748781893,
+          "semantic_gap_min": 0.18136118846439944
         },
         "residual_inv": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 0,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.13751916564610736,
+              "scene": 0,
+              "semantic_gap": 1.2343665948613742,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.17627159372571916,
+              "scene": 1,
+              "semantic_gap": 1.202274087128439,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.13719304009168173,
+              "scene": 0,
+              "semantic_gap": 1.2277763992345836,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.18104542717474165,
+              "scene": 1,
+              "semantic_gap": 1.188558649848378,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.1391119750807467,
+              "scene": 0,
+              "semantic_gap": 1.2312889042448232,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.1825662734378125,
+              "scene": 1,
+              "semantic_gap": 1.1852746887490264,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 1.2183203409949066
+          "semantic_gap_max": 1.2343665948613742,
+          "semantic_gap_mean": 1.2115898873444373,
+          "semantic_gap_min": 1.1852746887490264
         }
       },
       "semantic_gap_reduction_raw_over_dimensional": {
-        "gaussian_cov": 1438.3337195396798,
-        "gaussian_means": 3684.0164664031995,
-        "harmonics": 837.031125728467,
+        "gaussian_cov": 1058.0122159185128,
+        "gaussian_means": 3139.376711007199,
+        "harmonics": 853.4106586965258,
         "low_inv": 1.0,
         "match0": 1.0,
         "match1": 1.0,
-        "metric_depth": 3726.663346399081,
-        "opacity": 219.05839385101478,
-        "residual_inv": 1914.597555352938
+        "metric_depth": 3120.423520880222,
+        "opacity": 146.22577671266936,
+        "residual_inv": 1595.6795072253412
       }
     },
     "mvsplat": {
@@ -166,177 +1102,1217 @@
         "coarse_disparity": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 5.2321681541814646e-05,
+              "scene": 0,
+              "semantic_gap": 5.2321681541814646e-05,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 7.350660862534939e-05,
+              "scene": 1,
+              "semantic_gap": 7.350660862534939e-05,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 3.625707267768113e-05,
+              "scene": 0,
+              "semantic_gap": 3.625707267768113e-05,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.6322934915938242e-05,
+              "scene": 1,
+              "semantic_gap": 2.6322934915938242e-05,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.465259748856712e-05,
+              "scene": 0,
+              "semantic_gap": 2.465259748856712e-05,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.257126270304037e-05,
+              "scene": 1,
+              "semantic_gap": 2.257126270304037e-05,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 6.291414508358202e-05
+          "semantic_gap_max": 7.350660862534939e-05,
+          "semantic_gap_mean": 3.9272026325398485e-05,
+          "semantic_gap_min": 2.257126270304037e-05
         },
         "delta_disparity": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0006052505942373464,
+              "scene": 0,
+              "semantic_gap": 0.0006052505942373464,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0006420118791359525,
+              "scene": 1,
+              "semantic_gap": 0.0006420118791359525,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0003422163704645718,
+              "scene": 0,
+              "semantic_gap": 0.0003422163704645718,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.00028647758562194594,
+              "scene": 1,
+              "semantic_gap": 0.00028647758562194594,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0006335970047956661,
+              "scene": 0,
+              "semantic_gap": 0.0006335970047956661,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.0005754341700639075,
+              "scene": 1,
+              "semantic_gap": 0.0005754341700639075,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 0.0006236312366866494
+          "semantic_gap_max": 0.0006420118791359525,
+          "semantic_gap_mean": 0.0005141646007198983,
+          "semantic_gap_min": 0.00028647758562194594
         },
         "density_logit": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00043491471241746145,
+              "scene": 0,
+              "semantic_gap": 0.00043491471241746145,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00042147121910337924,
+              "scene": 1,
+              "semantic_gap": 0.00042147121910337924,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0003149213321662492,
+              "scene": 0,
+              "semantic_gap": 0.0003149213321662492,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0003295737831635743,
+              "scene": 1,
+              "semantic_gap": 0.0003295737831635743,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0006171621394128443,
+              "scene": 0,
+              "semantic_gap": 0.0006171621394128443,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0006365337248168144,
+              "scene": 1,
+              "semantic_gap": 0.0006365337248168144,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00042819296576042035
+          "semantic_gap_max": 0.0006365337248168144,
+          "semantic_gap_mean": 0.0004590961518467205,
+          "semantic_gap_min": 0.0003149213321662492
         },
         "gaussian_cov": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.009697926711386697,
+              "scene": 0,
+              "semantic_gap": 0.009697926711386697,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.00961775644972842,
+              "scene": 1,
+              "semantic_gap": 0.00961775644972842,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.004940158971943909,
+              "scene": 0,
+              "semantic_gap": 0.004940158971943909,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.0047988088372275806,
+              "scene": 1,
+              "semantic_gap": 0.0047988088372275806,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.009785462850597434,
+              "scene": 0,
+              "semantic_gap": 0.009785462850597434,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.013082007883645563,
+              "scene": 1,
+              "semantic_gap": 0.013082007883645563,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 2,
-          "semantic_gap_mean": 0.009657841580557557
+          "semantic_gap_max": 0.013082007883645563,
+          "semantic_gap_mean": 0.008653686950754934,
+          "semantic_gap_min": 0.0047988088372275806
         },
         "gaussian_means": {
           "best_fit_exponents": [
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.004131991030620886,
+              "scene": 0,
+              "semantic_gap": 0.004131991030620886,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.005697895108979901,
+              "scene": 1,
+              "semantic_gap": 0.005697895108979901,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0013297433226808128,
+              "scene": 0,
+              "semantic_gap": 0.0013297433226808128,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0005582137725406379,
+              "scene": 1,
+              "semantic_gap": 0.0005582137725406379,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0022539358531117474,
+              "scene": 0,
+              "semantic_gap": 0.0022539358531117474,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0016742716999761148,
+              "scene": 1,
+              "semantic_gap": 0.0016742716999761148,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 0.0049149430698003935
+          "semantic_gap_max": 0.005697895108979901,
+          "semantic_gap_mean": 0.00260767513131835,
+          "semantic_gap_min": 0.0005582137725406379
         },
         "harmonics": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00019578601757252575,
+              "scene": 0,
+              "semantic_gap": 0.00019578601757252575,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0001749946667405419,
+              "scene": 1,
+              "semantic_gap": 0.0001749946667405419,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0001467823186179603,
+              "scene": 0,
+              "semantic_gap": 0.0001467823186179603,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00011096340544956704,
+              "scene": 1,
+              "semantic_gap": 0.00011096340544956704,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00027341468375634184,
+              "scene": 0,
+              "semantic_gap": 0.00027341468375634184,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0002485193578799372,
+              "scene": 1,
+              "semantic_gap": 0.0002485193578799372,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00018539034215653383
+          "semantic_gap_max": 0.00027341468375634184,
+          "semantic_gap_mean": 0.00019174340833614568,
+          "semantic_gap_min": 0.00011096340544956704
         },
         "match_confidence": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00016111665389538564,
+              "scene": 0,
+              "semantic_gap": 0.00016111665389538564,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00017394628985911551,
+              "scene": 1,
+              "semantic_gap": 0.00017394628985911551,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00011944761989069072,
+              "scene": 0,
+              "semantic_gap": 0.00011944761989069072,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00011746573794099196,
+              "scene": 1,
+              "semantic_gap": 0.00011746573794099196,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00010177176942982236,
+              "scene": 0,
+              "semantic_gap": 0.00010177176942982236,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00010965651776408865,
+              "scene": 1,
+              "semantic_gap": 0.00010965651776408865,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00016753147187725058
+          "semantic_gap_max": 0.00017394628985911551,
+          "semantic_gap_mean": 0.00013056743146334915,
+          "semantic_gap_min": 0.00010177176942982236
         },
         "metric_depth": {
           "best_fit_exponents": [
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.005126206442400113,
+              "scene": 0,
+              "semantic_gap": 0.005126206442400113,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.004770475607141537,
+              "scene": 1,
+              "semantic_gap": 0.004770475607141537,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0011470750193490534,
+              "scene": 0,
+              "semantic_gap": 0.0011470750193490534,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.000600622454875116,
+              "scene": 1,
+              "semantic_gap": 0.000600622454875116,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0019462382104874962,
+              "scene": 0,
+              "semantic_gap": 0.0019462382104874962,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 1,
+              "best_fit_gap": 0.0016655821068203454,
+              "scene": 1,
+              "semantic_gap": 0.0016655821068203454,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 0.004948341024770825
+          "semantic_gap_max": 0.005126206442400113,
+          "semantic_gap_mean": 0.002542699973512277,
+          "semantic_gap_min": 0.000600622454875116
         },
         "opacity": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0004145981912676563,
+              "scene": 0,
+              "semantic_gap": 0.0004145981912676563,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00040726128105154544,
+              "scene": 1,
+              "semantic_gap": 0.00040726128105154544,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0002216560018801502,
+              "scene": 0,
+              "semantic_gap": 0.0002216560018801502,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.000208820325963185,
+              "scene": 1,
+              "semantic_gap": 0.000208820325963185,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0004779613783522662,
+              "scene": 0,
+              "semantic_gap": 0.0004779613783522662,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0004872683617378573,
+              "scene": 1,
+              "semantic_gap": 0.0004872683617378573,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00041092973615960087
+          "semantic_gap_max": 0.0004872683617378573,
+          "semantic_gap_mean": 0.0003695942567087767,
+          "semantic_gap_min": 0.000208820325963185
         },
         "refine_feature": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00039732948583552543,
+              "scene": 0,
+              "semantic_gap": 0.00039732948583552543,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00039511113736674923,
+              "scene": 1,
+              "semantic_gap": 0.00039511113736674923,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0003208283781567419,
+              "scene": 0,
+              "semantic_gap": 0.0003208283781567419,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00030312028314541693,
+              "scene": 1,
+              "semantic_gap": 0.00030312028314541693,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0007561146022761926,
+              "scene": 0,
+              "semantic_gap": 0.0007561146022761926,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0009265205561665816,
+              "scene": 1,
+              "semantic_gap": 0.0009265205561665816,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00039622031160113733
+          "semantic_gap_max": 0.0009265205561665816,
+          "semantic_gap_mean": 0.0005165040738245346,
+          "semantic_gap_min": 0.00030312028314541693
         }
       },
       "raw": {
         "coarse_disparity": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 5.2321681541814646e-05,
+              "scene": 0,
+              "semantic_gap": 5.2321681541814646e-05,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 7.350660862534939e-05,
+              "scene": 1,
+              "semantic_gap": 7.350660862534939e-05,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 3.625707267768113e-05,
+              "scene": 0,
+              "semantic_gap": 3.625707267768113e-05,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.6322934915938242e-05,
+              "scene": 1,
+              "semantic_gap": 2.6322934915938242e-05,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.465259748856712e-05,
+              "scene": 0,
+              "semantic_gap": 2.465259748856712e-05,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.257126270304037e-05,
+              "scene": 1,
+              "semantic_gap": 2.257126270304037e-05,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 6.291414508358202e-05
+          "semantic_gap_max": 7.350660862534939e-05,
+          "semantic_gap_mean": 3.9272026325398485e-05,
+          "semantic_gap_min": 2.257126270304037e-05
         },
         "delta_disparity": {
           "best_fit_exponents": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.7631972867883036,
+              "scene": 0,
+              "semantic_gap": 0.7631972867883036,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.981527715922148,
+              "scene": 1,
+              "semantic_gap": 0.981527715922148,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.7204413800486169,
+              "scene": 0,
+              "semantic_gap": 0.7204413800486169,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.70945325863737,
+              "scene": 1,
+              "semantic_gap": 0.70945325863737,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.6739591768818526,
+              "scene": 0,
+              "semantic_gap": 0.6739591768818526,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": -1,
+              "best_fit_gap": 0.6682641154065719,
+              "scene": 1,
+              "semantic_gap": 0.6682641154065719,
+              "views": 6
+            }
+          ],
           "semantic_exponent": -1,
-          "semantic_gap_mean": 0.8723625013552259
+          "semantic_gap_max": 0.981527715922148,
+          "semantic_gap_mean": 0.7528071556141439,
+          "semantic_gap_min": 0.6682641154065719
         },
         "density_logit": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.44035776442384006,
+              "scene": 0,
+              "semantic_gap": 0.44035776442384006,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.48213546570298776,
+              "scene": 1,
+              "semantic_gap": 0.48213546570298776,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.4249875571732136,
+              "scene": 0,
+              "semantic_gap": 0.4249875571732136,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5624321299851531,
+              "scene": 1,
+              "semantic_gap": 0.5624321299851531,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3228859324385332,
+              "scene": 0,
+              "semantic_gap": 0.3228859324385332,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.46874602407619625,
+              "scene": 1,
+              "semantic_gap": 0.46874602407619625,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.4612466150634139
+          "semantic_gap_max": 0.5624321299851531,
+          "semantic_gap_mean": 0.450257478966654,
+          "semantic_gap_min": 0.3228859324385332
         },
         "gaussian_cov": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8159429007721654,
+              "scene": 0,
+              "semantic_gap": 0.8159429007721654,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8993340277557902,
+              "scene": 1,
+              "semantic_gap": 0.8993340277557902,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9969496102308716,
+              "scene": 0,
+              "semantic_gap": 0.9969496102308716,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8129004530357548,
+              "scene": 1,
+              "semantic_gap": 0.8129004530357548,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.0181538518295192,
+              "scene": 0,
+              "semantic_gap": 1.0181538518295192,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.8086501266876068,
+              "scene": 1,
+              "semantic_gap": 0.8086501266876068,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 2,
-          "semantic_gap_mean": 0.8576384642639778
+          "semantic_gap_max": 1.0181538518295192,
+          "semantic_gap_mean": 0.8919884950519513,
+          "semantic_gap_min": 0.8086501266876068
         },
         "gaussian_means": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 0,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9951779228817162,
+              "scene": 0,
+              "semantic_gap": 1.4568864939566226,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.137641841759112,
+              "scene": 1,
+              "semantic_gap": 1.4984514815389454,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.6828931879335431,
+              "scene": 0,
+              "semantic_gap": 1.2987044765482136,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.4847556203681101,
+              "scene": 1,
+              "semantic_gap": 0.6151854085165432,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.5659916473531309,
+              "scene": 0,
+              "semantic_gap": 1.200718381777988,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.45789889147748436,
+              "scene": 1,
+              "semantic_gap": 0.6174237683195206,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 1.477668987747784
+          "semantic_gap_max": 1.4984514815389454,
+          "semantic_gap_mean": 1.1145616684429722,
+          "semantic_gap_min": 0.6151854085165432
         },
         "harmonics": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.14809760394341642,
+              "scene": 0,
+              "semantic_gap": 0.14809760394341642,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.12320885047752624,
+              "scene": 1,
+              "semantic_gap": 0.12320885047752624,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0923586719618459,
+              "scene": 0,
+              "semantic_gap": 0.0923586719618459,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.08134900052646438,
+              "scene": 1,
+              "semantic_gap": 0.08134900052646438,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.0699578830662662,
+              "scene": 0,
+              "semantic_gap": 0.0699578830662662,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.07041141119877024,
+              "scene": 1,
+              "semantic_gap": 0.07041141119877024,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.13565322721047132
+          "semantic_gap_max": 0.14809760394341642,
+          "semantic_gap_mean": 0.09756390352904824,
+          "semantic_gap_min": 0.0699578830662662
         },
         "match_confidence": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00016111665389538564,
+              "scene": 0,
+              "semantic_gap": 0.00016111665389538564,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00017394628985911551,
+              "scene": 1,
+              "semantic_gap": 0.00017394628985911551,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00011944761989069072,
+              "scene": 0,
+              "semantic_gap": 0.00011944761989069072,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00011746573794099196,
+              "scene": 1,
+              "semantic_gap": 0.00011746573794099196,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00010177176942982236,
+              "scene": 0,
+              "semantic_gap": 0.00010177176942982236,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.00010965651776408865,
+              "scene": 1,
+              "semantic_gap": 0.00010965651776408865,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.00016753147187725058
+          "semantic_gap_max": 0.00017394628985911551,
+          "semantic_gap_mean": 0.00013056743146334915,
+          "semantic_gap_min": 0.00010177176942982236
         },
         "metric_depth": {
           "best_fit_exponents": [
             2,
+            2,
+            2,
+            2,
+            2,
             2
           ],
+          "best_fit_matches_semantic_count": 0,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.9490366770996895,
+              "scene": 0,
+              "semantic_gap": 1.4023725997737078,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 1.10314201277726,
+              "scene": 1,
+              "semantic_gap": 1.4410272784227027,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.6690479180598602,
+              "scene": 0,
+              "semantic_gap": 1.2637970495334658,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.47956402104718265,
+              "scene": 1,
+              "semantic_gap": 0.6048252856981893,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.5653314320051219,
+              "scene": 0,
+              "semantic_gap": 1.1744109572677202,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 2,
+              "best_fit_gap": 0.453851530508221,
+              "scene": 1,
+              "semantic_gap": 0.6072316554044012,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 1,
-          "semantic_gap_mean": 1.4216999390982052
+          "semantic_gap_max": 1.4410272784227027,
+          "semantic_gap_mean": 1.0822774710166978,
+          "semantic_gap_min": 0.6048252856981893
         },
         "opacity": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.45846519550790416,
+              "scene": 0,
+              "semantic_gap": 0.45846519550790416,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5016285440899381,
+              "scene": 1,
+              "semantic_gap": 0.5016285440899381,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.2958720893360258,
+              "scene": 0,
+              "semantic_gap": 0.2958720893360258,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.326853498789963,
+              "scene": 1,
+              "semantic_gap": 0.326853498789963,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.2428308593331079,
+              "scene": 0,
+              "semantic_gap": 0.2428308593331079,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3013531851698088,
+              "scene": 1,
+              "semantic_gap": 0.3013531851698088,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.4800468697989211
+          "semantic_gap_max": 0.5016285440899381,
+          "semantic_gap_mean": 0.3545005620377913,
+          "semantic_gap_min": 0.2428308593331079
         },
         "refine_feature": {
           "best_fit_exponents": [
             0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
+          "best_fit_matches_semantic_count": 6,
+          "case_count": 6,
+          "cases": [
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5386110440256521,
+              "scene": 0,
+              "semantic_gap": 0.5386110440256521,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5251495626858299,
+              "scene": 1,
+              "semantic_gap": 0.5251495626858299,
+              "views": 2
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.46065201697521657,
+              "scene": 0,
+              "semantic_gap": 0.46065201697521657,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5301803987772007,
+              "scene": 1,
+              "semantic_gap": 0.5301803987772007,
+              "views": 4
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.3893268855453895,
+              "scene": 0,
+              "semantic_gap": 0.3893268855453895,
+              "views": 6
+            },
+            {
+              "best_fit_exponent": 0,
+              "best_fit_gap": 0.5042319208543286,
+              "scene": 1,
+              "semantic_gap": 0.5042319208543286,
+              "views": 6
+            }
+          ],
           "semantic_exponent": 0,
-          "semantic_gap_mean": 0.531880303355741
+          "semantic_gap_max": 0.5386110440256521,
+          "semantic_gap_mean": 0.49135863814393627,
+          "semantic_gap_min": 0.3893268855453895
         }
       },
       "semantic_gap_reduction_raw_over_dimensional": {
         "coarse_disparity": 1.0,
-        "delta_disparity": 1398.843499228943,
-        "density_logit": 1077.1933496018416,
-        "gaussian_cov": 88.80229160007255,
-        "gaussian_means": 300.64824083665235,
-        "harmonics": 731.7167962068536,
+        "delta_disparity": 1464.1364935666797,
+        "density_logit": 980.7476650707857,
+        "gaussian_cov": 103.07612236587039,
+        "gaussian_means": 427.41584450340963,
+        "harmonics": 508.82533264459767,
         "match_confidence": 1.0,
-        "metric_depth": 287.3083993163242,
-        "opacity": 1168.1969630264864,
-        "refine_feature": 1342.3852533112142
+        "metric_depth": 425.64104388679743,
+        "opacity": 959.1614469191318,
+        "refine_feature": 951.316094189916
       }
     }
   },
@@ -348,6 +2324,7 @@
       1,
       2
     ],
+    "cases_per_model_mode": 6,
     "scales": [
       0.3,
       0.8,
@@ -358,6 +2335,10 @@
       0,
       1
     ],
-    "views": 2
+    "views": [
+      2,
+      4,
+      6
+    ]
   }
 }

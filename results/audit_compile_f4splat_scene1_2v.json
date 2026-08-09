@@ -1,0 +1,266 @@
+{
+  "metadata": {
+    "model": "F4Splat",
+    "scene_chunk": 1,
+    "scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "budget_ratio": 0.25,
+    "num_frames": 12,
+    "protocol": "passive rescaling of predicted internal backbone 3D gauge",
+    "selection_uses_hidden_activation_names": false,
+    "third_party_modified": false
+  },
+  "raw": {
+    "failed_typed_ports": 1,
+    "total_typed_ports": 2,
+    "first_failure": {
+      "contract_name": "F4Splat Gaussian metric-size postprocess",
+      "repair_group": "f4splat_gaussian_size",
+      "side": "output_path:0/*/scales",
+      "label": "Gaussian scales",
+      "semantic_exponent": 1,
+      "best_fit_exponent": 0,
+      "semantic_gap": 1.6441181891884795
+    },
+    "rows": [
+      {
+        "execution_index": 0,
+        "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|Gaussian means",
+        "contract_name": "F4Splat predicted Gaussian means diagnostic",
+        "repair_group": "",
+        "module_path": "encoder",
+        "side": "output_path:0/*/means",
+        "label": "Gaussian means",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 1,
+        "best_fit_gap": 0.0,
+        "semantic_gap": 0.0,
+        "runner_up_exponent": 0,
+        "runner_up_gap": 1.6441181891884795,
+        "fit_margin": 1.6441181891884795,
+        "failed": false
+      },
+      {
+        "execution_index": 1,
+        "key": "encoder#postprocess_3dgs|c1|output_path:0/*/scales|Gaussian scales",
+        "contract_name": "F4Splat Gaussian metric-size postprocess",
+        "repair_group": "f4splat_gaussian_size",
+        "module_path": "encoder",
+        "side": "output_path:0/*/scales",
+        "label": "Gaussian scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 0,
+        "best_fit_gap": 0.0,
+        "semantic_gap": 1.6441181891884795,
+        "runner_up_exponent": -1,
+        "runner_up_gap": 1.6441181891884795,
+        "fit_margin": 1.6441181891884795,
+        "failed": true
+      }
+    ]
+  },
+  "automatic_selection": {
+    "selected_repair_groups": [
+      "f4splat_gaussian_size"
+    ],
+    "declared_repair_groups": [
+      "f4splat_gaussian_size"
+    ],
+    "selected_all_declared_groups": true,
+    "selected_contract_names": [
+      "F4Splat Gaussian metric-size postprocess"
+    ],
+    "plan": {
+      "source": "F4Splat raw internal-gauge typed frontier",
+      "conversion_count": 1,
+      "module_contracts": [
+        {
+          "name": "F4Splat Gaussian metric-size postprocess",
+          "module_path": "encoder",
+          "method_name": "postprocess_3dgs",
+          "input_ports": [],
+          "output_rules": [],
+          "output_attributes": [],
+          "output_paths": [
+            {
+              "path": [
+                0,
+                "*",
+                "scales"
+              ],
+              "exponent": 1,
+              "required": true,
+              "label": "Gaussian scales"
+            }
+          ],
+          "trace_nodes": [
+            "f4splat_gaussian_scales"
+          ],
+          "repair_group": "f4splat_gaussian_size"
+        }
+      ],
+      "literal_contracts": [],
+      "identity_certificate": {
+        "native_inverse_length_ratio": 1.0,
+        "all_factors_at_native_gauge": [
+          1.0
+        ],
+        "conversions": [
+          {
+            "contract": "F4Splat Gaussian metric-size postprocess",
+            "side": "output_path:0/*/scales",
+            "power_of_a": -1
+          }
+        ],
+        "exact_identity_by_construction": true
+      }
+    }
+  },
+  "repaired": {
+    "failed_typed_ports": 0,
+    "total_typed_ports": 2,
+    "first_failure": null,
+    "rows": [
+      {
+        "execution_index": 0,
+        "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|Gaussian means",
+        "contract_name": "F4Splat predicted Gaussian means diagnostic",
+        "repair_group": "",
+        "module_path": "encoder",
+        "side": "output_path:0/*/means",
+        "label": "Gaussian means",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 1,
+        "best_fit_gap": 0.0,
+        "semantic_gap": 0.0,
+        "runner_up_exponent": 0,
+        "runner_up_gap": 1.6441181891884795,
+        "fit_margin": 1.6441181891884795,
+        "failed": false
+      },
+      {
+        "execution_index": 1,
+        "key": "encoder#postprocess_3dgs|c1|output_path:0/*/scales|Gaussian scales",
+        "contract_name": "F4Splat Gaussian metric-size postprocess",
+        "repair_group": "f4splat_gaussian_size",
+        "module_path": "encoder",
+        "side": "output_path:0/*/scales",
+        "label": "Gaussian scales",
+        "semantic_exponent": 1,
+        "best_fit_exponent": 1,
+        "best_fit_gap": 0.0,
+        "semantic_gap": 0.0,
+        "runner_up_exponent": 0,
+        "runner_up_gap": 1.6441181891884795,
+        "fit_margin": 1.6441181891884795,
+        "failed": false
+      }
+    ]
+  },
+  "native_identity": {
+    "max_abs_by_field": {
+      "means": 0.0,
+      "scales": 0.0,
+      "opacities": 0.0,
+      "harmonics": 0.0,
+      "context_translation": 0.0
+    },
+    "all_exact": true,
+    "algebraic_certificate": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "F4Splat Gaussian metric-size postprocess",
+          "side": "output_path:0/*/scales",
+          "power_of_a": -1
+        }
+      ],
+      "exact_identity_by_construction": true
+    }
+  },
+  "compiler_vs_manual": {
+    "max_abs_by_scale_field": {
+      "0.25": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "0.5": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "2.0": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "4.0": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      }
+    },
+    "all_exact": true
+  },
+  "render": {
+    "raw": {
+      "0.25": {
+        "mae": 0.22756344079971313,
+        "psnr": 10.66373348236084
+      },
+      "0.5": {
+        "mae": 0.13515636324882507,
+        "psnr": 14.864067077636719
+      },
+      "2.0": {
+        "mae": 0.12871906161308289,
+        "psnr": 15.774415969848633
+      },
+      "4.0": {
+        "mae": 0.27012205123901367,
+        "psnr": 9.51006031036377
+      }
+    },
+    "repaired": {
+      "0.25": {
+        "mae": 0.0,
+        "psnr": 120.0
+      },
+      "0.5": {
+        "mae": 0.0,
+        "psnr": 120.0
+      },
+      "2.0": {
+        "mae": 0.0,
+        "psnr": 120.0
+      },
+      "4.0": {
+        "mae": 2.4373065343752387e-07,
+        "psnr": 114.51051330566406
+      }
+    }
+  },
+  "closure": {
+    "raw_has_failure": true,
+    "repaired_has_zero_failed_typed_ports": true,
+    "raw_means_contract_passes": true,
+    "raw_scales_contract_fails": true,
+    "compiled_native_identity_by_construction": true
+  }
+}

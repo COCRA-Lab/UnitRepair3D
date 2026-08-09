@@ -4,6 +4,7 @@ from src.unit_gauge import (
     dimensionless_ratio,
     from_reference_units,
     inverse_length_unit_ratio,
+    retrofit_unary_map,
     to_reference_units,
 )
 
@@ -49,3 +50,28 @@ def test_dimensionless_ratio_is_unit_invariant():
         s = 2.7
         pi_scaled = dimensionless_ratio(x * s**k, u * s, k)
         torch.testing.assert_close(pi_scaled, pi)
+
+
+def test_retrofit_unary_map_is_exact_native_identity():
+    # Deliberately biased/non-homogeneous so the theorem cannot be explained by
+    # an accidentally scale-equivariant base function.
+    def learned_map(z):
+        return torch.tanh(1.7 * z + 0.31) + 0.23
+
+    x = torch.linspace(-2.0, 2.0, 17, dtype=torch.float64)
+    repaired = retrofit_unary_map(learned_map, x, 1.0, -1, -1)
+    torch.testing.assert_close(repaired, learned_map(x), rtol=0.0, atol=0.0)
+
+
+def test_retrofit_unary_map_enforces_unit_equivariance_for_arbitrary_map():
+    def learned_map(z):
+        return torch.sin(0.7 * z + 0.4) + z.square() - 0.2
+
+    x = torch.linspace(0.2, 1.7, 19, dtype=torch.float64)
+    k_in, k_out = -1, 2
+    y = retrofit_unary_map(learned_map, x, 1.0, k_in, k_out)
+    for s in (0.3, 0.8, 1.25, 3.0):
+        # a is inverse-length, hence a_s=1/s under a passive length-unit change.
+        x_s = x * s**k_in
+        y_s = retrofit_unary_map(learned_map, x_s, 1.0 / s, k_in, k_out)
+        torch.testing.assert_close(y_s, y * s**k_out, rtol=1e-12, atol=1e-12)

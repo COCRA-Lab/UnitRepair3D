@@ -13,3 +13,7 @@ results/*.log
 
 # Read-only baseline clones / external source snapshots. Never vendor them.
 third_party/
+
+# Local Auto-Research execution cache/traces are machine state, not paper artifacts.
+.aris/cache/
+.aris/traces/

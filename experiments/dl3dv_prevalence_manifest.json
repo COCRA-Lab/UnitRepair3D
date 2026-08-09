@@ -1,0 +1,17 @@
+{
+  "source_repo": "haofeixu/dl3dv-480p-chunks",
+  "source_endpoint": "https://hf-mirror.com",
+  "split": "test",
+  "selection_rule": "Seven smallest test chunks containing exactly three scenes, selected from repository metadata before running prevalence experiments.",
+  "chunks": [
+    {"file": "000021.torch", "bytes": 202183398},
+    {"file": "000041.torch", "bytes": 209709763},
+    {"file": "000009.torch", "bytes": 217409083},
+    {"file": "000043.torch", "bytes": 223467098},
+    {"file": "000019.torch", "bytes": 228353580},
+    {"file": "000002.torch", "bytes": 231129222},
+    {"file": "000025.torch", "bytes": 235163016}
+  ],
+  "total_bytes": 1547411160,
+  "expected_scenes": 21
+}

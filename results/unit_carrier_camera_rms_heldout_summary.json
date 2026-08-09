@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "preregistration": "experiments/unit_carrier_ablation_prereg.json",
+    "num_heldout_scenes": 18,
+    "source_files": [
+      "results/carrier_ablation/depthsplat_camera_rms_000002.json",
+      "results/carrier_ablation/depthsplat_camera_rms_000009.json",
+      "results/carrier_ablation/depthsplat_camera_rms_000019.json",
+      "results/carrier_ablation/depthsplat_camera_rms_000025.json",
+      "results/carrier_ablation/depthsplat_camera_rms_000041.json",
+      "results/carrier_ablation/depthsplat_camera_rms_000043.json"
+    ]
+  },
+  "summary": {
+    "native_rgb_mae": {
+      "min": 0.016982501993576687,
+      "q25": 0.04165954623992244,
+      "median": 0.057000744466980294,
+      "q75": 0.08029203644643228,
+      "max": 0.11010579764842987,
+      "mean": 0.0623821379892804
+    },
+    "native_depth_rel_l2": {
+      "min": 0.09581933170557022,
+      "q25": 0.15052713081240654,
+      "median": 0.21321527659893036,
+      "q75": 0.4930717200040817,
+      "max": 2.595893144607544,
+      "mean": 0.507137948854102
+    },
+    "native_means_rel_l2": {
+      "min": 0.11746861785650253,
+      "q25": 0.1619362086057663,
+      "median": 0.28335052728652954,
+      "q75": 0.5585182309150696,
+      "max": 2.3646750450134277,
+      "mean": 0.5325630178882016
+    },
+    "camera_rms_native": {
+      "min": 1.2873656749725342,
+      "q25": 1.901239424943924,
+      "median": 2.403845191001892,
+      "q75": 3.1814932823181152,
+      "max": 3.808072090148926,
+      "mean": 2.5271377629703946
+    },
+    "gcg_rgb_mae_0.5": {
+      "min": 0.0,
+      "q25": 6.131962436484173e-05,
+      "median": 8.325922196187699e-05,
+      "q75": 0.00011762171804245251,
+      "max": 0.00013137129766012853,
+      "mean": 8.366331146842439e-05
+    },
+    "gcg_depth_rel_l2_0.5": {
+      "min": 0.0,
+      "q25": 4.594693291437579e-05,
+      "median": 5.5474314649472944e-05,
+      "q75": 7.006117448327132e-05,
+      "max": 0.0002519141125958413,
+      "mean": 6.385244725808864e-05
+    },
+    "gcg_rgb_mae_2.0": {
+      "min": 5.002494678289319e-05,
+      "q25": 7.120305114464524e-05,
+      "median": 8.786434773355722e-05,
+      "q75": 0.00011778677981055807,
+      "max": 0.00016284934584594643,
+      "mean": 9.4565053788958e-05
+    },
+    "gcg_depth_rel_l2_2.0": {
+      "min": 4.5495282392948866e-05,
+      "q25": 4.968558459950145e-05,
+      "median": 5.765371497545857e-05,
+      "q75": 6.698020843032282e-05,
+      "max": 0.00025855121202766895,
+      "mean": 6.973994196515478e-05
+    },
+    "identity_nonzero_count": 0,
+    "fractions": {
+      "native_rgb_gt_0.01": 1.0,
+      "native_rgb_gt_0.03": 0.9444444444444444,
+      "native_rgb_gt_0.05": 0.6666666666666666,
+      "native_depth_l2_gt_0.1": 0.9444444444444444,
+      "all_camera_rms_gcg_rgb_lt_0.002": true
+    }
+  }
+}

@@ -89,3 +89,31 @@ def dimensionless_ratio(x: Tensor, length_unit: Tensor | float, length_exponent:
     """Form the Buckingham-Pi-style dimensionless ratio x / u**k."""
     u = torch.as_tensor(length_unit, dtype=x.dtype, device=x.device)
     return x / u.pow(length_exponent)
+
+
+def retrofit_unary_map(
+    fn,
+    x: Tensor,
+    inverse_length_ratio: Tensor | float,
+    input_exponent: int,
+    output_exponent: int,
+) -> Tensor:
+    """Wrap an arbitrary checkpoint map in an exact dimensional contract.
+
+    Let ``a`` be the current/reference inverse-length ratio.  A checkpoint map
+    ``fn`` was learned in its native numerical unit convention and need not be
+    homogeneous or otherwise scale equivariant.  We first express its input in
+    checkpoint units, evaluate the *unchanged* map, and then restore the output
+    to the current unit gauge::
+
+        F_a(x) = from_ref(fn(to_ref(x, a, k_in)), a, k_out)
+
+    If a legal world-unit rescaling by ``s`` gives ``x_s=s**k_in*x`` and
+    ``a_s=a/s``, then ``F_{a_s}(x_s)=s**k_out*F_a(x)`` for any deterministic
+    ``fn``.  At the released checkpoint convention ``a=1``, both conversions
+    are exact algebraic identities, so ``F_1(x)=fn(x)``.  This is the core
+    native-identity retrofit used for learned depth/disparity residual blocks.
+    """
+    x_ref = to_reference_units(x, inverse_length_ratio, input_exponent)
+    y_ref = fn(x_ref)
+    return from_reference_units(y_ref, inverse_length_ratio, output_exponent)

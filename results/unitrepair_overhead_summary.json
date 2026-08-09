@@ -1,0 +1,44 @@
+{
+  "protocol": "single fixed scene, native gauge a=1, synchronized paired raw/compiled blocks; descriptive engineering benchmark only",
+  "interpretation": "F4Splat negative apparent overhead is timing noise, not evidence of speedup. Do not treat these single-scene measurements as architecture-wide upper bounds.",
+  "rows": [
+    {
+      "model": "depthsplat",
+      "scope": "released encoder forward, native gauge a=1",
+      "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+      "chunk": "000021.torch",
+      "plan_conversions": 6,
+      "median_overhead_ms": 0.8470145985484123,
+      "median_overhead_percent": 1.5001845714864404,
+      "raw_median_ms": 56.460692547261715,
+      "compiled_median_ms": 57.30770714581013,
+      "samples_per_condition": 12
+    },
+    {
+      "model": "mvsplat",
+      "scope": "released encoder forward, native gauge a=1",
+      "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+      "chunk": "000021.torch",
+      "plan_conversions": 3,
+      "median_overhead_ms": 0.4704482853412628,
+      "median_overhead_percent": 0.8021096273972628,
+      "raw_median_ms": 58.651369996368885,
+      "compiled_median_ms": 59.12181828171015,
+      "samples_per_condition": 12
+    },
+    {
+      "model": "f4splat",
+      "scope": "released encode_context + Gaussian construction, native gauge a=1",
+      "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+      "chunk": "000021.torch",
+      "plan_conversions": 1,
+      "median_overhead_ms": -0.17489399760961533,
+      "median_overhead_percent": -0.1304684506643783,
+      "raw_median_ms": 134.05079673975706,
+      "compiled_median_ms": 133.87590274214745,
+      "samples_per_condition": 12
+    }
+  ],
+  "max_positive_median_overhead_percent": 1.5001845714864404,
+  "max_positive_median_overhead_ms": 0.8470145985484123
+}

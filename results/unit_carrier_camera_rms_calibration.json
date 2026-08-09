@@ -1,0 +1,31 @@
+{
+  "preregistration": "experiments/unit_carrier_ablation_prereg.json",
+  "calibration_chunk": "000021.torch",
+  "rows": [
+    {
+      "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+      "context_indices": [
+        0,
+        49
+      ],
+      "camera_rms_centered": 3.470320701599121
+    },
+    {
+      "scene": "70eac6ff18a1daae4eeccc5eb18723eaf7e029a77e79c79d9573f7bac59ba92b",
+      "context_indices": [
+        0,
+        49
+      ],
+      "camera_rms_centered": 1.7012670040130615
+    },
+    {
+      "scene": "71b2dc8a2aa553da09b8b94b9f0d5e8abcca307def74d26301616ee238464d46",
+      "context_indices": [
+        0,
+        49
+      ],
+      "camera_rms_centered": 2.131687879562378
+    }
+  ],
+  "q0_camera_rms": 2.131687879562378
+}

@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "num_runs": 12,
+    "models": [
+      "DepthSplat",
+      "MVSplat"
+    ],
+    "selection_policy": "all repair groups touched by raw failing typed ports",
+    "literal_policy": "all declared nonzero-dimensional literals"
+  },
+  "models": {
+    "DepthSplat": {
+      "runs": 6,
+      "scene_view_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "first_failure_counts": {
+        "DepthSplat inverse-depth residual upsampler": 6
+      },
+      "selected_group_set_counts": {
+        "depthsplat_inverse_depth_refiner | depthsplat_gaussian_regressor | depthsplat_gaussian_size": 6
+      },
+      "selection_stable_across_runs": true,
+      "selected_all_declared_groups_runs": 6,
+      "raw_failure_runs": 6,
+      "zero_failed_ports_after_compile_runs": 6,
+      "native_identity_certificate_runs": 6,
+      "raw_failed_port_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "repaired_failed_port_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conversion_counts": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "paths": [
+        "results/audit_compile_depthsplat_scene0_2v.json",
+        "results/audit_compile_depthsplat_scene0_4v.json",
+        "results/audit_compile_depthsplat_scene0_6v.json",
+        "results/audit_compile_depthsplat_scene1_2v.json",
+        "results/audit_compile_depthsplat_scene1_4v.json",
+        "results/audit_compile_depthsplat_scene1_6v.json"
+      ]
+    },
+    "MVSplat": {
+      "runs": 6,
+      "scene_view_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "first_failure_counts": {
+        "MVSplat disparity-refiner output head": 6
+      },
+      "selected_group_set_counts": {
+        "mvsplat_disparity_refiner": 6
+      },
+      "selection_stable_across_runs": true,
+      "selected_all_declared_groups_runs": 6,
+      "raw_failure_runs": 6,
+      "zero_failed_ports_after_compile_runs": 6,
+      "native_identity_certificate_runs": 6,
+      "raw_failed_port_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repaired_failed_port_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conversion_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "paths": [
+        "results/audit_compile_mvsplat_scene0_2v.json",
+        "results/audit_compile_mvsplat_scene0_4v.json",
+        "results/audit_compile_mvsplat_scene0_6v.json",
+        "results/audit_compile_mvsplat_scene1_2v.json",
+        "results/audit_compile_mvsplat_scene1_4v.json",
+        "results/audit_compile_mvsplat_scene1_6v.json"
+      ]
+    }
+  },
+  "compiler_vs_manual": {
+    "DepthSplat": {
+      "all_exact": true,
+      "scales": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "path": "results/depthsplat_unitrepair_compiler_validation.json"
+    },
+    "MVSplat": {
+      "all_exact": true,
+      "scales": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "path": "results/mvsplat_unitrepair_compiler_validation.json"
+    }
+  }
+}

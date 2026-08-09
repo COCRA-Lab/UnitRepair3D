@@ -1,0 +1,26 @@
+{
+  "created_before_first_21scene_rgb_run": true,
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "dataset": "haofeixu/dl3dv-480p-chunks:test",
+  "hf_endpoint": "https://hf-mirror.com",
+  "views": 2,
+  "scales": [0.5, 2.0],
+  "target_selection": {
+    "source": "official DepthSplat 2-view DL3DV evaluation target sequence",
+    "exclude_context_views": true,
+    "quantiles": [0.25, 0.5, 0.75],
+    "index_formula": "floor(q * (N - 1)) over the ordered non-context official target list",
+    "targets_per_scene": 3
+  },
+  "primary_metric": "mean absolute RGB error to the native-gauge reference render, averaged over the three preregistered targets",
+  "thresholds": {
+    "raw_failure_mae_gt": 0.01,
+    "repair_success_mae_lt": 0.002
+  },
+  "threshold_rationale": "Locked before evaluating any of the 21 prevalence scenes in image space. The thresholds are conservative relative to the earlier two-scene pilot (raw approximately 0.08-0.12 MAE at 0.5x/2x, dimensional approximately 1e-4), while leaving substantial numerical/rendering tolerance.",
+  "aggregation": {
+    "case": "scene x scale; a raw case fails if mean MAE > 0.01 and a repaired case succeeds if mean MAE < 0.002",
+    "scene": "both preregistered scales must satisfy the corresponding case criterion",
+    "report": ["case fraction", "scene fraction", "Wilson 95% interval", "median/min/max MAE", "raw-to-repair median reduction"]
+  }
+}

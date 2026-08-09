@@ -1,0 +1,23 @@
+{
+  "name": "DepthSplat learned-residual first-leak confirmatory extension",
+  "status": "prospectively locked after scene-0 component ablation, before any 21-scene upsampler-only prevalence result",
+  "scientific_role": "mechanism-derived confirmation, not an original preregistration",
+  "fixed_scene_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "num_scenes": 21,
+  "context_views": 2,
+  "unit_scales": [0.5, 2.0],
+  "checkpoint": "third_party/depthsplat/pretrained/depthsplat-gs-small-re10kdl3dv-448x768-randview2-6-59e34caa.pth",
+  "intervention": "dimension only the learned inverse-depth upsampler residual interface; leave warp epsilon, metric-depth regressor input, Gaussian scale/covariance mapping untouched",
+  "native_identity": "intervention multiplier a=1 at the released checkpoint unit convention",
+  "predictions": {
+    "depth": "42/42 scale cases depth_rel_l2_after_undo < 0.002",
+    "means": "means error should fall by orders of magnitude because mean location is depth-dominated, but may retain downstream leakage",
+    "covariance": "cov_rel_l2_after_undo should remain large because the fixed Gaussian scale mapping is an independent dimensionful interface",
+    "warp_control": "the scene-0 warp-only intervention showed no measurable rescue, so projective-warp epsilon is not predicted to explain the order-one failure"
+  },
+  "thresholds": {
+    "depth_rel_l2_success": 0.002,
+    "covariance_remains_failed": 0.05
+  },
+  "reporting": "report all 42 cases, scene counts, min/median/max, and raw/full references without dropping failures"
+}

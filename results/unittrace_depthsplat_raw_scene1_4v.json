@@ -1,0 +1,166 @@
+{
+  "event": "summary",
+  "model": "DepthSplat",
+  "mode": "raw",
+  "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+  "views": 4,
+  "scales": [
+    0.3,
+    0.8,
+    1.25,
+    3.0
+  ],
+  "unit_ratio_reference": 1.0,
+  "unit_ratios": {
+    "0.3": 1.0,
+    "0.8": 1.0,
+    "1.25": 1.0,
+    "3.0": 1.0
+  },
+  "nodes": [
+    {
+      "node": "match0",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0066785853507827595,
+      "semantic_gap": 0.0066785853507827595,
+      "runner_up_exponent": -1,
+      "runner_up_gap": 1.0718145635528418,
+      "fit_margin": 1.065135978202059,
+      "per_scale_best_gap": {
+        "0.3": 0.007906122133135796,
+        "0.8": 0.00593887222930789,
+        "1.25": 0.003648234298452735,
+        "3.0": 0.008205329068005085
+      }
+    },
+    {
+      "node": "match1",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.002397952050316145,
+      "semantic_gap": 0.002397952050316145,
+      "runner_up_exponent": -1,
+      "runner_up_gap": 1.0715577151859963,
+      "fit_margin": 1.0691597631356802,
+      "per_scale_best_gap": {
+        "0.3": 0.002366588218137622,
+        "0.8": 0.0026500013191252947,
+        "1.25": 0.0014310900587588549,
+        "3.0": 0.0028860752936452627
+      }
+    },
+    {
+      "node": "low_inv",
+      "semantic_exponent": -1,
+      "best_fit_exponent": -1,
+      "best_fit_gap": 0.0008137002127365709,
+      "semantic_gap": 0.0008137002127365709,
+      "runner_up_exponent": -2,
+      "runner_up_gap": 1.0718037353108996,
+      "fit_margin": 1.070990035098163,
+      "per_scale_best_gap": {
+        "0.3": 0.000966596242506057,
+        "0.8": 0.0007327083148993552,
+        "1.25": 0.00042729737469926476,
+        "3.0": 0.0009973361156880856
+      }
+    },
+    {
+      "node": "residual_inv",
+      "semantic_exponent": -1,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.18104542717474165,
+      "semantic_gap": 1.188558649848378,
+      "runner_up_exponent": -1,
+      "runner_up_gap": 1.188558649848378,
+      "fit_margin": 1.0075132226736363,
+      "per_scale_best_gap": {
+        "0.3": 0.3302460014820099,
+        "0.8": 0.04590461403131485,
+        "1.25": 0.04050281271338463,
+        "3.0": 0.1352762132883072
+      }
+    },
+    {
+      "node": "metric_depth",
+      "semantic_exponent": 1,
+      "best_fit_exponent": 2,
+      "best_fit_gap": 0.7134981744177298,
+      "semantic_gap": 1.2372137749114924,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 1.2372137749114924,
+      "fit_margin": 0.5237156004937626,
+      "per_scale_best_gap": {
+        "0.3": 0.6994374990463257,
+        "0.8": 0.6846112012863159,
+        "1.25": 0.7046582698822021,
+        "3.0": 0.7628040313720703
+      }
+    },
+    {
+      "node": "gaussian_means",
+      "semantic_exponent": 1,
+      "best_fit_exponent": 2,
+      "best_fit_gap": 0.7514731084221185,
+      "semantic_gap": 1.3184230638315606,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 1.3184230638315606,
+      "fit_margin": 0.5669499554094422,
+      "per_scale_best_gap": {
+        "0.3": 0.7434667348861694,
+        "0.8": 0.6981448531150818,
+        "1.25": 0.7588667869567871,
+        "3.0": 0.8017602562904358
+      }
+    },
+    {
+      "node": "gaussian_cov",
+      "semantic_exponent": 2,
+      "best_fit_exponent": 2,
+      "best_fit_gap": 1.7279622235318743,
+      "semantic_gap": 1.7279622235318743,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 3.0976648726120835,
+      "fit_margin": 1.3697026490802091,
+      "per_scale_best_gap": {
+        "0.3": 2.166020154953003,
+        "0.8": 0.5625208020210266,
+        "1.25": 1.8387298583984375,
+        "3.0": 1.885315179824829
+      }
+    },
+    {
+      "node": "opacity",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.2161324292543075,
+      "semantic_gap": 0.2161324292543075,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 1.079928868531931,
+      "fit_margin": 0.8637964392776235,
+      "per_scale_best_gap": {
+        "0.3": 0.2029896229505539,
+        "0.8": 0.09865137189626694,
+        "1.25": 0.10295888781547546,
+        "3.0": 0.3539992868900299
+      }
+    },
+    {
+      "node": "harmonics",
+      "semantic_exponent": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.32523988867776,
+      "semantic_gap": 0.32523988867776,
+      "runner_up_exponent": 1,
+      "runner_up_gap": 1.2412467666645037,
+      "fit_margin": 0.9160068779867437,
+      "per_scale_best_gap": {
+        "0.3": 0.04996664077043533,
+        "0.8": 0.0233240257948637,
+        "1.25": 0.09878229349851608,
+        "3.0": 0.6405664086341858
+      }
+    }
+  ]
+}

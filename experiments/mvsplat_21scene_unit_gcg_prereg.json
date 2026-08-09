@@ -1,0 +1,26 @@
+{
+  "name": "MVSplat cross-architecture 21-scene Unit-GCG extension",
+  "status": "prospectively locked before any MVSplat result on the fixed 21-scene prevalence manifest",
+  "scientific_role": "cross-architecture confirmatory extension after two-scene pilot evidence",
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "num_scenes": 21,
+  "context_views": 2,
+  "unit_scales": [0.5, 2.0],
+  "checkpoint": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+  "target_rule": "From the official DL3DV target sequence after excluding context frames, select floor(q*(n-1)) at q in {0.25,0.50,0.75}.",
+  "intervention": "Convert the learned full-resolution disparity-refinement interface into checkpoint units and its predicted delta disparity back into current inverse-length units; convert the projective-warp Z epsilon into current length units. Third-party source is not edited.",
+  "native_identity": "All wrapper factors equal 1 at the released checkpoint unit convention, so the intervention is algebraic identity at native scale.",
+  "predictions": {
+    "raw_rgb": "The released checkpoint will show material rendered-output Unit-GCG under legal global length-unit rescaling.",
+    "repaired_rgb": "The typed repair will reduce rendered RGB Unit-GCG to the numerical/projective floor seen in the prior two-scene study.",
+    "geometry": "Depth/means/covariance Unit-GCG should be reduced to a small residual floor rather than exact zero, because MVSplat has a measurable rigid/projective numerical floor."
+  },
+  "thresholds": {
+    "raw_rgb_failure_mae_gt": 0.02,
+    "repair_rgb_success_mae_lt": 0.005,
+    "repair_depth_rel_l2_lt": 0.02,
+    "repair_means_rel_l2_lt": 0.02,
+    "repair_cov_rel_l2_lt": 0.03
+  },
+  "reporting": "Report all 42 paired scale cases and all 21 scenes without dropping failures; report case and both-scales scene success fractions, min/median/max, and raw-to-repair ratios."
+}

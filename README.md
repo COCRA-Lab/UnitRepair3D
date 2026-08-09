@@ -1,15 +1,20 @@
-# SoftGauge3D
+# UnitRepair3D (repository lineage: SoftGauge3D)
 
-Research project for **auditing and repairing length-unit equivariance in feed-forward 3D reconstruction**, with the original SoftGauge canonicalization hypothesis retained as historical context and as a possible fallback when no explicit gauge carrier exists.
+Research project for **auditing and repairing dimensional type errors in frozen feed-forward 3D reconstruction**. The original learned SoftGauge canonicalization hypothesis is retained only as historical context; the active method is UnitTrace + UnitRepair.
 
 The project was created independently on `research-host`. It does not modify or vendor code from `AI_Emoji_Kitchen_Lab`; only high-level positional-training ideas were used as inspiration.
 
 ## Current verdict
 
-**PIVOT / PROCEED.** Stage-0 triggered the original learned-SoftGauge kill criterion: deterministic gauge handling closes the dominant failure, and a dimensional wrapper can preserve the released checkpoint exactly in its native unit convention. The primary thesis is now **unit-equivariant feed-forward 3D reconstruction: diagnose dimensional leakage and repair learned dimensional interfaces without changing native-gauge predictions**. See `idea-stage/PIVOT_UNIT_EQUIVARIANCE.md` for the evidence and revised thesis; `idea-stage/IDEA_REPORT.md` is retained as the pre-pilot hypothesis and kill criteria.
+**GO for CVPR main-track submission hardening (internal research bar, not an acceptance guarantee).** The frozen six-item method/evidence gate is closed on machine: real compiler equality, 84 compiler-generated DepthSplat/MVSplat scene-scale cases, first-leak-to-contract selection, proposition/code/intervention correspondence, a heterogeneous F4Splat Gaussian-size failure, and an executable claim verifier. Across DepthSplat, MVSplat, and F4Splat on the same fixed 21-scene / two-scale protocol, raw rendered RGB fails in **126/126** tested scene-scale cases and typed repair passes in **126/126**.
+
+Start with `CVPR_MAIN_READINESS.md` and `CLAIM_LEDGER.md`. The original SoftGauge and 3DV planning documents are historical chronology, not the current go/no-go state.
 
 ## Main files
 
+- `CVPR_MAIN_READINESS.md` — current six-gate CVPR main-track readiness audit, headline evidence, controls, and novelty boundary.
+- `CLAIM_LEDGER.md` — evidence-backed paper claims and exact artifact paths.
+- `idea-stage/NOVELTY_AUDIT_2026-08-09_CVPR.md` — current primary-source novelty attack and explicit ceded claims.
 - `idea-stage/IDEA_REPORT.md` — original pre-pilot research idea, controls, and kill criteria.
 - `idea-stage/PIVOT_UNIT_EQUIVARIANCE.md` — Stage-0 evidence, pivot decision, revised unit-equivariance thesis, and next experiments.
 - `NOVELTY_DOSSIER.md` — claim-by-claim novelty dossier following the Auto Research novelty-check workflow; includes the post-pilot UnitGauge3D narrowing.
@@ -18,10 +23,14 @@ The project was created independently on `research-host`. It does not modify or 
 - `refs/verified_arxiv.json` — verified core prior-work arXiv IDs.
 - `refs/verified_robo3r.json` — verified learned-Sim(3) near neighbor.
 - `refs/verified_subset_neighbors.json` — verified MV-DUSt3R+ / Free Geometry near neighbors.
+- `refs/verified_unit_neighbors.json` — verified units-equivariance, passive-symmetry, GARI diagnostic, and E3DGS novelty neighbors.
 - `src/softgauge.py` — differentiable content-conditioned soft anchor/scale canonicalizer from the original hypothesis.
 - `src/camera_gauge.py` — consistent Sim(3) transforms for cameras, bounds, and Gaussian primitives.
 - `src/unit_equivariance.py` — reusable `LengthGauge` API for `L^k` canonicalization/restoration and unit-GCG measurement.
-- `src/unit_trace.py` — runtime metamorphic fitter for local `L^k` transformation laws; compares best numerical exponent against the semantic dimensional contract.
+- `src/unit_trace.py` — early runtime metamorphic fitter retained for chronology.
+- `src/contract_trace.py` — current typed-port runtime audit and first-failing-frontier logic.
+- `src/reconstruction_contracts.py` — sparse semantic `L^k` contracts for released 3D models.
+- `src/unit_repair.py` — call-path-agnostic native-identity repair compiler.
 - `experiments/probe_depth_unit_path.py` — forward-hook localization of DepthSplat's inverse-depth residual failure.
 - `experiments/probe_unit_equivariant_adapter.py` — zero-training identity-preserving unit adapter probes.
 - `results/unit_adapter_near_mild_summary.json` — complete 12-case mild-scale vanilla-vs-adapter aggregate.
@@ -57,10 +66,12 @@ The released DepthSplat model is already nearly invariant to global translation/
 
 The current runtime now freshly reproduces the complete image-space evidence. On the released DL3DV base checkpoint, 24 scene/view/scale configurations and 1200 official target renders improve from **16.49 -> 69.08 dB** mean render-to-reference Unit-GCG PSNR. The same reference-unit wrapper was then rerun on the independently released RE10K base checkpoint with its own `near/far=0.5/100` reference convention: 8 scene/scale configurations improve from **20.12 -> 74.06 dB** (**+53.94 dB**) while native-gauge NVS metrics remain exactly unchanged. MVSplat independently improves from **17.76 -> 63.40 dB**, and F4Splat supplies a pose-free internal representation-gauge control whose one-line Gaussian-scale repair makes the render readout essentially identical.
 
-Immediate next work:
+Runtime UnitTrace now spans 2 official scenes x `{2,4,6}` context views for both DepthSplat and MVSplat. DepthSplat's projective low-resolution inverse depth obeys `L^-1` in `6/6` raw cases, while its DPT residual obeys the required exponent in `0/6`; the wrapper restores `6/6`. MVSplat shows the same projective-core / learned-refinement boundary, and repaired metric depth returns from `0/6` to `6/6` semantic-exponent matches.
 
-1. increase scene count within DL3DV/RE10K rather than adding another tiny two-scene benchmark;
-2. replicate the cross-checkpoint test on MVSplat if a verifiable mirror of its Google-Drive-only RE10K checkpoint is found;
-3. dynamically test PF3plat's scanner-predicted `L^1` depth/pose residual and `[-5,5]` metric shift clamp when its checkpoint becomes reachable;
-4. combine runtime UnitTrace with static operand-exponent inference so learned residuals and dimensionful constants can be ranked automatically before intervention;
-5. keep learned SoftGauge only as a fallback for models that lack a reliable explicit unit carrier.
+Immediate work is now **submission hardening**, not proof-of-concept expansion:
+
+1. generate paper-quality figures/tables only from verifier-backed artifacts;
+2. report audit/repair runtime overhead and standard native-quality identity controls compactly;
+3. rerun the primary-source novelty attack immediately before submission;
+4. add a fourth architecture only if it introduces a genuinely new dimensional carrier rather than inflating model count;
+5. preserve all headline numbers through `experiments/verify_headline_claims.py --require-compiled-84` rather than hand-maintained prose.

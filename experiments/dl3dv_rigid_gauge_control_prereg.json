@@ -1,0 +1,31 @@
+{
+  "created_before_21scene_rigid_control": true,
+  "date": "2026-08-09",
+  "dataset_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "num_scenes": 21,
+  "views": 2,
+  "model": "DepthSplat released DL3DV base checkpoint",
+  "transformations": {
+    "translation": [5.0, -3.0, 2.0],
+    "rotation": {
+      "axis": [0.3, -0.7, 0.6],
+      "angle_rad": 0.83
+    }
+  },
+  "target_selection": "same fixed 25/50/75-percentile official target rule as experiments/dl3dv_rgb_prevalence_prereg.json",
+  "readouts": {
+    "translation": ["depth", "Gaussian means/covariances after analytic undo", "opacity", "final rendered RGB"],
+    "rotation": ["depth", "Gaussian means/covariances after analytic inverse rotation", "opacity"],
+    "rotation_rgb_excluded_reason": "spherical-harmonic coefficients transform in a non-trivial SO(3) representation and are not analytically rotated in this control"
+  },
+  "thresholds": {
+    "translation_rgb_mae_success": 0.002,
+    "translation_depth_rel_l2_success": 0.005,
+    "translation_means_rel_l2_success": 0.005,
+    "rotation_depth_rel_l2_success": 0.005,
+    "rotation_means_rel_l2_success": 0.005,
+    "raw_scale_rgb_failure_reference": 0.01
+  },
+  "threshold_note": "Rigid thresholds are conservative numerical-floor controls; the fixed rotation was used in an earlier one-scene sanity pilot, so this is a preregistered prevalence replication rather than a blind transform-selection experiment.",
+  "interpretation_locked": "If rigid-world reparameterizations remain below the preregistered numerical-floor thresholds while passive length-unit changes exceed the existing raw-scale failure threshold on the same 21-scene manifest, the dominant observed failure is scale/unit specific rather than generic coordinate-gauge instability."
+}

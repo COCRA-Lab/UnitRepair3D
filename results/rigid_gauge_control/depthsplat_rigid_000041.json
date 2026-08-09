@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "preregistration": "experiments/dl3dv_rigid_gauge_control_prereg.json",
+    "chunk": "000041.torch",
+    "num_scenes": 3
+  },
+  "rows": [
+    {
+      "scene": "df29c225863d0173e060b1f3fde4e6eb5a57a4e4edabd397026ba1a028aeb39e",
+      "chunk": "000041.torch",
+      "views": 2,
+      "context_indices": [
+        3,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "translation": {
+        "vector": [
+          5.0,
+          -3.0,
+          2.0
+        ],
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0009009732166305184,
+          "means_rel_l2_after_undo": 0.0008918516105040908,
+          "cov_rel_l2_after_undo": 0.0008160864817909896,
+          "opacity_rel_l2": 0.0007464297814294696
+        },
+        "rgb": {
+          "mae_mean": 0.0015646617199915152,
+          "mae_max_target": 0.002157798269763589,
+          "psnr_mean": 50.11035283406576,
+          "psnr_min_target": 47.64728927612305,
+          "max_abs": 0.11227428913116455,
+          "per_target": [
+            {
+              "mae": 0.000717092480044812,
+              "psnr": 53.89277648925781,
+              "max_abs": 0.05317920446395874
+            },
+            {
+              "mae": 0.0018190944101661444,
+              "psnr": 48.790992736816406,
+              "max_abs": 0.08362984657287598
+            },
+            {
+              "mae": 0.002157798269763589,
+              "psnr": 47.64728927612305,
+              "max_abs": 0.11227428913116455
+            }
+          ]
+        }
+      },
+      "rotation": {
+        "axis": [
+          0.3,
+          -0.7,
+          0.6
+        ],
+        "angle_rad": 0.83,
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0005887552979402244,
+          "means_rel_l2_after_undo": 0.0005985103198327124,
+          "cov_rel_l2_after_undo": 0.0006642123335041106,
+          "opacity_rel_l2": 0.0009988144738599658
+        }
+      }
+    },
+    {
+      "scene": "df4f9d9a0adfc54c49607bc792be6ed6f751b67e37c588472ea58b0d898310dd",
+      "chunk": "000041.torch",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "translation": {
+        "vector": [
+          5.0,
+          -3.0,
+          2.0
+        ],
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0006153974100016057,
+          "means_rel_l2_after_undo": 0.0006973033305257559,
+          "cov_rel_l2_after_undo": 0.001629583421163261,
+          "opacity_rel_l2": 0.0009354772628284991
+        },
+        "rgb": {
+          "mae_mean": 0.0007280868400509158,
+          "mae_max_target": 0.0008315512677654624,
+          "psnr_mean": 53.02015686035156,
+          "psnr_min_target": 51.46339416503906,
+          "max_abs": 0.09453809261322021,
+          "per_target": [
+            {
+              "mae": 0.0005988336051814258,
+              "psnr": 55.46916198730469,
+              "max_abs": 0.04904693365097046
+            },
+            {
+              "mae": 0.0008315512677654624,
+              "psnr": 51.46339416503906,
+              "max_abs": 0.08834528923034668
+            },
+            {
+              "mae": 0.0007538756472058594,
+              "psnr": 52.12791442871094,
+              "max_abs": 0.09453809261322021
+            }
+          ]
+        }
+      },
+      "rotation": {
+        "axis": [
+          0.3,
+          -0.7,
+          0.6
+        ],
+        "angle_rad": 0.83,
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0013112344313412905,
+          "means_rel_l2_after_undo": 0.0014652501558884978,
+          "cov_rel_l2_after_undo": 0.0022954989690333605,
+          "opacity_rel_l2": 0.0017331111012026668
+        }
+      }
+    },
+    {
+      "scene": "e5684b3292bfd77db297839fc37ee4cce7fd59775af1a6a4827e3b4f59c036d3",
+      "chunk": "000041.torch",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "translation": {
+        "vector": [
+          5.0,
+          -3.0,
+          2.0
+        ],
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0019106564577668905,
+          "means_rel_l2_after_undo": 0.0023420550860464573,
+          "cov_rel_l2_after_undo": 0.003170162672176957,
+          "opacity_rel_l2": 0.004895416554063559
+        },
+        "rgb": {
+          "mae_mean": 0.003392917957777778,
+          "mae_max_target": 0.004127657972276211,
+          "psnr_mean": 41.59242502848307,
+          "psnr_min_target": 39.21257400512695,
+          "max_abs": 0.38788461685180664,
+          "per_target": [
+            {
+              "mae": 0.002430835971608758,
+              "psnr": 45.01036834716797,
+              "max_abs": 0.11202408373355865
+            },
+            {
+              "mae": 0.004127657972276211,
+              "psnr": 39.21257400512695,
+              "max_abs": 0.38788461685180664
+            },
+            {
+              "mae": 0.003620259929448366,
+              "psnr": 40.5543327331543,
+              "max_abs": 0.29436418414115906
+            }
+          ]
+        }
+      },
+      "rotation": {
+        "axis": [
+          0.3,
+          -0.7,
+          0.6
+        ],
+        "angle_rad": 0.83,
+        "geometry": {
+          "depth_rel_l2_after_undo": 0.0003173508448526263,
+          "means_rel_l2_after_undo": 0.00041923485696315765,
+          "cov_rel_l2_after_undo": 0.0010022628121078014,
+          "opacity_rel_l2": 0.0009417150286026299
+        }
+      }
+    }
+  ]
+}

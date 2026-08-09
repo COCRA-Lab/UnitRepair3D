@@ -1,0 +1,464 @@
+{
+  "detector": {
+    "semantic_gap_threshold": 0.05,
+    "rule": "first node with best_fit_exponent != semantic_exponent OR semantic_gap > threshold",
+    "model_specific_node_names_used_by_detector": false
+  },
+  "summary": {
+    "DepthSplat:dimensional": {
+      "runs": 6,
+      "first_leak_counts": {
+        "None": 6
+      },
+      "all_runs_same_first_leak": true,
+      "first_leak": null,
+      "runs_with_no_flagged_leak": 6,
+      "first_leak_semantic_gap_median": null,
+      "first_leak_semantic_gap_min": null,
+      "first_leak_semantic_gap_max": null
+    },
+    "DepthSplat:raw": {
+      "runs": 6,
+      "first_leak_counts": {
+        "residual_inv": 6
+      },
+      "all_runs_same_first_leak": true,
+      "first_leak": "residual_inv",
+      "runs_with_no_flagged_leak": 0,
+      "first_leak_semantic_gap_median": 1.2150252431815112,
+      "first_leak_semantic_gap_min": 1.1852746887490264,
+      "first_leak_semantic_gap_max": 1.2343665948613742
+    },
+    "MVSplat:dimensional": {
+      "runs": 6,
+      "first_leak_counts": {
+        "None": 6
+      },
+      "all_runs_same_first_leak": true,
+      "first_leak": null,
+      "runs_with_no_flagged_leak": 6,
+      "first_leak_semantic_gap_median": null,
+      "first_leak_semantic_gap_min": null,
+      "first_leak_semantic_gap_max": null
+    },
+    "MVSplat:raw": {
+      "runs": 6,
+      "first_leak_counts": {
+        "refine_feature": 6
+      },
+      "all_runs_same_first_leak": true,
+      "first_leak": "refine_feature",
+      "runs_with_no_flagged_leak": 0,
+      "first_leak_semantic_gap_median": 0.5146907417700792,
+      "first_leak_semantic_gap_min": 0.3893268855453895,
+      "first_leak_semantic_gap_max": 0.5386110440256521
+    }
+  },
+  "causal_crosscheck": {
+    "DepthSplat": {
+      "automatic_first_leak": "residual_inv",
+      "independent_causal_intervention": "learned inverse-depth residual upsampler",
+      "causal_depth_success": {
+        "threshold_lt": 0.002,
+        "success": 42,
+        "total": 42
+      },
+      "causal_covariance_remains_failed": {
+        "threshold_gt": 0.05,
+        "success": 42,
+        "total": 42
+      },
+      "casewise_depth_matches_full": true
+    },
+    "MVSplat": {
+      "automatic_first_leak": "refine_feature",
+      "independent_causal_intervention": "learned full-resolution disparity refiner",
+      "refiner_depth_success": {
+        "case_success": 42,
+        "case_total": 42,
+        "scene_both_scales_success": 21,
+        "scene_total": 21
+      },
+      "refiner_rgb_success": {
+        "case_success": 42,
+        "case_total": 42,
+        "scene_both_scales_success": 21,
+        "scene_total": 21
+      },
+      "warp_depth_remains_failed": {
+        "case_success": 42,
+        "case_total": 42,
+        "scene_both_scales_success": 21,
+        "scene_total": 21
+      },
+      "warp_rgb_remains_failed": {
+        "case_success": 42,
+        "case_total": 42,
+        "scene_both_scales_success": 21,
+        "scene_total": 21
+      },
+      "refiner_over_full_depth_ratio_median": 1.0,
+      "warp_over_raw_depth_ratio_median": 1.0
+    }
+  },
+  "static_constant_summary": {
+    "all_numeric_candidates": 133,
+    "projective_length_epsilon_candidates": [
+      {
+        "repository": "depthsplat",
+        "path": "third_party/depthsplat/src/model/encoder/unimatch/matching.py",
+        "line": 29,
+        "column": 4,
+        "call": "parameter_default",
+        "bound_kind": "clamp_min_depth",
+        "literal_value": 0.001,
+        "source": "def warp_with_pose_depth_candidates(",
+        "context_before": [
+          "    depth,"
+        ],
+        "context_after": [
+          "    grid_sample_disable_cudnn=False,"
+        ]
+      },
+      {
+        "repository": "mvsplat",
+        "path": "third_party/mvsplat/src/model/encoder/backbone/unimatch/matching.py",
+        "line": 240,
+        "column": 36,
+        "call": "parameter_default",
+        "bound_kind": "clamp_min_depth",
+        "literal_value": 0.001,
+        "source": "def warp_with_pose_depth_candidates(feature1, intrinsics, pose, depth,",
+        "context_before": [
+          "def warp_with_pose_depth_candidates(feature1, intrinsics, pose, depth,"
+        ],
+        "context_after": [
+          "                                    ):"
+        ]
+      },
+      {
+        "repository": "mvsplat",
+        "path": "third_party/mvsplat/src/model/encoder/costvolume/depth_predictor_multiview.py",
+        "line": 15,
+        "column": 4,
+        "call": "parameter_default",
+        "bound_kind": "clamp_min_depth",
+        "literal_value": 0.001,
+        "source": "def warp_with_pose_depth_candidates(",
+        "context_before": [
+          "    depth,"
+        ],
+        "context_after": [
+          "    warp_padding_mode=\"zeros\","
+        ]
+      },
+      {
+        "repository": "pf3plat",
+        "path": "third_party/pf3plat/src/model/encoder/costvolume/depth_predictor_multiview.py",
+        "line": 33,
+        "column": 4,
+        "call": "parameter_default",
+        "bound_kind": "clamp_min_depth",
+        "literal_value": 0.001,
+        "source": "def warp_with_pose_depth_candidates(",
+        "context_before": [
+          "    depth,"
+        ],
+        "context_after": [
+          "    warp_padding_mode=\"zeros\","
+        ]
+      }
+    ],
+    "interpretation": "Static candidates are proposals only; runtime UnitTrace and causal ablation determine whether they are active failures in a given unit regime."
+  },
+  "traces": [
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene0_2v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 2,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene0_4v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 4,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene0_6v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 6,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene1_2v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 2,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene1_4v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 4,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_dimensional_scene1_6v.json",
+      "model": "DepthSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 6,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene0_2v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 2,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.2343665948613742,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene0_4v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 4,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.2277763992345836,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene0_6v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 6,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.2312889042448232,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene1_2v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 2,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.202274087128439,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene1_4v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 4,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.188558649848378,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_depthsplat_raw_scene1_6v.json",
+      "model": "DepthSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 6,
+      "first_leak": {
+        "index": 3,
+        "node": "residual_inv",
+        "semantic_exponent": -1,
+        "best_fit_exponent": 0,
+        "semantic_gap": 1.1852746887490264,
+        "exponent_mismatch": true,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene0_2v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 2,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene0_4v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 4,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene0_6v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 6,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene1_2v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 2,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene1_4v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 4,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_dimensional_scene1_6v.json",
+      "model": "MVSplat",
+      "mode": "dimensional",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 6,
+      "first_leak": null
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene0_2v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 2,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.5386110440256521,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene0_4v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 4,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.46065201697521657,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene0_6v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+      "views": 6,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.3893268855453895,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene1_2v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 2,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.5251495626858299,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene1_4v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 4,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.5301803987772007,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    },
+    {
+      "path": "results/unittrace_mvsplat_raw_scene1_6v.json",
+      "model": "MVSplat",
+      "mode": "raw",
+      "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+      "views": 6,
+      "first_leak": {
+        "index": 2,
+        "node": "refine_feature",
+        "semantic_exponent": 0,
+        "best_fit_exponent": 0,
+        "semantic_gap": 0.5042319208543286,
+        "exponent_mismatch": false,
+        "high_semantic_gap": true
+      }
+    }
+  ]
+}
