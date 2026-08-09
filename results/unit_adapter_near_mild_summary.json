@@ -1,0 +1,105 @@
+{
+  "case_keys": [
+    {
+      "scale": 0.8,
+      "scene": 0,
+      "views": 2
+    },
+    {
+      "scale": 1.25,
+      "scene": 0,
+      "views": 2
+    },
+    {
+      "scale": 0.8,
+      "scene": 0,
+      "views": 4
+    },
+    {
+      "scale": 1.25,
+      "scene": 0,
+      "views": 4
+    },
+    {
+      "scale": 0.8,
+      "scene": 0,
+      "views": 6
+    },
+    {
+      "scale": 1.25,
+      "scene": 0,
+      "views": 6
+    },
+    {
+      "scale": 0.8,
+      "scene": 1,
+      "views": 2
+    },
+    {
+      "scale": 1.25,
+      "scene": 1,
+      "views": 2
+    },
+    {
+      "scale": 0.8,
+      "scene": 1,
+      "views": 4
+    },
+    {
+      "scale": 1.25,
+      "scene": 1,
+      "views": 4
+    },
+    {
+      "scale": 0.8,
+      "scene": 1,
+      "views": 6
+    },
+    {
+      "scale": 1.25,
+      "scene": 1,
+      "views": 6
+    }
+  ],
+  "cases": 12,
+  "date": "2026-08-09",
+  "metric_summary": {
+    "cov_rel_l2_after_undo": {
+      "adapter_max": 0.0024000140838325024,
+      "adapter_mean": 0.0016412756134135027,
+      "adapter_median": 0.0016354352701455355,
+      "reduction_max_x": 1470.5712118985969,
+      "reduction_mean_x": 705.1393349963681,
+      "reduction_median_x": 554.3366554451579,
+      "reduction_min_x": 232.08442234377205,
+      "vanilla_max": 1.8328471183776855,
+      "vanilla_mean": 1.1042925491929054,
+      "vanilla_median": 1.0848590433597565
+    },
+    "depth_rel_l2_after_undo": {
+      "adapter_max": 0.0007467489340342581,
+      "adapter_mean": 0.0004893827329700192,
+      "adapter_median": 0.0004888718685833737,
+      "reduction_max_x": 3347.853879249192,
+      "reduction_mean_x": 2183.297983794336,
+      "reduction_median_x": 2179.967862720659,
+      "reduction_min_x": 1007.643919358325,
+      "vanilla_max": 1.8240618705749512,
+      "vanilla_mean": 1.0464877833922703,
+      "vanilla_median": 0.854576587677002
+    },
+    "means_rel_l2_after_undo": {
+      "adapter_max": 0.0007727776537649333,
+      "adapter_mean": 0.0005132173391757533,
+      "adapter_median": 0.0005008652806282043,
+      "reduction_max_x": 3217.2367390787376,
+      "reduction_mean_x": 2148.0709606650607,
+      "reduction_median_x": 2111.6278826703165,
+      "reduction_min_x": 987.0109626844812,
+      "vanilla_max": 1.814950704574585,
+      "vanilla_mean": 1.0785165627797444,
+      "vanilla_median": 0.9028453826904297
+    }
+  },
+  "native_intervention_drift": "exactly zero for near/0.5 carrier on native DL3DV convention"
+}

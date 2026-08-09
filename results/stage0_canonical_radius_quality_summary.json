@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "scene": 0,
+      "views": 2,
+      "candidate": "softgauge_r2.8",
+      "native_camera_rms": 2.8147804737091064,
+      "target_radius": 2.8,
+      "native_psnr": 20.667142868041992,
+      "candidate_psnr": 20.659175872802734,
+      "delta_psnr": -0.007966995239257812,
+      "native_ssim": 0.66390460729599,
+      "candidate_ssim": 0.6631110906600952,
+      "delta_ssim": -0.0007935166358947754,
+      "num_targets": 50
+    },
+    {
+      "scene": 0,
+      "views": 4,
+      "candidate": "softgauge_r2.1",
+      "native_camera_rms": 2.1301560401916504,
+      "target_radius": 2.1,
+      "native_psnr": 22.663604736328125,
+      "candidate_psnr": 22.52535057067871,
+      "delta_psnr": -0.13825416564941406,
+      "native_ssim": 0.754128634929657,
+      "candidate_ssim": 0.7463632225990295,
+      "delta_ssim": -0.007765412330627441,
+      "num_targets": 50
+    },
+    {
+      "scene": 0,
+      "views": 6,
+      "candidate": "softgauge_r1.9",
+      "native_camera_rms": 1.8883761167526245,
+      "target_radius": 1.9,
+      "native_psnr": 23.147260665893555,
+      "candidate_psnr": 23.131576538085938,
+      "delta_psnr": -0.015684127807617188,
+      "native_ssim": 0.7760072350502014,
+      "candidate_ssim": 0.7755441069602966,
+      "delta_ssim": -0.00046312808990478516,
+      "num_targets": 50
+    },
+    {
+      "scene": 1,
+      "views": 2,
+      "candidate": "softgauge_r2.7",
+      "native_camera_rms": 2.759002685546875,
+      "target_radius": 2.7,
+      "native_psnr": 19.987865447998047,
+      "candidate_psnr": 20.064952850341797,
+      "delta_psnr": 0.07708740234375,
+      "native_ssim": 0.6135464906692505,
+      "candidate_ssim": 0.6077041625976562,
+      "delta_ssim": -0.005842328071594238,
+      "num_targets": 50
+    },
+    {
+      "scene": 1,
+      "views": 4,
+      "candidate": "softgauge_r2.1",
+      "native_camera_rms": 2.067514657974243,
+      "target_radius": 2.1,
+      "native_psnr": 24.967329025268555,
+      "candidate_psnr": 24.781606674194336,
+      "delta_psnr": -0.18572235107421875,
+      "native_ssim": 0.8280090093612671,
+      "candidate_ssim": 0.8192678689956665,
+      "delta_ssim": -0.008741140365600586,
+      "num_targets": 50
+    },
+    {
+      "scene": 1,
+      "views": 6,
+      "candidate": "softgauge_r1.9",
+      "native_camera_rms": 1.964454174041748,
+      "target_radius": 1.9,
+      "native_psnr": 26.28822135925293,
+      "candidate_psnr": 26.17921257019043,
+      "delta_psnr": -0.1090087890625,
+      "native_ssim": 0.8694823980331421,
+      "candidate_ssim": 0.8662558794021606,
+      "delta_ssim": -0.0032265186309814453,
+      "num_targets": 50
+    }
+  ]
+}
