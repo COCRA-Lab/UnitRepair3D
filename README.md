@@ -32,8 +32,11 @@ Read-only shallow clones are kept locally but ignored by the parent repository:
 
 - `third_party/mvsplat` @ `01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01`
 - `third_party/depthsplat` @ `2dad25a7b9ba7c5537aba08463ef88d8511a06be`
+- `third_party/tokengs` @ `b16269c500a8894cda342bc9cf406e31169541e3`
+- `third_party/pf3plat` @ `ec4d1b294a3b9d54ed2123019214eed736858660` (static audit; released-checkpoint download currently blocked by server network)
+- `third_party/f4splat` — pose-free internal-gauge probe target; external clone remains ignored.
 
-DepthSplat is the recommended first pilot because it supports variable view counts up to 12 and exposes both depth and Gaussian outputs.
+DepthSplat is the main causal pilot, MVSplat is the second posed dynamic baseline, TokenGS is a third dynamic canonicalization/control case, and F4Splat supplies a fourth dynamic **pose-free internal-gauge** control. TokenGS is especially useful because its repository already contains deterministic distance/bound/pointmap scale canonicalizers: they can remove scale GCG, but switching a released constant-scale checkpoint to distance normalization causes large native-output intervention drift. F4Splat independently exposes an absolute Gaussian-scale head: after an internal world-unit intervention, every other primitive channel is exactly consistent while Gaussian scale follows the wrong law, and multiplying only scale by the unit factor closes that primitive gap exactly.
 
 ## Verified core smoke test
 
@@ -54,7 +57,7 @@ Earlier Stage-0 all-target render artifacts additionally report very large image
 Immediate next work:
 
 1. reproduce the all-target renderer result in a clean rasterizer runtime and record the exact binary/toolchain provenance;
-2. broaden beyond the two-scene DL3DV subset and add a third architecture;
+2. broaden beyond the two-scene extracted subset; four architectures now have dynamic evidence (DepthSplat, MVSplat, TokenGS, F4Splat), while PF3plat remains the strongest static candidate for pose/depth-residual leakage;
 3. compare explicit unit carriers (near/far span, explicit preprocessing/unit token) and reject camera-RMS as a zero-shot carrier unless the checkpoint was trained in that convention;
 4. turn the dimensional audit into an executable typed-interface checker / training wrapper;
 5. keep learned SoftGauge only as a fallback for models that lack a reliable explicit unit carrier.

@@ -125,23 +125,96 @@ def repair_scene_scales(scene, scale: float):
 
 
 def render(model, scene, target_c2w, target_intrinsics, unit_scale: float):
+    """Render F4 Gaussians through the proven diff-gaussian covariance API.
+
+    F4Splat's current default gsplat extension cannot compile on this server, and
+    its retained legacy renderer targets a different fork of diff-gaussian. This
+    small adapter uses the same rasterizer API already exercised by DepthSplat,
+    while preserving F4's xyzw quaternion, normalized-intrinsics, and SH layout.
+    The render is used only as a gauge-consistency readout, not for GT quality.
+    """
+    from diff_gaussian_rasterization import (
+        GaussianRasterizationSettings,
+        GaussianRasterizer,
+    )
+    from src.misc.utils import build_covariance
+    from einops import rearrange
+    from math import isqrt
+
     b, v = target_c2w.shape[:2]
+    assert b == 1
+    h, w = scene.image_shape
     near = torch.full(
-        (b, v), model.near * unit_scale, device=target_c2w.device, dtype=target_c2w.dtype
+        (v,), model.near * unit_scale, device=target_c2w.device, dtype=torch.float32
     )
     far = torch.full(
-        (b, v), model.far * unit_scale, device=target_c2w.device, dtype=target_c2w.dtype
+        (v,), model.far * unit_scale, device=target_c2w.device, dtype=torch.float32
     )
-    output, _, _, _ = model.decoder.forward(
-        scene.gaussians,
-        target_c2w,
-        target_intrinsics,
-        near,
-        far,
-        scene.image_shape,
-        return_depth=False,
-    )
-    return output.color
+    extrinsics = target_c2w[0].float().clone()
+    intrinsics = target_intrinsics[0].float()
+    g = scene.gaussians[0]
+    means = g.means.float()
+    cov = build_covariance(g.scales.float(), g.rotations.float())
+    sh = g.harmonics.float()
+    opacity = g.opacities.float()
+
+    # Numerically canonicalize the renderer itself by near-plane length. This is
+    # exactly the scale-invariant path used by the other two baselines.
+    render_scale = 1.0 / near
+    extrinsics[:, :3, 3] *= render_scale[:, None]
+    near = near * render_scale
+    far = far * render_scale
+
+    fx = intrinsics[:, 0, 0]
+    fy = intrinsics[:, 1, 1]
+    fov_x = 2.0 * torch.atan(0.5 / fx)
+    fov_y = 2.0 * torch.atan(0.5 / fy)
+    tan_x = torch.tan(0.5 * fov_x)
+    tan_y = torch.tan(0.5 * fov_y)
+
+    projection = torch.zeros((v, 4, 4), device=extrinsics.device, dtype=torch.float32)
+    projection[:, 0, 0] = 1.0 / tan_x
+    projection[:, 1, 1] = 1.0 / tan_y
+    projection[:, 3, 2] = 1.0
+    projection[:, 2, 2] = far / (far - near)
+    projection[:, 2, 3] = -(far * near) / (far - near)
+    projection = rearrange(projection, "b i j -> b j i")
+    view = rearrange(extrinsics.inverse(), "b i j -> b j i")
+    full_projection = view @ projection
+
+    degree = isqrt(sh.shape[-1]) - 1
+    shs = rearrange(sh, "g xyz n -> g n xyz").contiguous()
+    row, col = torch.triu_indices(3, 3, device=extrinsics.device)
+    outputs = []
+    for i in range(v):
+        means_i = means * render_scale[i]
+        cov_i = cov * render_scale[i].square()
+        means2d = torch.zeros_like(means_i, requires_grad=True)
+        settings = GaussianRasterizationSettings(
+            image_height=h,
+            image_width=w,
+            tanfovx=tan_x[i].item(),
+            tanfovy=tan_y[i].item(),
+            bg=torch.zeros(3, device=extrinsics.device),
+            scale_modifier=1.0,
+            viewmatrix=view[i],
+            projmatrix=full_projection[i],
+            sh_degree=degree,
+            campos=extrinsics[i, :3, 3],
+            prefiltered=False,
+            debug=False,
+        )
+        rasterizer = GaussianRasterizer(settings)
+        image, _ = rasterizer(
+            means3D=means_i,
+            means2D=means2d,
+            shs=shs,
+            colors_precomp=None,
+            opacities=opacity[:, None],
+            cov3D_precomp=cov_i[:, row, col],
+        )
+        outputs.append(image)
+    return torch.stack(outputs, dim=0).unsqueeze(0)
 
 
 def main(args):
@@ -165,7 +238,9 @@ def main(args):
         target0, intr0 = model.make_trajectory(
             scene0, num_frames=args.num_frames, trajectory="interpolate"
         )
-        render0 = render(model, scene0, target0, intr0, unit_scale=1.0)
+        render0 = None if args.skip_render else render(
+            model, scene0, target0, intr0, unit_scale=1.0
+        )
 
     g0 = scene0.gaussians[0]
     print(
@@ -202,9 +277,12 @@ def main(args):
             target_s, intr_s = model.make_trajectory(
                 scene_raw, num_frames=args.num_frames, trajectory="interpolate"
             )
-            image_raw = render(model, scene_raw, target_s, intr_s, unit_scale=scale)
             scene_fix = repair_scene_scales(scene_raw, scale)
-            image_fix = render(model, scene_fix, target_s, intr_s, unit_scale=scale)
+            if args.skip_render:
+                image_raw = image_fix = None
+            else:
+                image_raw = render(model, scene_raw, target_s, intr_s, unit_scale=scale)
+                image_fix = render(model, scene_fix, target_s, intr_s, unit_scale=scale)
 
         g = scene_raw.gaussians[0]
         gf = scene_fix.gaussians[0]
@@ -218,11 +296,14 @@ def main(args):
             "target_translation_rel_l2_after_undo": rel_l2(
                 target_s[..., :3, 3] / scale, target0[..., :3, 3]
             ),
-            "raw_render_psnr_to_reference": psnr(image_raw, render0),
-            "raw_render_mae_to_reference": mae(image_raw, render0),
-            "fixed_render_psnr_to_reference": psnr(image_fix, render0),
-            "fixed_render_mae_to_reference": mae(image_fix, render0),
         }
+        if not args.skip_render:
+            item.update(
+                raw_render_psnr_to_reference=psnr(image_raw, render0),
+                raw_render_mae_to_reference=mae(image_raw, render0),
+                fixed_render_psnr_to_reference=psnr(image_fix, render0),
+                fixed_render_mae_to_reference=mae(image_fix, render0),
+            )
         results[str(scale)] = item
         print(json.dumps({"event": "scale", **item}, sort_keys=True), flush=True)
 
@@ -233,6 +314,7 @@ def main(args):
             "num_frames": args.num_frames,
             "model_dir": str(MODEL_DIR.relative_to(ROOT)),
             "protocol": "internal backbone geometry gauge",
+            "rendering": "skipped" if args.skip_render else "enabled",
         },
         "scales": results,
     }
@@ -249,6 +331,11 @@ def parse_args():
     p.add_argument("--scales", type=float, nargs="+", default=[0.5, 2.0])
     p.add_argument("--budget-ratio", type=float, default=0.25)
     p.add_argument("--num-frames", type=int, default=24)
+    p.add_argument(
+        "--skip-render",
+        action="store_true",
+        help="Measure primitive-space unit GCG without invoking the optional rasterizer.",
+    )
     p.add_argument("--device", default="cuda:0")
     return p.parse_args()
 

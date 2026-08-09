@@ -1,6 +1,12 @@
 import torch
 
-from src.unit_equivariance import LengthGauge, relative_unit_gap
+from src.unit_equivariance import (
+    LengthGauge,
+    checked_add,
+    clamp_min_reference,
+    reference_constant,
+    relative_unit_gap,
+)
 
 
 def test_length_exponents_canonicalize_equivalent_world_units():
@@ -50,3 +56,40 @@ def test_restore_is_inverse_of_canonicalize():
 def test_relative_unit_gap_zero_for_equal_values():
     x = torch.randn(10, 3)
     assert float(relative_unit_gap(x, x)) == 0.0
+
+
+def test_reference_length_constant_scales_with_world_unit():
+    ref = LengthGauge(torch.tensor([1.0]))
+    scaled = LengthGauge(torch.tensor([1e-3]))
+    like = torch.ones(1, 4)
+    eps_ref = reference_constant(1e-3, ref, +1, like=like)
+    eps_scaled = reference_constant(1e-3, scaled, +1, like=like)
+    torch.testing.assert_close(eps_ref, torch.tensor([1e-3]))
+    torch.testing.assert_close(eps_scaled, torch.tensor([1e-6]))
+
+
+def test_reference_clamp_is_unit_equivariant():
+    s = 1e-3
+    x = torch.tensor([[5e-4, 2e-3, 4e-3]])
+    ref = LengthGauge(torch.tensor([1.0]))
+    scaled = LengthGauge(torch.tensor([s]))
+    y0 = clamp_min_reference(x, 1e-3, ref, +1)
+    y1 = clamp_min_reference(x * s, 1e-3, scaled, +1)
+    torch.testing.assert_close(y1 / s, y0)
+
+
+def test_checked_add_rejects_mismatched_residual_dimension():
+    coarse_inv_depth = torch.ones(2, 3)
+    residual = torch.ones(2, 3)
+    try:
+        checked_add(coarse_inv_depth, -1, residual, 0)
+    except ValueError as exc:
+        assert "different length exponents" in str(exc)
+    else:
+        raise AssertionError("dimensionally invalid residual addition should fail")
+
+
+def test_checked_add_accepts_matching_dimensions():
+    a = torch.tensor([1.0])
+    b = torch.tensor([2.0])
+    torch.testing.assert_close(checked_add(a, -1, b, -1), torch.tensor([3.0]))

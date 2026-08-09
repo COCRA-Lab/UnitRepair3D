@@ -84,6 +84,68 @@ def _median_dims(x: Tensor, dims: tuple[int, ...]) -> Tensor:
     return y.median(dim=-1).values
 
 
+def reference_constant(
+    value: Tensor | float,
+    gauge: LengthGauge,
+    length_exponent: float,
+    *,
+    like: Tensor,
+) -> Tensor:
+    """Express a constant declared in checkpoint/reference units in current units.
+
+    Constants have physical dimensions too. For example, if a projective warp
+    historically clamps metric camera depth at ``1e-3`` in the checkpoint's
+    native unit (k=+1), an equivalent scene expressed at 1e-3 world scale must
+    use a clamp of 1e-6 rather than the unchanged numerical 1e-3.
+    """
+    ref = torch.as_tensor(value, dtype=like.dtype, device=like.device)
+    # A scalar checkpoint constant is semantically one value per gauge/batch,
+    # not an unbatched 0-D tensor. Promote it to the factor shape so restore()
+    # can apply the per-example unit conversion before later broadcasting over
+    # spatial/channel dimensions.
+    if ref.ndim == 0 and gauge.factor.ndim > 0:
+        ref = torch.ones_like(gauge.factor, dtype=like.dtype, device=like.device) * ref
+    return gauge.restore(ref, length_exponent)
+
+
+def clamp_min_reference(
+    value: Tensor,
+    minimum: Tensor | float,
+    gauge: LengthGauge,
+    length_exponent: float,
+) -> Tensor:
+    """Clamp an L^k value by a minimum declared in checkpoint/reference units."""
+    current_minimum = reference_constant(
+        minimum,
+        gauge,
+        length_exponent,
+        like=value,
+    )
+    return torch.maximum(value, _broadcast_factor(current_minimum, value))
+
+
+def checked_add(
+    lhs: Tensor,
+    lhs_exponent: float,
+    rhs: Tensor,
+    rhs_exponent: float,
+) -> Tensor:
+    """Add two tensors only when their declared length exponents match exactly.
+
+    This deliberately performs a strict type check rather than silently
+    canonicalizing one operand. A residual branch that predicts an undeclared
+    L^0 tensor and adds it to inverse depth (L^-1), for example, should fail at
+    the interface until the caller explicitly converts the residual through a
+    reference-unit contract.
+    """
+    if lhs_exponent != rhs_exponent:
+        raise ValueError(
+            "cannot add quantities with different length exponents: "
+            f"{lhs_exponent} vs {rhs_exponent}"
+        )
+    return lhs + rhs
+
+
 def relative_unit_gap(reference: Tensor, transformed_undone: Tensor, eps: float = 1e-12) -> Tensor:
     """Relative RMS consistency gap after both quantities share the same gauge."""
     num = (transformed_undone - reference).square().mean().sqrt()

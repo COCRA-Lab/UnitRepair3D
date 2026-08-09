@@ -1,0 +1,28 @@
+{
+  "cases": 4,
+  "constant_mode_median": {
+    "means_rel_l2": 0.35703061521053314,
+    "opacity_rel_l2": 0.5188382267951965,
+    "rgb_rel_l2": 0.19611375033855438,
+    "scales_rel_l2": 0.34246787428855896
+  },
+  "date": "2026-08-09",
+  "distance_mode_median": {
+    "means_rel_l2": 6.044936299076653e-06,
+    "opacity_rel_l2": 2.0012169443361927e-05,
+    "rgb_rel_l2": 5.649407512464677e-06,
+    "scales_rel_l2": 9.634889465814922e-06
+  },
+  "native_distance_intervention_median": {
+    "means_rel_l2": 0.5754241645336151,
+    "opacity_rel_l2": 0.6989855170249939,
+    "rgb_rel_l2": 0.3342250734567642,
+    "scales_rel_l2": 0.5718080401420593
+  },
+  "released_config": "eval_dl3dv_latent_2view_ssim: mean_cam + constant scene scale",
+  "scales": [
+    0.8,
+    1.25
+  ],
+  "scenes": 2
+}

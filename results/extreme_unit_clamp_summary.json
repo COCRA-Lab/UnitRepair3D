@@ -1,0 +1,136 @@
+{
+  "rows": [
+    {
+      "model": "depthsplat",
+      "scale": 0.001,
+      "before_psnr": 43.68402099609375,
+      "after_psnr": 65.71715545654297,
+      "psnr_gain": 22.03313446044922,
+      "before_ssim": 0.9952932000160217,
+      "after_ssim": 0.9999668598175049,
+      "before_mae": 0.0024661815259605646,
+      "after_mae": 9.973816486308351e-05
+    },
+    {
+      "model": "depthsplat",
+      "scale": 0.01,
+      "before_psnr": 64.8323745727539,
+      "after_psnr": 65.9770736694336,
+      "psnr_gain": 1.1446990966796875,
+      "before_ssim": 0.9999580383300781,
+      "after_ssim": 0.9999662041664124,
+      "before_mae": 0.00012452721421141177,
+      "after_mae": 0.00010261590068694204
+    },
+    {
+      "model": "depthsplat",
+      "scale": 0.1,
+      "before_psnr": 65.74894714355469,
+      "after_psnr": 65.74894714355469,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.999964714050293,
+      "after_ssim": 0.999964714050293,
+      "before_mae": 0.0001036930552800186,
+      "after_mae": 0.0001036930552800186
+    },
+    {
+      "model": "depthsplat",
+      "scale": 10.0,
+      "before_psnr": 65.75200653076172,
+      "after_psnr": 65.75200653076172,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9999663829803467,
+      "after_ssim": 0.9999663829803467,
+      "before_mae": 0.00010363106412114576,
+      "after_mae": 0.00010363106412114576
+    },
+    {
+      "model": "depthsplat",
+      "scale": 100.0,
+      "before_psnr": 65.96607971191406,
+      "after_psnr": 65.96607971191406,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9999668598175049,
+      "after_ssim": 0.9999668598175049,
+      "before_mae": 9.865252650342882e-05,
+      "after_mae": 9.865252650342882e-05
+    },
+    {
+      "model": "depthsplat",
+      "scale": 1000.0,
+      "before_psnr": 65.69425964355469,
+      "after_psnr": 65.69425964355469,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.999965488910675,
+      "after_ssim": 0.999965488910675,
+      "before_mae": 0.00010930112330242991,
+      "after_mae": 0.00010930112330242991
+    },
+    {
+      "model": "mvsplat",
+      "scale": 0.001,
+      "before_psnr": 30.95774269104004,
+      "after_psnr": 59.04688262939453,
+      "psnr_gain": 28.089139938354492,
+      "before_ssim": 0.8690470457077026,
+      "after_ssim": 0.9996764063835144,
+      "before_mae": 0.018284721300005913,
+      "after_mae": 0.0006248585996218026
+    },
+    {
+      "model": "mvsplat",
+      "scale": 0.01,
+      "before_psnr": 52.36774826049805,
+      "after_psnr": 59.13690185546875,
+      "psnr_gain": 6.769153594970703,
+      "before_ssim": 0.9983199834823608,
+      "after_ssim": 0.9996553659439087,
+      "before_mae": 0.0012113295961171389,
+      "after_mae": 0.000618205638602376
+    },
+    {
+      "model": "mvsplat",
+      "scale": 0.1,
+      "before_psnr": 58.881561279296875,
+      "after_psnr": 58.881561279296875,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9996414184570312,
+      "after_ssim": 0.9996414184570312,
+      "before_mae": 0.0006296599749475718,
+      "after_mae": 0.0006296599749475718
+    },
+    {
+      "model": "mvsplat",
+      "scale": 10.0,
+      "before_psnr": 59.302059173583984,
+      "after_psnr": 59.302059173583984,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9996692538261414,
+      "after_ssim": 0.9996692538261414,
+      "before_mae": 0.0006136585143394768,
+      "after_mae": 0.0006136585143394768
+    },
+    {
+      "model": "mvsplat",
+      "scale": 100.0,
+      "before_psnr": 59.449951171875,
+      "after_psnr": 59.449951171875,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9996897578239441,
+      "after_ssim": 0.9996897578239441,
+      "before_mae": 0.000603715714532882,
+      "after_mae": 0.000603715714532882
+    },
+    {
+      "model": "mvsplat",
+      "scale": 1000.0,
+      "before_psnr": 56.95758819580078,
+      "after_psnr": 56.95758819580078,
+      "psnr_gain": 0.0,
+      "before_ssim": 0.9993706941604614,
+      "after_ssim": 0.9993706941604614,
+      "before_mae": 0.0007799851591698825,
+      "after_mae": 0.0007799851591698825
+    }
+  ]
+}
