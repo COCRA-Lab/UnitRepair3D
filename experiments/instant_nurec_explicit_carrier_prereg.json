@@ -1,0 +1,52 @@
+{
+  "name": "Instant-NuRec explicit inverse-length carrier passive-unit control",
+  "status": "prospectively locked before any released-checkpoint forward pass in this project",
+  "scientific_role": "fourth identity-preserving architecture control with an explicit checkpoint unit carrier rather than a learned-interface dimensional leak",
+  "model": {
+    "repository": "third_party/instant_nurec",
+    "release_profile": "pa-front",
+    "checkpoint": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+    "checkpoint_bytes": 730200087,
+    "checkpoint_sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+    "native_scene_rescale": 0.15,
+    "carrier_semantic_type": "L^-1",
+    "runtime": "isolated upstream-pinned Python 3.11 / torch 2.7.0+cu128 environment; never modify the UnitRepair project .venv"
+  },
+  "data": {
+    "role": "real-image/camera OOD metamorphic correctness input, not an Instant-NuRec reconstruction-quality benchmark",
+    "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+    "chunk": "000021.torch",
+    "scene_selection_rule": "lexicographically first scene in the first already-frozen manifest chunk",
+    "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+    "frame_selection_rule": "18 rounded equally spaced indices including first and last among the scene's 319 frames; fixed before inference",
+    "frame_indices": [0, 19, 37, 56, 75, 94, 112, 131, 150, 168, 187, 206, 224, 243, 262, 281, 299, 318],
+    "input_shape": [448, 784],
+    "camera_index": 0,
+    "pinhole_adapter": "decode DL3DV normalized intrinsics/c2w; resize RGB directly to 448x784; compute fov from normalized fx/fy; build unit world rays from pinhole pixel directions; distance_to_depth_scale is normalized camera-ray z"
+  },
+  "unit_action": {
+    "unit_scales": [0.25, 0.5, 2.0, 4.0],
+    "passive_world_action": "multiply physical c2w translations and ray origins by s; RGB, rotations, intrinsics/fov, ray directions, camera index, and distance_to_depth_scale remain unchanged",
+    "raw_condition": "keep released scene_rescale r=0.15 fixed",
+    "carrier_condition": "treat scene_rescale as L^-1 and use r_s=r/s consistently for camera preprocessing and the released static core",
+    "native_condition": "s=1 and r_s=r; must be exactly the released checkpoint mapping"
+  },
+  "implementation_boundary": {
+    "network": "released KelvinStaticCore with strict=True state_dict load; no weight edits",
+    "adapter": "a thin tensor adapter reproduces the released camera-translation scene_rescale multiplication before KelvinStaticCore; it does not change learned weights or heads",
+    "compiler_contract": "generic ScalarAttributeContract with exponent -1 controls the adapter's scalar carrier; no Instant-NuRec numerical repair factor is hard-coded into UnitRepair",
+    "not_claimed": "full gated NCore pipeline parity or in-domain reconstruction quality"
+  },
+  "acceptance": {
+    "strict_checkpoint_load": true,
+    "native_identity_max_abs": 0.0,
+    "carrier_positions_rel_l2_after_undo_max": 1e-5,
+    "carrier_scales_rel_l2_after_undo_max": 1e-5,
+    "carrier_rotation_max_abs": 1e-5,
+    "carrier_rgb_max_abs": 1e-5,
+    "carrier_opacity_max_abs": 1e-5,
+    "raw_fixed_carrier": "descriptive negative comparison only; report all four scales without retuning or dropping cases",
+    "all_four_carrier_cases_must_pass": true
+  },
+  "reporting": "Count this as one real physical scene and four unit-action evaluations, not four independent scenes. If the runtime or strict checkpoint load fails, report the failure rather than weakening the protocol."
+}

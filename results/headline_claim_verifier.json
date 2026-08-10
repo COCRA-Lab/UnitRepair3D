@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 30,
-  "total": 30,
+  "passed": 35,
+  "total": 35,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -571,6 +571,498 @@
       "evidence": "results/multiview_compiler_portability_summary.json"
     },
     {
+      "name": "Frozen 99-independent-scene DL3DV extension gives 594/594 raw failures and 594/594 compiler successes across three architectures",
+      "pass": true,
+      "observed": {
+        "metadata": {
+          "manifest": "experiments/dl3dv_99scene_manifest.json",
+          "manifest_sha256": "44ae2524c75a4ce0a2e7adfd4058d8ea973229f7b547309dbb191643940e7e26",
+          "preregistration": "experiments/dl3dv_99scene_extension_prereg.json",
+          "preregistration_sha256": "ea00141ff12155adde4d016a432969e28501224a12ee9b208ad216d76cc35015",
+          "independent_physical_scenes": 99,
+          "unit_scales": [
+            0.5,
+            2.0
+          ],
+          "architectures": 3,
+          "counting_note": "594 is model x scene x scale evaluations per condition; only 99 physical scenes are independent."
+        },
+        "aggregate": {
+          "raw_scene_scale_evaluations": 594,
+          "compiled_scene_scale_evaluations": 594,
+          "expected_per_condition": 594
+        },
+        "per_model": {
+          "DepthSplat": {
+            "raw_case_failures": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "compiled_case_successes": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "raw_both_scales_scene_failures": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            },
+            "compiled_both_scales_scene_successes": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            }
+          },
+          "MVSplat": {
+            "raw_case_failures": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "compiled_case_successes": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "raw_both_scales_scene_failures": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            },
+            "compiled_both_scales_scene_successes": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            }
+          },
+          "F4Splat": {
+            "raw_case_failures": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "compiled_case_successes": {
+              "pass": 198,
+              "total": 198,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9809679396733518,
+                1.0
+              ]
+            },
+            "raw_both_scales_scene_failures": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            },
+            "compiled_both_scales_scene_successes": {
+              "pass": 99,
+              "total": 99,
+              "fraction": 1.0,
+              "wilson_95": [
+                0.9626467879321726,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "evidence": "results/dl3dv_99scene_summary.json"
+    },
+    {
+      "name": "Released Instant-NuRec PA-front exposes an explicit L^-1 checkpoint-unit carrier that the generic compiler transports over four scales with exact native identity",
+      "pass": true,
+      "observed": {
+        "model": "Instant-NuRec released PA-front",
+        "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+        "runtime": [
+          "2.7.0+cu128",
+          "12.8"
+        ],
+        "native_identity": {
+          "exact": true,
+          "fields": {
+            "positions": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "rotations": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "scales": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "opacities": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "rgb": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "semantic_class": {
+              "torch_equal": true
+            },
+            "normals": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            },
+            "affine": {
+              "torch_equal": true,
+              "max_abs": 0.0
+            }
+          }
+        },
+        "compiler": {
+          "derived_exponents": {
+            "inverse_world_length": -1,
+            "world_length": 1
+          },
+          "conversion_count": 1,
+          "scalar_attribute_contracts": [
+            {
+              "name": "Instant-NuRec scene_rescale carrier",
+              "module_path": "",
+              "attribute": "scene_rescale",
+              "exponent": -1,
+              "repair_group": "instant_nurec_explicit_unit_carrier"
+            }
+          ],
+          "identity_certificate": {
+            "native_inverse_length_ratio": 1.0,
+            "all_factors_at_native_gauge": [
+              1.0
+            ],
+            "conversions": [
+              {
+                "contract": "Instant-NuRec scene_rescale carrier",
+                "side": "attribute.scene_rescale",
+                "power_of_a": 1
+              }
+            ],
+            "exact_identity_by_construction": true
+          }
+        },
+        "scale_pass": {
+          "0.25": true,
+          "0.5": true,
+          "2.0": true,
+          "4.0": true
+        }
+      },
+      "evidence": "results/instant_nurec_unit_carrier.json"
+    },
+    {
+      "name": "Instant-NuRec scalar-carrier compiler is tensor-exact to the preregistered manual typed action at native gauge and all four passive unit scales",
+      "pass": true,
+      "observed": {
+        "native_compiler_identity": {
+          "all_equal": true,
+          "fields": {
+            "positions": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                3
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "rotations": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                4
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "scales": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                3
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "opacities": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                1
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "rgb": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                3
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "semantic_class": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784
+              ],
+              "dtype": "torch.int64"
+            },
+            "normals": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                18,
+                448,
+                784,
+                3
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            },
+            "affine": {
+              "torch_equal": true,
+              "shape": [
+                1,
+                1,
+                3,
+                4
+              ],
+              "dtype": "torch.float32",
+              "max_abs": 0.0
+            }
+          }
+        },
+        "all_manual_vs_compiler_equal": true,
+        "all_attribute_restored": true,
+        "repair_plan": {
+          "conversion_count": 1,
+          "identity_certificate": {
+            "native_inverse_length_ratio": 1.0,
+            "all_factors_at_native_gauge": [
+              1.0
+            ],
+            "conversions": [
+              {
+                "contract": "Instant-NuRec scene_rescale carrier",
+                "side": "attribute.scene_rescale",
+                "power_of_a": 1
+              }
+            ],
+            "exact_identity_by_construction": true
+          }
+        }
+      },
+      "evidence": "results/instant_nurec_compiler_equivalence.json"
+    },
+    {
+      "name": "All 20 frozen ACID cohort chunks are byte-for-byte identical to the author-released lhmd/acid_torch test objects",
+      "pass": true,
+      "observed": {
+        "author_dataset": "lhmd/acid_torch",
+        "tree_entries": 294,
+        "matched_chunks": 20
+      },
+      "evidence": "results/acid_author_release_crosscheck.json"
+    },
+    {
+      "name": "ACID 94-scene cross-dataset audit preserves the failed posed-model raw-RGB prevalence preregistration while compiler closure and native identity succeed on every case",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "raw_scene_scale_evaluations": 564,
+          "compiled_scene_scale_evaluations": 564,
+          "expected_per_condition": 564
+        },
+        "DepthSplat": {
+          "raw_case_failures": {
+            "pass": 123,
+            "total": 188,
+            "fraction": 0.6542553191489362,
+            "wilson_95": [
+              0.5837922774384031,
+              0.7185404804201635
+            ]
+          },
+          "compiled_case_successes": {
+            "pass": 188,
+            "total": 188,
+            "fraction": 1.0,
+            "wilson_95": [
+              0.9799751461622506,
+              1.0
+            ]
+          },
+          "acceptance_pass": false,
+          "subthreshold_geometry": {
+            "cases": 65,
+            "rgb_mae": {
+              "min": 0.0017729878115157287,
+              "median": 0.0066963050824900465,
+              "mean": 0.006396336531123289,
+              "max": 0.009916912764310837
+            },
+            "depth_rel_l2_after_undo": {
+              "min": 0.01958371140062809,
+              "median": 0.4233776032924652,
+              "mean": 0.5235149304167582,
+              "max": 2.206589937210083
+            },
+            "means_rel_l2_after_undo": {
+              "min": 0.016946880146861076,
+              "median": 0.4222310483455658,
+              "mean": 0.5179385505043543,
+              "max": 2.192117214202881
+            },
+            "cov_rel_l2_after_undo": {
+              "min": 0.15263929963111877,
+              "median": 1.8103876113891602,
+              "mean": 2.2027740666499507,
+              "max": 12.260025024414062
+            }
+          }
+        },
+        "MVSplat": {
+          "raw_case_failures": {
+            "pass": 130,
+            "total": 188,
+            "fraction": 0.6914893617021277,
+            "wilson_95": [
+              0.6221823603399783,
+              0.753127270105139
+            ]
+          },
+          "compiled_case_successes": {
+            "pass": 188,
+            "total": 188,
+            "fraction": 1.0,
+            "wilson_95": [
+              0.9799751461622506,
+              1.0
+            ]
+          },
+          "acceptance_pass": false,
+          "subthreshold_geometry": {
+            "cases": 58,
+            "rgb_mae": {
+              "min": 0.0027146988237897554,
+              "median": 0.00643976490634183,
+              "mean": 0.00653961573689962,
+              "max": 0.009756030204395453
+            },
+            "depth_rel_l2_after_undo": {
+              "min": 0.08121129125356674,
+              "median": 0.39478544890880585,
+              "mean": 0.5761810318920119,
+              "max": 1.8110324144363403
+            },
+            "means_rel_l2_after_undo": {
+              "min": 0.0790175274014473,
+              "median": 0.3862330913543701,
+              "mean": 0.5645764440554997,
+              "max": 1.806562066078186
+            },
+            "cov_rel_l2_after_undo": {
+              "min": 0.1590890735387802,
+              "median": 0.713925302028656,
+              "mean": 1.3291248948923473,
+              "max": 15.94869613647461
+            }
+          }
+        },
+        "F4Splat": {
+          "raw_case_failures": {
+            "pass": 188,
+            "total": 188,
+            "fraction": 1.0,
+            "wilson_95": [
+              0.9799751461622506,
+              1.0
+            ]
+          },
+          "compiled_case_successes": {
+            "pass": 188,
+            "total": 188,
+            "fraction": 1.0,
+            "wilson_95": [
+              0.9799751461622506,
+              1.0
+            ]
+          },
+          "acceptance_pass": true
+        }
+      },
+      "evidence": [
+        "results/acid_94scene_summary.json",
+        "results/acid_visual_geometric_sensitivity.json"
+      ]
+    },
+    {
       "name": "Across three architectures, all 126 fixed scene-scale RGB metamorphic cases fail raw and pass typed repair",
       "pass": true,
       "observed": {
@@ -691,7 +1183,8 @@
         "spec_files": [
           "specs/depthsplat.json",
           "specs/mvsplat.json",
-          "specs/f4splat.json"
+          "specs/f4splat.json",
+          "specs/instant_nurec.json"
         ],
         "forbidden_factor_keys": [],
         "dynamic_mvsplat_resolution": {
@@ -720,7 +1213,8 @@
         "compiled_plan_counts": {
           "DepthSplat": 6,
           "MVSplat": 3,
-          "F4Splat_repair_group_only": 1
+          "F4Splat_repair_group_only": 1,
+          "InstantNuRec_explicit_carrier": 1
         }
       },
       "evidence": "results/contract_spec_summary.json"
@@ -730,20 +1224,21 @@
       "pass": true,
       "observed": {
         "totals": {
-          "anchors": 3,
-          "symbolic_constraints": 12,
+          "anchors": 4,
+          "symbolic_constraints": 13,
           "module_interfaces": 7,
           "typed_tensor_attachments": 9,
           "typed_literal_attachments": 2,
-          "semantic_type_attachments": 11,
+          "typed_scalar_attribute_attachments": 1,
+          "semantic_type_attachments": 12,
           "dynamic_location_expressions": 3,
-          "unique_nonempty_repair_groups": 5,
-          "derived_physical_types": 17,
+          "unique_nonempty_repair_groups": 6,
+          "derived_physical_types": 19,
           "explicit_compiled_factor_fields": 0
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "attach semantic physical types to the correct model interface/path",
+          "attach semantic physical types to the correct model interface/path/scalar attribute",
           "name repair groups that must be closed together"
         ],
         "zero_annotation_claim_supported": false
@@ -751,7 +1246,7 @@
       "evidence": "results/annotation_burden_summary.json"
     },
     {
-      "name": "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
+      "name": "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat/Instant-NuRec L^k contract exponents and fail closed on unresolved or contradictory systems",
       "pass": true,
       "observed": {
         "derived_exponents": {
@@ -777,6 +1272,10 @@
             "gaussian_mean": 1,
             "gaussian_scale": 1,
             "world_length": 1
+          },
+          "InstantNuRec": {
+            "inverse_world_length": -1,
+            "world_length": 1
           }
         },
         "live_contracts_match_derived_exponents": {
@@ -797,6 +1296,10 @@
             "gaussian_mean": true,
             "gaussian_scale": true,
             "no_dimensionful_literal": true
+          },
+          "InstantNuRec": {
+            "single_scalar_carrier": true,
+            "scene_rescale": true
           }
         },
         "all_live_contracts_match": true,

@@ -1,0 +1,347 @@
+{
+  "metadata": {
+    "model": "NVlabs/F4Splat re10k-2view released checkpoint",
+    "model_dir": "third_party/f4splat/hub/f4splat/re10k-2view",
+    "dataset": "ACID third-party mirror with upstream evaluation-index compatibility certificate",
+    "manifest": "experiments/acid_94scene_manifest.json",
+    "chunk": "000184.torch",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "budget_ratio": 0.25,
+    "num_frames": 8,
+    "protocol": "internal backbone world-gauge reparameterization",
+    "repair": "UnitRepair compiler on encoder.postprocess_3dgs scales output L^1",
+    "thresholds": {
+      "raw_scales_rel_l2_after_undo_min": 0.2,
+      "compiled_scales_rel_l2_after_undo_max": 1e-06,
+      "raw_render_mae_min": 0.01,
+      "compiled_render_mae_max": 1e-05
+    },
+    "output_namespace": "acid_94scene",
+    "manifest_sha256": "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e",
+    "preregistration": "experiments/acid_94scene_unit_prereg.json",
+    "preregistration_sha256": "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf",
+    "checkpoint": "third_party/f4splat/hub/f4splat/re10k-2view/model.safetensors",
+    "checkpoint_sha256": "5cc72e14667b0a1723731a1edbf187702c87f7bce6d02882068b90ba37a63441",
+    "protocol_role": "large independent second-dataset metamorphic correctness test; not a standard ACID reconstruction-quality benchmark and not evidence that the third-party mirror is the original official host"
+  },
+  "rows": [
+    {
+      "scene": "1cef85cf0645fcd8",
+      "chunk": "000184.torch",
+      "context_indices": [
+        10,
+        95
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.05244863033294678,
+          "render_psnr": 23.06427764892578
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.09881643950939178,
+          "render_psnr": 18.550010681152344
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "32e0d2534aebdeb7",
+      "chunk": "000184.torch",
+      "context_indices": [
+        169,
+        271
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.061160437762737274,
+          "render_psnr": 22.435466766357422
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.13317975401878357,
+          "render_psnr": 16.86029815673828
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "6f14b4b98e23ab27",
+      "chunk": "000184.torch",
+      "context_indices": [
+        45,
+        92
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.04723924398422241,
+          "render_psnr": 23.042179107666016
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.10750298202037811,
+          "render_psnr": 18.036659240722656
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "7d5064ec1ea4407c",
+      "chunk": "000184.torch",
+      "context_indices": [
+        1,
+        87
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.05490788072347641,
+          "render_psnr": 22.754337310791016
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.1368514895439148,
+          "render_psnr": 16.09576988220215
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "c95121e20649046c",
+      "chunk": "000184.torch",
+      "context_indices": [
+        41,
+        91
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.040478385984897614,
+          "render_psnr": 24.234046936035156
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.10605406761169434,
+          "render_psnr": 16.93855857849121
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    }
+  ]
+}

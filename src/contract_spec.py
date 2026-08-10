@@ -33,6 +33,7 @@ from .unit_repair import (
     FunctionLiteralContract,
     ModuleContract,
     OutputPathRule,
+    ScalarAttributeContract,
     TensorPort,
 )
 
@@ -44,6 +45,7 @@ class CompiledContractSpec:
     derived_exponents: Mapping[str, int]
     module_contracts: tuple[ModuleContract, ...]
     literal_contracts: tuple[FunctionLiteralContract, ...]
+    scalar_attribute_contracts: tuple[ScalarAttributeContract, ...] = ()
 
 
 def _read_spec(spec: str | Path | Mapping[str, Any]) -> tuple[dict[str, Any], str]:
@@ -210,6 +212,18 @@ def compile_contract_spec(
         )
         for i, c in enumerate(raw.get("literal_contracts", []))
     )
+    scalar_attributes = tuple(
+        ScalarAttributeContract(
+            name=str(c["name"]),
+            module_path=str(c.get("module_path", "")),
+            attribute=str(c["attribute"]),
+            exponent=_type_exponent(c["type"], types, field=f"scalar_attribute[{i}].type"),
+            method_name=str(c.get("method_name", "forward")),
+            trace_nodes=tuple(str(x) for x in c.get("trace_nodes", [])),
+            repair_group=str(c.get("repair_group", "")),
+        )
+        for i, c in enumerate(raw.get("scalar_attribute_contracts", []))
+    )
 
     return CompiledContractSpec(
         name=name,
@@ -217,4 +231,5 @@ def compile_contract_spec(
         derived_exponents=types,
         module_contracts=tuple(modules),
         literal_contracts=literals,
+        scalar_attribute_contracts=scalar_attributes,
     )

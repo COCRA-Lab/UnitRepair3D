@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "model": "NVlabs/F4Splat re10k-2view released checkpoint",
+    "model_dir": "third_party/f4splat/hub/f4splat/re10k-2view",
+    "dataset": "haofeixu/dl3dv-480p-chunks:test",
+    "manifest": "experiments/dl3dv_99scene_manifest.json",
+    "chunk": "000007.torch",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "budget_ratio": 0.25,
+    "num_frames": 8,
+    "protocol": "internal backbone world-gauge reparameterization",
+    "repair": "UnitRepair compiler on encoder.postprocess_3dgs scales output L^1",
+    "thresholds": {
+      "raw_scales_rel_l2_after_undo_min": 0.2,
+      "compiled_scales_rel_l2_after_undo_max": 1e-06,
+      "raw_render_mae_min": 0.01,
+      "compiled_render_mae_max": 1e-05
+    },
+    "output_namespace": "dl3dv_99scene"
+  },
+  "rows": [
+    {
+      "scene": "26fd23358fa11fff0fb3180ef0b65591b486e20dcf753ce4a7aae49a37e370c7",
+      "chunk": "000007.torch",
+      "context_indices": [
+        0,
+        49
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0685480460524559,
+          "render_psnr": 20.96355438232422
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 9.70342597383933e-08,
+          "render_mae": 0.11075063794851303,
+          "render_psnr": 17.247875213623047
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 9.70342597383933e-08,
+          "render_mae": 3.95611721160094e-07,
+          "render_psnr": 89.1470718383789
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "280abf7bd93b81b077af1db638229dbb09869052fa0b7b57c81c94d2db893829",
+      "chunk": "000007.torch",
+      "context_indices": [
+        0,
+        49
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.056861668825149536,
+          "render_psnr": 22.261119842529297
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 1.162427949452649e-07,
+          "render_mae": 0.1245354562997818,
+          "render_psnr": 15.886510848999023
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 1.162427949452649e-07,
+          "render_mae": 5.735481636293116e-07,
+          "render_psnr": 86.42464447021484
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    },
+    {
+      "scene": "286239bd0d4436b747987c40f8cbfc0675bb69435d4ab19a3f73b9d816d0c09a",
+      "chunk": "000007.torch",
+      "context_indices": [
+        0,
+        49
+      ],
+      "native_identity": {
+        "means_max_abs": 0.0,
+        "scales_max_abs": 0.0,
+        "opacity_max_abs": 0.0
+      },
+      "raw": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 1.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.21028026938438416,
+          "render_psnr": 12.171830177307129
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.5,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 1.92628579753773e-08,
+          "render_mae": 0.15083251893520355,
+          "render_psnr": 15.22087574005127
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 0.0,
+          "render_mae": 0.0,
+          "render_psnr": 120.0
+        },
+        "2.0": {
+          "means_rel_l2_after_undo": 0.0,
+          "scales_rel_l2_after_undo": 0.0,
+          "opacity_rel_l2": 0.0,
+          "target_translation_rel_l2_after_undo": 1.92628579753773e-08,
+          "render_mae": 7.534966783850905e-08,
+          "render_psnr": 120.0
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        },
+        "2.0": {
+          "raw_scale_failure": true,
+          "compiled_scale_success": true,
+          "raw_render_failure": true,
+          "compiled_render_success": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "metadata": {
+    "preregistration": "experiments/instant_nurec_compiler_equivalence_prereg.json",
+    "preregistration_sha256": "0ecd96c9b787845e26dce66c5859a935cfb7fe06d889ef2e0064a444e65bb703",
+    "parent_protocol": "experiments/instant_nurec_unit_carrier_prereg.json",
+    "parent_protocol_sha256": "cd9e7c79dfaec94b4e7889b9cb42bfbc02f675a85804ff66364bc04eb2fe60b9",
+    "contract_spec": "specs/instant_nurec.json",
+    "contract_spec_sha256": "0d3f5a1abd6fd3f579b5db215849636464d40ac0704a19983983d70f97f57433",
+    "checkpoint": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+    "checkpoint_sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+    "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+    "frame_indices": [
+      0,
+      19,
+      37,
+      56,
+      75,
+      94,
+      112,
+      131,
+      150,
+      168,
+      187,
+      206,
+      224,
+      243,
+      262,
+      281,
+      299,
+      318
+    ],
+    "torch_version": "2.7.0+cu128",
+    "cuda_version": "12.8",
+    "device": "cuda:0"
+  },
+  "strict_checkpoint_load": true,
+  "repair_plan": {
+    "conversion_count": 1,
+    "identity_certificate": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "Instant-NuRec scene_rescale carrier",
+          "side": "attribute.scene_rescale",
+          "power_of_a": 1
+        }
+      ],
+      "exact_identity_by_construction": true
+    }
+  },
+  "native_compiler_identity": {
+    "all_equal": true,
+    "fields": {
+      "positions": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          3
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "rotations": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "scales": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          3
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "opacities": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          1
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "rgb": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          3
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "semantic_class": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784
+        ],
+        "dtype": "torch.int64"
+      },
+      "normals": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          18,
+          448,
+          784,
+          3
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      },
+      "affine": {
+        "torch_equal": true,
+        "shape": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs": 0.0
+      }
+    }
+  },
+  "scale_rows": {
+    "0.25": {
+      "current_scene_rescale": 0.6,
+      "manual_vs_compiler": {
+        "all_equal": true,
+        "fields": {
+          "positions": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rotations": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "scales": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "opacities": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              1
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rgb": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "semantic_class": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784
+            ],
+            "dtype": "torch.int64"
+          },
+          "normals": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "affine": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          }
+        }
+      },
+      "attribute_restored_after_forward": true
+    },
+    "0.5": {
+      "current_scene_rescale": 0.3,
+      "manual_vs_compiler": {
+        "all_equal": true,
+        "fields": {
+          "positions": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rotations": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "scales": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "opacities": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              1
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rgb": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "semantic_class": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784
+            ],
+            "dtype": "torch.int64"
+          },
+          "normals": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "affine": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          }
+        }
+      },
+      "attribute_restored_after_forward": true
+    },
+    "2.0": {
+      "current_scene_rescale": 0.075,
+      "manual_vs_compiler": {
+        "all_equal": true,
+        "fields": {
+          "positions": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rotations": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "scales": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "opacities": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              1
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rgb": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "semantic_class": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784
+            ],
+            "dtype": "torch.int64"
+          },
+          "normals": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "affine": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          }
+        }
+      },
+      "attribute_restored_after_forward": true
+    },
+    "4.0": {
+      "current_scene_rescale": 0.0375,
+      "manual_vs_compiler": {
+        "all_equal": true,
+        "fields": {
+          "positions": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rotations": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "scales": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "opacities": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              1
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "rgb": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "semantic_class": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784
+            ],
+            "dtype": "torch.int64"
+          },
+          "normals": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              18,
+              448,
+              784,
+              3
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          },
+          "affine": {
+            "torch_equal": true,
+            "shape": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "dtype": "torch.float32",
+            "max_abs": 0.0
+          }
+        }
+      },
+      "attribute_restored_after_forward": true
+    }
+  },
+  "all_manual_vs_compiler_equal": true,
+  "all_attribute_restored": true,
+  "all_pass": true
+}

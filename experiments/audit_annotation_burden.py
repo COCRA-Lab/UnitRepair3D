@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from src.contract_spec import derive_contract_spec_types  # noqa: E402
 SPEC_DIR = ROOT / "specs"
 OUT = ROOT / "results" / "annotation_burden_summary.json"
-MODELS = ("depthsplat", "mvsplat", "f4splat")
+MODELS = ("depthsplat", "mvsplat", "f4splat", "instant_nurec")
 FORBIDDEN_COMPILED_KEYS = {"exponent", "power_of_a", "repair_factor", "scale_factor", "unit_ratio_a"}
 
 
@@ -60,6 +60,7 @@ def main() -> None:
         "module_interfaces": 0,
         "typed_tensor_attachments": 0,
         "typed_literal_attachments": 0,
+        "typed_scalar_attribute_attachments": 0,
         "semantic_type_attachments": 0,
         "dynamic_location_expressions": 0,
         "unique_nonempty_repair_groups": 0,
@@ -76,10 +77,11 @@ def main() -> None:
         modules = len(raw.get("module_contracts", []))
         tensor_attachments = count_tensor_attachments(raw)
         literals = len(raw.get("literal_contracts", []))
+        scalar_attributes = len(raw.get("scalar_attribute_contracts", []))
         dynamic_locations = dynamic_location_count(raw)
         groups = sorted({
             str(c.get("repair_group", ""))
-            for c in raw.get("module_contracts", [])
+            for c in list(raw.get("module_contracts", [])) + list(raw.get("scalar_attribute_contracts", []))
             if str(c.get("repair_group", ""))
         })
         derived = derive_contract_spec_types(path)
@@ -97,7 +99,8 @@ def main() -> None:
             "module_interfaces": modules,
             "typed_tensor_attachments": tensor_attachments,
             "typed_literal_attachments": literals,
-            "semantic_type_attachments": tensor_attachments + literals,
+            "typed_scalar_attribute_attachments": scalar_attributes,
+            "semantic_type_attachments": tensor_attachments + literals + scalar_attributes,
             "dynamic_location_expressions": dynamic_locations,
             "unique_nonempty_repair_groups": groups,
             "derived_physical_types": len(derived),
@@ -110,7 +113,8 @@ def main() -> None:
         totals["module_interfaces"] += modules
         totals["typed_tensor_attachments"] += tensor_attachments
         totals["typed_literal_attachments"] += literals
-        totals["semantic_type_attachments"] += tensor_attachments + literals
+        totals["typed_scalar_attribute_attachments"] += scalar_attributes
+        totals["semantic_type_attachments"] += tensor_attachments + literals + scalar_attributes
         totals["dynamic_location_expressions"] += dynamic_locations
         totals["unique_nonempty_repair_groups"] += len(groups)
         totals["derived_physical_types"] += len(derived)
@@ -133,7 +137,7 @@ def main() -> None:
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "attach semantic physical types to the correct model interface/path",
+                "attach semantic physical types to the correct model interface/path/scalar attribute",
                 "name repair groups that must be closed together",
             ],
             "zero_annotation_claim_supported": False,

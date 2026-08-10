@@ -1,0 +1,1607 @@
+{
+  "name": "ACID 94-scene cross-dataset UnitRepair3D manifest",
+  "status": "prospectively frozen before any UnitRepair/3D reconstruction model forward pass on the ACID discovery cohort",
+  "source": {
+    "mirror_repository": "Sensen02/ACID_PixelSplat",
+    "mirror_repository_commit": "84ad34770f43c4eda575a9e3ccd9c1fdda461143",
+    "hosting_status": "third-party public mirror; never relabel as official ACID host",
+    "discovery_manifest": "experiments/acid_mirror_discovery_manifest.json",
+    "discovery_manifest_sha256": "9dfa010d5baa3a8ca95c16ef2f07f8e0a94cccd7bc34436ad6e0667b1bbe0864",
+    "discovery_inventory": "results/acid_mirror_discovery_inventory.json",
+    "discovery_inventory_sha256": "7f475ffa871fdc770dd67dddfb01a833a0cba6c9a11ecc0fd47eeaa2b1953e71",
+    "format_provenance": "results/acid_mirror_format_provenance.json",
+    "format_provenance_sha256": "997f8d6779d9f179eade79cd644371361911b989b473f8b54b6cf8daa874f4af"
+  },
+  "selection_rule": "Take every scene from the 20-chunk outcome-independent discovery cohort whose scene key has a non-null entry in the frozen upstream ACID evaluation index and whose listed context/target indices are in range. No model output, camera metric, image statistic, or reconstruction result is used for selection.",
+  "upstream_evaluation_indices": [
+    {
+      "path": "third_party/mvsplat/assets/evaluation_index_acid.json",
+      "sha256": "7a08cf5c612b60b407c4cd395ff945180d852e1f7f4c0442102ad85e0e3a2fd1",
+      "entries": 1848
+    },
+    {
+      "path": "third_party/pf3plat/assets/evaluation_index_acid.json",
+      "sha256": "7a08cf5c612b60b407c4cd395ff945180d852e1f7f4c0442102ad85e0e3a2fd1",
+      "entries": 1848
+    }
+  ],
+  "upstream_indices_byte_identical": true,
+  "expected_independent_physical_scenes": 94,
+  "expected_chunks": 20,
+  "chunks": [
+    {
+      "file": "000292.torch",
+      "bytes": 21199131,
+      "lfs_sha256": "15d7fd0c040ff3b26fc917930de8bb8d218de6cca7a1a5b90cf0900e92048ddd",
+      "evaluable_scenes": 3,
+      "scene_keys": [
+        "08983125acd37c2b",
+        "aa97de88417d68cc",
+        "b7e07cc78c9eca32"
+      ]
+    },
+    {
+      "file": "000184.torch",
+      "bytes": 100392717,
+      "lfs_sha256": "efc253381321717c2073f9e3643cd4a99394a82d8776632119429c2200b820b5",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "1cef85cf0645fcd8",
+        "32e0d2534aebdeb7",
+        "6f14b4b98e23ab27",
+        "7d5064ec1ea4407c",
+        "c95121e20649046c"
+      ]
+    },
+    {
+      "file": "000183.torch",
+      "bytes": 100573941,
+      "lfs_sha256": "e1aa1e1e0fa6ff0cb282042661b213bab28737429b742440c5acb9d020f54100",
+      "evaluable_scenes": 7,
+      "scene_keys": [
+        "0279d21cccedb54c",
+        "4d15bbd24aca6c34",
+        "79ecf4737fa62d10",
+        "9d35433352d5391f",
+        "c2877d35435a04b5",
+        "c63f5ade99ea245e",
+        "f4b19d1b737de797"
+      ]
+    },
+    {
+      "file": "000201.torch",
+      "bytes": 100645495,
+      "lfs_sha256": "2127e640f9b5f1466f67f172330ff08914bcc7d7f7d158a4d8bbf7ffda7538e2",
+      "evaluable_scenes": 3,
+      "scene_keys": [
+        "3ba87af66c22caaf",
+        "3f6ebd42f9c19f61",
+        "d60884a98e4608c7"
+      ]
+    },
+    {
+      "file": "000250.torch",
+      "bytes": 100818649,
+      "lfs_sha256": "ad3737d65364e484d21c172b057f95e5638286914fc1b57f589a7c95f87c180a",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "26c6856ec18ffa62",
+        "5a8f7293af4b07f4",
+        "9de923f6c90de53f",
+        "d994fb147f81833b",
+        "f1beb221d42d1b84"
+      ]
+    },
+    {
+      "file": "000113.torch",
+      "bytes": 100825849,
+      "lfs_sha256": "781369a7fbaa0efee451474fff3b052a7950d99c91955b77bdc05505f3d9bc92",
+      "evaluable_scenes": 7,
+      "scene_keys": [
+        "34a2212bca49e2fe",
+        "38465021a239d46e",
+        "a50f9f188decb035",
+        "ab33ad515b1b8e81",
+        "b348747987125fad",
+        "b36b5847e6f8e1a1",
+        "f630e6a98697e4ce"
+      ]
+    },
+    {
+      "file": "000041.torch",
+      "bytes": 100836751,
+      "lfs_sha256": "7a6c79fed416fb15b739a6674a40c659fe6c97ae174ccad36735556a3ceff8da",
+      "evaluable_scenes": 4,
+      "scene_keys": [
+        "7d30ecc51b8e89c5",
+        "9eb1a788203cee90",
+        "e0e9f1803a42d9a6",
+        "edad763f950e9f8d"
+      ]
+    },
+    {
+      "file": "000188.torch",
+      "bytes": 100903255,
+      "lfs_sha256": "13f3e02677989958b7468ecdd00b240ff9b61f906dfa12ed7ac62e7ba9062b3a",
+      "evaluable_scenes": 7,
+      "scene_keys": [
+        "57b09b1e586445e0",
+        "8bd6ae2deb067504",
+        "abd8251dc20f5058",
+        "c1c4c7ee268ca4d4",
+        "cc98956ac8865c28",
+        "ee2f9519bcbefedd",
+        "f53006119622ad0d"
+      ]
+    },
+    {
+      "file": "000202.torch",
+      "bytes": 101049825,
+      "lfs_sha256": "cdeb63eb935fe7b19d336fa787d6e05788c4ee7402c1f18a8d74ff139781121b",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "025e7746264e9803",
+        "09fee85dd8e273c5",
+        "0d8c711d793bea47",
+        "361ba9e2f4b13ebc",
+        "7b44198a207ee449"
+      ]
+    },
+    {
+      "file": "000150.torch",
+      "bytes": 101069821,
+      "lfs_sha256": "3e10becf20e2a9e103f84b89c4bf0e3e079f04e356c976eaff6b29328f863b32",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "14674cb35e86f209",
+        "58b4bf155a5665b7",
+        "c0d427772deb0dab",
+        "e51f49d598c1431f",
+        "f5e0681a9e98bf13"
+      ]
+    },
+    {
+      "file": "000159.torch",
+      "bytes": 101189189,
+      "lfs_sha256": "5768a9629fbd9e68019330722cb86dfc04bb28eab0601e9d98c2a6a1c647e19c",
+      "evaluable_scenes": 8,
+      "scene_keys": [
+        "1091d31d808ce394",
+        "23b1dfb32733a007",
+        "5d82f72f45c829d0",
+        "987fb4738a7e35a9",
+        "9990bdafb9b0a605",
+        "a6e8f233094c5064",
+        "bcc56dcb70fd50bb",
+        "fd3acb362205d6eb"
+      ]
+    },
+    {
+      "file": "000286.torch",
+      "bytes": 101246563,
+      "lfs_sha256": "57ef796bbb58a5d11bf69ef165a9e0a75e3df077ca2e2ad433a6da33970cee13",
+      "evaluable_scenes": 1,
+      "scene_keys": [
+        "7b4a2f22da537243"
+      ]
+    },
+    {
+      "file": "000010.torch",
+      "bytes": 101322765,
+      "lfs_sha256": "0abee1b84bb98f1f3969e31c6b02d7fc6acb51b40cb4c8a15a16c89ae6150fcf",
+      "evaluable_scenes": 4,
+      "scene_keys": [
+        "117f1a223f12f66a",
+        "4b86e20268277098",
+        "7b0442d04f364c36",
+        "b28d6948e2815013"
+      ]
+    },
+    {
+      "file": "000170.torch",
+      "bytes": 101384471,
+      "lfs_sha256": "d064e18ce14b7cb7a696aba1479366b9074fac4f9b719e045cd451dac6786c4c",
+      "evaluable_scenes": 2,
+      "scene_keys": [
+        "6d90c54ca6238553",
+        "71ef781e0eb44512"
+      ]
+    },
+    {
+      "file": "000026.torch",
+      "bytes": 101406145,
+      "lfs_sha256": "b0c437205662f5c8f9f41218e6f8682daad313b67b4b9e8dff810bc370e7c504",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "2a57dca01bd2f2df",
+        "79502ebab72249af",
+        "cf2d2b0bd726e2cd",
+        "ecad96c59526d45f",
+        "fc00edbd1d936174"
+      ]
+    },
+    {
+      "file": "000222.torch",
+      "bytes": 101570473,
+      "lfs_sha256": "5a0fa84db4b7eb7f02a46c829124d273808053acfe078573b57b2c6b4b518829",
+      "evaluable_scenes": 7,
+      "scene_keys": [
+        "00019eec87249214",
+        "2fa25cf5445d741b",
+        "3a7a97943a5a9910",
+        "b4eeae9131841ed7",
+        "cd750b497ebf0499",
+        "cdf5cb6894eba2c4",
+        "eca0d0202e093168"
+      ]
+    },
+    {
+      "file": "000054.torch",
+      "bytes": 101619167,
+      "lfs_sha256": "6529e47ab831de0d2ff27a924aec7298a389ea7097984261f32dcb132d45f4df",
+      "evaluable_scenes": 4,
+      "scene_keys": [
+        "00c313231f445b05",
+        "19f8b4037341bf18",
+        "5a2b48f570c3d442",
+        "8960f77d1e5653f5"
+      ]
+    },
+    {
+      "file": "000048.torch",
+      "bytes": 101719677,
+      "lfs_sha256": "781a48d7c0a5361c320df3e6da3b9300c7d23d82e0e12402e98656df93e73984",
+      "evaluable_scenes": 4,
+      "scene_keys": [
+        "1980466d9ae2108b",
+        "670781af677d3ac4",
+        "95f8d06847618b91",
+        "b54f02ded39e4748"
+      ]
+    },
+    {
+      "file": "000148.torch",
+      "bytes": 101854081,
+      "lfs_sha256": "db85d893d7ec64130a15e8c6afb2a313f3f9924225457df20a7201a420f883aa",
+      "evaluable_scenes": 5,
+      "scene_keys": [
+        "064cc91679310a7a",
+        "427f7676b9934f43",
+        "8cd858f9aee40cf1",
+        "a6901c14b2f874f8",
+        "b15fc043afda11eb"
+      ]
+    },
+    {
+      "file": "000220.torch",
+      "bytes": 101896405,
+      "lfs_sha256": "3661ff38c6104635af558a547e2e33c74e3ed9b334b6a6cb8b4501049679b2c7",
+      "evaluable_scenes": 3,
+      "scene_keys": [
+        "48e052bc1848d86d",
+        "4af4b2e6722ef274",
+        "e76982afe8dec0cd"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "117f1a223f12f66a",
+      "chunk": "000010.torch",
+      "frames": 121,
+      "context": [
+        35,
+        100
+      ],
+      "target": [
+        41,
+        89,
+        93
+      ]
+    },
+    {
+      "scene": "4b86e20268277098",
+      "chunk": "000010.torch",
+      "frames": 215,
+      "context": [
+        10,
+        126
+      ],
+      "target": [
+        43,
+        104,
+        111
+      ]
+    },
+    {
+      "scene": "7b0442d04f364c36",
+      "chunk": "000010.torch",
+      "frames": 735,
+      "context": [
+        506,
+        613
+      ],
+      "target": [
+        537,
+        549,
+        569
+      ]
+    },
+    {
+      "scene": "b28d6948e2815013",
+      "chunk": "000010.torch",
+      "frames": 110,
+      "context": [
+        2,
+        73
+      ],
+      "target": [
+        44,
+        53,
+        59
+      ]
+    },
+    {
+      "scene": "2a57dca01bd2f2df",
+      "chunk": "000026.torch",
+      "frames": 164,
+      "context": [
+        69,
+        156
+      ],
+      "target": [
+        124,
+        131,
+        136
+      ]
+    },
+    {
+      "scene": "79502ebab72249af",
+      "chunk": "000026.torch",
+      "frames": 293,
+      "context": [
+        119,
+        255
+      ],
+      "target": [
+        155,
+        192,
+        245
+      ]
+    },
+    {
+      "scene": "cf2d2b0bd726e2cd",
+      "chunk": "000026.torch",
+      "frames": 382,
+      "context": [
+        252,
+        305
+      ],
+      "target": [
+        263,
+        264,
+        291
+      ]
+    },
+    {
+      "scene": "ecad96c59526d45f",
+      "chunk": "000026.torch",
+      "frames": 138,
+      "context": [
+        23,
+        69
+      ],
+      "target": [
+        24,
+        28,
+        43
+      ]
+    },
+    {
+      "scene": "fc00edbd1d936174",
+      "chunk": "000026.torch",
+      "frames": 290,
+      "context": [
+        24,
+        114
+      ],
+      "target": [
+        36,
+        52,
+        105
+      ]
+    },
+    {
+      "scene": "7d30ecc51b8e89c5",
+      "chunk": "000041.torch",
+      "frames": 83,
+      "context": [
+        31,
+        82
+      ],
+      "target": [
+        38,
+        63,
+        79
+      ]
+    },
+    {
+      "scene": "9eb1a788203cee90",
+      "chunk": "000041.torch",
+      "frames": 717,
+      "context": [
+        133,
+        214
+      ],
+      "target": [
+        139,
+        143,
+        154
+      ]
+    },
+    {
+      "scene": "e0e9f1803a42d9a6",
+      "chunk": "000041.torch",
+      "frames": 365,
+      "context": [
+        185,
+        283
+      ],
+      "target": [
+        205,
+        242,
+        258
+      ]
+    },
+    {
+      "scene": "edad763f950e9f8d",
+      "chunk": "000041.torch",
+      "frames": 47,
+      "context": [
+        0,
+        46
+      ],
+      "target": [
+        0,
+        26,
+        46
+      ]
+    },
+    {
+      "scene": "1980466d9ae2108b",
+      "chunk": "000048.torch",
+      "frames": 175,
+      "context": [
+        6,
+        113
+      ],
+      "target": [
+        24,
+        96,
+        110
+      ]
+    },
+    {
+      "scene": "670781af677d3ac4",
+      "chunk": "000048.torch",
+      "frames": 389,
+      "context": [
+        121,
+        174
+      ],
+      "target": [
+        124,
+        142,
+        156
+      ]
+    },
+    {
+      "scene": "95f8d06847618b91",
+      "chunk": "000048.torch",
+      "frames": 153,
+      "context": [
+        10,
+        102
+      ],
+      "target": [
+        38,
+        78,
+        79
+      ]
+    },
+    {
+      "scene": "b54f02ded39e4748",
+      "chunk": "000048.torch",
+      "frames": 62,
+      "context": [
+        4,
+        55
+      ],
+      "target": [
+        22,
+        49,
+        50
+      ]
+    },
+    {
+      "scene": "00c313231f445b05",
+      "chunk": "000054.torch",
+      "frames": 139,
+      "context": [
+        15,
+        81
+      ],
+      "target": [
+        20,
+        27,
+        48
+      ]
+    },
+    {
+      "scene": "19f8b4037341bf18",
+      "chunk": "000054.torch",
+      "frames": 105,
+      "context": [
+        20,
+        74
+      ],
+      "target": [
+        41,
+        42,
+        69
+      ]
+    },
+    {
+      "scene": "5a2b48f570c3d442",
+      "chunk": "000054.torch",
+      "frames": 797,
+      "context": [
+        269,
+        319
+      ],
+      "target": [
+        279,
+        311,
+        318
+      ]
+    },
+    {
+      "scene": "8960f77d1e5653f5",
+      "chunk": "000054.torch",
+      "frames": 244,
+      "context": [
+        3,
+        137
+      ],
+      "target": [
+        53,
+        91,
+        136
+      ]
+    },
+    {
+      "scene": "34a2212bca49e2fe",
+      "chunk": "000113.torch",
+      "frames": 674,
+      "context": [
+        482,
+        599
+      ],
+      "target": [
+        497,
+        500,
+        575
+      ]
+    },
+    {
+      "scene": "38465021a239d46e",
+      "chunk": "000113.torch",
+      "frames": 182,
+      "context": [
+        99,
+        144
+      ],
+      "target": [
+        113,
+        133,
+        142
+      ]
+    },
+    {
+      "scene": "a50f9f188decb035",
+      "chunk": "000113.torch",
+      "frames": 56,
+      "context": [
+        5,
+        54
+      ],
+      "target": [
+        33,
+        34,
+        46
+      ]
+    },
+    {
+      "scene": "ab33ad515b1b8e81",
+      "chunk": "000113.torch",
+      "frames": 120,
+      "context": [
+        15,
+        60
+      ],
+      "target": [
+        19,
+        43,
+        53
+      ]
+    },
+    {
+      "scene": "b348747987125fad",
+      "chunk": "000113.torch",
+      "frames": 116,
+      "context": [
+        26,
+        105
+      ],
+      "target": [
+        41,
+        55,
+        56
+      ]
+    },
+    {
+      "scene": "b36b5847e6f8e1a1",
+      "chunk": "000113.torch",
+      "frames": 109,
+      "context": [
+        30,
+        98
+      ],
+      "target": [
+        67,
+        71,
+        72
+      ]
+    },
+    {
+      "scene": "f630e6a98697e4ce",
+      "chunk": "000113.torch",
+      "frames": 76,
+      "context": [
+        14,
+        59
+      ],
+      "target": [
+        20,
+        24,
+        31
+      ]
+    },
+    {
+      "scene": "064cc91679310a7a",
+      "chunk": "000148.torch",
+      "frames": 140,
+      "context": [
+        32,
+        128
+      ],
+      "target": [
+        109,
+        115,
+        119
+      ]
+    },
+    {
+      "scene": "427f7676b9934f43",
+      "chunk": "000148.torch",
+      "frames": 226,
+      "context": [
+        30,
+        101
+      ],
+      "target": [
+        54,
+        76,
+        89
+      ]
+    },
+    {
+      "scene": "8cd858f9aee40cf1",
+      "chunk": "000148.torch",
+      "frames": 164,
+      "context": [
+        28,
+        134
+      ],
+      "target": [
+        34,
+        109,
+        132
+      ]
+    },
+    {
+      "scene": "a6901c14b2f874f8",
+      "chunk": "000148.torch",
+      "frames": 556,
+      "context": [
+        194,
+        322
+      ],
+      "target": [
+        241,
+        282,
+        285
+      ]
+    },
+    {
+      "scene": "b15fc043afda11eb",
+      "chunk": "000148.torch",
+      "frames": 426,
+      "context": [
+        137,
+        258
+      ],
+      "target": [
+        172,
+        203,
+        258
+      ]
+    },
+    {
+      "scene": "14674cb35e86f209",
+      "chunk": "000150.torch",
+      "frames": 109,
+      "context": [
+        55,
+        106
+      ],
+      "target": [
+        56,
+        80,
+        97
+      ]
+    },
+    {
+      "scene": "58b4bf155a5665b7",
+      "chunk": "000150.torch",
+      "frames": 590,
+      "context": [
+        175,
+        289
+      ],
+      "target": [
+        191,
+        206,
+        245
+      ]
+    },
+    {
+      "scene": "c0d427772deb0dab",
+      "chunk": "000150.torch",
+      "frames": 601,
+      "context": [
+        304,
+        385
+      ],
+      "target": [
+        311,
+        328,
+        347
+      ]
+    },
+    {
+      "scene": "e51f49d598c1431f",
+      "chunk": "000150.torch",
+      "frames": 51,
+      "context": [
+        5,
+        50
+      ],
+      "target": [
+        13,
+        17,
+        35
+      ]
+    },
+    {
+      "scene": "f5e0681a9e98bf13",
+      "chunk": "000150.torch",
+      "frames": 116,
+      "context": [
+        0,
+        76
+      ],
+      "target": [
+        29,
+        41,
+        43
+      ]
+    },
+    {
+      "scene": "1091d31d808ce394",
+      "chunk": "000159.torch",
+      "frames": 53,
+      "context": [
+        3,
+        50
+      ],
+      "target": [
+        3,
+        15,
+        42
+      ]
+    },
+    {
+      "scene": "23b1dfb32733a007",
+      "chunk": "000159.torch",
+      "frames": 199,
+      "context": [
+        69,
+        160
+      ],
+      "target": [
+        78,
+        137,
+        160
+      ]
+    },
+    {
+      "scene": "5d82f72f45c829d0",
+      "chunk": "000159.torch",
+      "frames": 247,
+      "context": [
+        71,
+        180
+      ],
+      "target": [
+        90,
+        127,
+        161
+      ]
+    },
+    {
+      "scene": "987fb4738a7e35a9",
+      "chunk": "000159.torch",
+      "frames": 457,
+      "context": [
+        73,
+        173
+      ],
+      "target": [
+        148,
+        165,
+        173
+      ]
+    },
+    {
+      "scene": "9990bdafb9b0a605",
+      "chunk": "000159.torch",
+      "frames": 234,
+      "context": [
+        89,
+        149
+      ],
+      "target": [
+        90,
+        119,
+        143
+      ]
+    },
+    {
+      "scene": "a6e8f233094c5064",
+      "chunk": "000159.torch",
+      "frames": 137,
+      "context": [
+        27,
+        93
+      ],
+      "target": [
+        68,
+        73,
+        82
+      ]
+    },
+    {
+      "scene": "bcc56dcb70fd50bb",
+      "chunk": "000159.torch",
+      "frames": 114,
+      "context": [
+        1,
+        52
+      ],
+      "target": [
+        13,
+        21,
+        51
+      ]
+    },
+    {
+      "scene": "fd3acb362205d6eb",
+      "chunk": "000159.torch",
+      "frames": 152,
+      "context": [
+        3,
+        112
+      ],
+      "target": [
+        10,
+        56,
+        89
+      ]
+    },
+    {
+      "scene": "6d90c54ca6238553",
+      "chunk": "000170.torch",
+      "frames": 601,
+      "context": [
+        525,
+        598
+      ],
+      "target": [
+        526,
+        559,
+        575
+      ]
+    },
+    {
+      "scene": "71ef781e0eb44512",
+      "chunk": "000170.torch",
+      "frames": 611,
+      "context": [
+        59,
+        177
+      ],
+      "target": [
+        66,
+        110,
+        150
+      ]
+    },
+    {
+      "scene": "0279d21cccedb54c",
+      "chunk": "000183.torch",
+      "frames": 158,
+      "context": [
+        27,
+        92
+      ],
+      "target": [
+        66,
+        81,
+        90
+      ]
+    },
+    {
+      "scene": "4d15bbd24aca6c34",
+      "chunk": "000183.torch",
+      "frames": 465,
+      "context": [
+        56,
+        171
+      ],
+      "target": [
+        80,
+        94,
+        163
+      ]
+    },
+    {
+      "scene": "79ecf4737fa62d10",
+      "chunk": "000183.torch",
+      "frames": 173,
+      "context": [
+        34,
+        108
+      ],
+      "target": [
+        101,
+        104,
+        106
+      ]
+    },
+    {
+      "scene": "9d35433352d5391f",
+      "chunk": "000183.torch",
+      "frames": 276,
+      "context": [
+        127,
+        194
+      ],
+      "target": [
+        131,
+        179,
+        184
+      ]
+    },
+    {
+      "scene": "c2877d35435a04b5",
+      "chunk": "000183.torch",
+      "frames": 97,
+      "context": [
+        45,
+        92
+      ],
+      "target": [
+        55,
+        70,
+        86
+      ]
+    },
+    {
+      "scene": "c63f5ade99ea245e",
+      "chunk": "000183.torch",
+      "frames": 56,
+      "context": [
+        9,
+        55
+      ],
+      "target": [
+        37,
+        46,
+        53
+      ]
+    },
+    {
+      "scene": "f4b19d1b737de797",
+      "chunk": "000183.torch",
+      "frames": 166,
+      "context": [
+        105,
+        153
+      ],
+      "target": [
+        109,
+        140,
+        148
+      ]
+    },
+    {
+      "scene": "1cef85cf0645fcd8",
+      "chunk": "000184.torch",
+      "frames": 105,
+      "context": [
+        10,
+        95
+      ],
+      "target": [
+        46,
+        65,
+        68
+      ]
+    },
+    {
+      "scene": "32e0d2534aebdeb7",
+      "chunk": "000184.torch",
+      "frames": 655,
+      "context": [
+        169,
+        271
+      ],
+      "target": [
+        183,
+        210,
+        228
+      ]
+    },
+    {
+      "scene": "6f14b4b98e23ab27",
+      "chunk": "000184.torch",
+      "frames": 105,
+      "context": [
+        45,
+        92
+      ],
+      "target": [
+        61,
+        70,
+        85
+      ]
+    },
+    {
+      "scene": "7d5064ec1ea4407c",
+      "chunk": "000184.torch",
+      "frames": 96,
+      "context": [
+        1,
+        87
+      ],
+      "target": [
+        17,
+        24,
+        60
+      ]
+    },
+    {
+      "scene": "c95121e20649046c",
+      "chunk": "000184.torch",
+      "frames": 101,
+      "context": [
+        41,
+        91
+      ],
+      "target": [
+        42,
+        45,
+        82
+      ]
+    },
+    {
+      "scene": "57b09b1e586445e0",
+      "chunk": "000188.torch",
+      "frames": 483,
+      "context": [
+        248,
+        364
+      ],
+      "target": [
+        250,
+        254,
+        333
+      ]
+    },
+    {
+      "scene": "8bd6ae2deb067504",
+      "chunk": "000188.torch",
+      "frames": 511,
+      "context": [
+        374,
+        431
+      ],
+      "target": [
+        380,
+        402,
+        423
+      ]
+    },
+    {
+      "scene": "abd8251dc20f5058",
+      "chunk": "000188.torch",
+      "frames": 47,
+      "context": [
+        0,
+        45
+      ],
+      "target": [
+        0,
+        28,
+        39
+      ]
+    },
+    {
+      "scene": "c1c4c7ee268ca4d4",
+      "chunk": "000188.torch",
+      "frames": 254,
+      "context": [
+        155,
+        243
+      ],
+      "target": [
+        176,
+        223,
+        238
+      ]
+    },
+    {
+      "scene": "cc98956ac8865c28",
+      "chunk": "000188.torch",
+      "frames": 61,
+      "context": [
+        4,
+        53
+      ],
+      "target": [
+        17,
+        18,
+        39
+      ]
+    },
+    {
+      "scene": "ee2f9519bcbefedd",
+      "chunk": "000188.torch",
+      "frames": 109,
+      "context": [
+        10,
+        56
+      ],
+      "target": [
+        29,
+        45,
+        46
+      ]
+    },
+    {
+      "scene": "f53006119622ad0d",
+      "chunk": "000188.torch",
+      "frames": 185,
+      "context": [
+        35,
+        140
+      ],
+      "target": [
+        51,
+        52,
+        110
+      ]
+    },
+    {
+      "scene": "3ba87af66c22caaf",
+      "chunk": "000201.torch",
+      "frames": 979,
+      "context": [
+        275,
+        403
+      ],
+      "target": [
+        327,
+        384,
+        388
+      ]
+    },
+    {
+      "scene": "3f6ebd42f9c19f61",
+      "chunk": "000201.torch",
+      "frames": 137,
+      "context": [
+        22,
+        100
+      ],
+      "target": [
+        23,
+        90,
+        100
+      ]
+    },
+    {
+      "scene": "d60884a98e4608c7",
+      "chunk": "000201.torch",
+      "frames": 430,
+      "context": [
+        140,
+        202
+      ],
+      "target": [
+        144,
+        161,
+        174
+      ]
+    },
+    {
+      "scene": "025e7746264e9803",
+      "chunk": "000202.torch",
+      "frames": 216,
+      "context": [
+        107,
+        193
+      ],
+      "target": [
+        131,
+        143,
+        172
+      ]
+    },
+    {
+      "scene": "09fee85dd8e273c5",
+      "chunk": "000202.torch",
+      "frames": 309,
+      "context": [
+        164,
+        283
+      ],
+      "target": [
+        178,
+        192,
+        245
+      ]
+    },
+    {
+      "scene": "0d8c711d793bea47",
+      "chunk": "000202.torch",
+      "frames": 445,
+      "context": [
+        26,
+        89
+      ],
+      "target": [
+        44,
+        53,
+        61
+      ]
+    },
+    {
+      "scene": "361ba9e2f4b13ebc",
+      "chunk": "000202.torch",
+      "frames": 83,
+      "context": [
+        6,
+        65
+      ],
+      "target": [
+        39,
+        49,
+        53
+      ]
+    },
+    {
+      "scene": "7b44198a207ee449",
+      "chunk": "000202.torch",
+      "frames": 325,
+      "context": [
+        227,
+        309
+      ],
+      "target": [
+        236,
+        290,
+        301
+      ]
+    },
+    {
+      "scene": "48e052bc1848d86d",
+      "chunk": "000220.torch",
+      "frames": 93,
+      "context": [
+        1,
+        51
+      ],
+      "target": [
+        5,
+        32,
+        37
+      ]
+    },
+    {
+      "scene": "4af4b2e6722ef274",
+      "chunk": "000220.torch",
+      "frames": 118,
+      "context": [
+        5,
+        73
+      ],
+      "target": [
+        8,
+        43,
+        71
+      ]
+    },
+    {
+      "scene": "e76982afe8dec0cd",
+      "chunk": "000220.torch",
+      "frames": 71,
+      "context": [
+        17,
+        68
+      ],
+      "target": [
+        30,
+        46,
+        50
+      ]
+    },
+    {
+      "scene": "00019eec87249214",
+      "chunk": "000222.torch",
+      "frames": 227,
+      "context": [
+        14,
+        127
+      ],
+      "target": [
+        16,
+        46,
+        101
+      ]
+    },
+    {
+      "scene": "2fa25cf5445d741b",
+      "chunk": "000222.torch",
+      "frames": 139,
+      "context": [
+        36,
+        104
+      ],
+      "target": [
+        48,
+        66,
+        86
+      ]
+    },
+    {
+      "scene": "3a7a97943a5a9910",
+      "chunk": "000222.torch",
+      "frames": 179,
+      "context": [
+        69,
+        144
+      ],
+      "target": [
+        81,
+        100,
+        114
+      ]
+    },
+    {
+      "scene": "b4eeae9131841ed7",
+      "chunk": "000222.torch",
+      "frames": 85,
+      "context": [
+        4,
+        50
+      ],
+      "target": [
+        30,
+        36,
+        49
+      ]
+    },
+    {
+      "scene": "cd750b497ebf0499",
+      "chunk": "000222.torch",
+      "frames": 419,
+      "context": [
+        267,
+        365
+      ],
+      "target": [
+        276,
+        307,
+        321
+      ]
+    },
+    {
+      "scene": "cdf5cb6894eba2c4",
+      "chunk": "000222.torch",
+      "frames": 54,
+      "context": [
+        3,
+        48
+      ],
+      "target": [
+        3,
+        6,
+        43
+      ]
+    },
+    {
+      "scene": "eca0d0202e093168",
+      "chunk": "000222.torch",
+      "frames": 52,
+      "context": [
+        2,
+        47
+      ],
+      "target": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "scene": "26c6856ec18ffa62",
+      "chunk": "000250.torch",
+      "frames": 540,
+      "context": [
+        9,
+        75
+      ],
+      "target": [
+        25,
+        27,
+        74
+      ]
+    },
+    {
+      "scene": "5a8f7293af4b07f4",
+      "chunk": "000250.torch",
+      "frames": 174,
+      "context": [
+        23,
+        74
+      ],
+      "target": [
+        36,
+        37,
+        72
+      ]
+    },
+    {
+      "scene": "9de923f6c90de53f",
+      "chunk": "000250.torch",
+      "frames": 95,
+      "context": [
+        9,
+        74
+      ],
+      "target": [
+        9,
+        20,
+        54
+      ]
+    },
+    {
+      "scene": "d994fb147f81833b",
+      "chunk": "000250.torch",
+      "frames": 53,
+      "context": [
+        6,
+        51
+      ],
+      "target": [
+        20,
+        28,
+        45
+      ]
+    },
+    {
+      "scene": "f1beb221d42d1b84",
+      "chunk": "000250.torch",
+      "frames": 225,
+      "context": [
+        121,
+        175
+      ],
+      "target": [
+        128,
+        130,
+        147
+      ]
+    },
+    {
+      "scene": "7b4a2f22da537243",
+      "chunk": "000286.torch",
+      "frames": 858,
+      "context": [
+        271,
+        322
+      ],
+      "target": [
+        287,
+        296,
+        300
+      ]
+    },
+    {
+      "scene": "08983125acd37c2b",
+      "chunk": "000292.torch",
+      "frames": 144,
+      "context": [
+        61,
+        130
+      ],
+      "target": [
+        63,
+        80,
+        111
+      ]
+    },
+    {
+      "scene": "aa97de88417d68cc",
+      "chunk": "000292.torch",
+      "frames": 66,
+      "context": [
+        8,
+        59
+      ],
+      "target": [
+        27,
+        41,
+        55
+      ]
+    },
+    {
+      "scene": "b7e07cc78c9eca32",
+      "chunk": "000292.torch",
+      "frames": 52,
+      "context": [
+        0,
+        45
+      ],
+      "target": [
+        8,
+        19,
+        23
+      ]
+    }
+  ],
+  "counting_note": "94 means 94 independent ACID physical scenes. Model x scene x scale evaluations are not independent scenes.",
+  "provenance_limit": "This certificate supports format/split compatibility with the upstream-released ACID evaluation assets. It does not prove that the third-party mirror is the original official host or grant a stronger provenance claim."
+}

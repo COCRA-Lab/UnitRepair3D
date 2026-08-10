@@ -1,0 +1,128 @@
+{
+  "name": "ACID mirror discovery cohort before model inference",
+  "status": "frozen before downloading the cohort and before any UnitRepair model inference on these ACID chunks",
+  "scientific_role": "data-only discovery cohort used to enumerate an outcome-independent second-dataset scene manifest; not itself a model-result protocol",
+  "mirror": {
+    "repository": "Sensen02/ACID_PixelSplat",
+    "repository_commit": "84ad34770f43c4eda575a9e3ccd9c1fdda461143",
+    "private": false,
+    "gated": false,
+    "hosting_status": "third-party public mirror; never relabel as official ACID host",
+    "tree_api": "https://hf-mirror.com/api/datasets/Sensen02/ACID_PixelSplat/tree/main/test?recursive=true&expand=false",
+    "tree_snapshot_sha256": "d732e5ce85b9f3a924d795e3690b427c07b7605f9564163ac2e5b2583ca6e04a",
+    "repo_metadata_sha256": "444ea3c51c92605b3f9e9184f4b6ed6d163cc294a8f38b80e0b894c6b05bef1b"
+  },
+  "upstream_evaluation_index": {
+    "path": "third_party/mvsplat/assets/evaluation_index_acid.json",
+    "sha256": "7a08cf5c612b60b407c4cd395ff945180d852e1f7f4c0442102ad85e0e3a2fd1",
+    "entries": 1848,
+    "cross_repo_byte_identity": "same SHA as third_party/pf3plat/assets/evaluation_index_acid.json"
+  },
+  "selection_rule": "Sort all remote test/*.torch objects by remote byte size then filename and select the first 20. Selection uses no chunk contents, scene identities, camera values, or model outputs.",
+  "chunks": [
+    {
+      "file": "000292.torch",
+      "bytes": 21199131,
+      "lfs_sha256": "15d7fd0c040ff3b26fc917930de8bb8d218de6cca7a1a5b90cf0900e92048ddd"
+    },
+    {
+      "file": "000184.torch",
+      "bytes": 100392717,
+      "lfs_sha256": "efc253381321717c2073f9e3643cd4a99394a82d8776632119429c2200b820b5"
+    },
+    {
+      "file": "000183.torch",
+      "bytes": 100573941,
+      "lfs_sha256": "e1aa1e1e0fa6ff0cb282042661b213bab28737429b742440c5acb9d020f54100"
+    },
+    {
+      "file": "000201.torch",
+      "bytes": 100645495,
+      "lfs_sha256": "2127e640f9b5f1466f67f172330ff08914bcc7d7f7d158a4d8bbf7ffda7538e2"
+    },
+    {
+      "file": "000250.torch",
+      "bytes": 100818649,
+      "lfs_sha256": "ad3737d65364e484d21c172b057f95e5638286914fc1b57f589a7c95f87c180a"
+    },
+    {
+      "file": "000113.torch",
+      "bytes": 100825849,
+      "lfs_sha256": "781369a7fbaa0efee451474fff3b052a7950d99c91955b77bdc05505f3d9bc92"
+    },
+    {
+      "file": "000041.torch",
+      "bytes": 100836751,
+      "lfs_sha256": "7a6c79fed416fb15b739a6674a40c659fe6c97ae174ccad36735556a3ceff8da"
+    },
+    {
+      "file": "000188.torch",
+      "bytes": 100903255,
+      "lfs_sha256": "13f3e02677989958b7468ecdd00b240ff9b61f906dfa12ed7ac62e7ba9062b3a"
+    },
+    {
+      "file": "000202.torch",
+      "bytes": 101049825,
+      "lfs_sha256": "cdeb63eb935fe7b19d336fa787d6e05788c4ee7402c1f18a8d74ff139781121b"
+    },
+    {
+      "file": "000150.torch",
+      "bytes": 101069821,
+      "lfs_sha256": "3e10becf20e2a9e103f84b89c4bf0e3e079f04e356c976eaff6b29328f863b32"
+    },
+    {
+      "file": "000159.torch",
+      "bytes": 101189189,
+      "lfs_sha256": "5768a9629fbd9e68019330722cb86dfc04bb28eab0601e9d98c2a6a1c647e19c"
+    },
+    {
+      "file": "000286.torch",
+      "bytes": 101246563,
+      "lfs_sha256": "57ef796bbb58a5d11bf69ef165a9e0a75e3df077ca2e2ad433a6da33970cee13"
+    },
+    {
+      "file": "000010.torch",
+      "bytes": 101322765,
+      "lfs_sha256": "0abee1b84bb98f1f3969e31c6b02d7fc6acb51b40cb4c8a15a16c89ae6150fcf"
+    },
+    {
+      "file": "000170.torch",
+      "bytes": 101384471,
+      "lfs_sha256": "d064e18ce14b7cb7a696aba1479366b9074fac4f9b719e045cd451dac6786c4c"
+    },
+    {
+      "file": "000026.torch",
+      "bytes": 101406145,
+      "lfs_sha256": "b0c437205662f5c8f9f41218e6f8682daad313b67b4b9e8dff810bc370e7c504"
+    },
+    {
+      "file": "000222.torch",
+      "bytes": 101570473,
+      "lfs_sha256": "5a0fa84db4b7eb7f02a46c829124d273808053acfe078573b57b2c6b4b518829"
+    },
+    {
+      "file": "000054.torch",
+      "bytes": 101619167,
+      "lfs_sha256": "6529e47ab831de0d2ff27a924aec7298a389ea7097984261f32dcb132d45f4df"
+    },
+    {
+      "file": "000048.torch",
+      "bytes": 101719677,
+      "lfs_sha256": "781a48d7c0a5361c320df3e6da3b9300c7d23d82e0e12402e98656df93e73984"
+    },
+    {
+      "file": "000148.torch",
+      "bytes": 101854081,
+      "lfs_sha256": "db85d893d7ec64130a15e8c6afb2a313f3f9924225457df20a7201a420f883aa"
+    },
+    {
+      "file": "000220.torch",
+      "bytes": 101896405,
+      "lfs_sha256": "3661ff38c6104635af558a547e2e33c74e3ed9b334b6a6cb8b4501049679b2c7"
+    }
+  ],
+  "expected_chunks": 20,
+  "expected_total_bytes": 1943524370,
+  "post_download_scene_rule": "Safe-load all selected chunks with torch.load(weights_only=True); keep exactly scene keys whose frozen upstream ACID evaluation-index entry is non-null and whose context/target indices are within the scene frame count. Freeze those keys into a final model-inference manifest before any model forward pass.",
+  "target_scene_goal": "at least 50 evaluable independent physical scenes; if fewer, enlarge with the next-smallest chunks using a separately frozen extension, never by inspecting model outputs."
+}

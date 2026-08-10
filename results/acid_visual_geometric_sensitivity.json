@@ -1,0 +1,211 @@
+{
+  "analysis_type": "post-hoc explanatory analysis; never used to retune ACID acceptance",
+  "rgb_split_source": "the already-frozen raw RGB MAE > 0.01 criterion in experiments/acid_94scene_unit_prereg.json",
+  "rgb_split": 0.01,
+  "models": {
+    "depthsplat": {
+      "independent_scenes": 94,
+      "scene_scale_cases": 188,
+      "raw_rgb_above_preregistered_threshold": 123,
+      "raw_rgb_at_or_below_preregistered_threshold": 65,
+      "below_rgb_threshold": {
+        "cases": 65,
+        "rgb_mae": {
+          "min": 0.0017729878115157287,
+          "median": 0.0066963050824900465,
+          "mean": 0.006396336531123289,
+          "max": 0.009916912764310837
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.01958371140062809,
+          "median": 0.4233776032924652,
+          "mean": 0.5235149304167582,
+          "max": 2.206589937210083
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.016946880146861076,
+          "median": 0.4222310483455658,
+          "mean": 0.5179385505043543,
+          "max": 2.192117214202881
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.15263929963111877,
+          "median": 1.8103876113891602,
+          "mean": 2.2027740666499507,
+          "max": 12.260025024414062
+        }
+      },
+      "above_rgb_threshold": {
+        "cases": 123,
+        "rgb_mae": {
+          "min": 0.01016018446534872,
+          "median": 0.017236240208148956,
+          "mean": 0.02043892359260096,
+          "max": 0.054370589554309845
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.021480493247509003,
+          "median": 0.547838032245636,
+          "mean": 0.8145344569764243,
+          "max": 2.546189785003662
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.01214681938290596,
+          "median": 0.5373125076293945,
+          "mean": 0.7745153713607933,
+          "max": 2.4738564491271973
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.2795436382293701,
+          "median": 2.109297037124634,
+          "mean": 3.6715397917158237,
+          "max": 13.78936767578125
+        }
+      },
+      "all_cases": {
+        "cases": 188,
+        "rgb_mae": {
+          "min": 0.0017729878115157287,
+          "median": 0.01422772913550337,
+          "mean": 0.015583773810707085,
+          "max": 0.054370589554309845
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.01958371140062809,
+          "median": 0.46735145151615143,
+          "mean": 0.7139160036446249,
+          "max": 2.546189785003662
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.01214681938290596,
+          "median": 0.45192547142505646,
+          "mean": 0.6858053003200033,
+          "max": 2.4738564491271973
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.15263929963111877,
+          "median": 1.9587538242340088,
+          "mean": 3.163721854857942,
+          "max": 13.78936767578125
+        }
+      },
+      "rgb_geometry_spearman": {
+        "depth_rel_l2_after_undo": {
+          "spearman_rho": 0.14687551358389905,
+          "two_sided_p": 0.04428894907266426
+        },
+        "means_rel_l2_after_undo": {
+          "spearman_rho": 0.12287364978228556,
+          "two_sided_p": 0.09297793293610195
+        },
+        "cov_rel_l2_after_undo": {
+          "spearman_rho": 0.14216724729866156,
+          "two_sided_p": 0.05163127188246773
+        }
+      },
+      "interpretation": "Cases below the visual threshold are not treated as preregistered raw RGB failures; their geometric errors are reported only to separate physical type correctness from image-level sensitivity."
+    },
+    "mvsplat": {
+      "independent_scenes": 94,
+      "scene_scale_cases": 188,
+      "raw_rgb_above_preregistered_threshold": 130,
+      "raw_rgb_at_or_below_preregistered_threshold": 58,
+      "below_rgb_threshold": {
+        "cases": 58,
+        "rgb_mae": {
+          "min": 0.0027146988237897554,
+          "median": 0.00643976490634183,
+          "mean": 0.00653961573689962,
+          "max": 0.009756030204395453
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.08121129125356674,
+          "median": 0.39478544890880585,
+          "mean": 0.5761810318920119,
+          "max": 1.8110324144363403
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.0790175274014473,
+          "median": 0.3862330913543701,
+          "mean": 0.5645764440554997,
+          "max": 1.806562066078186
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.1590890735387802,
+          "median": 0.713925302028656,
+          "mean": 1.3291248948923473,
+          "max": 15.94869613647461
+        }
+      },
+      "above_rgb_threshold": {
+        "cases": 130,
+        "rgb_mae": {
+          "min": 0.010328113411863645,
+          "median": 0.01964651932939887,
+          "mean": 0.02224877689224787,
+          "max": 0.11102114369471867
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.03324822336435318,
+          "median": 0.41531866788864136,
+          "mean": 0.4908037708928952,
+          "max": 1.6401917934417725
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.02900182455778122,
+          "median": 0.38208137452602386,
+          "mean": 0.4599630780518055,
+          "max": 1.7079163789749146
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.2796376049518585,
+          "median": 0.8429296612739563,
+          "mean": 1.8148678953831012,
+          "max": 75.2298812866211
+        }
+      },
+      "all_cases": {
+        "cases": 188,
+        "rgb_mae": {
+          "min": 0.0027146988237897554,
+          "median": 0.013844162536164124,
+          "mean": 0.017402333557087243,
+          "max": 0.11102114369471867
+        },
+        "depth_rel_l2_after_undo": {
+          "min": 0.03324822336435318,
+          "median": 0.40998226404190063,
+          "mean": 0.5171435641798567,
+          "max": 1.8110324144363403
+        },
+        "means_rel_l2_after_undo": {
+          "min": 0.02900182455778122,
+          "median": 0.3835035413503647,
+          "mean": 0.4922374143720941,
+          "max": 1.806562066078186
+        },
+        "cov_rel_l2_after_undo": {
+          "min": 0.1590890735387802,
+          "median": 0.8260519206523895,
+          "mean": 1.665011012252975,
+          "max": 75.2298812866211
+        }
+      },
+      "rgb_geometry_spearman": {
+        "depth_rel_l2_after_undo": {
+          "spearman_rho": -0.06991062059898105,
+          "two_sided_p": 0.3404177602225002
+        },
+        "means_rel_l2_after_undo": {
+          "spearman_rho": -0.1298899959725992,
+          "two_sided_p": 0.07563109840057206
+        },
+        "cov_rel_l2_after_undo": {
+          "spearman_rho": 0.10863687834901851,
+          "two_sided_p": 0.13780490419873315
+        }
+      },
+      "interpretation": "Cases below the visual threshold are not treated as preregistered raw RGB failures; their geometric errors are reported only to separate physical type correctness from image-level sensitivity."
+    }
+  }
+}

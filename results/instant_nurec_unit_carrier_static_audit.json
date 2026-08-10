@@ -1,0 +1,44 @@
+{
+  "preregistration": "experiments/instant_nurec_unit_carrier_prereg.json",
+  "preregistration_sha256": "cd9e7c79dfaec94b4e7889b9cb42bfbc02f675a85804ff66364bc04eb2fe60b9",
+  "upstream_commit_expected": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+  "upstream_commit_observed": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+  "checkpoint": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+  "checkpoint_bytes_expected": 730200087,
+  "checkpoint_bytes_observed": 730200087,
+  "checkpoint_sha256_expected": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+  "checkpoint_sha256_observed": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+  "carrier_semantic_exponent": -1,
+  "source_checks": {
+    "camera_translation_times_carrier": {
+      "file": "third_party/instant_nurec/instant_nurec/model/inference.py",
+      "needle": "c2w[:, :3, 3] *= self.scene_rescale",
+      "count": 1,
+      "present": true,
+      "sha256": "588f56ab70e439147cfa3e7d57002f62e812ae02484156a02cdfc7c78205c667"
+    },
+    "depth_divides_carrier": {
+      "file": "third_party/instant_nurec/instant_nurec/model/static_core.py",
+      "needle": "pred_depth = torch.exp(depth_and_dconf[:, :, 0].unsqueeze(-1) - math.log(scene_rescale))",
+      "count": 1,
+      "present": true,
+      "sha256": "6682709a133510e15b94f9a26a20e37664046e0d4e6f9337391f7915867a2664"
+    },
+    "gaussian_scale_divides_carrier": {
+      "file": "third_party/instant_nurec/instant_nurec/model/activations.py",
+      "needle": "scale = scale / scene_rescale",
+      "count": 1,
+      "present": true,
+      "sha256": "7cedb005c9109e19d10bcf4fcd913c469f40cd10f0ffcf9f6638858e719faef6"
+    },
+    "camera_encoder_uses_translation_directly": {
+      "file": "third_party/instant_nurec/instant_nurec/model/blocks/dav3.py",
+      "needle": "translation = T_camera_world[..., :3, 3].float()",
+      "count": 1,
+      "present": true,
+      "sha256": "b15e0defbc60fb0bcc09c915866a7842159ec2402ed2244560ac2fb6e463f0e3"
+    }
+  },
+  "interpretation": "Static source evidence is consistent with scene_rescale as an inverse-length checkpoint carrier: camera translation enters learned camera tokens after multiplication by the carrier, while predicted depth and Gaussian scale divide by it. Dynamic released-checkpoint inference is still required.",
+  "all_pass": true
+}

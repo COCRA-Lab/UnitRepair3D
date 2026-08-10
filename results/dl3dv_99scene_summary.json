@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "manifest": "experiments/dl3dv_99scene_manifest.json",
+    "manifest_sha256": "44ae2524c75a4ce0a2e7adfd4058d8ea973229f7b547309dbb191643940e7e26",
+    "preregistration": "experiments/dl3dv_99scene_extension_prereg.json",
+    "preregistration_sha256": "ea00141ff12155adde4d016a432969e28501224a12ee9b208ad216d76cc35015",
+    "independent_physical_scenes": 99,
+    "unit_scales": [
+      0.5,
+      2.0
+    ],
+    "architectures": 3,
+    "counting_note": "594 is model x scene x scale evaluations per condition; only 99 physical scenes are independent."
+  },
+  "models": {
+    "DepthSplat": {
+      "independent_scenes": 99,
+      "scene_scale_cases": 198,
+      "raw_case_failures": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "raw_rgb_mae": {
+        "min": 0.043582444389661155,
+        "median": 0.10739018147190413,
+        "max": 0.22651207943757376
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 0.00010686271222463498,
+        "max": 0.0004397306959920873
+      }
+    },
+    "MVSplat": {
+      "independent_scenes": 99,
+      "scene_scale_cases": 198,
+      "raw_case_failures": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "raw_rgb_mae": {
+        "min": 0.04363785435756048,
+        "median": 0.07494152709841728,
+        "max": 0.16473750521739325
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 0.0003901428450869086,
+        "max": 0.00256733107380569
+      },
+      "compiled_depth_rel_l2": {
+        "min": 0.0,
+        "median": 0.005240533035248518,
+        "max": 0.009357113391160965
+      },
+      "compiled_means_rel_l2": {
+        "min": 0.0,
+        "median": 0.0053689267951995134,
+        "max": 0.009521154686808586
+      },
+      "compiled_cov_rel_l2": {
+        "min": 0.0,
+        "median": 0.00852796295657754,
+        "max": 0.016492702066898346
+      }
+    },
+    "F4Splat": {
+      "independent_scenes": 99,
+      "scene_scale_cases": 198,
+      "raw_case_failures": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 198,
+        "total": 198,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9809679396733518,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 99,
+        "total": 99,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9626467879321726,
+          1.0
+        ]
+      },
+      "raw_render_mae": {
+        "min": 0.04217887669801712,
+        "median": 0.0978287048637867,
+        "max": 0.21028026938438416
+      },
+      "compiled_render_mae": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 9.381923860019015e-07
+      }
+    }
+  },
+  "aggregate": {
+    "raw_scene_scale_evaluations": 594,
+    "compiled_scene_scale_evaluations": 594,
+    "expected_per_condition": 594
+  },
+  "strong_extension_gates": {
+    "DepthSplat": {
+      "raw_case_prevalence": true,
+      "compiled_case_prevalence": true,
+      "compiled_scene_prevalence": true,
+      "all_pass": true
+    },
+    "MVSplat": {
+      "raw_case_prevalence": true,
+      "compiled_case_prevalence": true,
+      "compiled_scene_prevalence": true,
+      "all_pass": true
+    },
+    "F4Splat": {
+      "raw_case_prevalence": true,
+      "compiled_case_prevalence": true,
+      "compiled_scene_prevalence": true,
+      "all_pass": true
+    }
+  },
+  "all_complete": true,
+  "all_prevalence_gates_pass": true,
+  "all_pass": true
+}

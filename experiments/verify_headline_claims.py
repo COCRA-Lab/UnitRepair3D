@@ -364,6 +364,164 @@ def main() -> None:
         checks,
     )
 
+    dl99 = load(R / "dl3dv_99scene_summary.json")
+    check(
+        "Frozen 99-independent-scene DL3DV extension gives 594/594 raw failures and 594/594 compiler successes across three architectures",
+        dl99["all_pass"]
+        and dl99["metadata"]["independent_physical_scenes"] == 99
+        and dl99["metadata"]["architectures"] == 3
+        and dl99["aggregate"] == {
+            "raw_scene_scale_evaluations": 594,
+            "compiled_scene_scale_evaluations": 594,
+            "expected_per_condition": 594,
+        }
+        and all(dl99["models"][m]["scene_scale_cases"] == 198 for m in ("DepthSplat", "MVSplat", "F4Splat"))
+        and all(dl99["models"][m]["raw_case_failures"]["pass"] == 198 for m in ("DepthSplat", "MVSplat", "F4Splat"))
+        and all(dl99["models"][m]["compiled_case_successes"]["pass"] == 198 for m in ("DepthSplat", "MVSplat", "F4Splat"))
+        and all(dl99["models"][m]["raw_both_scales_scene_failures"]["pass"] == 99 for m in ("DepthSplat", "MVSplat", "F4Splat"))
+        and all(dl99["models"][m]["compiled_both_scales_scene_successes"]["pass"] == 99 for m in ("DepthSplat", "MVSplat", "F4Splat")),
+        {
+            "metadata": dl99["metadata"],
+            "aggregate": dl99["aggregate"],
+            "per_model": {
+                m: {
+                    "raw_case_failures": dl99["models"][m]["raw_case_failures"],
+                    "compiled_case_successes": dl99["models"][m]["compiled_case_successes"],
+                    "raw_both_scales_scene_failures": dl99["models"][m]["raw_both_scales_scene_failures"],
+                    "compiled_both_scales_scene_successes": dl99["models"][m]["compiled_both_scales_scene_successes"],
+                }
+                for m in ("DepthSplat", "MVSplat", "F4Splat")
+            },
+        },
+        "results/dl3dv_99scene_summary.json",
+        checks,
+    )
+
+    instant = load(R / "instant_nurec_unit_carrier.json")
+    check(
+        "Released Instant-NuRec PA-front exposes an explicit L^-1 checkpoint-unit carrier that the generic compiler transports over four scales with exact native identity",
+        instant["all_pass"]
+        and instant["strict_checkpoint_load"]
+        and instant["native_identity"]["exact"]
+        and instant["metadata"]["checkpoint_sha256"] == "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b"
+        and instant["metadata"]["dataset_role"].startswith("OOD passive-unit correctness")
+        and instant["compiler"]["derived_exponents"]["inverse_world_length"] == -1
+        and instant["compiler"]["conversion_count"] == 1
+        and instant["compiler"]["identity_certificate"]["exact_identity_by_construction"]
+        and instant["compiled_typed_carrier_scale_pass"] == {"0.25": True, "0.5": True, "2.0": True, "4.0": True}
+        and all(max(
+            instant["compiled_typed_carrier"][s]["scales_rel_l2_after_undo"],
+            instant["compiled_typed_carrier"][s]["rotation_max_abs"],
+            instant["compiled_typed_carrier"][s]["rgb_max_abs"],
+            instant["compiled_typed_carrier"][s]["opacity_max_abs"],
+        ) <= 1e-5 for s in ("0.25", "0.5", "2.0", "4.0")),
+        {
+            "model": instant["metadata"]["model"],
+            "scene": instant["metadata"]["scene"],
+            "runtime": [instant["metadata"]["torch_version"], instant["metadata"]["cuda_version"]],
+            "native_identity": instant["native_identity"],
+            "compiler": instant["compiler"],
+            "scale_pass": instant["compiled_typed_carrier_scale_pass"],
+        },
+        "results/instant_nurec_unit_carrier.json",
+        checks,
+    )
+
+    instant_eq = load(R / "instant_nurec_compiler_equivalence.json")
+    check(
+        "Instant-NuRec scalar-carrier compiler is tensor-exact to the preregistered manual typed action at native gauge and all four passive unit scales",
+        instant_eq["all_pass"]
+        and instant_eq["strict_checkpoint_load"]
+        and instant_eq["native_compiler_identity"]["all_equal"]
+        and instant_eq["all_manual_vs_compiler_equal"]
+        and instant_eq["all_attribute_restored"]
+        and instant_eq["repair_plan"]["conversion_count"] == 1
+        and instant_eq["repair_plan"]["identity_certificate"]["exact_identity_by_construction"]
+        and set(instant_eq["scale_rows"]) == {"0.25", "0.5", "2.0", "4.0"}
+        and all(r["manual_vs_compiler"]["all_equal"] and r["attribute_restored_after_forward"] for r in instant_eq["scale_rows"].values()),
+        {
+            "native_compiler_identity": instant_eq["native_compiler_identity"],
+            "all_manual_vs_compiler_equal": instant_eq["all_manual_vs_compiler_equal"],
+            "all_attribute_restored": instant_eq["all_attribute_restored"],
+            "repair_plan": instant_eq["repair_plan"],
+        },
+        "results/instant_nurec_compiler_equivalence.json",
+        checks,
+    )
+
+    acid_author = load(R / "acid_author_release_crosscheck.json")
+    check(
+        "All 20 frozen ACID cohort chunks are byte-for-byte identical to the author-released lhmd/acid_torch test objects",
+        acid_author["all_20_match"]
+        and acid_author["author_dataset"] == "lhmd/acid_torch"
+        and len(acid_author["selected_chunk_comparison"]) == 20
+        and all(r["status"] == "MATCH" and r["frozen_bytes"] == r["author_bytes"] and r["frozen_sha256"] == r["author_sha256"] for r in acid_author["selected_chunk_comparison"]),
+        {
+            "author_dataset": acid_author["author_dataset"],
+            "tree_entries": acid_author["tree_entries"],
+            "matched_chunks": sum(r["status"] == "MATCH" for r in acid_author["selected_chunk_comparison"]),
+        },
+        "results/acid_author_release_crosscheck.json",
+        checks,
+    )
+
+    acid = load(R / "acid_94scene_summary.json")
+    acid_sens = load(R / "acid_visual_geometric_sensitivity.json")
+    check(
+        "ACID 94-scene cross-dataset audit preserves the failed posed-model raw-RGB prevalence preregistration while compiler closure and native identity succeed on every case",
+        not acid["all_pass"]
+        and acid["all_complete"]
+        and acid["all_scene_sets_exact"]
+        and acid["all_native_identity_exact"]
+        and acid["metadata"]["independent_physical_scenes"] == 94
+        and acid["aggregate"] == {
+            "raw_scene_scale_evaluations": 564,
+            "compiled_scene_scale_evaluations": 564,
+            "expected_per_condition": 564,
+        }
+        and acid["models"]["depthsplat"]["raw_case_failures"]["pass"] == 123
+        and acid["models"]["depthsplat"]["raw_case_failures"]["total"] == 188
+        and acid["models"]["mvsplat"]["raw_case_failures"]["pass"] == 130
+        and acid["models"]["mvsplat"]["raw_case_failures"]["total"] == 188
+        and acid["models"]["f4splat"]["raw_case_failures"]["pass"] == 188
+        and not acid["models"]["depthsplat"]["acceptance_pass"]
+        and not acid["models"]["mvsplat"]["acceptance_pass"]
+        and acid["models"]["f4splat"]["acceptance_pass"]
+        and all(
+            acid["models"][m]["compiled_case_successes"]["pass"] == 188
+            and acid["models"][m]["compiled_case_successes"]["total"] == 188
+            and acid["models"][m]["compiled_case_successes"]["fraction"] == 1.0
+            for m in ("depthsplat", "mvsplat", "f4splat")
+        )
+        and all(acid["models"][m]["compiled_both_scales_scene_successes"]["pass"] == 94 for m in ("depthsplat", "mvsplat", "f4splat"))
+        and all(acid["models"][m]["native_identity_exact_scenes"]["pass"] == 94 for m in ("depthsplat", "mvsplat", "f4splat"))
+        and acid_sens["models"]["depthsplat"]["below_rgb_threshold"]["cov_rel_l2_after_undo"]["min"] > 0.15
+        and acid_sens["models"]["mvsplat"]["below_rgb_threshold"]["depth_rel_l2_after_undo"]["min"] > 0.08
+        and acid_sens["models"]["mvsplat"]["below_rgb_threshold"]["cov_rel_l2_after_undo"]["min"] > 0.15,
+        {
+            "aggregate": acid["aggregate"],
+            "DepthSplat": {
+                "raw_case_failures": acid["models"]["depthsplat"]["raw_case_failures"],
+                "compiled_case_successes": acid["models"]["depthsplat"]["compiled_case_successes"],
+                "acceptance_pass": acid["models"]["depthsplat"]["acceptance_pass"],
+                "subthreshold_geometry": acid_sens["models"]["depthsplat"]["below_rgb_threshold"],
+            },
+            "MVSplat": {
+                "raw_case_failures": acid["models"]["mvsplat"]["raw_case_failures"],
+                "compiled_case_successes": acid["models"]["mvsplat"]["compiled_case_successes"],
+                "acceptance_pass": acid["models"]["mvsplat"]["acceptance_pass"],
+                "subthreshold_geometry": acid_sens["models"]["mvsplat"]["below_rgb_threshold"],
+            },
+            "F4Splat": {
+                "raw_case_failures": acid["models"]["f4splat"]["raw_case_failures"],
+                "compiled_case_successes": acid["models"]["f4splat"]["compiled_case_successes"],
+                "acceptance_pass": acid["models"]["f4splat"]["acceptance_pass"],
+            },
+        },
+        ["results/acid_94scene_summary.json", "results/acid_visual_geometric_sensitivity.json"],
+        checks,
+    )
+
     aggregate_cases = (
         ds_rgb["raw"]["case_total"]
         + raw_rgb["case_total"]
@@ -455,7 +613,12 @@ def main() -> None:
         contract_specs["all_pass"]
         and contract_specs["specs_store_no_explicit_compiled_exponents_or_factors"]
         and contract_specs["dynamic_mvsplat_resolution"]["moves_with_model_attributes"]
-        and contract_specs["compiled_plan_counts"] == {"DepthSplat": 6, "MVSplat": 3, "F4Splat_repair_group_only": 1}
+        and contract_specs["compiled_plan_counts"] == {
+            "DepthSplat": 6,
+            "MVSplat": 3,
+            "F4Splat_repair_group_only": 1,
+            "InstantNuRec_explicit_carrier": 1,
+        }
         and all(x["exact_identity_by_construction"] for x in contract_specs["native_identity_certificates"].values()),
         {
             "spec_files": contract_specs["spec_files"],
@@ -471,10 +634,11 @@ def main() -> None:
     check(
         "Declarative adapters contain no hand-coded compiled factors and explicitly quantify the remaining semantic annotation burden",
         annotation_burden["all_pass"]
-        and annotation_burden["totals"]["anchors"] == 3
-        and annotation_burden["totals"]["symbolic_constraints"] == 12
-        and annotation_burden["totals"]["semantic_type_attachments"] == 11
-        and annotation_burden["totals"]["derived_physical_types"] == 17
+        and annotation_burden["totals"]["anchors"] == 4
+        and annotation_burden["totals"]["symbolic_constraints"] == 13
+        and annotation_burden["totals"]["semantic_type_attachments"] == 12
+        and annotation_burden["totals"]["typed_scalar_attribute_attachments"] == 1
+        and annotation_burden["totals"]["derived_physical_types"] == 19
         and annotation_burden["totals"]["explicit_compiled_factor_fields"] == 0
         and not annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         {
@@ -488,7 +652,7 @@ def main() -> None:
 
     physical_types = load(R / "physical_type_constraint_summary.json")
     check(
-        "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
+        "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat/Instant-NuRec L^k contract exponents and fail closed on unresolved or contradictory systems",
         physical_types["all_pass"]
         and physical_types["all_live_contracts_match"]
         and physical_types["fail_closed_controls"]["unanchored_component_consistent_but_unresolved"]
@@ -496,7 +660,9 @@ def main() -> None:
         and physical_types["derived_exponents"]["DepthSplat"]["inverse_depth_residual"] == -1
         and physical_types["derived_exponents"]["DepthSplat"]["gaussian_covariance"] == 2
         and physical_types["derived_exponents"]["MVSplat"]["delta_disparity"] == -1
-        and physical_types["derived_exponents"]["F4Splat"]["gaussian_scale"] == 1,
+        and physical_types["derived_exponents"]["F4Splat"]["gaussian_scale"] == 1
+        and physical_types["derived_exponents"]["InstantNuRec"]["inverse_world_length"] == -1
+        and physical_types["live_contracts_match_derived_exponents"]["InstantNuRec"]["scene_rescale"],
         physical_types,
         "results/physical_type_constraint_summary.json",
         checks,

@@ -1,0 +1,302 @@
+{
+  "metadata": {
+    "preregistration": "experiments/instant_nurec_unit_carrier_prereg.json",
+    "preregistration_sha256": "cd9e7c79dfaec94b4e7889b9cb42bfbc02f675a85804ff66364bc04eb2fe60b9",
+    "explicit_carrier_preregistration": "experiments/instant_nurec_explicit_carrier_prereg.json",
+    "explicit_carrier_preregistration_sha256": "916d31cc9b7c0be0da639279a1b004f7862077d5b6f546aeab0a41749a6b1043",
+    "pre_forward_amendment": "experiments/instant_nurec_carrier_prereg_amendment.json",
+    "pre_forward_amendment_sha256": "a498de52c8a75de07295122206f922c72ada07ee33542a826f6a29bb62bfe32a",
+    "resolved_preprocessing": {
+      "policy": "aspect-preserving cover-resize to at least 448x784 followed by centered crop to exactly 448x784",
+      "intrinsics": "use normalized DL3DV intrinsics; after centered crop multiply normalized fx by w_scaled/784 and fy by h_scaled/448, matching the DepthSplat crop-shim convention",
+      "rationale": "avoid anisotropic image deformation and preserve a calibrated pinhole geometry for the physical unit test",
+      "ray_construction": "unit world-space pinhole directions; origins equal physical C2W translations; distance_to_depth_scale equals normalized camera-ray z"
+    },
+    "contract_spec": "specs/instant_nurec.json",
+    "contract_spec_sha256": "0d3f5a1abd6fd3f579b5db215849636464d40ac0704a19983983d70f97f57433",
+    "upstream_commit": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+    "checkpoint": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+    "checkpoint_sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+    "checkpoint_bytes": 730200087,
+    "model": "Instant-NuRec released PA-front",
+    "dataset_role": "OOD passive-unit correctness probe on frozen DL3DV scene; not reconstruction quality",
+    "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+    "frame_indices": [
+      0,
+      19,
+      37,
+      56,
+      75,
+      94,
+      112,
+      131,
+      150,
+      168,
+      187,
+      206,
+      224,
+      243,
+      262,
+      281,
+      299,
+      318
+    ],
+    "input_shape": [
+      1,
+      18,
+      448,
+      784,
+      3
+    ],
+    "native_scene_rescale": 0.15,
+    "torch_version": "2.7.0+cu128",
+    "cuda_version": "12.8",
+    "device": "cuda:0"
+  },
+  "strict_checkpoint_load": true,
+  "compiler": {
+    "derived_exponents": {
+      "inverse_world_length": -1,
+      "world_length": 1
+    },
+    "conversion_count": 1,
+    "scalar_attribute_contracts": [
+      {
+        "name": "Instant-NuRec scene_rescale carrier",
+        "module_path": "",
+        "attribute": "scene_rescale",
+        "exponent": -1,
+        "repair_group": "instant_nurec_explicit_unit_carrier"
+      }
+    ],
+    "identity_certificate": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "Instant-NuRec scene_rescale carrier",
+          "side": "attribute.scene_rescale",
+          "power_of_a": 1
+        }
+      ],
+      "exact_identity_by_construction": true
+    }
+  },
+  "reference_elapsed_s": 1.3342753499746323,
+  "native_compiled_elapsed_s": 0.5436429418623447,
+  "native_identity": {
+    "exact": true,
+    "fields": {
+      "positions": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "rotations": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "scales": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "opacities": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "rgb": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "semantic_class": {
+        "torch_equal": true
+      },
+      "normals": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      },
+      "affine": {
+        "torch_equal": true,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "raw_fixed_carrier": {
+    "0.25": {
+      "positions_rel_l2_after_undo": 3.8443894386291504,
+      "scales_rel_l2_after_undo": 2.584897994995117,
+      "rotation_rel_l2": 0.07327158749103546,
+      "opacity_rel_l2": 0.2504989504814148,
+      "rgb_rel_l2": 0.012155972421169281,
+      "normal_rel_l2": 0.1705033928155899,
+      "affine_rel_l2": 0.015474661253392696,
+      "semantic_exact_fraction": 0.9297617077827454,
+      "positions_max_abs_after_undo": 91.16413116455078,
+      "scales_max_abs_after_undo": 1.0987986326217651,
+      "rotation_max_abs": 0.5028927326202393,
+      "opacity_max_abs": 0.9999979734420776,
+      "rgb_max_abs": 0.09169286489486694,
+      "normal_max_abs": 1.9681763648986816,
+      "affine_max_abs": 0.013743102550506592,
+      "elapsed_s": 0.38910033740103245,
+      "effective_scene_rescale": 0.15
+    },
+    "0.5": {
+      "positions_rel_l2_after_undo": 1.2986069917678833,
+      "scales_rel_l2_after_undo": 0.868556559085846,
+      "rotation_rel_l2": 0.05137995257973671,
+      "opacity_rel_l2": 0.18928073346614838,
+      "rgb_rel_l2": 0.008679383434355259,
+      "normal_rel_l2": 0.12097673118114471,
+      "affine_rel_l2": 0.011510801501572132,
+      "semantic_exact_fraction": 0.9521706104278564,
+      "positions_max_abs_after_undo": 45.57587432861328,
+      "scales_max_abs_after_undo": 0.48004797101020813,
+      "rotation_max_abs": 0.41283127665519714,
+      "opacity_max_abs": 0.999997615814209,
+      "rgb_max_abs": 0.069663405418396,
+      "normal_max_abs": 1.9399323463439941,
+      "affine_max_abs": 0.010846614837646484,
+      "elapsed_s": 0.5005399659276009,
+      "effective_scene_rescale": 0.15
+    },
+    "2.0": {
+      "positions_rel_l2_after_undo": 0.7054498791694641,
+      "scales_rel_l2_after_undo": 0.4793861210346222,
+      "rotation_rel_l2": 0.11608381569385529,
+      "opacity_rel_l2": 0.3572079837322235,
+      "rgb_rel_l2": 0.01237612497061491,
+      "normal_rel_l2": 0.17128731310367584,
+      "affine_rel_l2": 0.008686119690537453,
+      "semantic_exact_fraction": 0.9314169883728027,
+      "positions_max_abs_after_undo": 24.843849182128906,
+      "scales_max_abs_after_undo": 0.2520213723182678,
+      "rotation_max_abs": 0.7106984853744507,
+      "opacity_max_abs": 0.9999990463256836,
+      "rgb_max_abs": 0.07900506258010864,
+      "normal_max_abs": 1.9934418201446533,
+      "affine_max_abs": 0.009152121841907501,
+      "elapsed_s": 0.5811037570238113,
+      "effective_scene_rescale": 0.15
+    },
+    "4.0": {
+      "positions_rel_l2_after_undo": 1.007105827331543,
+      "scales_rel_l2_after_undo": 0.7178217768669128,
+      "rotation_rel_l2": 0.20401164889335632,
+      "opacity_rel_l2": 0.5747401118278503,
+      "rgb_rel_l2": 0.02105690911412239,
+      "normal_rel_l2": 0.297752320766449,
+      "affine_rel_l2": 0.013247046619653702,
+      "semantic_exact_fraction": 0.8922706842422485,
+      "positions_max_abs_after_undo": 25.11369514465332,
+      "scales_max_abs_after_undo": 0.2951619029045105,
+      "rotation_max_abs": 0.9662248492240906,
+      "opacity_max_abs": 0.9999997615814209,
+      "rgb_max_abs": 0.14897698163986206,
+      "normal_max_abs": 1.9859120845794678,
+      "affine_max_abs": 0.01311349868774414,
+      "elapsed_s": 0.5599153395742178,
+      "effective_scene_rescale": 0.15
+    }
+  },
+  "compiled_typed_carrier": {
+    "0.25": {
+      "positions_rel_l2_after_undo": 1.070261177460452e-07,
+      "scales_rel_l2_after_undo": 0.0,
+      "rotation_rel_l2": 0.0,
+      "opacity_rel_l2": 0.0,
+      "rgb_rel_l2": 0.0,
+      "normal_rel_l2": 0.0,
+      "affine_rel_l2": 0.0,
+      "semantic_exact_fraction": 1.0,
+      "positions_max_abs_after_undo": 7.62939453125e-06,
+      "scales_max_abs_after_undo": 0.0,
+      "rotation_max_abs": 0.0,
+      "opacity_max_abs": 0.0,
+      "rgb_max_abs": 0.0,
+      "normal_max_abs": 0.0,
+      "affine_max_abs": 0.0,
+      "elapsed_s": 0.3876251522451639,
+      "effective_scene_rescale": 0.6,
+      "postcall_adapter_scene_rescale": 0.15,
+      "postcall_core_scene_rescale": 0.15
+    },
+    "0.5": {
+      "positions_rel_l2_after_undo": 8.758756564475334e-08,
+      "scales_rel_l2_after_undo": 0.0,
+      "rotation_rel_l2": 0.0,
+      "opacity_rel_l2": 0.0,
+      "rgb_rel_l2": 0.0,
+      "normal_rel_l2": 0.0,
+      "affine_rel_l2": 0.0,
+      "semantic_exact_fraction": 1.0,
+      "positions_max_abs_after_undo": 5.7220458984375e-06,
+      "scales_max_abs_after_undo": 0.0,
+      "rotation_max_abs": 0.0,
+      "opacity_max_abs": 0.0,
+      "rgb_max_abs": 0.0,
+      "normal_max_abs": 0.0,
+      "affine_max_abs": 0.0,
+      "elapsed_s": 0.6514187082648277,
+      "effective_scene_rescale": 0.3,
+      "postcall_adapter_scene_rescale": 0.15,
+      "postcall_core_scene_rescale": 0.15
+    },
+    "2.0": {
+      "positions_rel_l2_after_undo": 7.15571317755348e-08,
+      "scales_rel_l2_after_undo": 0.0,
+      "rotation_rel_l2": 0.0,
+      "opacity_rel_l2": 0.0,
+      "rgb_rel_l2": 0.0,
+      "normal_rel_l2": 0.0,
+      "affine_rel_l2": 0.0,
+      "semantic_exact_fraction": 1.0,
+      "positions_max_abs_after_undo": 7.62939453125e-06,
+      "scales_max_abs_after_undo": 0.0,
+      "rotation_max_abs": 0.0,
+      "opacity_max_abs": 0.0,
+      "rgb_max_abs": 0.0,
+      "normal_max_abs": 0.0,
+      "affine_max_abs": 0.0,
+      "elapsed_s": 0.49264599941670895,
+      "effective_scene_rescale": 0.075,
+      "postcall_adapter_scene_rescale": 0.15,
+      "postcall_core_scene_rescale": 0.15
+    },
+    "4.0": {
+      "positions_rel_l2_after_undo": 1.1401046862147268e-07,
+      "scales_rel_l2_after_undo": 0.0,
+      "rotation_rel_l2": 0.0,
+      "opacity_rel_l2": 0.0,
+      "rgb_rel_l2": 0.0,
+      "normal_rel_l2": 0.0,
+      "affine_rel_l2": 0.0,
+      "semantic_exact_fraction": 1.0,
+      "positions_max_abs_after_undo": 1.1444091796875e-05,
+      "scales_max_abs_after_undo": 0.0,
+      "rotation_max_abs": 0.0,
+      "opacity_max_abs": 0.0,
+      "rgb_max_abs": 0.0,
+      "normal_max_abs": 0.0,
+      "affine_max_abs": 0.0,
+      "elapsed_s": 0.5043438281863928,
+      "effective_scene_rescale": 0.0375,
+      "postcall_adapter_scene_rescale": 0.15,
+      "postcall_core_scene_rescale": 0.15
+    }
+  },
+  "compiled_typed_carrier_scale_pass": {
+    "0.25": true,
+    "0.5": true,
+    "2.0": true,
+    "4.0": true
+  },
+  "all_pass": true,
+  "claim_boundary": [
+    "A passing typed-carrier orbit supports that this released architecture exposes a coherent dimensionful checkpoint-unit carrier for the tested static 3DGS path.",
+    "It does not prove all Instant-NuRec paths, dynamic cuboid processing, voxel merge literals, or all datasets are dimensionally correct.",
+    "It is not a UnitRepair success because the model already exposes scene_rescale; UnitRepair weights and repair wrappers are not used.",
+    "The DL3DV input is OOD and cannot support standard Instant-NuRec quality claims."
+  ]
+}

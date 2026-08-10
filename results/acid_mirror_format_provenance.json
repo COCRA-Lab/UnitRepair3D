@@ -1,0 +1,174 @@
+{
+  "mirror": {
+    "repository": "Sensen02/ACID_PixelSplat",
+    "repository_commit": "84ad34770f43c4eda575a9e3ccd9c1fdda461143",
+    "hosting_status": "third-party public mirror; not relabeled as official",
+    "probe_path": "external_data/acid_mirror_probe/test/000000.torch",
+    "probe_bytes": 109912617,
+    "probe_sha256": "6e2f7142fe245ecd006c8c4229d700bccd7ea5c05e5b6f605a369779efb9c443",
+    "safe_load": "torch.load(weights_only=True)"
+  },
+  "schema": {
+    "payload_type": "list",
+    "scene_count": 5,
+    "row_keys": [
+      "cameras",
+      "images",
+      "key",
+      "timestamps",
+      "url"
+    ],
+    "scene_keys": [
+      "49e5e6face8f0739",
+      "675a09ccbf601dff",
+      "55ca14f3375a0b5c",
+      "0618197a0b64b5b9",
+      "7be681ab79350714"
+    ]
+  },
+  "upstream_evaluation_indices": [
+    {
+      "path": "third_party/mvsplat/assets/evaluation_index_acid.json",
+      "sha256": "7a08cf5c612b60b407c4cd395ff945180d852e1f7f4c0442102ad85e0e3a2fd1",
+      "entries": 1848
+    },
+    {
+      "path": "third_party/pf3plat/assets/evaluation_index_acid.json",
+      "sha256": "7a08cf5c612b60b407c4cd395ff945180d852e1f7f4c0442102ad85e0e3a2fd1",
+      "entries": 1848
+    }
+  ],
+  "upstream_indices_byte_identical": true,
+  "scenes": [
+    {
+      "key": "49e5e6face8f0739",
+      "frames": 19,
+      "camera_shape": [
+        19,
+        18
+      ],
+      "parse_ok": true,
+      "rotation_det_min": 0.9999998211860657,
+      "rotation_det_max": 1.0000001192092896,
+      "camera_center_norm_min": 0.14368665218353271,
+      "camera_center_norm_max": 0.2462298721075058,
+      "present_in_all_upstream_indices": true,
+      "evaluation_entry": null,
+      "evaluation_entries_identical": true
+    },
+    {
+      "key": "675a09ccbf601dff",
+      "frames": 61,
+      "camera_shape": [
+        61,
+        18
+      ],
+      "parse_ok": true,
+      "rotation_det_min": 0.9999999403953552,
+      "rotation_det_max": 1.0000001192092896,
+      "camera_center_norm_min": 0.15109337866306305,
+      "camera_center_norm_max": 0.6789577603340149,
+      "present_in_all_upstream_indices": true,
+      "evaluation_entry": {
+        "context": [
+          7,
+          54
+        ],
+        "target": [
+          10,
+          20,
+          49
+        ]
+      },
+      "evaluation_entries_identical": true
+    },
+    {
+      "key": "55ca14f3375a0b5c",
+      "frames": 368,
+      "camera_shape": [
+        368,
+        18
+      ],
+      "parse_ok": true,
+      "rotation_det_min": 0.9999998211860657,
+      "rotation_det_max": 1.000000238418579,
+      "camera_center_norm_min": 0.26489144563674927,
+      "camera_center_norm_max": 0.42464005947113037,
+      "present_in_all_upstream_indices": true,
+      "evaluation_entry": {
+        "context": [
+          187,
+          240
+        ],
+        "target": [
+          198,
+          223,
+          239
+        ]
+      },
+      "evaluation_entries_identical": true
+    },
+    {
+      "key": "0618197a0b64b5b9",
+      "frames": 58,
+      "camera_shape": [
+        58,
+        18
+      ],
+      "parse_ok": true,
+      "rotation_det_min": 0.9999995827674866,
+      "rotation_det_max": 1.0000003576278687,
+      "camera_center_norm_min": 10.184657096862793,
+      "camera_center_norm_max": 12.114904403686523,
+      "present_in_all_upstream_indices": true,
+      "evaluation_entry": {
+        "context": [
+          6,
+          57
+        ],
+        "target": [
+          6,
+          40,
+          49
+        ]
+      },
+      "evaluation_entries_identical": true
+    },
+    {
+      "key": "7be681ab79350714",
+      "frames": 979,
+      "camera_shape": [
+        979,
+        18
+      ],
+      "parse_ok": true,
+      "rotation_det_min": 0.9999996423721313,
+      "rotation_det_max": 1.0000003576278687,
+      "camera_center_norm_min": 0.27370038628578186,
+      "camera_center_norm_max": 5.048409461975098,
+      "present_in_all_upstream_indices": true,
+      "evaluation_entry": {
+        "context": [
+          710,
+          796
+        ],
+        "target": [
+          737,
+          742,
+          762
+        ]
+      },
+      "evaluation_entries_identical": true
+    }
+  ],
+  "checks": {
+    "exact_mirror_object": true,
+    "safe_schema_load": true,
+    "all_scene_keys_in_both_upstream_indices": true,
+    "evaluation_entries_agree_across_upstream_repos": true,
+    "camera_parser_sane": true,
+    "upstream_indices_byte_identical": true
+  },
+  "claim_boundary": "This certificate supports format/split compatibility with the upstream-released ACID evaluation assets. It does not prove that the third-party mirror is the original official host or grant a stronger provenance claim.",
+  "all_pass": true
+}

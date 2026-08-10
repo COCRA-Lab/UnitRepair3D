@@ -1,0 +1,82 @@
+{
+  "name": "Instant-NuRec released PA-front typed scene_rescale carrier test",
+  "status": "prospectively locked before any released-checkpoint dynamic unit-orbit output is generated",
+  "scientific_role": "test a structurally distinct feed-forward driving 3DGS model as a potential native physical-unit-carrier positive control; this is not counted as a UnitRepair repair success",
+  "upstream": {
+    "repo": "third_party/instant_nurec",
+    "git_commit": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+    "release_profile": "pa-front",
+    "checkpoint": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+    "checkpoint_sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+    "checkpoint_bytes": 730200087,
+    "native_scene_rescale": 0.15,
+    "native_frames": 18,
+    "native_height": 448,
+    "native_width": 784
+  },
+  "ood_input_protocol": {
+    "interpretation": "released-checkpoint passive-unit correctness only; DL3DV is out of domain and this is not a reconstruction-quality claim",
+    "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+    "chunk": "000021.torch",
+    "scene_selection_rule": "lexicographically first scene in the first already-frozen manifest chunk",
+    "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+    "source_frame_count": 319,
+    "frame_selection_rule": "round(i*(N-1)/17) for i=0..17 over all source frames; selection is outcome-independent",
+    "frame_indices": [0, 19, 37, 56, 75, 94, 112, 131, 150, 168, 187, 206, 224, 243, 262, 281, 299, 318],
+    "camera_index": 0,
+    "image_preprocess": "DepthSplat rescale_and_crop geometry, target 448x784, preserving calibrated pinhole intrinsics",
+    "ray_construction": "unit world-space pinhole directions from resized intrinsics and C2W; ray origins are C2W translations; distance_to_depth_scale is the camera-space unit-ray z component"
+  },
+  "physical_hypothesis": {
+    "carrier": "scene_rescale",
+    "semantic_type": "L^-1 numerical carrier mapping current world coordinates into the checkpoint internal coordinate convention",
+    "source_evidence_to_test_dynamically": [
+      "camera translation is multiplied by scene_rescale before CameraEncoder",
+      "predicted depth is divided by scene_rescale",
+      "Gaussian scale is divided by scene_rescale"
+    ],
+    "passive_world_unit_action": {
+      "world_scale_s": "multiply physical C2W translations and ray origins by s; keep rotations, ray directions, FOV, RGB, and distance_to_depth_scale unchanged",
+      "raw_fixed_carrier": "keep scene_rescale=r",
+      "typed_carrier": "set scene_rescale=r/s both in camera preprocessing and the frozen static core; do not change any checkpoint weight"
+    },
+    "typed_output_laws": {
+      "positions": 1,
+      "gaussian_scales": 1,
+      "rotations": 0,
+      "opacities": 0,
+      "rgb": 0,
+      "normals": 0,
+      "affine": 0,
+      "semantic_class": 0
+    }
+  },
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "primary_acceptance": {
+    "native_identity": "the typed-carrier code path at s=1 must be exactly identical to the native reference for every returned tensor",
+    "carrier_positions_rel_l2_after_undo_lt": 0.0001,
+    "carrier_scales_rel_l2_after_undo_lt": 0.0001,
+    "carrier_dimensionless_rel_l2_lt": 0.0001,
+    "carrier_semantic_exact_fraction": 1.0,
+    "all_four_scales_required": true
+  },
+  "raw_fixed_carrier_reporting": {
+    "role": "diagnostic contrast only; report all four scales without a pass/fail requirement",
+    "metrics": [
+      "positions_rel_l2_after_undo",
+      "scales_rel_l2_after_undo",
+      "rotation_rel_l2",
+      "opacity_rel_l2",
+      "rgb_rel_l2",
+      "normal_rel_l2",
+      "affine_rel_l2",
+      "semantic_exact_fraction"
+    ]
+  },
+  "claim_boundary": [
+    "A passing typed-carrier orbit supports that this released architecture exposes a coherent dimensionful checkpoint-unit carrier for the tested static 3DGS path.",
+    "It does not prove all Instant-NuRec paths, dynamic cuboid processing, voxel merge literals, or all datasets are dimensionally correct.",
+    "It is not a UnitRepair success because the model already exposes scene_rescale; UnitRepair weights and repair wrappers are not used.",
+    "The DL3DV input is OOD and cannot support standard Instant-NuRec quality claims."
+  ]
+}

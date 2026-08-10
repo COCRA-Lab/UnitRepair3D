@@ -60,6 +60,7 @@ def _plan_dict(compiled) -> dict:
     plan = synthesize_plan(
         compiled.module_contracts,
         compiled.literal_contracts,
+        scalar_attribute_contracts=compiled.scalar_attribute_contracts,
         source=f"declarative spec: {compiled.source}",
     )
     return {
@@ -71,6 +72,7 @@ def _plan_dict(compiled) -> dict:
             "conversion_count": plan.conversion_count,
             "module_contracts": [asdict(x) for x in plan.module_contracts],
             "literal_contracts": [asdict(x) for x in plan.literal_contracts],
+            "scalar_attribute_contracts": [asdict(x) for x in plan.scalar_attribute_contracts],
             "identity_certificate": plan.identity_certificate(),
         },
     }

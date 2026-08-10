@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "model": "MVSplat released RE10K checkpoint",
+    "dataset": "ACID third-party mirror with upstream evaluation-index compatibility certificate",
+    "manifest": "experiments/acid_94scene_manifest.json",
+    "manifest_sha256": "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e",
+    "preregistration": "experiments/acid_94scene_unit_prereg.json",
+    "preregistration_sha256": "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf",
+    "chunk": "000286.torch",
+    "checkpoint": "third_party/mvsplat/checkpoints/re10k-hf-mirror.ckpt",
+    "checkpoint_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "image_shape": [
+      256,
+      256
+    ],
+    "near": 1.0,
+    "far": 100.0,
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "protocol_role": "large independent second-dataset metamorphic correctness test; not a standard ACID reconstruction-quality benchmark and not evidence that the third-party mirror is the original official host"
+  },
+  "rows": [
+    {
+      "scene": "7b4a2f22da537243",
+      "chunk": "000286.torch",
+      "context_indices": [
+        271,
+        322
+      ],
+      "target_indices": [
+        287,
+        296,
+        300
+      ],
+      "native_identity": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "covariances_max_abs": 0.0,
+        "opacities_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "native_identity_exact": true,
+      "raw": {
+        "0.5": {
+          "depth_rel_l2_after_undo": 0.17583651840686798,
+          "means_rel_l2_after_undo": 0.17233702540397644,
+          "cov_rel_l2_after_undo": 0.8378673195838928,
+          "opacity_rel_l2": 0.12448396533727646,
+          "unit_ratio_a": 1.0,
+          "rgb_mae_mean": 0.03270242797831694,
+          "rgb_mae_max_target": 0.03506259620189667,
+          "rgb_psnr_mean": 25.337155024210613,
+          "rgb_psnr_min_target": 24.784156799316406,
+          "rgb_max_abs": 0.49106690287590027,
+          "per_target": [
+            {
+              "mae": 0.03506259620189667,
+              "psnr": 24.784156799316406,
+              "max_abs": 0.4784683585166931
+            },
+            {
+              "mae": 0.03253745287656784,
+              "psnr": 25.349321365356445,
+              "max_abs": 0.4375346899032593
+            },
+            {
+              "mae": 0.03050723485648632,
+              "psnr": 25.877986907958984,
+              "max_abs": 0.49106690287590027
+            }
+          ]
+        },
+        "2.0": {
+          "depth_rel_l2_after_undo": 0.4282710552215576,
+          "means_rel_l2_after_undo": 0.41976648569107056,
+          "cov_rel_l2_after_undo": 1.5172128677368164,
+          "opacity_rel_l2": 0.061232078820466995,
+          "unit_ratio_a": 1.0,
+          "rgb_mae_mean": 0.04184714828928312,
+          "rgb_mae_max_target": 0.04286004230380058,
+          "rgb_psnr_mean": 23.058854420979817,
+          "rgb_psnr_min_target": 22.847013473510742,
+          "rgb_max_abs": 0.578682541847229,
+          "per_target": [
+            {
+              "mae": 0.04020310938358307,
+              "psnr": 23.384567260742188,
+              "max_abs": 0.5261538624763489
+            },
+            {
+              "mae": 0.04286004230380058,
+              "psnr": 22.847013473510742,
+              "max_abs": 0.5729573369026184
+            },
+            {
+              "mae": 0.0424782931804657,
+              "psnr": 22.944982528686523,
+              "max_abs": 0.578682541847229
+            }
+          ]
+        }
+      },
+      "compiled": {
+        "0.5": {
+          "depth_rel_l2_after_undo": 0.0001084784817066975,
+          "means_rel_l2_after_undo": 0.00010656825907062739,
+          "cov_rel_l2_after_undo": 0.0004559667140711099,
+          "opacity_rel_l2": 0.00011356172035448253,
+          "unit_ratio_a": 2.000000019266148,
+          "expected_a": 2.0,
+          "rgb_mae_mean": 4.602432333437415e-05,
+          "rgb_mae_max_target": 4.747026468976401e-05,
+          "rgb_psnr_mean": 72.8021469116211,
+          "rgb_psnr_min_target": 72.55816650390625,
+          "rgb_max_abs": 0.024006307125091553,
+          "per_target": [
+            {
+              "mae": 4.549214645521715e-05,
+              "psnr": 72.84175872802734,
+              "max_abs": 0.024006307125091553
+            },
+            {
+              "mae": 4.51105588581413e-05,
+              "psnr": 73.00651550292969,
+              "max_abs": 0.017882704734802246
+            },
+            {
+              "mae": 4.747026468976401e-05,
+              "psnr": 72.55816650390625,
+              "max_abs": 0.019568443298339844
+            }
+          ]
+        },
+        "2.0": {
+          "depth_rel_l2_after_undo": 0.00020019251678604633,
+          "means_rel_l2_after_undo": 0.00019634068303275853,
+          "cov_rel_l2_after_undo": 0.0010612396290525794,
+          "opacity_rel_l2": 0.00011389336577849463,
+          "unit_ratio_a": 0.500000004816537,
+          "expected_a": 0.5,
+          "rgb_mae_mean": 4.635467121261172e-05,
+          "rgb_mae_max_target": 4.731591616291553e-05,
+          "rgb_psnr_mean": 72.7980448404948,
+          "rgb_psnr_min_target": 72.59439086914062,
+          "rgb_max_abs": 0.023828566074371338,
+          "per_target": [
+            {
+              "mae": 4.671518036047928e-05,
+              "psnr": 72.74762725830078,
+              "max_abs": 0.023828566074371338
+            },
+            {
+              "mae": 4.503291711444035e-05,
+              "psnr": 73.05211639404297,
+              "max_abs": 0.017832279205322266
+            },
+            {
+              "mae": 4.731591616291553e-05,
+              "psnr": 72.59439086914062,
+              "max_abs": 0.019512951374053955
+            }
+          ]
+        }
+      },
+      "checks": {
+        "0.5": {
+          "raw_rgb_failure": true,
+          "compiled_rgb_success": true
+        },
+        "2.0": {
+          "raw_rgb_failure": true,
+          "compiled_rgb_success": true
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,8 @@
   "spec_files": [
     "specs/depthsplat.json",
     "specs/mvsplat.json",
-    "specs/f4splat.json"
+    "specs/f4splat.json",
+    "specs/instant_nurec.json"
   ],
   "forbidden_compiled_factor_keys": [],
   "specs_store_no_explicit_compiled_exponents_or_factors": true,
@@ -28,6 +29,10 @@
     "F4Splat": {
       "gaussian_mean": 1,
       "gaussian_scale": 1,
+      "world_length": 1
+    },
+    "InstantNuRec": {
+      "inverse_world_length": -1,
       "world_length": 1
     }
   },
@@ -57,7 +62,8 @@
   "compiled_plan_counts": {
     "DepthSplat": 6,
     "MVSplat": 3,
-    "F4Splat_repair_group_only": 1
+    "F4Splat_repair_group_only": 1,
+    "InstantNuRec_explicit_carrier": 1
   },
   "native_identity_certificates": {
     "DepthSplat": {
@@ -143,6 +149,20 @@
         }
       ],
       "exact_identity_by_construction": true
+    },
+    "InstantNuRec": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "Instant-NuRec scene_rescale carrier",
+          "side": "attribute.scene_rescale",
+          "power_of_a": 1
+        }
+      ],
+      "exact_identity_by_construction": true
     }
   },
   "repair_groups": {
@@ -158,6 +178,9 @@
     "F4Splat": [
       "",
       "f4splat_gaussian_size"
+    ],
+    "InstantNuRec_scalar": [
+      "instant_nurec_explicit_unit_carrier"
     ]
   },
   "all_pass": true

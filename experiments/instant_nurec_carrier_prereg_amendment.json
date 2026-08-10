@@ -1,0 +1,39 @@
+{
+  "name": "Instant-NuRec carrier preregistration pre-forward amendment",
+  "status": "locked before any released-checkpoint forward pass in this project",
+  "reason": "Two independently prepared preregistrations agreed on checkpoint, scene, 18 frame indices, four unit scales, carrier law, and thresholds but differed in image preprocessing wording: direct anisotropic resize versus aspect-preserving cover-resize plus center crop. This amendment resolves that discrepancy before inference without changing any acceptance threshold.",
+  "parent_protocols": [
+    {
+      "path": "experiments/instant_nurec_unit_carrier_prereg.json",
+      "sha256": "cd9e7c79dfaec94b4e7889b9cb42bfbc02f675a85804ff66364bc04eb2fe60b9"
+    },
+    {
+      "path": "experiments/instant_nurec_explicit_carrier_prereg.json",
+      "sha256": "916d31cc9b7c0be0da639279a1b004f7862077d5b6f546aeab0a41749a6b1043"
+    }
+  ],
+  "resolved_preprocessing": {
+    "policy": "aspect-preserving cover-resize to at least 448x784 followed by centered crop to exactly 448x784",
+    "intrinsics": "use normalized DL3DV intrinsics; after centered crop multiply normalized fx by w_scaled/784 and fy by h_scaled/448, matching the DepthSplat crop-shim convention",
+    "rationale": "avoid anisotropic image deformation and preserve a calibrated pinhole geometry for the physical unit test",
+    "ray_construction": "unit world-space pinhole directions; origins equal physical C2W translations; distance_to_depth_scale equals normalized camera-ray z"
+  },
+  "unchanged": {
+    "checkpoint_sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b",
+    "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+    "frame_indices": [0, 19, 37, 56, 75, 94, 112, 131, 150, 168, 187, 206, 224, 243, 262, 281, 299, 318],
+    "unit_scales": [0.25, 0.5, 2.0, 4.0],
+    "native_scene_rescale": 0.15,
+    "carrier_semantic_type": "L^-1",
+    "strict_acceptance": {
+      "native_identity_max_abs": 0.0,
+      "carrier_positions_rel_l2_after_undo_max": 1e-5,
+      "carrier_scales_rel_l2_after_undo_max": 1e-5,
+      "carrier_rotation_max_abs": 1e-5,
+      "carrier_rgb_max_abs": 1e-5,
+      "carrier_opacity_max_abs": 1e-5,
+      "all_four_carrier_cases_must_pass": true
+    }
+  },
+  "reporting": "The amendment itself must be cited by the dynamic result artifact. No outcome-dependent preprocessing or threshold change is permitted after this file is locked."
+}

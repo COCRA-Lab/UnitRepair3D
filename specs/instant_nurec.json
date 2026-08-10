@@ -1,0 +1,22 @@
+{
+  "name": "Instant-NuRec explicit checkpoint unit carrier",
+  "physical_types": {
+    "anchors": {"world_length": 1},
+    "constraints": [
+      {"op": "inverse", "out": "inverse_world_length", "x": "world_length", "label": "scene_rescale maps current world lengths into the checkpoint internal coordinate convention"}
+    ]
+  },
+  "module_contracts": [],
+  "literal_contracts": [],
+  "scalar_attribute_contracts": [
+    {
+      "name": "Instant-NuRec scene_rescale carrier",
+      "module_path": "",
+      "attribute": "scene_rescale",
+      "method_name": "forward",
+      "type": "inverse_world_length",
+      "trace_nodes": ["instant_nurec_scene_rescale"],
+      "repair_group": "instant_nurec_explicit_unit_carrier"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "dataset": "haofeixu/dl3dv-480p-chunks:test",
+    "source_manifest": "experiments/dl3dv_99scene_manifest.json",
+    "preregistration": "experiments/dl3dv_rgb_prevalence_prereg.json",
+    "chunk": "000032.torch",
+    "mode": "raw",
+    "views": 2,
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "target_selection": {
+      "source": "official DepthSplat 2-view DL3DV evaluation target sequence",
+      "exclude_context_views": true,
+      "quantiles": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "index_formula": "floor(q * (N - 1)) over the ordered non-context official target list",
+      "targets_per_scene": 3
+    },
+    "thresholds": null,
+    "scale_protocol": "isolated_manifest_extension",
+    "frozen_preregistered_scales": [
+      0.5,
+      2.0
+    ],
+    "output_namespace": "dl3dv_99scene"
+  },
+  "rows": [
+    {
+      "scene": "b3bf9079b442c681749f6bd95cfb0659c6d844f2228b2f4fa4b602a0e3627b9a",
+      "chunk": "000032.torch",
+      "mode": "raw",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "scales": {
+        "0.5": {
+          "mae_mean": 0.06802353635430336,
+          "mae_max_target": 0.07371626049280167,
+          "psnr_mean": 19.465192159016926,
+          "psnr_min_target": 18.684011459350586,
+          "max_abs": 0.7109227180480957,
+          "per_target": [
+            {
+              "mae": 0.058399710804224014,
+              "psnr": 20.536483764648438,
+              "max_abs": 0.5988353490829468
+            },
+            {
+              "mae": 0.07371626049280167,
+              "psnr": 18.684011459350586,
+              "max_abs": 0.7109227180480957
+            },
+            {
+              "mae": 0.0719546377658844,
+              "psnr": 19.175081253051758,
+              "max_abs": 0.6075881123542786
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        },
+        "2.0": {
+          "mae_mean": 0.11753040303786595,
+          "mae_max_target": 0.12779918313026428,
+          "psnr_mean": 15.145799001057943,
+          "psnr_min_target": 14.42827320098877,
+          "max_abs": 0.9646071195602417,
+          "per_target": [
+            {
+              "mae": 0.0991995707154274,
+              "psnr": 16.555952072143555,
+              "max_abs": 0.9646071195602417
+            },
+            {
+              "mae": 0.1255924552679062,
+              "psnr": 14.42827320098877,
+              "max_abs": 0.9620310068130493
+            },
+            {
+              "mae": 0.12779918313026428,
+              "psnr": 14.453171730041504,
+              "max_abs": 0.9542101621627808
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        }
+      }
+    },
+    {
+      "scene": "b4f53094fd31dcc2de1c1d1fdfeffac5259e9bdf39d77b552ff948e4bdf1fd8e",
+      "chunk": "000032.torch",
+      "mode": "raw",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "scales": {
+        "0.5": {
+          "mae_mean": 0.08400844782590866,
+          "mae_max_target": 0.09827691316604614,
+          "psnr_mean": 17.709954579671223,
+          "psnr_min_target": 16.463510513305664,
+          "max_abs": 0.8260437250137329,
+          "per_target": [
+            {
+              "mae": 0.06850942969322205,
+              "psnr": 19.211483001708984,
+              "max_abs": 0.8029516935348511
+            },
+            {
+              "mae": 0.0852390006184578,
+              "psnr": 17.454870223999023,
+              "max_abs": 0.8260437250137329
+            },
+            {
+              "mae": 0.09827691316604614,
+              "psnr": 16.463510513305664,
+              "max_abs": 0.8230667114257812
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        },
+        "2.0": {
+          "mae_mean": 0.13360722611347833,
+          "mae_max_target": 0.14048251509666443,
+          "psnr_mean": 13.873149871826172,
+          "psnr_min_target": 13.328265190124512,
+          "max_abs": 0.9816188216209412,
+          "per_target": [
+            {
+              "mae": 0.12033956497907639,
+              "psnr": 14.723617553710938,
+              "max_abs": 0.9329084157943726
+            },
+            {
+              "mae": 0.1399995982646942,
+              "psnr": 13.328265190124512,
+              "max_abs": 0.9816188216209412
+            },
+            {
+              "mae": 0.14048251509666443,
+              "psnr": 13.567566871643066,
+              "max_abs": 0.9745897054672241
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        }
+      }
+    },
+    {
+      "scene": "b5faa2a8ce980030125717352086bf9ec16c5d994bae3b3a732da3eb67cf4fa8",
+      "chunk": "000032.torch",
+      "mode": "raw",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "scales": {
+        "0.5": {
+          "mae_mean": 0.06888564303517342,
+          "mae_max_target": 0.0776045024394989,
+          "psnr_mean": 20.32540448506673,
+          "psnr_min_target": 19.690479278564453,
+          "max_abs": 0.6563816070556641,
+          "per_target": [
+            {
+              "mae": 0.06200296804308891,
+              "psnr": 21.30184555053711,
+              "max_abs": 0.5134739875793457
+            },
+            {
+              "mae": 0.0776045024394989,
+              "psnr": 19.690479278564453,
+              "max_abs": 0.507161021232605
+            },
+            {
+              "mae": 0.06704945862293243,
+              "psnr": 19.983888626098633,
+              "max_abs": 0.6563816070556641
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        },
+        "2.0": {
+          "mae_mean": 0.16954606274763742,
+          "mae_max_target": 0.192068949341774,
+          "psnr_mean": 13.155707041422525,
+          "psnr_min_target": 12.187191009521484,
+          "max_abs": 0.7938641905784607,
+          "per_target": [
+            {
+              "mae": 0.15238773822784424,
+              "psnr": 13.958328247070312,
+              "max_abs": 0.7612603306770325
+            },
+            {
+              "mae": 0.192068949341774,
+              "psnr": 12.187191009521484,
+              "max_abs": 0.7892780303955078
+            },
+            {
+              "mae": 0.16418150067329407,
+              "psnr": 13.321601867675781,
+              "max_abs": 0.7938641905784607
+            }
+          ],
+          "unit_ratio_a": 1.0,
+          "expected_a": 1.0
+        }
+      }
+    }
+  ]
+}

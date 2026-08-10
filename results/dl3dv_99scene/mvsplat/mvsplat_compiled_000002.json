@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "preregistration": "experiments/mvsplat_21scene_unit_gcg_prereg.json",
+    "protocol_sha256": "5ab4df2d79459f14fae99a4fab2e7204bd5e3e8c0c71a6027e84ad28751d0403",
+    "manifest": "experiments/dl3dv_99scene_manifest.json",
+    "chunk": "000002.torch",
+    "mode": "compiled",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "scale_protocol": "isolated_manifest_extension",
+    "frozen_preregistered_scales": [
+      0.5,
+      2.0
+    ],
+    "output_namespace": "dl3dv_99scene"
+  },
+  "rows": [
+    {
+      "scene": "093ef327b4e4f9d4ee52c02a354a53558a8652157fb0d58f3b4a708734afb334",
+      "chunk": "000002.torch",
+      "mode": "compiled",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "native_unit_ratio_a": 1.0000000023901612,
+      "scales": {
+        "0.5": {
+          "depth_rel_l2_after_undo": 0.004913777578622103,
+          "means_rel_l2_after_undo": 0.005044574849307537,
+          "cov_rel_l2_after_undo": 0.007715441752225161,
+          "opacity_rel_l2": 0.0005986395408399403,
+          "unit_ratio_a": 2.0000000047803224,
+          "expected_a": 2.0,
+          "rgb_mae_mean": 0.0010224434275490542,
+          "rgb_mae_max_target": 0.00130948843434453,
+          "rgb_psnr_mean": 55.99009577433268,
+          "rgb_psnr_min_target": 53.344573974609375,
+          "rgb_max_abs": 0.029987096786499023,
+          "per_target": [
+            {
+              "mae": 0.0008183114696294069,
+              "psnr": 57.25648498535156,
+              "max_abs": 0.0201185941696167
+            },
+            {
+              "mae": 0.0009395303786732256,
+              "psnr": 57.36922836303711,
+              "max_abs": 0.02086871862411499
+            },
+            {
+              "mae": 0.00130948843434453,
+              "psnr": 53.344573974609375,
+              "max_abs": 0.029987096786499023
+            }
+          ]
+        },
+        "2.0": {
+          "depth_rel_l2_after_undo": 0.00559614272788167,
+          "means_rel_l2_after_undo": 0.005744969472289085,
+          "cov_rel_l2_after_undo": 0.00897188950330019,
+          "opacity_rel_l2": 0.000600022787693888,
+          "unit_ratio_a": 0.5000000011950806,
+          "expected_a": 0.5,
+          "rgb_mae_mean": 0.0010081358098735411,
+          "rgb_mae_max_target": 0.0012357613304629922,
+          "rgb_psnr_mean": 56.03592300415039,
+          "rgb_psnr_min_target": 53.91004943847656,
+          "rgb_max_abs": 0.02776312828063965,
+          "per_target": [
+            {
+              "mae": 0.0008270833059214056,
+              "psnr": 57.095726013183594,
+              "max_abs": 0.02015283703804016
+            },
+            {
+              "mae": 0.0009615627932362258,
+              "psnr": 57.101993560791016,
+              "max_abs": 0.023464500904083252
+            },
+            {
+              "mae": 0.0012357613304629922,
+              "psnr": 53.91004943847656,
+              "max_abs": 0.02776312828063965
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scene": "0a1b7c20a92c43c6b8954b1ac909fb2f0fa8b2997b80604bc8bbec80a1cb2da3",
+      "chunk": "000002.torch",
+      "mode": "compiled",
+      "views": 2,
+      "context_indices": [
+        0,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "native_unit_ratio_a": 1.0000000023901612,
+      "scales": {
+        "0.5": {
+          "depth_rel_l2_after_undo": 0.004201521165668964,
+          "means_rel_l2_after_undo": 0.0046387845650315285,
+          "cov_rel_l2_after_undo": 0.007524788845330477,
+          "opacity_rel_l2": 0.0002814455656334758,
+          "unit_ratio_a": 2.0000000047803224,
+          "expected_a": 2.0,
+          "rgb_mae_mean": 0.00013737682699381062,
+          "rgb_mae_max_target": 0.00016966376279015094,
+          "rgb_psnr_mean": 68.7701187133789,
+          "rgb_psnr_min_target": 67.95535278320312,
+          "rgb_max_abs": 0.018883228302001953,
+          "per_target": [
+            {
+              "mae": 0.000117780378786847,
+              "psnr": 68.87200927734375,
+              "max_abs": 0.018883228302001953
+            },
+            {
+              "mae": 0.00012468633940443397,
+              "psnr": 69.48299407958984,
+              "max_abs": 0.015322655439376831
+            },
+            {
+              "mae": 0.00016966376279015094,
+              "psnr": 67.95535278320312,
+              "max_abs": 0.018359720706939697
+            }
+          ]
+        },
+        "2.0": {
+          "depth_rel_l2_after_undo": 0.0041611590422689915,
+          "means_rel_l2_after_undo": 0.00459443312138319,
+          "cov_rel_l2_after_undo": 0.007709138095378876,
+          "opacity_rel_l2": 0.0002853061305359006,
+          "unit_ratio_a": 0.5000000011950806,
+          "expected_a": 0.5,
+          "rgb_mae_mean": 0.00013731892492311695,
+          "rgb_mae_max_target": 0.0001694740931270644,
+          "rgb_psnr_mean": 68.40356190999348,
+          "rgb_psnr_min_target": 67.38265228271484,
+          "rgb_max_abs": 0.023179173469543457,
+          "per_target": [
+            {
+              "mae": 0.000117804593173787,
+              "psnr": 68.70781707763672,
+              "max_abs": 0.023179173469543457
+            },
+            {
+              "mae": 0.00012467808846849948,
+              "psnr": 69.1202163696289,
+              "max_abs": 0.01970180869102478
+            },
+            {
+              "mae": 0.0001694740931270644,
+              "psnr": 67.38265228271484,
+              "max_abs": 0.022780001163482666
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scene": "0a485338bbdaf19ba9090b874bb36ef0599a9c9a475a382c22903cf5981c6ea6",
+      "chunk": "000002.torch",
+      "mode": "compiled",
+      "views": 2,
+      "context_indices": [
+        5,
+        49
+      ],
+      "target_indices": [
+        12,
+        24,
+        36
+      ],
+      "native_unit_ratio_a": 1.0000000023901612,
+      "scales": {
+        "0.5": {
+          "depth_rel_l2_after_undo": 0.0032511642202734947,
+          "means_rel_l2_after_undo": 0.003266785526648164,
+          "cov_rel_l2_after_undo": 0.007502704858779907,
+          "opacity_rel_l2": 0.000262058136286214,
+          "unit_ratio_a": 2.0000000047803224,
+          "expected_a": 2.0,
+          "rgb_mae_mean": 0.00014142424333840609,
+          "rgb_mae_max_target": 0.00015677236660849303,
+          "rgb_psnr_mean": 67.46415201822917,
+          "rgb_psnr_min_target": 63.48857116699219,
+          "rgb_max_abs": 0.037208735942840576,
+          "per_target": [
+            {
+              "mae": 0.00015677236660849303,
+              "psnr": 68.91502380371094,
+              "max_abs": 0.008004873991012573
+            },
+            {
+              "mae": 0.00014275065041147172,
+              "psnr": 69.98886108398438,
+              "max_abs": 0.00883185863494873
+            },
+            {
+              "mae": 0.0001247497129952535,
+              "psnr": 63.48857116699219,
+              "max_abs": 0.037208735942840576
+            }
+          ]
+        },
+        "2.0": {
+          "depth_rel_l2_after_undo": 0.003468649461865425,
+          "means_rel_l2_after_undo": 0.0034852882381528616,
+          "cov_rel_l2_after_undo": 0.00893752183765173,
+          "opacity_rel_l2": 0.0002554850943852216,
+          "unit_ratio_a": 0.5000000011950806,
+          "expected_a": 0.5,
+          "rgb_mae_mean": 0.0001508539329127719,
+          "rgb_mae_max_target": 0.00017504564311821014,
+          "rgb_psnr_mean": 66.67294057210286,
+          "rgb_psnr_min_target": 64.34703063964844,
+          "rgb_max_abs": 0.03526270389556885,
+          "per_target": [
+            {
+              "mae": 0.00017504564311821014,
+              "psnr": 65.3646240234375,
+              "max_abs": 0.0273781418800354
+            },
+            {
+              "mae": 0.0001693976082606241,
+              "psnr": 64.34703063964844,
+              "max_abs": 0.03526270389556885
+            },
+            {
+              "mae": 0.00010811854735948145,
+              "psnr": 70.30716705322266,
+              "max_abs": 0.023900091648101807
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

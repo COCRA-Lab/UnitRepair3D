@@ -110,9 +110,14 @@ def run_mode(args: argparse.Namespace) -> dict:
         scales = [float(x) for x in args.scales]
         if 1.0 in scales:
             raise ValueError("crossscale actions should exclude native scale 1.0")
-        scale_protocol = "isolated_crossscale_extension"
+        scale_protocol = (
+            "isolated_manifest_extension"
+            if scales == frozen_scales
+            else "isolated_crossscale_extension"
+        )
 
-    manifest = json.loads(P.MANIFEST.read_text())
+    manifest_path = P.MANIFEST if args.manifest is None else ROOT / args.manifest
+    manifest = json.loads(manifest_path.read_text())
     allowed = {x["file"] for x in manifest["chunks"]}
     if args.chunk not in allowed:
         raise ValueError(f"chunk {args.chunk} is not in preregistered manifest")
@@ -204,7 +209,7 @@ def run_mode(args: argparse.Namespace) -> dict:
     out = {
         "metadata": {
             "dataset": prereg["dataset"],
-            "source_manifest": prereg["source_manifest"],
+            "source_manifest": str(manifest_path.relative_to(ROOT)),
             "preregistration": str(PREREG.relative_to(ROOT)),
             "chunk": args.chunk,
             "mode": args.mode,
@@ -232,7 +237,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--mode", choices=["raw", "dimensional", "compiled"], required=True)
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--scales", type=float, nargs="+", default=None)
-    p.add_argument("--output-namespace", default=None, help="isolate non-frozen scale extensions under results/<namespace>/depthsplat")
+    p.add_argument("--output-namespace", default=None, help="isolate manifest/scale extensions under results/<namespace>/depthsplat")
+    p.add_argument("--manifest", default=None, help="repo-relative frozen manifest; defaults to the original 21-scene manifest")
     return p.parse_args()
 
 

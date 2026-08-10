@@ -3,9 +3,10 @@
     "models": [
       "depthsplat",
       "mvsplat",
-      "f4splat"
+      "f4splat",
+      "instant_nurec"
     ],
-    "model_count": 3,
+    "model_count": 4,
     "measurement": "declarative semantic facts, not source-code LOC, are the primary burden metric"
   },
   "models": {
@@ -17,6 +18,7 @@
       "module_interfaces": 3,
       "typed_tensor_attachments": 5,
       "typed_literal_attachments": 1,
+      "typed_scalar_attribute_attachments": 0,
       "semantic_type_attachments": 6,
       "dynamic_location_expressions": 0,
       "unique_nonempty_repair_groups": [
@@ -45,6 +47,7 @@
       "module_interfaces": 2,
       "typed_tensor_attachments": 2,
       "typed_literal_attachments": 1,
+      "typed_scalar_attribute_attachments": 0,
       "semantic_type_attachments": 3,
       "dynamic_location_expressions": 3,
       "unique_nonempty_repair_groups": [
@@ -69,6 +72,7 @@
       "module_interfaces": 2,
       "typed_tensor_attachments": 2,
       "typed_literal_attachments": 0,
+      "typed_scalar_attribute_attachments": 0,
       "semantic_type_attachments": 2,
       "dynamic_location_expressions": 0,
       "unique_nonempty_repair_groups": [
@@ -81,18 +85,40 @@
         "world_length": 1
       },
       "explicit_compiled_factor_fields": []
+    },
+    "instant_nurec": {
+      "spec": "specs/instant_nurec.json",
+      "nonblank_json_lines": 22,
+      "anchors": 1,
+      "symbolic_constraints": 1,
+      "module_interfaces": 0,
+      "typed_tensor_attachments": 0,
+      "typed_literal_attachments": 0,
+      "typed_scalar_attribute_attachments": 1,
+      "semantic_type_attachments": 1,
+      "dynamic_location_expressions": 0,
+      "unique_nonempty_repair_groups": [
+        "instant_nurec_explicit_unit_carrier"
+      ],
+      "derived_physical_types": 2,
+      "derived_exponents": {
+        "inverse_world_length": -1,
+        "world_length": 1
+      },
+      "explicit_compiled_factor_fields": []
     }
   },
   "totals": {
-    "anchors": 3,
-    "symbolic_constraints": 12,
+    "anchors": 4,
+    "symbolic_constraints": 13,
     "module_interfaces": 7,
     "typed_tensor_attachments": 9,
     "typed_literal_attachments": 2,
-    "semantic_type_attachments": 11,
+    "typed_scalar_attribute_attachments": 1,
+    "semantic_type_attachments": 12,
     "dynamic_location_expressions": 3,
-    "unique_nonempty_repair_groups": 5,
-    "derived_physical_types": 17,
+    "unique_nonempty_repair_groups": 6,
+    "derived_physical_types": 19,
     "explicit_compiled_factor_fields": 0
   },
   "automation_boundary": {
@@ -104,7 +130,7 @@
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
-      "attach semantic physical types to the correct model interface/path",
+      "attach semantic physical types to the correct model interface/path/scalar attribute",
       "name repair groups that must be closed together"
     ],
     "zero_annotation_claim_supported": false

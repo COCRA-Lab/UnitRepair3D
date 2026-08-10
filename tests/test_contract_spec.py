@@ -64,6 +64,34 @@ def test_contradictory_declarative_types_fail_closed():
         derive_contract_spec_types(spec)
 
 
+def test_scalar_attribute_carrier_is_derived_declaratively():
+    spec = {
+        "name": "explicit-carrier",
+        "physical_types": {
+            "anchors": {"world_length": 1},
+            "constraints": [
+                {"op": "inverse", "out": "inverse_length", "x": "world_length"},
+            ],
+        },
+        "module_contracts": [],
+        "scalar_attribute_contracts": [{
+            "name": "scene unit carrier",
+            "module_path": "core",
+            "attribute": "scene_rescale",
+            "type": "inverse_length",
+            "repair_group": "carrier",
+        }],
+    }
+    compiled = compile_contract_spec(spec)
+    assert compiled.derived_exponents["inverse_length"] == -1
+    assert len(compiled.scalar_attribute_contracts) == 1
+    carrier = compiled.scalar_attribute_contracts[0]
+    assert carrier.module_path == "core"
+    assert carrier.attribute == "scene_rescale"
+    assert carrier.exponent == -1
+    assert carrier.repair_group == "carrier"
+
+
 def test_unknown_type_name_in_port_is_rejected():
     spec = {
         "name": "bad-port",

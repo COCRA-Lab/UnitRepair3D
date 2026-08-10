@@ -1,0 +1,1944 @@
+{
+  "metadata": {
+    "manifest": "experiments/acid_94scene_manifest.json",
+    "manifest_sha256": "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e",
+    "preregistration": "experiments/acid_94scene_unit_prereg.json",
+    "preregistration_sha256": "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf",
+    "independent_physical_scenes": 94,
+    "unit_scales": [
+      0.5,
+      2.0
+    ],
+    "architectures": 3,
+    "counting_note": "564 is model x scene x scale evaluations per condition; only 94 physical scenes are independent.",
+    "dataset_claim_boundary": "large independent second-dataset metamorphic correctness test; not a standard ACID reconstruction-quality benchmark and not evidence that the third-party mirror is the original official host"
+  },
+  "models": {
+    "depthsplat": {
+      "files_expected": 20,
+      "files_missing": [],
+      "independent_scenes": 94,
+      "expected_independent_scenes": 94,
+      "scene_set_exact": true,
+      "duplicate_scenes": [],
+      "scene_scale_cases": 188,
+      "raw_case_failures": {
+        "pass": 123,
+        "total": 188,
+        "fraction": 0.6542553191489362,
+        "wilson_95": [
+          0.5837922774384031,
+          0.7185404804201635
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 188,
+        "total": 188,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9799751461622506,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 44,
+        "total": 94,
+        "fraction": 0.46808510638297873,
+        "wilson_95": [
+          0.3704572385638639,
+          0.5682191526644071
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "native_identity_exact_scenes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "raw_primary_metric": {
+        "min": 0.0017729878115157287,
+        "median": 0.01422772913550337,
+        "max": 0.054370589554309845,
+        "mean": 0.015583773810707085
+      },
+      "compiled_primary_metric": {
+        "min": 0.0,
+        "median": 1.833263164977931e-05,
+        "max": 0.00036670369445346296,
+        "mean": 1.833010164837944e-05
+      },
+      "protocol_hashes": [
+        "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf"
+      ],
+      "manifest_hashes": [
+        "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e"
+      ],
+      "acceptance_pass": false,
+      "per_scene": [
+        {
+          "scene": "08983125acd37c2b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "aa97de88417d68cc",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b7e07cc78c9eca32",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1cef85cf0645fcd8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "32e0d2534aebdeb7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6f14b4b98e23ab27",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d5064ec1ea4407c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c95121e20649046c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0279d21cccedb54c",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4d15bbd24aca6c34",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79ecf4737fa62d10",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9d35433352d5391f",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c2877d35435a04b5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c63f5ade99ea245e",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f4b19d1b737de797",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3ba87af66c22caaf",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3f6ebd42f9c19f61",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d60884a98e4608c7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "26c6856ec18ffa62",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a8f7293af4b07f4",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9de923f6c90de53f",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d994fb147f81833b",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f1beb221d42d1b84",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "34a2212bca49e2fe",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "38465021a239d46e",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a50f9f188decb035",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ab33ad515b1b8e81",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b348747987125fad",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b36b5847e6f8e1a1",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f630e6a98697e4ce",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d30ecc51b8e89c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9eb1a788203cee90",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e0e9f1803a42d9a6",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "edad763f950e9f8d",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "57b09b1e586445e0",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8bd6ae2deb067504",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "abd8251dc20f5058",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c1c4c7ee268ca4d4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cc98956ac8865c28",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ee2f9519bcbefedd",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f53006119622ad0d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "025e7746264e9803",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "09fee85dd8e273c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0d8c711d793bea47",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "361ba9e2f4b13ebc",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b44198a207ee449",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "14674cb35e86f209",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "58b4bf155a5665b7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c0d427772deb0dab",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e51f49d598c1431f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f5e0681a9e98bf13",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1091d31d808ce394",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "23b1dfb32733a007",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5d82f72f45c829d0",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "987fb4738a7e35a9",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9990bdafb9b0a605",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6e8f233094c5064",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "bcc56dcb70fd50bb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fd3acb362205d6eb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b4a2f22da537243",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "117f1a223f12f66a",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4b86e20268277098",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b0442d04f364c36",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b28d6948e2815013",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6d90c54ca6238553",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "71ef781e0eb44512",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2a57dca01bd2f2df",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79502ebab72249af",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cf2d2b0bd726e2cd",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ecad96c59526d45f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fc00edbd1d936174",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00019eec87249214",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2fa25cf5445d741b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3a7a97943a5a9910",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b4eeae9131841ed7",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cd750b497ebf0499",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cdf5cb6894eba2c4",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "eca0d0202e093168",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00c313231f445b05",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "19f8b4037341bf18",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a2b48f570c3d442",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8960f77d1e5653f5",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1980466d9ae2108b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "670781af677d3ac4",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "95f8d06847618b91",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b54f02ded39e4748",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "064cc91679310a7a",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "427f7676b9934f43",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8cd858f9aee40cf1",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6901c14b2f874f8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b15fc043afda11eb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "48e052bc1848d86d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4af4b2e6722ef274",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e76982afe8dec0cd",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        }
+      ]
+    },
+    "mvsplat": {
+      "files_expected": 20,
+      "files_missing": [],
+      "independent_scenes": 94,
+      "expected_independent_scenes": 94,
+      "scene_set_exact": true,
+      "duplicate_scenes": [],
+      "scene_scale_cases": 188,
+      "raw_case_failures": {
+        "pass": 130,
+        "total": 188,
+        "fraction": 0.6914893617021277,
+        "wilson_95": [
+          0.6221823603399783,
+          0.753127270105139
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 188,
+        "total": 188,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9799751461622506,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 57,
+        "total": 94,
+        "fraction": 0.6063829787234043,
+        "wilson_95": [
+          0.5053093955361283,
+          0.6991026337029684
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "native_identity_exact_scenes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "raw_primary_metric": {
+        "min": 0.0027146988237897554,
+        "median": 0.013844162536164124,
+        "max": 0.11102114369471867,
+        "mean": 0.017402333557087243
+      },
+      "compiled_primary_metric": {
+        "min": 0.0,
+        "median": 2.3046606656862423e-05,
+        "max": 0.0001074822624408019,
+        "mean": 2.1068541893831198e-05
+      },
+      "protocol_hashes": [
+        "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf"
+      ],
+      "manifest_hashes": [
+        "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e"
+      ],
+      "acceptance_pass": false,
+      "per_scene": [
+        {
+          "scene": "08983125acd37c2b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "aa97de88417d68cc",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b7e07cc78c9eca32",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1cef85cf0645fcd8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "32e0d2534aebdeb7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6f14b4b98e23ab27",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d5064ec1ea4407c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c95121e20649046c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0279d21cccedb54c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4d15bbd24aca6c34",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79ecf4737fa62d10",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9d35433352d5391f",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c2877d35435a04b5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c63f5ade99ea245e",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f4b19d1b737de797",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3ba87af66c22caaf",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3f6ebd42f9c19f61",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d60884a98e4608c7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "26c6856ec18ffa62",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a8f7293af4b07f4",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9de923f6c90de53f",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d994fb147f81833b",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f1beb221d42d1b84",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "34a2212bca49e2fe",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "38465021a239d46e",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a50f9f188decb035",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ab33ad515b1b8e81",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b348747987125fad",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b36b5847e6f8e1a1",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f630e6a98697e4ce",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d30ecc51b8e89c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9eb1a788203cee90",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e0e9f1803a42d9a6",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "edad763f950e9f8d",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "57b09b1e586445e0",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8bd6ae2deb067504",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "abd8251dc20f5058",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c1c4c7ee268ca4d4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cc98956ac8865c28",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ee2f9519bcbefedd",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f53006119622ad0d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "025e7746264e9803",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "09fee85dd8e273c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0d8c711d793bea47",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "361ba9e2f4b13ebc",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b44198a207ee449",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "14674cb35e86f209",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "58b4bf155a5665b7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c0d427772deb0dab",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e51f49d598c1431f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f5e0681a9e98bf13",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1091d31d808ce394",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "23b1dfb32733a007",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5d82f72f45c829d0",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "987fb4738a7e35a9",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9990bdafb9b0a605",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6e8f233094c5064",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "bcc56dcb70fd50bb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fd3acb362205d6eb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b4a2f22da537243",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "117f1a223f12f66a",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4b86e20268277098",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b0442d04f364c36",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b28d6948e2815013",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6d90c54ca6238553",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "71ef781e0eb44512",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2a57dca01bd2f2df",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79502ebab72249af",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cf2d2b0bd726e2cd",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ecad96c59526d45f",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fc00edbd1d936174",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00019eec87249214",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2fa25cf5445d741b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3a7a97943a5a9910",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b4eeae9131841ed7",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cd750b497ebf0499",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cdf5cb6894eba2c4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "eca0d0202e093168",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00c313231f445b05",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "19f8b4037341bf18",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a2b48f570c3d442",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8960f77d1e5653f5",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1980466d9ae2108b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "670781af677d3ac4",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "95f8d06847618b91",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b54f02ded39e4748",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "064cc91679310a7a",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "427f7676b9934f43",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8cd858f9aee40cf1",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6901c14b2f874f8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b15fc043afda11eb",
+          "raw_both_scales_fail": false,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "48e052bc1848d86d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4af4b2e6722ef274",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e76982afe8dec0cd",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        }
+      ]
+    },
+    "f4splat": {
+      "files_expected": 20,
+      "files_missing": [],
+      "independent_scenes": 94,
+      "expected_independent_scenes": 94,
+      "scene_set_exact": true,
+      "duplicate_scenes": [],
+      "scene_scale_cases": 188,
+      "raw_case_failures": {
+        "pass": 188,
+        "total": 188,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9799751461622506,
+          1.0
+        ]
+      },
+      "compiled_case_successes": {
+        "pass": 188,
+        "total": 188,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9799751461622506,
+          1.0
+        ]
+      },
+      "raw_both_scales_scene_failures": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "compiled_both_scales_scene_successes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "native_identity_exact_scenes": {
+        "pass": 94,
+        "total": 94,
+        "fraction": 1.0,
+        "wilson_95": [
+          0.9607365374237544,
+          1.0
+        ]
+      },
+      "raw_primary_metric": {
+        "min": 0.019982095807790756,
+        "median": 0.0667748898267746,
+        "max": 0.17911088466644287,
+        "mean": 0.0768408400521792
+      },
+      "compiled_primary_metric": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "protocol_hashes": [
+        "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf"
+      ],
+      "manifest_hashes": [
+        "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e"
+      ],
+      "acceptance_pass": true,
+      "per_scene": [
+        {
+          "scene": "08983125acd37c2b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "aa97de88417d68cc",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b7e07cc78c9eca32",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1cef85cf0645fcd8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "32e0d2534aebdeb7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6f14b4b98e23ab27",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d5064ec1ea4407c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c95121e20649046c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0279d21cccedb54c",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4d15bbd24aca6c34",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79ecf4737fa62d10",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9d35433352d5391f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c2877d35435a04b5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c63f5ade99ea245e",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f4b19d1b737de797",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3ba87af66c22caaf",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3f6ebd42f9c19f61",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d60884a98e4608c7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "26c6856ec18ffa62",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a8f7293af4b07f4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9de923f6c90de53f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "d994fb147f81833b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f1beb221d42d1b84",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "34a2212bca49e2fe",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "38465021a239d46e",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a50f9f188decb035",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ab33ad515b1b8e81",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b348747987125fad",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b36b5847e6f8e1a1",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f630e6a98697e4ce",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7d30ecc51b8e89c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9eb1a788203cee90",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e0e9f1803a42d9a6",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "edad763f950e9f8d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "57b09b1e586445e0",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8bd6ae2deb067504",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "abd8251dc20f5058",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c1c4c7ee268ca4d4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cc98956ac8865c28",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ee2f9519bcbefedd",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f53006119622ad0d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "025e7746264e9803",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "09fee85dd8e273c5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "0d8c711d793bea47",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "361ba9e2f4b13ebc",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b44198a207ee449",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "14674cb35e86f209",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "58b4bf155a5665b7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "c0d427772deb0dab",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e51f49d598c1431f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "f5e0681a9e98bf13",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1091d31d808ce394",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "23b1dfb32733a007",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5d82f72f45c829d0",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "987fb4738a7e35a9",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "9990bdafb9b0a605",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6e8f233094c5064",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "bcc56dcb70fd50bb",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fd3acb362205d6eb",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b4a2f22da537243",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "117f1a223f12f66a",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4b86e20268277098",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "7b0442d04f364c36",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b28d6948e2815013",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "6d90c54ca6238553",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "71ef781e0eb44512",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2a57dca01bd2f2df",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "79502ebab72249af",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cf2d2b0bd726e2cd",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "ecad96c59526d45f",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "fc00edbd1d936174",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00019eec87249214",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "2fa25cf5445d741b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "3a7a97943a5a9910",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b4eeae9131841ed7",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cd750b497ebf0499",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "cdf5cb6894eba2c4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "eca0d0202e093168",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "00c313231f445b05",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "19f8b4037341bf18",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "5a2b48f570c3d442",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8960f77d1e5653f5",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "1980466d9ae2108b",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "670781af677d3ac4",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "95f8d06847618b91",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b54f02ded39e4748",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "064cc91679310a7a",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "427f7676b9934f43",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "8cd858f9aee40cf1",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "a6901c14b2f874f8",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "b15fc043afda11eb",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "48e052bc1848d86d",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "4af4b2e6722ef274",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        },
+        {
+          "scene": "e76982afe8dec0cd",
+          "raw_both_scales_fail": true,
+          "compiled_both_scales_pass": true,
+          "native_identity_exact": true
+        }
+      ]
+    }
+  },
+  "aggregate": {
+    "raw_scene_scale_evaluations": 564,
+    "compiled_scene_scale_evaluations": 564,
+    "expected_per_condition": 564
+  },
+  "all_complete": true,
+  "all_scene_sets_exact": true,
+  "all_native_identity_exact": true,
+  "all_pass": false
+}

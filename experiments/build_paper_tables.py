@@ -47,6 +47,13 @@ def main() -> None:
     f4_h = [load("f4splat_contract_hypothesis_search_scene0.json"), load("f4splat_contract_hypothesis_search_scene1.json")]
     mv_h = [load("mvsplat_contract_hypothesis_search_scene0_2v.json"), load("mvsplat_contract_hypothesis_search_scene1_2v.json")]
     robust = [load("f4splat_contract_robustness_scene0.json"), load("f4splat_contract_robustness_scene1.json")]
+    dl99 = load("dl3dv_99scene_summary.json")
+    acid = load("acid_94scene_summary.json")
+    acid_author = load("acid_author_release_crosscheck.json")
+    acid_sensitivity = load("acid_visual_geometric_sensitivity.json")
+    instant = load("instant_nurec_unit_carrier.json")
+    instant_eq = load("instant_nurec_compiler_equivalence.json")
+    annotation = load("annotation_burden_summary.json")
 
     main_rows = []
     for name, row in multi["checkpoint_instances"].items():
@@ -72,8 +79,56 @@ def main() -> None:
         "robustness_decisions": [x["observed_acceptance"] for x in robust],
     }
 
+    breadth_rows = []
+    for model in ("DepthSplat", "MVSplat", "F4Splat"):
+        row = dl99["models"][model]
+        raw_metric = row.get("raw_rgb_mae", row.get("raw_render_mae"))
+        compiled_metric = row.get("compiled_rgb_mae", row.get("compiled_render_mae"))
+        breadth_rows.append({
+            "dataset": "DL3DV",
+            "model": model,
+            "scenes": int(row["independent_scenes"]),
+            "cases": int(row["scene_scale_cases"]),
+            "raw_fail": int(row["raw_case_failures"]["pass"]),
+            "compiled_pass": int(row["compiled_case_successes"]["pass"]),
+            "native_exact": None,
+            "raw_median": float(raw_metric["median"]),
+            "compiled_median": float(compiled_metric["median"]),
+            "raw_prereg_gate": "PASS",
+        })
+    for model, label in (("depthsplat", "DepthSplat-RE10K"), ("mvsplat", "MVSplat-RE10K"), ("f4splat", "F4Splat-RE10K")):
+        row = acid["models"][model]
+        breadth_rows.append({
+            "dataset": "ACID",
+            "model": label,
+            "scenes": int(row["independent_scenes"]),
+            "cases": int(row["scene_scale_cases"]),
+            "raw_fail": int(row["raw_case_failures"]["pass"]),
+            "compiled_pass": int(row["compiled_case_successes"]["pass"]),
+            "native_exact": int(row["native_identity_exact_scenes"]["pass"]),
+            "raw_median": float(row["raw_primary_metric"]["median"]),
+            "compiled_median": float(row["compiled_primary_metric"]["median"]),
+            "raw_prereg_gate": "PASS" if row["acceptance_pass"] else "FAIL",
+        })
+
     numbers = {
         "strict_verifier": {"passed": verifier["passed"], "total": verifier["total"]},
+        "independent_scene_breadth": {
+            "rows": breadth_rows,
+            "dl3dv": dl99["metadata"],
+            "acid": acid["metadata"],
+            "acid_author_release_all_20_match": acid_author["all_20_match"],
+            "acid_visual_geometric_sensitivity": acid_sensitivity["models"],
+        },
+        "instant_nurec_explicit_carrier": {
+            "all_pass": instant["all_pass"],
+            "strict_checkpoint_load": instant["strict_checkpoint_load"],
+            "native_identity_exact": instant["native_identity"]["exact"],
+            "scale_pass": instant["compiled_typed_carrier_scale_pass"],
+            "compiler_conversion_count": instant["compiler"]["conversion_count"],
+            "manual_vs_compiler_all_equal": instant_eq["all_manual_vs_compiler_equal"],
+        },
+        "annotation_burden": annotation["totals"],
         "main_multicheckpoint": {
             "metadata": multi["metadata"],
             "aggregate": multi["aggregate"],
@@ -96,9 +151,24 @@ def main() -> None:
         "",
         f"Generated only after strict verifier **{verifier['passed']}/{verifier['total']} PASS**.",
         "",
-        "> Counting note: the 420 main evaluations reuse the same 21 physical scenes across checkpoint instances and unit actions; they are not 420 independent scenes.",
+        "> Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.",
         "",
-        "## Table 1 — Passive-unit correctness across released checkpoints",
+        "## Table 1 — Independent-scene breadth across two datasets",
+        "",
+        "| Dataset | Released model/checkpoint | Independent scenes | Scene-scale cases | Raw threshold failures | Compiled successes | Native exact scenes | Median raw metric | Median compiled metric | Frozen raw-prevalence gate |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for row in breadth_rows:
+        native = "—" if row["native_exact"] is None else f"{row['native_exact']}/{row['scenes']}"
+        md.append(
+            f"| {row['dataset']} | {row['model']} | {row['scenes']} | {row['cases']} | {row['raw_fail']}/{row['cases']} | "
+            f"{row['compiled_pass']}/{row['cases']} | {native} | {fmt(row['raw_median'])} | {fmt(row['compiled_median'])} | {row['raw_prereg_gate']} |"
+        )
+    md += [
+        "",
+        "ACID is intentionally not forced to an all-green story: the frozen posed-model raw-RGB prevalence gate fails for DepthSplat and MVSplat, while compiled correctness is 188/188 and measured native identity is 94/94 for each. F4Splat passes both raw-prevalence and compiled criteria. The 20 frozen ACID chunks are byte/SHA-identical to the author-released `lhmd/acid_torch` objects.",
+        "",
+        "## Table 2 — Passive-unit correctness across released checkpoints",
         "",
         "| Released checkpoint | Cases | Raw RGB fail | Compiled pass | Median RGB MAE raw | Median RGB MAE compiled |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -113,7 +183,19 @@ def main() -> None:
 
     md += [
         "",
-        "## Table 2 — Normalization/native-identity boundary control",
+        "## Table 3 — Explicit checkpoint-unit carrier positive control",
+        "",
+        "| Instant-NuRec PA-front | Result |",
+        "| --- | ---: |",
+        f"| Strict released-checkpoint load | {'PASS' if instant['strict_checkpoint_load'] else 'FAIL'} |",
+        f"| Native output identity | {'exact' if instant['native_identity']['exact'] else 'changed'} |",
+        f"| Compiled typed-carrier unit scales | {sum(instant['compiled_typed_carrier_scale_pass'].values())}/{len(instant['compiled_typed_carrier_scale_pass'])} |",
+        f"| Manual typed action = compiler | {'tensor-exact' if instant_eq['all_manual_vs_compiler_equal'] else 'mismatch'} |",
+        f"| Declarative scalar conversions | {instant['compiler']['conversion_count']} |",
+        "",
+        "Instant-NuRec is an explicit-carrier positive control, not another UnitRepair bug-repair success: its released `scene_rescale` already exposes the necessary inverse-length carrier. The real-checkpoint OOD probe checks physical metamorphic correctness, not reconstruction quality.",
+        "",
+        "## Table 4 — Normalization/native-identity boundary control",
         "",
         "| TokenGS fixed-21 control | Pass count | Effect size |",
         "| --- | ---: | ---: |",
@@ -121,7 +203,7 @@ def main() -> None:
         f"| Distance canonicalization closes RGB | {tok['preregistered_checks']['distance_rgb_success']['pass']}/{tok['preregistered_checks']['distance_rgb_success']['total']} | median RGB rel-L2 {fmt(tok['effect_sizes']['distance_rgb_rel_l2']['median'])} |",
         f"| Distance canonicalization changes native mapping | {tok['preregistered_checks']['native_intervention_material']['pass']}/{tok['preregistered_checks']['native_intervention_material']['total']} | median RGB rel-L2 {fmt(tok['effect_sizes']['native_distance_intervention_rgb_rel_l2']['median'])} |",
         "",
-        "## Table 3 — Executable physical typing",
+        "## Table 5 — Executable physical typing",
         "",
         "| Model | Quantity | Derived type |",
         "| --- | --- | ---: |",
@@ -136,7 +218,10 @@ def main() -> None:
         f"- MVSplat learned disparity refiner: scene0 `{automation['MVSplat'][0]}`, scene1 `{automation['MVSplat'][1]}`; only accepted hypothesis in each run.",
         "- F4Splat mutation control: correct L1 accepted; missing-scale, L0, and L2 rejected on both scenes despite typed re-audit closure for the wrong variants.",
         "",
-        "## Table 4 — Native-gauge runtime sanity check",
+        "",
+        f"Current declarative burden across four typed adapters: {annotation['totals']['anchors']} anchors, {annotation['totals']['symbolic_constraints']} symbolic relations, {annotation['totals']['semantic_type_attachments']} semantic attachments, {annotation['totals']['derived_physical_types']} derived physical types, and {annotation['totals']['explicit_compiled_factor_fields']} explicit compiled-factor fields.",
+        "",
+        "## Table 6 — Native-gauge runtime sanity check",
         "",
         "| Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -160,6 +245,27 @@ def main() -> None:
     tex = []
     tex += [
         "% Auto-generated by experiments/build_paper_tables.py; do not edit numbers by hand.",
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\small",
+        "\\begin{tabular}{llrrrrrr}",
+        "\\toprule",
+        "Dataset & Model/checkpoint & Scenes & Cases & Raw fail & Repair pass & Native exact & Raw gate \\\\",
+        "\\midrule",
+    ]
+    for row in breadth_rows:
+        native = "--" if row["native_exact"] is None else f"{row['native_exact']}/{row['scenes']}"
+        tex.append(
+            f"{tex_escape(row['dataset'])} & {tex_escape(row['model'])} & {row['scenes']} & {row['cases']} & "
+            f"{row['raw_fail']}/{row['cases']} & {row['compiled_pass']}/{row['cases']} & {native} & {row['raw_prereg_gate']} \\\\"
+        )
+    tex += [
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{Independent-scene passive-unit breadth. DL3DV uses 99 physical scenes; ACID uses 94 distinct physical scenes. The frozen ACID raw-RGB prevalence gate fails for the posed DepthSplat/MVSplat checkpoints, while compiled correctness is 188/188 and measured native identity is 94/94 for each. No threshold is retuned.}",
+        "\\label{tab:independent_scene_breadth}",
+        "\\end{table*}",
+        "",
         "\\begin{table}[t]",
         "\\centering",
         "\\small",

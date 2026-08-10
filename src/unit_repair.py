@@ -135,10 +135,31 @@ class FunctionLiteralContract:
 
 
 @dataclass(frozen=True)
+class ScalarAttributeContract:
+    """Dimensionful scalar attribute consumed inside a frozen module method.
+
+    The attribute value present when the repair is installed is treated as the
+    checkpoint/reference numerical value. During each call it is expressed in
+    current units as ``value_ref * a**(-k)`` and restored immediately after the
+    call. This supports explicit checkpoint unit carriers without storing a
+    model-specific numerical repair factor in the contract.
+    """
+
+    name: str
+    module_path: str
+    attribute: str
+    exponent: int
+    method_name: str = "forward"
+    trace_nodes: tuple[str, ...] = ()
+    repair_group: str = ""
+
+
+@dataclass(frozen=True)
 class RepairPlan:
     module_contracts: tuple[ModuleContract, ...] = ()
     literal_contracts: tuple[FunctionLiteralContract, ...] = ()
     source: str = "semantic_contract"
+    scalar_attribute_contracts: tuple[ScalarAttributeContract, ...] = ()
 
     @property
     def conversion_count(self) -> int:
@@ -146,7 +167,7 @@ class RepairPlan:
         for c in self.module_contracts:
             n += sum(len(p.rules) for p in c.input_ports)
             n += len(c.output_rules) + len(c.output_attributes) + len(c.output_paths)
-        return n + len(self.literal_contracts)
+        return n + len(self.literal_contracts) + len(self.scalar_attribute_contracts)
 
     def identity_certificate(self) -> dict:
         """Machine-readable algebraic certificate for the native gauge a=1."""
@@ -167,6 +188,12 @@ class RepairPlan:
                 })
         for c in self.literal_contracts:
             powers.append({"contract": c.name, "side": f"literal.{c.kwarg_name}", "power_of_a": -c.exponent})
+        for c in self.scalar_attribute_contracts:
+            powers.append({
+                "contract": c.name,
+                "side": "attribute." + ((c.module_path + ".") if c.module_path else "") + c.attribute,
+                "power_of_a": -c.exponent,
+            })
         return {
             "native_inverse_length_ratio": 1.0,
             "all_factors_at_native_gauge": [1.0 for _ in powers],
@@ -250,6 +277,8 @@ def convert_tensor(
 
 def _resolve_module(root: nn.Module, path: str) -> nn.Module:
     node: nn.Module = root
+    if not path:
+        return node
     for piece in path.split("."):
         node = getattr(node, piece)
         if not isinstance(node, nn.Module):
@@ -435,6 +464,55 @@ def install_repair(
             lambda m=py_module, n=contract.function, f=original: setattr(m, n, f)
         )
 
+    for contract in plan.scalar_attribute_contracts:
+        module = _resolve_module(root, contract.module_path)
+        if not hasattr(module, contract.attribute):
+            raise AttributeError(f"{contract.name}: module has no attribute {contract.attribute!r}")
+        if not hasattr(module, contract.method_name):
+            raise AttributeError(f"{contract.name}: module has no method {contract.method_name!r}")
+        reference_value = getattr(module, contract.attribute)
+        if torch.is_tensor(reference_value):
+            if reference_value.numel() != 1:
+                raise TypeError(f"{contract.name}: scalar attribute tensor must have one element")
+            if not reference_value.dtype.is_floating_point:
+                raise TypeError(
+                    f"{contract.name}: dimensionful scalar attribute tensor must use floating dtype, "
+                    f"got {reference_value.dtype}"
+                )
+        elif not isinstance(reference_value, float):
+            raise TypeError(
+                f"{contract.name}: dimensionful scalar attribute must be float or floating 0-D tensor, "
+                f"got {type(reference_value)!r}"
+            )
+        original_method = getattr(module, contract.method_name)
+
+        def make_scalar_carrier_forward(c: ScalarAttributeContract, original: Callable, reference, target: nn.Module):
+            @wraps(original)
+            def wrapped(*args, **kwargs):
+                a = inverse_length_ratio()
+                if torch.is_tensor(reference):
+                    av = torch.as_tensor(a, dtype=reference.dtype, device=reference.device)
+                    current = reference * av.pow(-int(c.exponent))
+                else:
+                    current = reference * (float(a) ** (-int(c.exponent)))
+                prior = getattr(target, c.attribute)
+                setattr(target, c.attribute, current)
+                try:
+                    return original(*args, **kwargs)
+                finally:
+                    setattr(target, c.attribute, prior)
+
+            return wrapped
+
+        setattr(
+            module,
+            contract.method_name,
+            make_scalar_carrier_forward(contract, original_method, reference_value, module),
+        )
+        installed.restorers.append(
+            lambda m=module, n=contract.method_name, f=original_method: setattr(m, n, f)
+        )
+
     return installed
 
 
@@ -442,6 +520,7 @@ def synthesize_plan(
     contracts: Iterable[ModuleContract],
     literal_contracts: Iterable[FunctionLiteralContract] = (),
     *,
+    scalar_attribute_contracts: Iterable[ScalarAttributeContract] = (),
     source: str = "semantic_contract",
 ) -> RepairPlan:
     """Compile sparse physical contracts into only the nontrivial conversions."""
@@ -472,7 +551,13 @@ def synthesize_plan(
                 repair_group=c.repair_group,
             ))
     literals = tuple(c for c in literal_contracts if c.exponent != 0)
-    return RepairPlan(tuple(modules), literals, source=source)
+    scalar_attributes = tuple(c for c in scalar_attribute_contracts if c.exponent != 0)
+    return RepairPlan(
+        tuple(modules),
+        literals,
+        source=source,
+        scalar_attribute_contracts=scalar_attributes,
+    )
 
 
 def select_contracts_for_first_leak(

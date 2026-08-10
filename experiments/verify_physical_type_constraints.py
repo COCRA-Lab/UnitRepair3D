@@ -19,6 +19,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.contract_spec import compile_contract_spec  # noqa: E402
 from src.physical_type_graph import PhysicalTypeGraph  # noqa: E402
 from src.reconstruction_contracts import depthsplat_contracts, f4splat_contracts, mvsplat_contracts  # noqa: E402
 from src.reconstruction_type_constraints import (  # noqa: E402
@@ -34,6 +35,7 @@ def main() -> None:
     ds = depthsplat_physical_types()
     mv = mvsplat_physical_types()
     f4 = f4splat_physical_types()
+    instant = compile_contract_spec(ROOT / "specs" / "instant_nurec.json")
 
     ds_contracts, ds_literals = depthsplat_contracts(object())
     mv_encoder = SimpleNamespace(cfg=SimpleNamespace(depth_unet_feat_dim=32, gaussians_per_pixel=1))
@@ -59,6 +61,10 @@ def main() -> None:
             "gaussian_scale": f4_contracts[1].output_paths[0].exponent == f4["gaussian_scale"],
             "no_dimensionful_literal": not f4_literals,
         },
+        "InstantNuRec": {
+            "single_scalar_carrier": len(instant.scalar_attribute_contracts) == 1,
+            "scene_rescale": instant.scalar_attribute_contracts[0].exponent == instant.derived_exponents["inverse_world_length"] == -1,
+        },
     }
 
     unanchored = PhysicalTypeGraph()
@@ -76,6 +82,7 @@ def main() -> None:
             "DepthSplat": ds,
             "MVSplat": mv,
             "F4Splat": f4,
+            "InstantNuRec": dict(instant.derived_exponents),
         },
         "live_contracts_match_derived_exponents": live_matches,
         "all_live_contracts_match": all(

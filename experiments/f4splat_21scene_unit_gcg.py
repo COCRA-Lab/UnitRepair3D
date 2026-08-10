@@ -160,10 +160,11 @@ def run(args):
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required")
-    manifest = json.loads(MANIFEST.read_text())
+    manifest_path = MANIFEST if args.manifest is None else ROOT / args.manifest
+    manifest = json.loads(manifest_path.read_text())
     allowed = {x["file"] for x in manifest["chunks"]}
     if args.chunk not in allowed:
-        raise ValueError(f"{args.chunk} is not in the frozen 21-scene manifest")
+        raise ValueError(f"{args.chunk} is not in frozen manifest {manifest_path.name}")
 
     device = torch.device(args.device)
     torch.cuda.set_device(device)
@@ -229,7 +230,7 @@ def run(args):
             "model": "NVlabs/F4Splat re10k-2view released checkpoint",
             "model_dir": str(MODEL_DIR.relative_to(ROOT)),
             "dataset": "haofeixu/dl3dv-480p-chunks:test",
-            "manifest": str(MANIFEST.relative_to(ROOT)),
+            "manifest": str(manifest_path.relative_to(ROOT)),
             "chunk": args.chunk,
             "scales": [float(s) for s in args.scales],
             "budget_ratio": args.budget_ratio,
@@ -255,7 +256,8 @@ def parse_args():
     p.add_argument("--budget-ratio", type=float, default=0.25)
     p.add_argument("--num-frames", type=int, default=8)
     p.add_argument("--device", default="cuda:0")
-    p.add_argument("--output-namespace", default=None, help="isolate extended scale protocol under results/<namespace>/f4splat")
+    p.add_argument("--output-namespace", default=None, help="isolate manifest/scale extensions under results/<namespace>/f4splat")
+    p.add_argument("--manifest", default=None, help="repo-relative frozen manifest; defaults to the original 21-scene manifest")
     return p.parse_args()
 
 

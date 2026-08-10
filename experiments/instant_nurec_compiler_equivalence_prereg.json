@@ -1,0 +1,28 @@
+{
+  "name": "Instant-NuRec scalar-carrier compiler equivalence",
+  "status": "prospectively locked before any compiler-generated Instant-NuRec dynamic output",
+  "parent_protocol": "experiments/instant_nurec_unit_carrier_prereg.json",
+  "parent_protocol_sha256": "cd9e7c79dfaec94b4e7889b9cb42bfbc02f675a85804ff66364bc04eb2fe60b9",
+  "contract_spec": "specs/instant_nurec.json",
+  "contract_spec_sha256": "0d3f5a1abd6fd3f579b5db215849636464d40ac0704a19983983d70f97f57433",
+  "scientific_role": "validate that the generic declarative ScalarAttributeContract reproduces the independently preregistered manual typed-carrier intervention on the real released checkpoint; this does not retroactively change the parent protocol",
+  "model_and_data": "identical checkpoint, frozen DL3DV scene, 18 frames, image preprocessing, rays, and unit scales as the parent protocol",
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "compiler_action": {
+    "inverse_length_ratio": "a=1/s",
+    "scalar_attribute": "KelvinStaticCore.scene_rescale",
+    "semantic_type": "L^-1",
+    "runtime_value": "captured native checkpoint value multiplied by a",
+    "camera_preprocess": "use the same current carrier r/s in the parent protocol's physical C2W-to-checkpoint preprocessing; only the internal scalar mutation is delegated to UnitRepair"
+  },
+  "acceptance": {
+    "spec_hash_unchanged_during_run": true,
+    "native_compiler_identity_exact": true,
+    "manual_vs_compiler_torch_equal_for_all_float_and_integer_outputs": true,
+    "all_four_scales_required": true,
+    "compiler_attribute_restored_after_every_forward": true,
+    "repair_plan_conversion_count": 1,
+    "identity_certificate_exact": true
+  },
+  "reporting": "Report every output field and scale. Do not count this as a new physical scene; it is an implementation-equivalence certificate for the same held-out fourth-architecture control."
+}

@@ -22,6 +22,10 @@
       "gaussian_mean": 1,
       "gaussian_scale": 1,
       "world_length": 1
+    },
+    "InstantNuRec": {
+      "inverse_world_length": -1,
+      "world_length": 1
     }
   },
   "live_contracts_match_derived_exponents": {
@@ -42,6 +46,10 @@
       "gaussian_mean": true,
       "gaussian_scale": true,
       "no_dimensionful_literal": true
+    },
+    "InstantNuRec": {
+      "single_scalar_carrier": true,
+      "scene_rescale": true
     }
   },
   "all_live_contracts_match": true,

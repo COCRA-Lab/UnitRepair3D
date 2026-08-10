@@ -1,10 +1,23 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **27/27 PASS**.
+Generated only after strict verifier **35/35 PASS**.
 
-> Counting note: the 420 main evaluations reuse the same 21 physical scenes across checkpoint instances and unit actions; they are not 420 independent scenes.
+> Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
-## Table 1 — Passive-unit correctness across released checkpoints
+## Table 1 — Independent-scene breadth across two datasets
+
+| Dataset | Released model/checkpoint | Independent scenes | Scene-scale cases | Raw threshold failures | Compiled successes | Native exact scenes | Median raw metric | Median compiled metric | Frozen raw-prevalence gate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| DL3DV | DepthSplat | 99 | 198 | 198/198 | 198/198 | — | 0.107390 | 1.069e-04 | PASS |
+| DL3DV | MVSplat | 99 | 198 | 198/198 | 198/198 | — | 0.074942 | 3.901e-04 | PASS |
+| DL3DV | F4Splat | 99 | 198 | 198/198 | 198/198 | — | 0.097829 | 0 | PASS |
+| ACID | DepthSplat-RE10K | 94 | 188 | 123/188 | 188/188 | 94/94 | 0.014228 | 1.833e-05 | FAIL |
+| ACID | MVSplat-RE10K | 94 | 188 | 130/188 | 188/188 | 94/94 | 0.013844 | 2.305e-05 | FAIL |
+| ACID | F4Splat-RE10K | 94 | 188 | 188/188 | 188/188 | 94/94 | 0.066775 | 0 | PASS |
+
+ACID is intentionally not forced to an all-green story: the frozen posed-model raw-RGB prevalence gate fails for DepthSplat and MVSplat, while compiled correctness is 188/188 and measured native identity is 94/94 for each. F4Splat passes both raw-prevalence and compiled criteria. The 20 frozen ACID chunks are byte/SHA-identical to the author-released `lhmd/acid_torch` objects.
+
+## Table 2 — Passive-unit correctness across released checkpoints
 
 | Released checkpoint | Cases | Raw RGB fail | Compiled pass | Median RGB MAE raw | Median RGB MAE compiled |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -15,7 +28,19 @@ Generated only after strict verifier **27/27 PASS**.
 | MVSplat-RE10K | 84 | 84/84 | 84/84 | 0.071166 | 9.891e-05 |
 | **Aggregate** | **420** | **420/420** | **420/420** | — | — |
 
-## Table 2 — Normalization/native-identity boundary control
+## Table 3 — Explicit checkpoint-unit carrier positive control
+
+| Instant-NuRec PA-front | Result |
+| --- | ---: |
+| Strict released-checkpoint load | PASS |
+| Native output identity | exact |
+| Compiled typed-carrier unit scales | 4/4 |
+| Manual typed action = compiler | tensor-exact |
+| Declarative scalar conversions | 1 |
+
+Instant-NuRec is an explicit-carrier positive control, not another UnitRepair bug-repair success: its released `scene_rescale` already exposes the necessary inverse-length carrier. The real-checkpoint OOD probe checks physical metamorphic correctness, not reconstruction quality.
+
+## Table 4 — Normalization/native-identity boundary control
 
 | TokenGS fixed-21 control | Pass count | Effect size |
 | --- | ---: | ---: |
@@ -23,7 +48,7 @@ Generated only after strict verifier **27/27 PASS**.
 | Distance canonicalization closes RGB | 84/84 | median RGB rel-L2 1.781e-04 |
 | Distance canonicalization changes native mapping | 21/21 | median RGB rel-L2 0.263646 |
 
-## Table 3 — Executable physical typing
+## Table 5 — Executable physical typing
 
 | Model | Quantity | Derived type |
 | --- | --- | ---: |
@@ -41,6 +66,7 @@ Generated only after strict verifier **27/27 PASS**.
 | MVSplat | `refined_disparity` | `L^-1` |
 | F4Splat | `gaussian_mean` | `L^1` |
 | F4Splat | `gaussian_scale` | `L^1` |
+| InstantNuRec | `inverse_world_length` | `L^-1` |
 
 Executable unknown-exponent recovery:
 
@@ -48,7 +74,10 @@ Executable unknown-exponent recovery:
 - MVSplat learned disparity refiner: scene0 `L^-1`, scene1 `L^-1`; only accepted hypothesis in each run.
 - F4Splat mutation control: correct L1 accepted; missing-scale, L0, and L2 rejected on both scenes despite typed re-audit closure for the wrong variants.
 
-## Table 4 — Native-gauge runtime sanity check
+
+Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
+
+## Table 6 — Native-gauge runtime sanity check
 
 | Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |
 | --- | ---: | ---: | ---: | ---: |

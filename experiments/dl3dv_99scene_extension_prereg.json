@@ -1,0 +1,62 @@
+{
+  "name": "UnitRepair3D 99-independent-scene DL3DV extension",
+  "status": "prospectively locked before any inference on the 78 newly added physical scenes",
+  "manifest": "experiments/dl3dv_99scene_manifest.json",
+  "manifest_sha256": "44ae2524c75a4ce0a2e7adfd4058d8ea973229f7b547309dbb191643940e7e26",
+  "expected_independent_physical_scenes": 99,
+  "relationship_to_prior_21": "strict superset: the first seven selected chunks exactly match experiments/dl3dv_prevalence_manifest.json; all 33 chunks will be rerun into a new namespace for a homogeneous fresh certificate",
+  "unit_scales": [0.5, 2.0],
+  "context_views": 2,
+  "models": {
+    "DepthSplat": {
+      "runner": "experiments/depthsplat_prevalence_rgb_gcg.py",
+      "modes": ["raw", "compiled"],
+      "checkpoint": "third_party/depthsplat/pretrained/depthsplat-gs-base-dl3dv-256x448-randview2-6-02c7b19d.pth",
+      "threshold_source": "experiments/dl3dv_rgb_prevalence_prereg.json",
+      "threshold_source_sha256": "5a3508382e4ec1255060079bfcc12882a2a06a5405489ee732a70f72f2a2522d",
+      "raw_rgb_failure_mae_gt": 0.01,
+      "compiled_rgb_success_mae_lt": 0.002
+    },
+    "MVSplat": {
+      "runner": "experiments/mvsplat_21scene_unit_gcg.py",
+      "modes": ["raw", "compiled"],
+      "checkpoint": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+      "threshold_source": "experiments/mvsplat_21scene_unit_gcg_prereg.json",
+      "threshold_source_sha256": "5ab4df2d79459f14fae99a4fab2e7204bd5e3e8c0c71a6027e84ad28751d0403",
+      "raw_rgb_failure_mae_gt": 0.02,
+      "compiled_rgb_success_mae_lt": 0.005,
+      "compiled_depth_rel_l2_lt": 0.02,
+      "compiled_means_rel_l2_lt": 0.02,
+      "compiled_cov_rel_l2_lt": 0.03
+    },
+    "F4Splat": {
+      "runner": "experiments/f4splat_21scene_unit_gcg.py",
+      "checkpoint": "third_party/f4splat/hub/f4splat/re10k-2view/model.safetensors",
+      "raw_scales_rel_l2_after_undo_gt": 0.20,
+      "compiled_scales_rel_l2_after_undo_lt": 1e-6,
+      "raw_render_mae_gt": 0.01,
+      "compiled_render_mae_lt": 1e-5
+    }
+  },
+  "target_policy": "reuse each runner's already-frozen official context/target policy exactly; no target selection is changed for the extension",
+  "compiler_policy": "reuse the same declarative physical contracts and compiler logic; no model-specific exponent, repair factor, threshold, or checkpoint is retuned for the new scenes",
+  "output_namespace": "dl3dv_99scene",
+  "primary_reporting": {
+    "report_all_cases": true,
+    "no_scene_or_scale_dropping": true,
+    "case_unit": "model x physical scene x passive unit scale",
+    "independent_scene_unit": "physical scene only",
+    "required_tables": [
+      "per-model raw failure and compiled success fractions over 198 scene-scale cases",
+      "per-model both-scales scene fractions over 99 independent scenes",
+      "min/median/max RGB error and geometry errors where defined",
+      "aggregate 594 raw and 594 compiled scene-scale evaluations across three architectures, explicitly not 594 independent scenes"
+    ]
+  },
+  "acceptance_for_strong_main_track_extension": {
+    "minimum_compiled_case_success_fraction_per_model": 0.95,
+    "minimum_raw_case_failure_fraction_per_model": 0.90,
+    "minimum_compiled_both_scales_scene_success_fraction_per_model": 0.90,
+    "interpretation": "These prevalence gates are intentionally weaker than demanding 100 percent on 99 scenes; exact observed rates must be reported even if below gate. Threshold values themselves are inherited unchanged from prior protocols."
+  }
+}

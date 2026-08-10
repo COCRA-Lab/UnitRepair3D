@@ -9,6 +9,7 @@ from src.unit_repair import (
     ChannelRule,
     ModuleContract,
     OutputPathRule,
+    ScalarAttributeContract,
     TensorPort,
     apply_empirical_correction,
     correction_power,
@@ -48,6 +49,136 @@ def mixed_contract():
         ),
         trace_nodes=("refine_feature", "delta_disparity"),
     )
+
+
+class ExplicitUnitCarrier(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.scene_rescale = 0.15
+        self.bias = nn.Parameter(torch.tensor(0.37, dtype=torch.float64), requires_grad=False)
+
+    def forward(self, x):
+        # The carrier is L^-1: x * r is dimensionless, while division by r
+        # restores a world-length output. The nonlinear core need not itself be
+        # homogeneous.
+        return torch.tanh(x * self.scene_rescale + self.bias) / self.scene_rescale
+
+
+def test_scalar_attribute_carrier_enforces_unit_law_and_restores_native_value():
+    model = ExplicitUnitCarrier()
+    x = torch.tensor([0.4, 1.2, 2.1], dtype=torch.float64)
+    raw_native = model(x)
+    contract = ScalarAttributeContract(
+        name="explicit inverse-length checkpoint carrier",
+        module_path="",
+        attribute="scene_rescale",
+        exponent=-1,
+        repair_group="explicit_carrier",
+    )
+    state = {"a": 1.0}
+    plan = synthesize_plan((), scalar_attribute_contracts=(contract,))
+    installed = install_repair(model, plan, lambda: state["a"])
+    try:
+        torch.testing.assert_close(model(x), raw_native, rtol=0.0, atol=0.0)
+        assert model.scene_rescale == 0.15
+        for s in (0.25, 0.5, 2.0, 4.0):
+            state["a"] = 1.0 / s
+            ys = model(x * s)
+            torch.testing.assert_close(ys, raw_native * s, rtol=1e-12, atol=1e-12)
+            # Runtime mutation is scoped to the wrapped method call.
+            assert model.scene_rescale == 0.15
+        assert plan.conversion_count == 1
+        cert = plan.identity_certificate()
+        assert cert["exact_identity_by_construction"]
+        assert cert["conversions"][0]["power_of_a"] == 1
+    finally:
+        installed.close()
+    assert model.scene_rescale == 0.15
+
+
+def test_scalar_attribute_carrier_rejects_integer_attribute():
+    model = ExplicitUnitCarrier()
+    model.scene_rescale = 1
+    contract = ScalarAttributeContract(
+        name="integer carrier",
+        module_path="",
+        attribute="scene_rescale",
+        exponent=-1,
+    )
+    with pytest.raises(TypeError):
+        install_repair(
+            model,
+            synthesize_plan((), scalar_attribute_contracts=(contract,)),
+            lambda: 1.0,
+        )
+
+
+def test_scalar_attribute_carrier_rejects_non_scalar_tensor():
+    model = ExplicitUnitCarrier()
+    model.scene_rescale = torch.ones(2)
+    contract = ScalarAttributeContract(
+        name="bad carrier",
+        module_path="",
+        attribute="scene_rescale",
+        exponent=-1,
+    )
+    with pytest.raises(TypeError):
+        install_repair(
+            model,
+            synthesize_plan((), scalar_attribute_contracts=(contract,)),
+            lambda: 1.0,
+        )
+
+
+def test_scalar_attribute_carrier_rejects_integer_scalar_tensor():
+    model = ExplicitUnitCarrier()
+    model.scene_rescale = torch.tensor(1, dtype=torch.int64)
+    contract = ScalarAttributeContract(
+        name="integer tensor carrier",
+        module_path="",
+        attribute="scene_rescale",
+        exponent=-1,
+    )
+    with pytest.raises(TypeError, match="floating dtype"):
+        install_repair(
+            model,
+            synthesize_plan((), scalar_attribute_contracts=(contract,)),
+            lambda: 1.0,
+        )
+
+
+def test_scalar_attribute_carrier_restores_value_when_wrapped_method_raises():
+    class RaisingCarrier(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.scene_rescale = 0.15
+            self.observed_inside = None
+
+        def forward(self):
+            self.observed_inside = self.scene_rescale
+            raise RuntimeError("expected test failure")
+
+    model = RaisingCarrier()
+    contract = ScalarAttributeContract(
+        name="exception-safe carrier",
+        module_path="",
+        attribute="scene_rescale",
+        exponent=-1,
+    )
+    state = {"a": 0.5}
+    installed = install_repair(
+        model,
+        synthesize_plan((), scalar_attribute_contracts=(contract,)),
+        lambda: state["a"],
+    )
+    try:
+        with pytest.raises(RuntimeError, match="expected test failure"):
+            model()
+        assert model.observed_inside == 0.075
+        assert model.scene_rescale == 0.15
+    finally:
+        installed.close()
+    assert model.scene_rescale == 0.15
 
 
 def test_synthesized_mixed_channel_repair_is_exact_native_identity():

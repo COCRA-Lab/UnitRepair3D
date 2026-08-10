@@ -1,7 +1,343 @@
 {
   "strict_verifier": {
-    "passed": 27,
-    "total": 27
+    "passed": 35,
+    "total": 35
+  },
+  "independent_scene_breadth": {
+    "rows": [
+      {
+        "dataset": "DL3DV",
+        "model": "DepthSplat",
+        "scenes": 99,
+        "cases": 198,
+        "raw_fail": 198,
+        "compiled_pass": 198,
+        "native_exact": null,
+        "raw_median": 0.10739018147190413,
+        "compiled_median": 0.00010686271222463498,
+        "raw_prereg_gate": "PASS"
+      },
+      {
+        "dataset": "DL3DV",
+        "model": "MVSplat",
+        "scenes": 99,
+        "cases": 198,
+        "raw_fail": 198,
+        "compiled_pass": 198,
+        "native_exact": null,
+        "raw_median": 0.07494152709841728,
+        "compiled_median": 0.0003901428450869086,
+        "raw_prereg_gate": "PASS"
+      },
+      {
+        "dataset": "DL3DV",
+        "model": "F4Splat",
+        "scenes": 99,
+        "cases": 198,
+        "raw_fail": 198,
+        "compiled_pass": 198,
+        "native_exact": null,
+        "raw_median": 0.0978287048637867,
+        "compiled_median": 0.0,
+        "raw_prereg_gate": "PASS"
+      },
+      {
+        "dataset": "ACID",
+        "model": "DepthSplat-RE10K",
+        "scenes": 94,
+        "cases": 188,
+        "raw_fail": 123,
+        "compiled_pass": 188,
+        "native_exact": 94,
+        "raw_median": 0.01422772913550337,
+        "compiled_median": 1.833263164977931e-05,
+        "raw_prereg_gate": "FAIL"
+      },
+      {
+        "dataset": "ACID",
+        "model": "MVSplat-RE10K",
+        "scenes": 94,
+        "cases": 188,
+        "raw_fail": 130,
+        "compiled_pass": 188,
+        "native_exact": 94,
+        "raw_median": 0.013844162536164124,
+        "compiled_median": 2.3046606656862423e-05,
+        "raw_prereg_gate": "FAIL"
+      },
+      {
+        "dataset": "ACID",
+        "model": "F4Splat-RE10K",
+        "scenes": 94,
+        "cases": 188,
+        "raw_fail": 188,
+        "compiled_pass": 188,
+        "native_exact": 94,
+        "raw_median": 0.0667748898267746,
+        "compiled_median": 0.0,
+        "raw_prereg_gate": "PASS"
+      }
+    ],
+    "dl3dv": {
+      "manifest": "experiments/dl3dv_99scene_manifest.json",
+      "manifest_sha256": "44ae2524c75a4ce0a2e7adfd4058d8ea973229f7b547309dbb191643940e7e26",
+      "preregistration": "experiments/dl3dv_99scene_extension_prereg.json",
+      "preregistration_sha256": "ea00141ff12155adde4d016a432969e28501224a12ee9b208ad216d76cc35015",
+      "independent_physical_scenes": 99,
+      "unit_scales": [
+        0.5,
+        2.0
+      ],
+      "architectures": 3,
+      "counting_note": "594 is model x scene x scale evaluations per condition; only 99 physical scenes are independent."
+    },
+    "acid": {
+      "manifest": "experiments/acid_94scene_manifest.json",
+      "manifest_sha256": "ab7d0605a9c37bdd8b6d06671d0837bcbba79767e2b8207a9fc77022b2a59c7e",
+      "preregistration": "experiments/acid_94scene_unit_prereg.json",
+      "preregistration_sha256": "82afe84978ffa54fef56aa310dde14225592d484632656fe207ac2d8f80cb9cf",
+      "independent_physical_scenes": 94,
+      "unit_scales": [
+        0.5,
+        2.0
+      ],
+      "architectures": 3,
+      "counting_note": "564 is model x scene x scale evaluations per condition; only 94 physical scenes are independent.",
+      "dataset_claim_boundary": "large independent second-dataset metamorphic correctness test; not a standard ACID reconstruction-quality benchmark and not evidence that the third-party mirror is the original official host"
+    },
+    "acid_author_release_all_20_match": true,
+    "acid_visual_geometric_sensitivity": {
+      "depthsplat": {
+        "independent_scenes": 94,
+        "scene_scale_cases": 188,
+        "raw_rgb_above_preregistered_threshold": 123,
+        "raw_rgb_at_or_below_preregistered_threshold": 65,
+        "below_rgb_threshold": {
+          "cases": 65,
+          "rgb_mae": {
+            "min": 0.0017729878115157287,
+            "median": 0.0066963050824900465,
+            "mean": 0.006396336531123289,
+            "max": 0.009916912764310837
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.01958371140062809,
+            "median": 0.4233776032924652,
+            "mean": 0.5235149304167582,
+            "max": 2.206589937210083
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.016946880146861076,
+            "median": 0.4222310483455658,
+            "mean": 0.5179385505043543,
+            "max": 2.192117214202881
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.15263929963111877,
+            "median": 1.8103876113891602,
+            "mean": 2.2027740666499507,
+            "max": 12.260025024414062
+          }
+        },
+        "above_rgb_threshold": {
+          "cases": 123,
+          "rgb_mae": {
+            "min": 0.01016018446534872,
+            "median": 0.017236240208148956,
+            "mean": 0.02043892359260096,
+            "max": 0.054370589554309845
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.021480493247509003,
+            "median": 0.547838032245636,
+            "mean": 0.8145344569764243,
+            "max": 2.546189785003662
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.01214681938290596,
+            "median": 0.5373125076293945,
+            "mean": 0.7745153713607933,
+            "max": 2.4738564491271973
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.2795436382293701,
+            "median": 2.109297037124634,
+            "mean": 3.6715397917158237,
+            "max": 13.78936767578125
+          }
+        },
+        "all_cases": {
+          "cases": 188,
+          "rgb_mae": {
+            "min": 0.0017729878115157287,
+            "median": 0.01422772913550337,
+            "mean": 0.015583773810707085,
+            "max": 0.054370589554309845
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.01958371140062809,
+            "median": 0.46735145151615143,
+            "mean": 0.7139160036446249,
+            "max": 2.546189785003662
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.01214681938290596,
+            "median": 0.45192547142505646,
+            "mean": 0.6858053003200033,
+            "max": 2.4738564491271973
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.15263929963111877,
+            "median": 1.9587538242340088,
+            "mean": 3.163721854857942,
+            "max": 13.78936767578125
+          }
+        },
+        "rgb_geometry_spearman": {
+          "depth_rel_l2_after_undo": {
+            "spearman_rho": 0.14687551358389905,
+            "two_sided_p": 0.04428894907266426
+          },
+          "means_rel_l2_after_undo": {
+            "spearman_rho": 0.12287364978228556,
+            "two_sided_p": 0.09297793293610195
+          },
+          "cov_rel_l2_after_undo": {
+            "spearman_rho": 0.14216724729866156,
+            "two_sided_p": 0.05163127188246773
+          }
+        },
+        "interpretation": "Cases below the visual threshold are not treated as preregistered raw RGB failures; their geometric errors are reported only to separate physical type correctness from image-level sensitivity."
+      },
+      "mvsplat": {
+        "independent_scenes": 94,
+        "scene_scale_cases": 188,
+        "raw_rgb_above_preregistered_threshold": 130,
+        "raw_rgb_at_or_below_preregistered_threshold": 58,
+        "below_rgb_threshold": {
+          "cases": 58,
+          "rgb_mae": {
+            "min": 0.0027146988237897554,
+            "median": 0.00643976490634183,
+            "mean": 0.00653961573689962,
+            "max": 0.009756030204395453
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.08121129125356674,
+            "median": 0.39478544890880585,
+            "mean": 0.5761810318920119,
+            "max": 1.8110324144363403
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.0790175274014473,
+            "median": 0.3862330913543701,
+            "mean": 0.5645764440554997,
+            "max": 1.806562066078186
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.1590890735387802,
+            "median": 0.713925302028656,
+            "mean": 1.3291248948923473,
+            "max": 15.94869613647461
+          }
+        },
+        "above_rgb_threshold": {
+          "cases": 130,
+          "rgb_mae": {
+            "min": 0.010328113411863645,
+            "median": 0.01964651932939887,
+            "mean": 0.02224877689224787,
+            "max": 0.11102114369471867
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.03324822336435318,
+            "median": 0.41531866788864136,
+            "mean": 0.4908037708928952,
+            "max": 1.6401917934417725
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.02900182455778122,
+            "median": 0.38208137452602386,
+            "mean": 0.4599630780518055,
+            "max": 1.7079163789749146
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.2796376049518585,
+            "median": 0.8429296612739563,
+            "mean": 1.8148678953831012,
+            "max": 75.2298812866211
+          }
+        },
+        "all_cases": {
+          "cases": 188,
+          "rgb_mae": {
+            "min": 0.0027146988237897554,
+            "median": 0.013844162536164124,
+            "mean": 0.017402333557087243,
+            "max": 0.11102114369471867
+          },
+          "depth_rel_l2_after_undo": {
+            "min": 0.03324822336435318,
+            "median": 0.40998226404190063,
+            "mean": 0.5171435641798567,
+            "max": 1.8110324144363403
+          },
+          "means_rel_l2_after_undo": {
+            "min": 0.02900182455778122,
+            "median": 0.3835035413503647,
+            "mean": 0.4922374143720941,
+            "max": 1.806562066078186
+          },
+          "cov_rel_l2_after_undo": {
+            "min": 0.1590890735387802,
+            "median": 0.8260519206523895,
+            "mean": 1.665011012252975,
+            "max": 75.2298812866211
+          }
+        },
+        "rgb_geometry_spearman": {
+          "depth_rel_l2_after_undo": {
+            "spearman_rho": -0.06991062059898105,
+            "two_sided_p": 0.3404177602225002
+          },
+          "means_rel_l2_after_undo": {
+            "spearman_rho": -0.1298899959725992,
+            "two_sided_p": 0.07563109840057206
+          },
+          "cov_rel_l2_after_undo": {
+            "spearman_rho": 0.10863687834901851,
+            "two_sided_p": 0.13780490419873315
+          }
+        },
+        "interpretation": "Cases below the visual threshold are not treated as preregistered raw RGB failures; their geometric errors are reported only to separate physical type correctness from image-level sensitivity."
+      }
+    }
+  },
+  "instant_nurec_explicit_carrier": {
+    "all_pass": true,
+    "strict_checkpoint_load": true,
+    "native_identity_exact": true,
+    "scale_pass": {
+      "0.25": true,
+      "0.5": true,
+      "2.0": true,
+      "4.0": true
+    },
+    "compiler_conversion_count": 1,
+    "manual_vs_compiler_all_equal": true
+  },
+  "annotation_burden": {
+    "anchors": 4,
+    "symbolic_constraints": 13,
+    "module_interfaces": 7,
+    "typed_tensor_attachments": 9,
+    "typed_literal_attachments": 2,
+    "typed_scalar_attribute_attachments": 1,
+    "semantic_type_attachments": 12,
+    "dynamic_location_expressions": 3,
+    "unique_nonempty_repair_groups": 6,
+    "derived_physical_types": 19,
+    "explicit_compiled_factor_fields": 0
   },
   "main_multicheckpoint": {
     "metadata": {
@@ -192,6 +528,11 @@
       "model": "F4Splat",
       "quantity": "gaussian_scale",
       "exponent": 1
+    },
+    {
+      "model": "InstantNuRec",
+      "quantity": "inverse_world_length",
+      "exponent": -1
     }
   ],
   "hypothesis_recovery": {
@@ -208,13 +549,15 @@
         "correct": true,
         "missing_scale": false,
         "scale_L0": false,
-        "scale_L2": false
+        "scale_L2": false,
+        "scale_L1_on_means_port": false
       },
       {
         "correct": true,
         "missing_scale": false,
         "scale_L0": false,
-        "scale_L2": false
+        "scale_L2": false,
+        "scale_L1_on_means_port": false
       }
     ]
   },
