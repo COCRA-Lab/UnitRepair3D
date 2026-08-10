@@ -1,0 +1,74 @@
+{
+  "protocol": {
+    "dataset": "RE10K local two-scene 720p test subset",
+    "scenes": 2,
+    "scales": [
+      0.1,
+      0.5,
+      2.0,
+      10.0
+    ],
+    "rgb_raw_failure_threshold_mae": 0.01,
+    "rgb_compiled_success_threshold_mae": 0.001,
+    "important_provenance": {
+      "DepthSplat": "released RE10K checkpoint; in-domain checkpoint/dataset pairing",
+      "MVSplat": "released DL3DV checkpoint evaluated on RE10K as an OOD metamorphic test; not a standard RE10K quality claim"
+    }
+  },
+  "DepthSplat": {
+    "cases": 8,
+    "raw_rgb_failures_mae_gt_0.01": 8,
+    "compiled_rgb_successes_mae_lt_0.001": 8,
+    "raw_rgb_mae": {
+      "min": 0.017155859619379044,
+      "median": 0.05180263891816139,
+      "max": 0.24687707424163818
+    },
+    "compiled_rgb_mae": {
+      "min": 1.0082156222779304e-05,
+      "median": 2.001264329010155e-05,
+      "max": 2.3871172743383795e-05
+    },
+    "raw_depth_error": {
+      "median": 0.3379879295825958,
+      "max": 16.223520278930664
+    },
+    "compiled_depth_error": {
+      "median": 1.769274786056485e-05,
+      "max": 2.8134772946941666e-05
+    }
+  },
+  "MVSplat": {
+    "cases": 8,
+    "raw_rgb_failures_mae_gt_0.01": 8,
+    "compiled_rgb_successes_mae_lt_0.001": 8,
+    "raw_rgb_mae": {
+      "min": 0.03565056622028351,
+      "median": 0.06918252259492874,
+      "max": 0.14442908763885498
+    },
+    "compiled_rgb_mae": {
+      "min": 7.090160943334922e-05,
+      "median": 7.581662066513672e-05,
+      "max": 8.155191608238965e-05
+    },
+    "raw_depth_error": {
+      "median": 1.0017367601394653,
+      "max": 17.214662551879883
+    },
+    "compiled_depth_error": {
+      "median": 0.002543797018006444,
+      "max": 0.005772081669420004
+    }
+  },
+  "DepthSplat_compiler_vs_legacy_dimensional": {
+    "max_abs_rgb_mae_difference_across_separate_runs": 1.076841726899147e-09
+  },
+  "aggregate": {
+    "cases": 16,
+    "raw_rgb_failures": 16,
+    "compiled_rgb_successes": 16,
+    "all_raw_fail": true,
+    "all_compiled_pass": true
+  }
+}

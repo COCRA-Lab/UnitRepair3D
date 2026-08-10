@@ -1,0 +1,33 @@
+{
+  "name": "F4Splat sparse physical interfaces",
+  "physical_types": {
+    "anchors": {"world_length": 1},
+    "constraints": [
+      {"op": "equal", "a": "gaussian_mean", "b": "world_length", "label": "Gaussian mean is a world position"},
+      {"op": "equal", "a": "gaussian_scale", "b": "world_length", "label": "Gaussian scale is a world length"}
+    ]
+  },
+  "module_contracts": [
+    {
+      "name": "F4Splat predicted Gaussian means diagnostic",
+      "module_path": "encoder",
+      "method_name": "postprocess_3dgs",
+      "output_paths": [
+        {"path": [0, "*", "means"], "type": "gaussian_mean", "label": "Gaussian means"}
+      ],
+      "trace_nodes": ["f4splat_gaussian_means"],
+      "repair_group": ""
+    },
+    {
+      "name": "F4Splat Gaussian metric-size postprocess",
+      "module_path": "encoder",
+      "method_name": "postprocess_3dgs",
+      "output_paths": [
+        {"path": [0, "*", "scales"], "type": "gaussian_scale", "label": "Gaussian scales"}
+      ],
+      "trace_nodes": ["f4splat_gaussian_scales"],
+      "repair_group": "f4splat_gaussian_size"
+    }
+  ],
+  "literal_contracts": []
+}

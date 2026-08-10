@@ -6,7 +6,9 @@ The project was created independently on `research-host`. It does not modify or 
 
 ## Current verdict
 
-**GO for CVPR main-track submission hardening (internal research bar, not an acceptance guarantee).** The frozen six-item method/evidence gate is closed on machine: real compiler equality, 84 compiler-generated DepthSplat/MVSplat scene-scale cases, first-leak-to-contract selection, proposition/code/intervention correspondence, a heterogeneous F4Splat Gaussian-size failure, and an executable claim verifier. Across DepthSplat, MVSplat, and F4Splat on the same fixed 21-scene / two-scale protocol, raw rendered RGB fails in **126/126** tested scene-scale cases and typed repair passes in **126/126**.
+**GO for CVPR main-track submission hardening (internal research bar, not an acceptance guarantee).** The original six-item method/evidence gate is closed and the later workload/breadth attack is also machine-backed. The strict executable ledger is now **27/27 PASS** and the full unit-test suite is **66/66 PASS**. On the fixed 21 physical DL3DV scenes, four passive unit actions (`0.25x/0.5x/2x/4x`) and five released checkpoint instances across DepthSplat, MVSplat, and F4Splat give **420/420 raw RGB failures and 420/420 compiler successes**. This is `model-checkpoint x scene x unit-action` evidence, not 420 independent scenes. A separate two-scene RE10K replication gives **16/16 -> 16/16**, while a 21-scene TokenGS control shows that camera-distance canonicalization can close **84/84** scale cases yet materially changes the released native mapping on **21/21** scenes.
+
+The physical-type layer is also less hand-authored than the original gate: live `L^k` exponents are derived from conservative symbolic constraints, real-checkpoint hypothesis searches uniquely recover F4Splat Gaussian scale `L^1` and MVSplat learned disparity `L^-1`, and missing/wrong F4Splat semantic contracts are rejected by independent boundary laws even when an internal typed re-audit self-closes. Semantic **port/path identification** remains model-adapter input; the project does not claim arbitrary source-code semantic inference.
 
 Start with `CVPR_MAIN_READINESS.md` and `CLAIM_LEDGER.md`. The original SoftGauge and 3DV planning documents are historical chronology, not the current go/no-go state.
 
@@ -29,7 +31,13 @@ Start with `CVPR_MAIN_READINESS.md` and `CLAIM_LEDGER.md`. The original SoftGaug
 - `src/unit_equivariance.py` — reusable `LengthGauge` API for `L^k` canonicalization/restoration and unit-GCG measurement.
 - `src/unit_trace.py` — early runtime metamorphic fitter retained for chronology.
 - `src/contract_trace.py` — current typed-port runtime audit and first-failing-frontier logic.
-- `src/reconstruction_contracts.py` — sparse semantic `L^k` contracts for released 3D models.
+- `src/physical_type_graph.py` — conservative symbolic `L^k` constraint propagation with unresolved/contradiction fail-closed behavior.
+- `src/contract_spec.py` — compiler for declarative semantic ports, physical relations, dynamic model-attribute channel locations, and dimensionful literals.
+- `specs/{depthsplat,mvsplat,f4splat}.json` — auditable model adapters with no explicit compiled repair-factor fields.
+- `src/unitrepair_cli.py` — minimal `derive-types` / `compile-spec` CLI for portable contract inspection and identity certificates.
+- `src/reconstruction_type_constraints.py` — executable physical relations that derive the live DepthSplat/MVSplat/F4Splat contract exponents.
+- `src/reconstruction_contracts.py` — sparse semantic physical ports for released 3D models, consuming the derived exponents.
+- `src/repair_validation.py` — native-identity + typed-closure + independent-boundary-law acceptance certificates and unique hypothesis selection.
 - `src/unit_repair.py` — call-path-agnostic native-identity repair compiler.
 - `experiments/probe_depth_unit_path.py` — forward-hook localization of DepthSplat's inverse-depth residual failure.
 - `experiments/probe_unit_equivariant_adapter.py` — zero-training identity-preserving unit adapter probes.
@@ -68,10 +76,10 @@ The current runtime now freshly reproduces the complete image-space evidence. On
 
 Runtime UnitTrace now spans 2 official scenes x `{2,4,6}` context views for both DepthSplat and MVSplat. DepthSplat's projective low-resolution inverse depth obeys `L^-1` in `6/6` raw cases, while its DPT residual obeys the required exponent in `0/6`; the wrapper restores `6/6`. MVSplat shows the same projective-core / learned-refinement boundary, and repaired metric depth returns from `0/6` to `6/6` semantic-exponent matches.
 
-Immediate work is now **submission hardening**, not proof-of-concept expansion:
+Immediate work is now **submission hardening**, not proof-of-concept rescue:
 
-1. generate paper-quality figures/tables only from verifier-backed artifacts;
-2. report audit/repair runtime overhead and standard native-quality identity controls compactly;
+1. generate paper-quality figures/tables directly from verifier-backed JSON artifacts rather than manually copying headline values;
+2. package the audit/constraint/hypothesis/compile flow as a minimal reproducible entry point and report the remaining semantic-port adapter burden explicitly;
 3. rerun the primary-source novelty attack immediately before submission;
-4. add a fourth architecture only if it introduces a genuinely new dimensional carrier rather than inflating model count;
-5. preserve all headline numbers through `experiments/verify_headline_claims.py --require-compiled-84` rather than hand-maintained prose.
+4. add PF3plat or InstantNuRec only if a real released checkpoint becomes locally available and it adds a genuinely distinct carrier / native-positive-control role; current connected machines cannot access those checkpoints, so they are not counted as dynamic evidence;
+5. preserve all headline numbers through `experiments/verify_headline_claims.py --require-compiled-84` and the generated paper tables.

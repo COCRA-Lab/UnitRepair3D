@@ -1,0 +1,61 @@
+{
+  "derived_exponents": {
+    "DepthSplat": {
+      "gaussian_covariance": 2,
+      "gaussian_scale": 1,
+      "inverse_depth": -1,
+      "inverse_depth_residual": -1,
+      "metric_depth": 1,
+      "projective_min_z": 1,
+      "refined_inverse_depth": -1,
+      "world_length": 1
+    },
+    "MVSplat": {
+      "coarse_disparity": -1,
+      "delta_disparity": -1,
+      "metric_depth": 1,
+      "projective_min_z": 1,
+      "refined_disparity": -1,
+      "world_length": 1
+    },
+    "F4Splat": {
+      "gaussian_mean": 1,
+      "gaussian_scale": 1,
+      "world_length": 1
+    }
+  },
+  "live_contracts_match_derived_exponents": {
+    "DepthSplat": {
+      "coarse_inverse_depth": true,
+      "inverse_depth_residual": true,
+      "metric_depth": true,
+      "gaussian_covariance": true,
+      "gaussian_scale": true,
+      "projective_min_z": true
+    },
+    "MVSplat": {
+      "coarse_disparity": true,
+      "delta_disparity": true,
+      "projective_min_z": true
+    },
+    "F4Splat": {
+      "gaussian_mean": true,
+      "gaussian_scale": true,
+      "no_dimensionful_literal": true
+    }
+  },
+  "all_live_contracts_match": true,
+  "fail_closed_controls": {
+    "unanchored_component_consistent_but_unresolved": true,
+    "unanchored_exponents": {
+      "area": null,
+      "height": null,
+      "width": null
+    },
+    "contradictory_type_system_rejected": true,
+    "contradictions": [
+      "inverse:inverse_depth=1/depth violated: lhs=1, rhs=0"
+    ]
+  },
+  "all_pass": true
+}

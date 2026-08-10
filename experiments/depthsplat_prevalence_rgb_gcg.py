@@ -98,9 +98,19 @@ def run_mode(args: argparse.Namespace) -> dict:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required")
     prereg = json.loads(PREREG.read_text())
-    scales = [float(x) for x in prereg["scales"]]
-    if args.scales is not None and [float(x) for x in args.scales] != scales:
-        raise ValueError(f"scales must match preregistration exactly: {scales}")
+    frozen_scales = [float(x) for x in prereg["scales"]]
+    if args.output_namespace is None:
+        scales = frozen_scales
+        if args.scales is not None and [float(x) for x in args.scales] != scales:
+            raise ValueError(f"scales must match preregistration exactly: {scales}")
+        scale_protocol = "frozen_preregistered"
+    else:
+        if args.scales is None:
+            raise ValueError("--output-namespace requires explicit --scales")
+        scales = [float(x) for x in args.scales]
+        if 1.0 in scales:
+            raise ValueError("crossscale actions should exclude native scale 1.0")
+        scale_protocol = "isolated_crossscale_extension"
 
     manifest = json.loads(P.MANIFEST.read_text())
     allowed = {x["file"] for x in manifest["chunks"]}
@@ -201,12 +211,16 @@ def run_mode(args: argparse.Namespace) -> dict:
             "views": prereg["views"],
             "scales": scales,
             "target_selection": prereg["target_selection"],
-            "thresholds": prereg["thresholds"],
+            "thresholds": prereg["thresholds"] if args.output_namespace is None else None,
+            "scale_protocol": scale_protocol,
+            "frozen_preregistered_scales": frozen_scales,
+            "output_namespace": args.output_namespace,
         },
         "rows": rows,
     }
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / f"depthsplat_{args.mode}_{args.chunk.removesuffix('.torch')}.json"
+    out_dir = OUT_DIR if args.output_namespace is None else ROOT / "results" / args.output_namespace / "depthsplat"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"depthsplat_{args.mode}_{args.chunk.removesuffix('.torch')}.json"
     out_path.write_text(json.dumps(out, indent=2) + "\n")
     print(f"RESULT_JSON={out_path}", flush=True)
     return out
@@ -218,6 +232,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--mode", choices=["raw", "dimensional", "compiled"], required=True)
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--scales", type=float, nargs="+", default=None)
+    p.add_argument("--output-namespace", default=None, help="isolate non-frozen scale extensions under results/<namespace>/depthsplat")
     return p.parse_args()
 
 

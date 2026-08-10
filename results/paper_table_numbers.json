@@ -1,0 +1,265 @@
+{
+  "strict_verifier": {
+    "passed": 27,
+    "total": 27
+  },
+  "main_multicheckpoint": {
+    "metadata": {
+      "architectures": 3,
+      "released_checkpoint_instances": 5,
+      "physical_scenes": 21,
+      "unit_scales_per_checkpoint": 4,
+      "counting_unit": "model-checkpoint x physical-scene x passive-unit-scale evaluation",
+      "important_nonindependence_note": "420 evaluations are not 420 independent physical scenes; the same frozen 21-scene manifest is reused across checkpoint instances and scales"
+    },
+    "aggregate": {
+      "cases": 420,
+      "raw_rgb_failures": 420,
+      "compiled_rgb_successes": 420,
+      "all_raw_fail": true,
+      "all_compiled_pass": true
+    },
+    "rows": [
+      {
+        "checkpoint": "DepthSplat-DL3DV",
+        "cases": 84,
+        "raw_fail": 84,
+        "compiled_pass": 84,
+        "raw_median": 0.12132023150722185,
+        "compiled_median": 7.858320047186376e-05
+      },
+      {
+        "checkpoint": "MVSplat-DL3DV",
+        "cases": 84,
+        "raw_fail": 84,
+        "compiled_pass": 84,
+        "raw_median": 0.08594951406121254,
+        "compiled_median": 0.0002696743952886512
+      },
+      {
+        "checkpoint": "F4Splat-RE10K",
+        "cases": 84,
+        "raw_fail": 84,
+        "compiled_pass": 84,
+        "raw_median": 0.13354259729385376,
+        "compiled_median": 0.0
+      },
+      {
+        "checkpoint": "DepthSplat-RE10K",
+        "cases": 84,
+        "raw_fail": 84,
+        "compiled_pass": 84,
+        "raw_median": 0.07980383311708769,
+        "compiled_median": 6.209353523445316e-05
+      },
+      {
+        "checkpoint": "MVSplat-RE10K",
+        "cases": 84,
+        "raw_fail": 84,
+        "compiled_pass": 84,
+        "raw_median": 0.07116640359163284,
+        "compiled_median": 9.890689640693987e-05
+      }
+    ]
+  },
+  "separate_re10k": {
+    "cases": 16,
+    "raw_rgb_failures": 16,
+    "compiled_rgb_successes": 16,
+    "all_raw_fail": true,
+    "all_compiled_pass": true
+  },
+  "tokengs_control": {
+    "checks": {
+      "constant_raw_failure": {
+        "pass": 84,
+        "total": 84
+      },
+      "distance_rgb_success": {
+        "pass": 84,
+        "total": 84
+      },
+      "distance_means_success": {
+        "pass": 84,
+        "total": 84
+      },
+      "distance_scales_success": {
+        "pass": 84,
+        "total": 84
+      },
+      "native_intervention_material": {
+        "pass": 21,
+        "total": 21
+      },
+      "all_preregistered_case_checks_pass": true,
+      "all_native_interventions_material": true
+    },
+    "effect_sizes": {
+      "constant_rgb_rel_l2": {
+        "min": 0.14488598704338074,
+        "median": 0.32004424929618835,
+        "max": 0.6381078362464905
+      },
+      "distance_rgb_rel_l2": {
+        "min": 0.0,
+        "median": 0.00017813438171287999,
+        "max": 0.0005039404495619237
+      },
+      "distance_means_rel_l2": {
+        "min": 0.0,
+        "median": 0.0002125223181792535,
+        "max": 0.0008060842519626021
+      },
+      "distance_scales_rel_l2": {
+        "min": 0.0,
+        "median": 0.00042448812746442854,
+        "max": 0.0011340106138959527
+      },
+      "native_distance_intervention_rgb_rel_l2": {
+        "min": 0.20003394782543182,
+        "median": 0.26364606618881226,
+        "max": 0.6224499344825745
+      }
+    }
+  },
+  "physical_types": [
+    {
+      "model": "DepthSplat",
+      "quantity": "gaussian_covariance",
+      "exponent": 2
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "gaussian_scale",
+      "exponent": 1
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "inverse_depth",
+      "exponent": -1
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "inverse_depth_residual",
+      "exponent": -1
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "metric_depth",
+      "exponent": 1
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "projective_min_z",
+      "exponent": 1
+    },
+    {
+      "model": "DepthSplat",
+      "quantity": "refined_inverse_depth",
+      "exponent": -1
+    },
+    {
+      "model": "MVSplat",
+      "quantity": "coarse_disparity",
+      "exponent": -1
+    },
+    {
+      "model": "MVSplat",
+      "quantity": "delta_disparity",
+      "exponent": -1
+    },
+    {
+      "model": "MVSplat",
+      "quantity": "metric_depth",
+      "exponent": 1
+    },
+    {
+      "model": "MVSplat",
+      "quantity": "projective_min_z",
+      "exponent": 1
+    },
+    {
+      "model": "MVSplat",
+      "quantity": "refined_disparity",
+      "exponent": -1
+    },
+    {
+      "model": "F4Splat",
+      "quantity": "gaussian_mean",
+      "exponent": 1
+    },
+    {
+      "model": "F4Splat",
+      "quantity": "gaussian_scale",
+      "exponent": 1
+    }
+  ],
+  "hypothesis_recovery": {
+    "F4Splat": [
+      "L^1",
+      "L^1"
+    ],
+    "MVSplat": [
+      "L^-1",
+      "L^-1"
+    ],
+    "robustness_decisions": [
+      {
+        "correct": true,
+        "missing_scale": false,
+        "scale_L0": false,
+        "scale_L2": false
+      },
+      {
+        "correct": true,
+        "missing_scale": false,
+        "scale_L0": false,
+        "scale_L2": false
+      }
+    ]
+  },
+  "runtime_overhead": {
+    "protocol": "single fixed scene, native gauge a=1, synchronized paired raw/compiled blocks; descriptive engineering benchmark only",
+    "interpretation": "F4Splat negative apparent overhead is timing noise, not evidence of speedup. Do not treat these single-scene measurements as architecture-wide upper bounds.",
+    "rows": [
+      {
+        "model": "depthsplat",
+        "scope": "released encoder forward, native gauge a=1",
+        "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+        "chunk": "000021.torch",
+        "plan_conversions": 6,
+        "median_overhead_ms": 0.8470145985484123,
+        "median_overhead_percent": 1.5001845714864404,
+        "raw_median_ms": 56.460692547261715,
+        "compiled_median_ms": 57.30770714581013,
+        "samples_per_condition": 12
+      },
+      {
+        "model": "mvsplat",
+        "scope": "released encoder forward, native gauge a=1",
+        "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+        "chunk": "000021.torch",
+        "plan_conversions": 3,
+        "median_overhead_ms": 0.4704482853412628,
+        "median_overhead_percent": 0.8021096273972628,
+        "raw_median_ms": 58.651369996368885,
+        "compiled_median_ms": 59.12181828171015,
+        "samples_per_condition": 12
+      },
+      {
+        "model": "f4splat",
+        "scope": "released encode_context + Gaussian construction, native gauge a=1",
+        "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+        "chunk": "000021.torch",
+        "plan_conversions": 1,
+        "median_overhead_ms": -0.17489399760961533,
+        "median_overhead_percent": -0.1304684506643783,
+        "raw_median_ms": 134.05079673975706,
+        "compiled_median_ms": 133.87590274214745,
+        "samples_per_condition": 12
+      }
+    ],
+    "max_positive_median_overhead_percent": 1.5001845714864404,
+    "max_positive_median_overhead_ms": 0.8470145985484123
+  }
+}

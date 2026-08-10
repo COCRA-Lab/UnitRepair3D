@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 19,
-  "total": 19,
+  "passed": 27,
+  "total": 27,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -315,6 +315,200 @@
       "evidence": "results/f4splat_21scene_summary.json"
     },
     {
+      "name": "Four-scale extension gives 252/252 raw failures and 252/252 compiler successes without retuning thresholds",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "cases": 252,
+          "raw_failures": 252,
+          "compiled_successes": 252,
+          "all_raw_fail": true,
+          "all_compiled_pass": true
+        },
+        "per_model": {
+          "DepthSplat": {
+            "cases": 84,
+            "raw_median": 0.12132023150722185,
+            "compiled_median": 7.858320047186376e-05,
+            "compiled_max": 0.00016775125792870918
+          },
+          "MVSplat": {
+            "cases": 84,
+            "raw_median": 0.08594951406121254,
+            "compiled_median": 0.0002696743952886512,
+            "compiled_max": 0.0026234366232529283
+          },
+          "F4Splat": {
+            "cases": 84,
+            "raw_median": 0.13354259729385376,
+            "compiled_median": 0.0,
+            "compiled_max": 1.3409128314378904e-06
+          }
+        }
+      },
+      "evidence": "results/crossscale_21scene_summary.json"
+    },
+    {
+      "name": "Five released checkpoint instances across three architectures give 420/420 raw RGB failures and 420/420 compiled successes on the same frozen 21-scene four-scale protocol",
+      "pass": true,
+      "observed": {
+        "metadata": {
+          "architectures": 3,
+          "released_checkpoint_instances": 5,
+          "physical_scenes": 21,
+          "unit_scales_per_checkpoint": 4,
+          "counting_unit": "model-checkpoint x physical-scene x passive-unit-scale evaluation",
+          "important_nonindependence_note": "420 evaluations are not 420 independent physical scenes; the same frozen 21-scene manifest is reused across checkpoint instances and scales"
+        },
+        "aggregate": {
+          "cases": 420,
+          "raw_rgb_failures": 420,
+          "compiled_rgb_successes": 420,
+          "all_raw_fail": true,
+          "all_compiled_pass": true
+        },
+        "per_checkpoint": {
+          "DepthSplat-DL3DV": {
+            "cases": 84,
+            "raw_median": 0.12132023150722185,
+            "compiled_median": 7.858320047186376e-05
+          },
+          "MVSplat-DL3DV": {
+            "cases": 84,
+            "raw_median": 0.08594951406121254,
+            "compiled_median": 0.0002696743952886512
+          },
+          "F4Splat-RE10K": {
+            "cases": 84,
+            "raw_median": 0.13354259729385376,
+            "compiled_median": 0.0
+          },
+          "DepthSplat-RE10K": {
+            "cases": 84,
+            "raw_median": 0.07980383311708769,
+            "compiled_median": 6.209353523445316e-05
+          },
+          "MVSplat-RE10K": {
+            "cases": 84,
+            "raw_median": 0.07116640359163284,
+            "compiled_median": 9.890689640693987e-05
+          }
+        }
+      },
+      "evidence": "results/multicheckpoint_unit_evidence_summary.json"
+    },
+    {
+      "name": "Matched RE10K four-scale extension gives 16/16 raw failures and 16/16 compiler successes across two architectures",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "cases": 16,
+          "raw_rgb_failures": 16,
+          "compiled_rgb_successes": 16,
+          "all_raw_fail": true,
+          "all_compiled_pass": true
+        },
+        "DepthSplat": {
+          "cases": 8,
+          "raw_rgb_failures_mae_gt_0.01": 8,
+          "compiled_rgb_successes_mae_lt_0.001": 8,
+          "raw_rgb_mae": {
+            "min": 0.017155859619379044,
+            "median": 0.05180263891816139,
+            "max": 0.24687707424163818
+          },
+          "compiled_rgb_mae": {
+            "min": 1.0082156222779304e-05,
+            "median": 2.001264329010155e-05,
+            "max": 2.3871172743383795e-05
+          },
+          "raw_depth_error": {
+            "median": 0.3379879295825958,
+            "max": 16.223520278930664
+          },
+          "compiled_depth_error": {
+            "median": 1.769274786056485e-05,
+            "max": 2.8134772946941666e-05
+          }
+        },
+        "MVSplat": {
+          "cases": 8,
+          "raw_rgb_failures_mae_gt_0.01": 8,
+          "compiled_rgb_successes_mae_lt_0.001": 8,
+          "raw_rgb_mae": {
+            "min": 0.03565056622028351,
+            "median": 0.06918252259492874,
+            "max": 0.14442908763885498
+          },
+          "compiled_rgb_mae": {
+            "min": 7.090160943334922e-05,
+            "median": 7.581662066513672e-05,
+            "max": 8.155191608238965e-05
+          },
+          "raw_depth_error": {
+            "median": 1.0017367601394653,
+            "max": 17.214662551879883
+          },
+          "compiled_depth_error": {
+            "median": 0.002543797018006444,
+            "max": 0.005772081669420004
+          }
+        },
+        "provenance": {
+          "DepthSplat": "released RE10K checkpoint; in-domain checkpoint/dataset pairing",
+          "MVSplat": "released DL3DV checkpoint evaluated on RE10K as an OOD metamorphic test; not a standard RE10K quality claim"
+        }
+      },
+      "evidence": "results/re10k_cross_arch_unit_summary.json"
+    },
+    {
+      "name": "TokenGS 21-scene control shows canonicalization can close all 84 scale cases while violating native identity on all 21 scenes",
+      "pass": true,
+      "observed": {
+        "cases": 84,
+        "constant_rgb_rel_l2": {
+          "min": 0.14488598704338074,
+          "median": 0.32004424929618835,
+          "max": 0.6381078362464905
+        },
+        "distance_rgb_rel_l2": {
+          "min": 0.0,
+          "median": 0.00017813438171287999,
+          "max": 0.0005039404495619237
+        },
+        "native_intervention_rgb_rel_l2": {
+          "min": 0.20003394782543182,
+          "median": 0.26364606618881226,
+          "max": 0.6224499344825745
+        },
+        "checks": {
+          "constant_raw_failure": {
+            "pass": 84,
+            "total": 84
+          },
+          "distance_rgb_success": {
+            "pass": 84,
+            "total": 84
+          },
+          "distance_means_success": {
+            "pass": 84,
+            "total": 84
+          },
+          "distance_scales_success": {
+            "pass": 84,
+            "total": 84
+          },
+          "native_intervention_material": {
+            "pass": 21,
+            "total": 21
+          },
+          "all_preregistered_case_checks_pass": true,
+          "all_native_interventions_material": true
+        }
+      },
+      "evidence": "results/tokengs_21scene_boundary_summary.json"
+    },
+    {
       "name": "Across three architectures, all 126 fixed scene-scale RGB metamorphic cases fail raw and pass typed repair",
       "pass": true,
       "observed": {
@@ -338,6 +532,233 @@
         "results/depthsplat_rgb_prevalence_21scene_summary.json",
         "results/mvsplat_21scene_summary.json",
         "results/f4splat_21scene_summary.json"
+      ]
+    },
+    {
+      "name": "Independent physical boundary laws reject missing/wrong semantic contracts on two real F4Splat scenes even when typed re-audit self-closes",
+      "pass": true,
+      "observed": {
+        "observed_acceptance": [
+          {
+            "correct": true,
+            "missing_scale": false,
+            "scale_L0": false,
+            "scale_L2": false
+          },
+          {
+            "correct": true,
+            "missing_scale": false,
+            "scale_L0": false,
+            "scale_L2": false
+          }
+        ],
+        "typed_closure": [
+          {
+            "correct": true,
+            "missing_scale": true,
+            "scale_L0": true,
+            "scale_L2": true
+          },
+          {
+            "correct": true,
+            "missing_scale": true,
+            "scale_L0": true,
+            "scale_L2": true
+          }
+        ],
+        "rgb_mae": [
+          {
+            "correct": {
+              "0.5": 0.0,
+              "2.0": 0.0
+            },
+            "missing_scale": {
+              "0.5": 0.08267702162265778,
+              "2.0": 0.1186431422829628
+            },
+            "scale_L0": {
+              "0.5": 0.08267702162265778,
+              "2.0": 0.1186431422829628
+            },
+            "scale_L2": {
+              "0.5": 0.1186431422829628,
+              "2.0": 0.08267702162265778
+            }
+          },
+          {
+            "correct": {
+              "0.5": 0.0,
+              "2.0": 0.0
+            },
+            "missing_scale": {
+              "0.5": 0.13515636324882507,
+              "2.0": 0.12871906161308289
+            },
+            "scale_L0": {
+              "0.5": 0.13515636324882507,
+              "2.0": 0.12871906161308289
+            },
+            "scale_L2": {
+              "0.5": 0.12871906161308289,
+              "2.0": 0.13515636324882507
+            }
+          }
+        ]
+      },
+      "evidence": [
+        "results/f4splat_contract_robustness_scene0.json",
+        "results/f4splat_contract_robustness_scene1.json"
+      ]
+    },
+    {
+      "name": "Declarative contract specs store physical relations/semantic ports rather than compiled repair factors and resolve dynamic model-dependent slices",
+      "pass": true,
+      "observed": {
+        "spec_files": [
+          "specs/depthsplat.json",
+          "specs/mvsplat.json",
+          "specs/f4splat.json"
+        ],
+        "forbidden_factor_keys": [],
+        "dynamic_mvsplat_resolution": {
+          "cfg32_gpp1": {
+            "input_slice": [
+              35,
+              36
+            ],
+            "output_slice": [
+              0,
+              1
+            ]
+          },
+          "cfg48_gpp3": {
+            "input_slice": [
+              51,
+              52
+            ],
+            "output_slice": [
+              0,
+              3
+            ]
+          },
+          "moves_with_model_attributes": true
+        },
+        "compiled_plan_counts": {
+          "DepthSplat": 6,
+          "MVSplat": 3,
+          "F4Splat_repair_group_only": 1
+        }
+      },
+      "evidence": "results/contract_spec_summary.json"
+    },
+    {
+      "name": "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
+      "pass": true,
+      "observed": {
+        "derived_exponents": {
+          "DepthSplat": {
+            "gaussian_covariance": 2,
+            "gaussian_scale": 1,
+            "inverse_depth": -1,
+            "inverse_depth_residual": -1,
+            "metric_depth": 1,
+            "projective_min_z": 1,
+            "refined_inverse_depth": -1,
+            "world_length": 1
+          },
+          "MVSplat": {
+            "coarse_disparity": -1,
+            "delta_disparity": -1,
+            "metric_depth": 1,
+            "projective_min_z": 1,
+            "refined_disparity": -1,
+            "world_length": 1
+          },
+          "F4Splat": {
+            "gaussian_mean": 1,
+            "gaussian_scale": 1,
+            "world_length": 1
+          }
+        },
+        "live_contracts_match_derived_exponents": {
+          "DepthSplat": {
+            "coarse_inverse_depth": true,
+            "inverse_depth_residual": true,
+            "metric_depth": true,
+            "gaussian_covariance": true,
+            "gaussian_scale": true,
+            "projective_min_z": true
+          },
+          "MVSplat": {
+            "coarse_disparity": true,
+            "delta_disparity": true,
+            "projective_min_z": true
+          },
+          "F4Splat": {
+            "gaussian_mean": true,
+            "gaussian_scale": true,
+            "no_dimensionful_literal": true
+          }
+        },
+        "all_live_contracts_match": true,
+        "fail_closed_controls": {
+          "unanchored_component_consistent_but_unresolved": true,
+          "unanchored_exponents": {
+            "area": null,
+            "height": null,
+            "width": null
+          },
+          "contradictory_type_system_rejected": true,
+          "contradictions": [
+            "inverse:inverse_depth=1/depth violated: lhs=1, rhs=0"
+          ]
+        },
+        "all_pass": true
+      },
+      "evidence": "results/physical_type_constraint_summary.json"
+    },
+    {
+      "name": "Executable contract hypotheses uniquely recover F4Splat Gaussian scale L1 and MVSplat learned disparity-refiner L-1 on two real scenes each",
+      "pass": true,
+      "observed": {
+        "F4Splat": [
+          {
+            "accepted_labels": [
+              "L^1"
+            ],
+            "unique": true,
+            "selected_label": "L^1"
+          },
+          {
+            "accepted_labels": [
+              "L^1"
+            ],
+            "unique": true,
+            "selected_label": "L^1"
+          }
+        ],
+        "MVSplat": [
+          {
+            "accepted_labels": [
+              "L^-1"
+            ],
+            "unique": true,
+            "selected_label": "L^-1"
+          },
+          {
+            "accepted_labels": [
+              "L^-1"
+            ],
+            "unique": true,
+            "selected_label": "L^-1"
+          }
+        ]
+      },
+      "evidence": [
+        "results/f4splat_contract_hypothesis_search_scene0.json",
+        "results/f4splat_contract_hypothesis_search_scene1.json",
+        "results/mvsplat_contract_hypothesis_search_scene0_2v.json",
+        "results/mvsplat_contract_hypothesis_search_scene1_2v.json"
       ]
     },
     {

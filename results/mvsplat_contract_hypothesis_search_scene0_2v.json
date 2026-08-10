@@ -1,0 +1,1347 @@
+{
+  "metadata": {
+    "model": "released MVSplat DL3DV checkpoint",
+    "scene": "0bfdd020cf475b9c68e4b469d1d1a2d0cad303eefe8b78fb2307855afdaac8be",
+    "scene_index": 0,
+    "views": 2,
+    "unknown": "common physical exponent of learned full-resolution disparity-refiner input/output ports",
+    "candidate_exponents": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "known_literal_contracts_retained": [
+      "MVSplat projective-warp minimum Z"
+    ],
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "selection_policy": "unique candidate passing empirical typed re-audit + exact native identity + frozen end-to-end RGB/geometry laws",
+    "boundary_thresholds_reused_from": "experiments/mvsplat_21scene_unit_gcg_prereg.json"
+  },
+  "selection": {
+    "accepted_labels": [
+      "L^-1"
+    ],
+    "unique": true,
+    "selected_label": "L^-1"
+  },
+  "expected_physical_type": "L^-1",
+  "recovered_expected_type": true,
+  "candidates": {
+    "L^-2": {
+      "raw": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": -2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 0.7905690946245034
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 0.7905690946245034,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 1.4403892284681536,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "plan": {
+        "source": "MVSplat unknown-refiner-exponent hypothesis L^-2",
+        "conversion_count": 3,
+        "module_contracts": [
+          {
+            "name": "MVSplat full-resolution disparity-refiner input",
+            "module_path": "depth_predictor.refine_unet",
+            "method_name": "forward",
+            "input_ports": [
+              {
+                "rules": [
+                  {
+                    "exponent": -2,
+                    "start": 35,
+                    "stop": 36,
+                    "channel_dim": 1,
+                    "label": "coarse disparity"
+                  }
+                ],
+                "arg_index": 0,
+                "kwarg_name": null
+              }
+            ],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "coarse_disparity",
+              "refine_feature"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          },
+          {
+            "name": "MVSplat disparity-refiner output head",
+            "module_path": "depth_predictor.to_disparity",
+            "method_name": "forward",
+            "input_ports": [],
+            "output_rules": [
+              {
+                "exponent": -2,
+                "start": 0,
+                "stop": 1,
+                "channel_dim": 1,
+                "label": "delta disparity"
+              }
+            ],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "delta_disparity"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          }
+        ],
+        "literal_contracts": [
+          {
+            "name": "MVSplat projective-warp minimum Z",
+            "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+            "function": "warp_with_pose_depth_candidates",
+            "kwarg_name": "clamp_min_depth",
+            "exponent": 1,
+            "default_value": 0.001,
+            "trace_nodes": [
+              "projective_warp"
+            ]
+          }
+        ],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "MVSplat full-resolution disparity-refiner input",
+              "side": "input",
+              "power_of_a": -2
+            },
+            {
+              "contract": "MVSplat disparity-refiner output head",
+              "side": "output",
+              "power_of_a": 2
+            },
+            {
+              "contract": "MVSplat projective-warp minimum Z",
+              "side": "literal.clamp_min_depth",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": -2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 0.7905690946245034
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 0.7905690946245034,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611784118671425,
+            "semantic_gap": 0.8779222271302008,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.8779222271302008,
+            "fit_margin": 0.11674381526305833,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "raw": {
+          "1.0": 1.0,
+          "0.5": 1.0,
+          "2.0": 1.0
+        },
+        "repaired": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "2.0": 0.5
+        }
+      },
+      "native_identity_max_abs": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "cov_max_abs": 0.0,
+        "opacity_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.060946859419345856,
+          "depth_rel_l2_after_undo": 0.8825697898864746,
+          "means_rel_l2_after_undo": 0.9087807536125183,
+          "cov_rel_l2_after_undo": 0.8735476732254028
+        },
+        "2.0": {
+          "rgb_mae": 0.06109726056456566,
+          "depth_rel_l2_after_undo": 0.8373209834098816,
+          "means_rel_l2_after_undo": 0.8621798157691956,
+          "cov_rel_l2_after_undo": 0.9153714776039124
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06109726056456566,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 0.8825697898864746,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 0.9087807536125183,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 0.9153714776039124,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "L^-1": {
+      "raw": {
+        "first_failure": {
+          "execution_index": 1,
+          "contract_name": "MVSplat disparity-refiner output head",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.to_disparity",
+          "side": "output",
+          "label": "delta disparity",
+          "semantic_exponent": -1,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.7611749783870168,
+          "semantic_gap": 0.7611749783870168
+        },
+        "failed_typed_ports": 1,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 4.736457305325757e-05,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 0.7611749783870168,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "plan": {
+        "source": "MVSplat unknown-refiner-exponent hypothesis L^-1",
+        "conversion_count": 3,
+        "module_contracts": [
+          {
+            "name": "MVSplat full-resolution disparity-refiner input",
+            "module_path": "depth_predictor.refine_unet",
+            "method_name": "forward",
+            "input_ports": [
+              {
+                "rules": [
+                  {
+                    "exponent": -1,
+                    "start": 35,
+                    "stop": 36,
+                    "channel_dim": 1,
+                    "label": "coarse disparity"
+                  }
+                ],
+                "arg_index": 0,
+                "kwarg_name": null
+              }
+            ],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "coarse_disparity",
+              "refine_feature"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          },
+          {
+            "name": "MVSplat disparity-refiner output head",
+            "module_path": "depth_predictor.to_disparity",
+            "method_name": "forward",
+            "input_ports": [],
+            "output_rules": [
+              {
+                "exponent": -1,
+                "start": 0,
+                "stop": 1,
+                "channel_dim": 1,
+                "label": "delta disparity"
+              }
+            ],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "delta_disparity"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          }
+        ],
+        "literal_contracts": [
+          {
+            "name": "MVSplat projective-warp minimum Z",
+            "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+            "function": "warp_with_pose_depth_candidates",
+            "kwarg_name": "clamp_min_depth",
+            "exponent": 1,
+            "default_value": 0.001,
+            "trace_nodes": [
+              "projective_warp"
+            ]
+          }
+        ],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "MVSplat full-resolution disparity-refiner input",
+              "side": "input",
+              "power_of_a": -1
+            },
+            {
+              "contract": "MVSplat disparity-refiner output head",
+              "side": "output",
+              "power_of_a": 1
+            },
+            {
+              "contract": "MVSplat projective-warp minimum Z",
+              "side": "literal.clamp_min_depth",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "first_failure": null,
+        "failed_typed_ports": 0,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 4.736457305325757e-05,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.0006009288469793238,
+            "semantic_gap": 0.000600928846979324,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905857475138713,
+            "fit_margin": 0.789984818666892,
+            "failed": false
+          }
+        ]
+      },
+      "unit_ratios": {
+        "raw": {
+          "1.0": 1.0,
+          "0.5": 1.0,
+          "2.0": 1.0
+        },
+        "repaired": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "2.0": 0.5
+        }
+      },
+      "native_identity_max_abs": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "cov_max_abs": 0.0,
+        "opacity_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.000591231626458466,
+          "depth_rel_l2_after_undo": 0.004631721414625645,
+          "means_rel_l2_after_undo": 0.004769446328282356,
+          "cov_rel_l2_after_undo": 0.007004958111792803
+        },
+        "2.0": {
+          "rgb_mae": 0.000591257237829268,
+          "depth_rel_l2_after_undo": 0.004548897035419941,
+          "means_rel_l2_after_undo": 0.004684236831963062,
+          "cov_rel_l2_after_undo": 0.006664914544671774
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.000591257237829268,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": true,
+            "value": 0.004631721414625645,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.004769446328282356,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": true,
+            "value": 0.007004958111792803,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    },
+    "L^0": {
+      "raw": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 0.79058217560233
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 0.79058217560233,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 0.8779222991920371,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "plan": {
+        "source": "MVSplat unknown-refiner-exponent hypothesis L^0",
+        "conversion_count": 1,
+        "module_contracts": [],
+        "literal_contracts": [
+          {
+            "name": "MVSplat projective-warp minimum Z",
+            "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+            "function": "warp_with_pose_depth_candidates",
+            "kwarg_name": "clamp_min_depth",
+            "exponent": 1,
+            "default_value": 0.001,
+            "trace_nodes": [
+              "projective_warp"
+            ]
+          }
+        ],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "MVSplat projective-warp minimum Z",
+              "side": "literal.clamp_min_depth",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 0.79058217560233
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 0.79058217560233,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 0.8779222991920371,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "raw": {
+          "1.0": 1.0,
+          "0.5": 1.0,
+          "2.0": 1.0
+        },
+        "repaired": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "2.0": 0.5
+        }
+      },
+      "native_identity_max_abs": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "cov_max_abs": 0.0,
+        "opacity_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.06109929457306862,
+          "depth_rel_l2_after_undo": 0.8373551964759827,
+          "means_rel_l2_after_undo": 0.8622150421142578,
+          "cov_rel_l2_after_undo": 0.9154176712036133
+        },
+        "2.0": {
+          "rgb_mae": 0.06095108762383461,
+          "depth_rel_l2_after_undo": 0.8825281858444214,
+          "means_rel_l2_after_undo": 0.9087381958961487,
+          "cov_rel_l2_after_undo": 0.873449981212616
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06109929457306862,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 0.8825281858444214,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 0.9087381958961487,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 0.9154176712036133,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "L^1": {
+      "raw": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 1,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 2.186635061165262
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 2.186635061165262,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 1.6463510971001383,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "plan": {
+        "source": "MVSplat unknown-refiner-exponent hypothesis L^1",
+        "conversion_count": 3,
+        "module_contracts": [
+          {
+            "name": "MVSplat full-resolution disparity-refiner input",
+            "module_path": "depth_predictor.refine_unet",
+            "method_name": "forward",
+            "input_ports": [
+              {
+                "rules": [
+                  {
+                    "exponent": 1,
+                    "start": 35,
+                    "stop": 36,
+                    "channel_dim": 1,
+                    "label": "coarse disparity"
+                  }
+                ],
+                "arg_index": 0,
+                "kwarg_name": null
+              }
+            ],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "coarse_disparity",
+              "refine_feature"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          },
+          {
+            "name": "MVSplat disparity-refiner output head",
+            "module_path": "depth_predictor.to_disparity",
+            "method_name": "forward",
+            "input_ports": [],
+            "output_rules": [
+              {
+                "exponent": 1,
+                "start": 0,
+                "stop": 1,
+                "channel_dim": 1,
+                "label": "delta disparity"
+              }
+            ],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "delta_disparity"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          }
+        ],
+        "literal_contracts": [
+          {
+            "name": "MVSplat projective-warp minimum Z",
+            "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+            "function": "warp_with_pose_depth_candidates",
+            "kwarg_name": "clamp_min_depth",
+            "exponent": 1,
+            "default_value": 0.001,
+            "trace_nodes": [
+              "projective_warp"
+            ]
+          }
+        ],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "MVSplat full-resolution disparity-refiner input",
+              "side": "input",
+              "power_of_a": 1
+            },
+            {
+              "contract": "MVSplat disparity-refiner output head",
+              "side": "output",
+              "power_of_a": -1
+            },
+            {
+              "contract": "MVSplat projective-warp minimum Z",
+              "side": "literal.clamp_min_depth",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 1,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 2.186635061165262
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 2.186635061165262,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 1.0966497234192365,
+            "semantic_gap": 1.6765816581976,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.1421137870469091,
+            "fit_margin": 0.045464063627672635,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "raw": {
+          "1.0": 1.0,
+          "0.5": 1.0,
+          "2.0": 1.0
+        },
+        "repaired": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "2.0": 0.5
+        }
+      },
+      "native_identity_max_abs": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "cov_max_abs": 0.0,
+        "opacity_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0996454730629921,
+          "depth_rel_l2_after_undo": 0.9458550214767456,
+          "means_rel_l2_after_undo": 0.9739360809326172,
+          "cov_rel_l2_after_undo": 1.0022944211959839
+        },
+        "2.0": {
+          "rgb_mae": 0.09616028517484665,
+          "depth_rel_l2_after_undo": 3.851611852645874,
+          "means_rel_l2_after_undo": 3.9659366607666016,
+          "cov_rel_l2_after_undo": 1.1791858673095703
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0996454730629921,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 3.851611852645874,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.9659366607666016,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1791858673095703,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "L^2": {
+      "raw": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 4.9883250205849325
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 4.9883250205849325,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7611749783870168,
+            "semantic_gap": 3.395016869895396,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.8779222991920371,
+            "fit_margin": 0.11674732080502037,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "plan": {
+        "source": "MVSplat unknown-refiner-exponent hypothesis L^2",
+        "conversion_count": 3,
+        "module_contracts": [
+          {
+            "name": "MVSplat full-resolution disparity-refiner input",
+            "module_path": "depth_predictor.refine_unet",
+            "method_name": "forward",
+            "input_ports": [
+              {
+                "rules": [
+                  {
+                    "exponent": 2,
+                    "start": 35,
+                    "stop": 36,
+                    "channel_dim": 1,
+                    "label": "coarse disparity"
+                  }
+                ],
+                "arg_index": 0,
+                "kwarg_name": null
+              }
+            ],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "coarse_disparity",
+              "refine_feature"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          },
+          {
+            "name": "MVSplat disparity-refiner output head",
+            "module_path": "depth_predictor.to_disparity",
+            "method_name": "forward",
+            "input_ports": [],
+            "output_rules": [
+              {
+                "exponent": 2,
+                "start": 0,
+                "stop": 1,
+                "channel_dim": 1,
+                "label": "delta disparity"
+              }
+            ],
+            "output_attributes": [],
+            "output_paths": [],
+            "trace_nodes": [
+              "delta_disparity"
+            ],
+            "repair_group": "mvsplat_disparity_refiner"
+          }
+        ],
+        "literal_contracts": [
+          {
+            "name": "MVSplat projective-warp minimum Z",
+            "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+            "function": "warp_with_pose_depth_candidates",
+            "kwarg_name": "clamp_min_depth",
+            "exponent": 1,
+            "default_value": 0.001,
+            "trace_nodes": [
+              "projective_warp"
+            ]
+          }
+        ],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "MVSplat full-resolution disparity-refiner input",
+              "side": "input",
+              "power_of_a": 2
+            },
+            {
+              "contract": "MVSplat disparity-refiner output head",
+              "side": "output",
+              "power_of_a": -2
+            },
+            {
+              "contract": "MVSplat projective-warp minimum Z",
+              "side": "literal.clamp_min_depth",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": 2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.7364573053257566e-05,
+          "semantic_gap": 4.9883250205849325
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": 2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 4.7364573053257566e-05,
+            "semantic_gap": 4.9883250205849325,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905690946245033,
+            "fit_margin": 0.7905217300514501,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 1.0340673908690339,
+            "semantic_gap": 2.084450928484562,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.2410570552660785,
+            "fit_margin": 0.20698966439704458,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "raw": {
+          "1.0": 1.0,
+          "0.5": 1.0,
+          "2.0": 1.0
+        },
+        "repaired": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "2.0": 0.5
+        }
+      },
+      "native_identity_max_abs": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "cov_max_abs": 0.0,
+        "opacity_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.12490125000476837,
+          "depth_rel_l2_after_undo": 0.9426336288452148,
+          "means_rel_l2_after_undo": 0.9706181883811951,
+          "cov_rel_l2_after_undo": 0.998051643371582
+        },
+        "2.0": {
+          "rgb_mae": 0.11962375044822693,
+          "depth_rel_l2_after_undo": 5.409979820251465,
+          "means_rel_l2_after_undo": 5.570502758026123,
+          "cov_rel_l2_after_undo": 1.2789890766143799
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.12490125000476837,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.409979820251465,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.570502758026123,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.2789890766143799,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    }
+  }
+}

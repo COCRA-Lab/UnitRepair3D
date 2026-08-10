@@ -1,0 +1,98 @@
+{
+  "protocol": {
+    "manifest": "experiments/dl3dv_prevalence_manifest.json",
+    "physical_scenes": 21,
+    "scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "models": 3,
+    "case_definition": "model x physical scene x non-native scale",
+    "threshold_policy": "reuse model-specific thresholds frozen before the original 21-scene 0.5x/2x evaluations; no crossscale-specific threshold tuning"
+  },
+  "models": {
+    "DepthSplat": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.05029072364171346,
+        "median": 0.12132023150722185,
+        "max": 0.24617581069469452
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 7.858320047186376e-05,
+        "max": 0.00016775125792870918
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 581.6696481511025,
+        "median": 1488.7137750595114,
+        "max": 98065408567.58754
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.01,
+        "compiled_success_mae_lt": 0.002
+      }
+    },
+    "MVSplat": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.05152122179667155,
+        "median": 0.08594951406121254,
+        "max": 0.18988153338432312
+      },
+      "compiled_rgb_mae": {
+        "min": 0.00010825329324385773,
+        "median": 0.0002696743952886512,
+        "max": 0.0026234366232529283
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 35.666430959913015,
+        "median": 310.8392352502725,
+        "max": 957.2772563886197
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.02,
+        "compiled_success_mae_lt": 0.005
+      }
+    },
+    "F4Splat": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.04659327492117882,
+        "median": 0.13354259729385376,
+        "max": 0.347007691860199
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.3409128314378904e-06
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 213327.84522256174,
+        "median": 67387156188.48801,
+        "max": 234941050410.2707
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.01,
+        "compiled_success_mae_lt": 1e-05
+      },
+      "all_builtin_checks_pass": true,
+      "native_identity_max_abs": 0.0
+    }
+  },
+  "aggregate": {
+    "cases": 252,
+    "raw_failures": 252,
+    "compiled_successes": 252,
+    "all_raw_fail": true,
+    "all_compiled_pass": true
+  }
+}

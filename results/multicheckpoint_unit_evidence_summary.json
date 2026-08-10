@@ -1,0 +1,147 @@
+{
+  "metadata": {
+    "architectures": 3,
+    "released_checkpoint_instances": 5,
+    "physical_scenes": 21,
+    "unit_scales_per_checkpoint": 4,
+    "counting_unit": "model-checkpoint x physical-scene x passive-unit-scale evaluation",
+    "important_nonindependence_note": "420 evaluations are not 420 independent physical scenes; the same frozen 21-scene manifest is reused across checkpoint instances and scales"
+  },
+  "checkpoint_instances": {
+    "DepthSplat-DL3DV": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.05029072364171346,
+        "median": 0.12132023150722185,
+        "max": 0.24617581069469452
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 7.858320047186376e-05,
+        "max": 0.00016775125792870918
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 581.6696481511025,
+        "median": 1488.7137750595114,
+        "max": 98065408567.58754
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.01,
+        "compiled_success_mae_lt": 0.002
+      }
+    },
+    "MVSplat-DL3DV": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.05152122179667155,
+        "median": 0.08594951406121254,
+        "max": 0.18988153338432312
+      },
+      "compiled_rgb_mae": {
+        "min": 0.00010825329324385773,
+        "median": 0.0002696743952886512,
+        "max": 0.0026234366232529283
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 35.666430959913015,
+        "median": 310.8392352502725,
+        "max": 957.2772563886197
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.02,
+        "compiled_success_mae_lt": 0.005
+      }
+    },
+    "F4Splat-RE10K": {
+      "cases": 84,
+      "raw_failures": 84,
+      "compiled_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.04659327492117882,
+        "median": 0.13354259729385376,
+        "max": 0.347007691860199
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.3409128314378904e-06
+      },
+      "casewise_raw_over_compiled_ratio": {
+        "min": 213327.84522256174,
+        "median": 67387156188.48801,
+        "max": 234941050410.2707
+      },
+      "thresholds_reused_from_frozen_protocol": {
+        "raw_failure_mae_gt": 0.01,
+        "compiled_success_mae_lt": 1e-05
+      },
+      "all_builtin_checks_pass": true,
+      "native_identity_max_abs": 0.0
+    },
+    "DepthSplat-RE10K": {
+      "scenes": 21,
+      "scales": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "cases": 84,
+      "raw_rgb_failures": 84,
+      "compiled_rgb_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.01711205191289385,
+        "median": 0.07980383311708769,
+        "max": 0.311872919400533
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 6.209353523445316e-05,
+        "max": 0.00029638946095171076
+      },
+      "all_raw_fail": true,
+      "all_compiled_pass": true,
+      "metric_key": "mae_mean"
+    },
+    "MVSplat-RE10K": {
+      "scenes": 21,
+      "scales": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "cases": 84,
+      "raw_rgb_failures": 84,
+      "compiled_rgb_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.034762414172291756,
+        "median": 0.07116640359163284,
+        "max": 0.18434877196947733
+      },
+      "compiled_rgb_mae": {
+        "min": 3.970621037296951e-05,
+        "median": 9.890689640693987e-05,
+        "max": 0.00045417163831492263
+      },
+      "all_raw_fail": true,
+      "all_compiled_pass": true,
+      "metric_key": "rgb_mae_mean"
+    }
+  },
+  "aggregate": {
+    "cases": 420,
+    "raw_rgb_failures": 420,
+    "compiled_rgb_successes": 420,
+    "all_raw_fail": true,
+    "all_compiled_pass": true
+  },
+  "source_summaries": [
+    "results/crossscale_21scene_summary.json",
+    "results/re10k_checkpoint_dl3dv_21scene_summary.json"
+  ]
+}

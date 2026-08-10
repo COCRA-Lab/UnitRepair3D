@@ -13,6 +13,7 @@
       {
         "name": "MVSplat full-resolution disparity-refiner input",
         "module_path": "depth_predictor.refine_unet",
+        "method_name": "forward",
         "input_ports": [
           {
             "rules": [
@@ -30,6 +31,7 @@
         ],
         "output_rules": [],
         "output_attributes": [],
+        "output_paths": [],
         "trace_nodes": [
           "coarse_disparity",
           "refine_feature"
@@ -39,6 +41,7 @@
       {
         "name": "MVSplat disparity-refiner output head",
         "module_path": "depth_predictor.to_disparity",
+        "method_name": "forward",
         "input_ports": [],
         "output_rules": [
           {
@@ -50,6 +53,7 @@
           }
         ],
         "output_attributes": [],
+        "output_paths": [],
         "trace_nodes": [
           "delta_disparity"
         ],

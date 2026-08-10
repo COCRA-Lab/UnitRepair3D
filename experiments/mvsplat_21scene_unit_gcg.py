@@ -146,7 +146,19 @@ def rgb_metrics(reference: torch.Tensor, candidate: torch.Tensor) -> dict:
 
 def run(args: argparse.Namespace) -> dict:
     prereg = json.loads(PREREG.read_text())
-    scales = [float(x) for x in prereg["unit_scales"]]
+    frozen_scales = [float(x) for x in prereg["unit_scales"]]
+    if args.output_namespace is None:
+        scales = frozen_scales
+        if args.scales is not None and [float(x) for x in args.scales] != scales:
+            raise ValueError(f"scales must match preregistration exactly: {scales}")
+        scale_protocol = "frozen_preregistered"
+    else:
+        if args.scales is None:
+            raise ValueError("--output-namespace requires explicit --scales")
+        scales = [float(x) for x in args.scales]
+        if 1.0 in scales:
+            raise ValueError("crossscale actions should exclude native scale 1.0")
+        scale_protocol = "isolated_crossscale_extension"
     manifest = json.loads(MANIFEST.read_text())
     allowed = {x["file"] for x in manifest["chunks"]}
     if args.chunk not in allowed:
@@ -246,11 +258,15 @@ def run(args: argparse.Namespace) -> dict:
             "chunk": args.chunk,
             "mode": args.mode,
             "scales": scales,
+            "scale_protocol": scale_protocol,
+            "frozen_preregistered_scales": frozen_scales,
+            "output_namespace": args.output_namespace,
         },
         "rows": rows,
     }
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"mvsplat_{args.mode}_{args.chunk.removesuffix('.torch')}.json"
+    out_dir = OUT_DIR if args.output_namespace is None else ROOT / "results" / args.output_namespace / "mvsplat"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"mvsplat_{args.mode}_{args.chunk.removesuffix('.torch')}.json"
     path.write_text(json.dumps(result, indent=2) + "\n")
     print(f"RESULT_JSON={path}", flush=True)
     return result
@@ -261,6 +277,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--chunk", required=True)
     p.add_argument("--mode", choices=["raw", "dimensional", "compiled"], required=True)
     p.add_argument("--device", default="cuda:0")
+    p.add_argument("--scales", type=float, nargs="+", default=None)
+    p.add_argument("--output-namespace", default=None, help="isolate non-frozen scale extensions under results/<namespace>/mvsplat")
     return p.parse_args()
 
 

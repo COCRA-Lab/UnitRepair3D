@@ -237,10 +237,11 @@ def run(args):
             "protocol": "internal backbone world-gauge reparameterization",
             "repair": "UnitRepair compiler on encoder.postprocess_3dgs scales output L^1",
             "thresholds": THRESHOLDS,
+            "output_namespace": args.output_namespace,
         },
         "rows": rows,
     }
-    out_dir = ROOT / "results" / "f4splat_21scene"
+    out_dir = ROOT / "results" / "f4splat_21scene" if args.output_namespace is None else ROOT / "results" / args.output_namespace / "f4splat"
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"f4splat_compiled_{args.chunk.removesuffix('.torch')}.json"
     path.write_text(json.dumps(out, indent=2) + "\n")
@@ -254,6 +255,7 @@ def parse_args():
     p.add_argument("--budget-ratio", type=float, default=0.25)
     p.add_argument("--num-frames", type=int, default=8)
     p.add_argument("--device", default="cuda:0")
+    p.add_argument("--output-namespace", default=None, help="isolate extended scale protocol under results/<namespace>/f4splat")
     return p.parse_args()
 
 

@@ -1,0 +1,164 @@
+{
+  "spec_files": [
+    "specs/depthsplat.json",
+    "specs/mvsplat.json",
+    "specs/f4splat.json"
+  ],
+  "forbidden_compiled_factor_keys": [],
+  "specs_store_no_explicit_compiled_exponents_or_factors": true,
+  "derived_types": {
+    "DepthSplat": {
+      "gaussian_covariance": 2,
+      "gaussian_scale": 1,
+      "inverse_depth": -1,
+      "inverse_depth_residual": -1,
+      "metric_depth": 1,
+      "projective_min_z": 1,
+      "refined_inverse_depth": -1,
+      "world_length": 1
+    },
+    "MVSplat": {
+      "coarse_disparity": -1,
+      "delta_disparity": -1,
+      "metric_depth": 1,
+      "projective_min_z": 1,
+      "refined_disparity": -1,
+      "world_length": 1
+    },
+    "F4Splat": {
+      "gaussian_mean": 1,
+      "gaussian_scale": 1,
+      "world_length": 1
+    }
+  },
+  "dynamic_mvsplat_resolution": {
+    "cfg32_gpp1": {
+      "input_slice": [
+        35,
+        36
+      ],
+      "output_slice": [
+        0,
+        1
+      ]
+    },
+    "cfg48_gpp3": {
+      "input_slice": [
+        51,
+        52
+      ],
+      "output_slice": [
+        0,
+        3
+      ]
+    },
+    "moves_with_model_attributes": true
+  },
+  "compiled_plan_counts": {
+    "DepthSplat": 6,
+    "MVSplat": 3,
+    "F4Splat_repair_group_only": 1
+  },
+  "native_identity_certificates": {
+    "DepthSplat": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "DepthSplat inverse-depth residual upsampler",
+          "side": "input",
+          "power_of_a": -1
+        },
+        {
+          "contract": "DepthSplat inverse-depth residual upsampler",
+          "side": "output",
+          "power_of_a": 1
+        },
+        {
+          "contract": "DepthSplat Gaussian regressor metric-depth channel",
+          "side": "input",
+          "power_of_a": 1
+        },
+        {
+          "contract": "DepthSplat Gaussian metric-size output",
+          "side": "output.covariances",
+          "power_of_a": -2
+        },
+        {
+          "contract": "DepthSplat Gaussian metric-size output",
+          "side": "output.scales",
+          "power_of_a": -1
+        },
+        {
+          "contract": "DepthSplat projective-warp minimum Z",
+          "side": "literal.clamp_min_depth",
+          "power_of_a": -1
+        }
+      ],
+      "exact_identity_by_construction": true
+    },
+    "MVSplat": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "MVSplat full-resolution disparity-refiner input",
+          "side": "input",
+          "power_of_a": -1
+        },
+        {
+          "contract": "MVSplat disparity-refiner output head",
+          "side": "output",
+          "power_of_a": 1
+        },
+        {
+          "contract": "MVSplat projective-warp minimum Z",
+          "side": "literal.clamp_min_depth",
+          "power_of_a": -1
+        }
+      ],
+      "exact_identity_by_construction": true
+    },
+    "F4Splat": {
+      "native_inverse_length_ratio": 1.0,
+      "all_factors_at_native_gauge": [
+        1.0
+      ],
+      "conversions": [
+        {
+          "contract": "F4Splat Gaussian metric-size postprocess",
+          "side": "output_path:0/*/scales",
+          "power_of_a": -1
+        }
+      ],
+      "exact_identity_by_construction": true
+    }
+  },
+  "repair_groups": {
+    "DepthSplat": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "MVSplat": [
+      "mvsplat_disparity_refiner",
+      "mvsplat_disparity_refiner"
+    ],
+    "F4Splat": [
+      "",
+      "f4splat_gaussian_size"
+    ]
+  },
+  "all_pass": true
+}

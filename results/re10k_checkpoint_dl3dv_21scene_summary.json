@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "preregistration": "experiments/re10k_checkpoint_dl3dv_21scene_prereg.json",
+    "manifest": "experiments/dl3dv_prevalence_manifest.json",
+    "interpretation": "released RE10K-trained checkpoints evaluated OOD on the same frozen 21 DL3DV scenes; passive-unit correctness only, not standard reconstruction quality"
+  },
+  "models": {
+    "DepthSplat-RE10K": {
+      "scenes": 21,
+      "scales": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "cases": 84,
+      "raw_rgb_failures": 84,
+      "compiled_rgb_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.01711205191289385,
+        "median": 0.07980383311708769,
+        "max": 0.311872919400533
+      },
+      "compiled_rgb_mae": {
+        "min": 0.0,
+        "median": 6.209353523445316e-05,
+        "max": 0.00029638946095171076
+      },
+      "all_raw_fail": true,
+      "all_compiled_pass": true,
+      "metric_key": "mae_mean"
+    },
+    "MVSplat-RE10K": {
+      "scenes": 21,
+      "scales": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "cases": 84,
+      "raw_rgb_failures": 84,
+      "compiled_rgb_successes": 84,
+      "raw_rgb_mae": {
+        "min": 0.034762414172291756,
+        "median": 0.07116640359163284,
+        "max": 0.18434877196947733
+      },
+      "compiled_rgb_mae": {
+        "min": 3.970621037296951e-05,
+        "median": 9.890689640693987e-05,
+        "max": 0.00045417163831492263
+      },
+      "all_raw_fail": true,
+      "all_compiled_pass": true,
+      "metric_key": "rgb_mae_mean"
+    }
+  },
+  "aggregate": {
+    "cases": 168,
+    "raw_rgb_failures": 168,
+    "compiled_rgb_successes": 168,
+    "all_raw_fail": true,
+    "all_compiled_pass": true
+  },
+  "evidence_files": [
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000021.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000041.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000009.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000043.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000019.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000002.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_raw_000025.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000021.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000041.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000009.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000043.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000019.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000002.json",
+    "results/re10k_checkpoint_dl3dv_21scene/depthsplat/depthsplat_compiled_000025.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000021.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000041.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000009.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000043.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000019.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000002.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_raw_000025.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000021.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000041.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000009.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000043.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000019.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000002.json",
+    "results/re10k_checkpoint_dl3dv_21scene/mvsplat/mvsplat_compiled_000025.json"
+  ]
+}

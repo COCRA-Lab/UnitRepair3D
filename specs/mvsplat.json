@@ -1,0 +1,58 @@
+{
+  "name": "MVSplat sparse physical interfaces",
+  "physical_types": {
+    "anchors": {"world_length": 1},
+    "constraints": [
+      {"op": "equal", "a": "metric_depth", "b": "world_length", "label": "depth is a world length"},
+      {"op": "inverse", "out": "coarse_disparity", "x": "metric_depth", "label": "disparity is inverse depth"},
+      {"op": "add", "out": "refined_disparity", "a": "coarse_disparity", "b": "delta_disparity", "label": "learned disparity residual addition"},
+      {"op": "equal", "a": "projective_min_z", "b": "world_length", "label": "projective minimum Z is a length literal"}
+    ]
+  },
+  "module_contracts": [
+    {
+      "name": "MVSplat full-resolution disparity-refiner input",
+      "module_path": "depth_predictor.refine_unet",
+      "input_ports": [
+        {
+          "arg_index": 0,
+          "rules": [
+            {
+              "type": "coarse_disparity",
+              "start": {"model_attr": "cfg.depth_unet_feat_dim", "offset": 3},
+              "stop": {"model_attr": "cfg.depth_unet_feat_dim", "offset": 4},
+              "label": "coarse disparity"
+            }
+          ]
+        }
+      ],
+      "trace_nodes": ["coarse_disparity", "refine_feature"],
+      "repair_group": "mvsplat_disparity_refiner"
+    },
+    {
+      "name": "MVSplat disparity-refiner output head",
+      "module_path": "depth_predictor.to_disparity",
+      "output_rules": [
+        {
+          "type": "delta_disparity",
+          "start": 0,
+          "stop": {"model_attr": "cfg.gaussians_per_pixel"},
+          "label": "delta disparity"
+        }
+      ],
+      "trace_nodes": ["delta_disparity"],
+      "repair_group": "mvsplat_disparity_refiner"
+    }
+  ],
+  "literal_contracts": [
+    {
+      "name": "MVSplat projective-warp minimum Z",
+      "module": "src.model.encoder.costvolume.depth_predictor_multiview",
+      "function": "warp_with_pose_depth_candidates",
+      "kwarg_name": "clamp_min_depth",
+      "type": "projective_min_z",
+      "default_value": 0.001,
+      "trace_nodes": ["projective_warp"]
+    }
+  ]
+}

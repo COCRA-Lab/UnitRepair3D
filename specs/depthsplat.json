@@ -1,0 +1,56 @@
+{
+  "name": "DepthSplat sparse physical interfaces",
+  "physical_types": {
+    "anchors": {"world_length": 1},
+    "constraints": [
+      {"op": "equal", "a": "metric_depth", "b": "world_length", "label": "depth is a world length"},
+      {"op": "inverse", "out": "inverse_depth", "x": "metric_depth", "label": "inverse depth definition"},
+      {"op": "add", "out": "refined_inverse_depth", "a": "inverse_depth", "b": "inverse_depth_residual", "label": "learned inverse-depth residual addition"},
+      {"op": "equal", "a": "gaussian_scale", "b": "world_length", "label": "Gaussian scale is a world length"},
+      {"op": "power", "out": "gaussian_covariance", "x": "gaussian_scale", "power": 2, "label": "covariance is squared Gaussian scale"},
+      {"op": "equal", "a": "projective_min_z", "b": "world_length", "label": "projective minimum Z is a length literal"}
+    ]
+  },
+  "module_contracts": [
+    {
+      "name": "DepthSplat inverse-depth residual upsampler",
+      "module_path": "depth_predictor.upsampler",
+      "input_ports": [
+        {"kwarg_name": "depth", "rules": [{"type": "inverse_depth", "label": "coarse inverse depth"}]}
+      ],
+      "output_rules": [{"type": "inverse_depth_residual", "label": "inverse-depth residual"}],
+      "trace_nodes": ["low_inv", "residual_inv"],
+      "repair_group": "depthsplat_inverse_depth_refiner"
+    },
+    {
+      "name": "DepthSplat Gaussian regressor metric-depth channel",
+      "module_path": "gaussian_regressor",
+      "input_ports": [
+        {"arg_index": 0, "rules": [{"type": "metric_depth", "start": 3, "stop": 4, "label": "metric depth"}]}
+      ],
+      "trace_nodes": ["metric_depth"],
+      "repair_group": "depthsplat_gaussian_regressor"
+    },
+    {
+      "name": "DepthSplat Gaussian metric-size output",
+      "module_path": "gaussian_adapter",
+      "output_attributes": [
+        {"attribute": "covariances", "type": "gaussian_covariance"},
+        {"attribute": "scales", "type": "gaussian_scale", "required": false}
+      ],
+      "trace_nodes": ["gaussian_cov"],
+      "repair_group": "depthsplat_gaussian_size"
+    }
+  ],
+  "literal_contracts": [
+    {
+      "name": "DepthSplat projective-warp minimum Z",
+      "module": "src.model.encoder.unimatch.mv_unimatch",
+      "function": "warp_with_pose_depth_candidates",
+      "kwarg_name": "clamp_min_depth",
+      "type": "projective_min_z",
+      "default_value": 0.001,
+      "trace_nodes": ["projective_warp"]
+    }
+  ]
+}

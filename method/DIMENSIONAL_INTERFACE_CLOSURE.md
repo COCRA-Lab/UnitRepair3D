@@ -104,10 +104,81 @@ contract group is closed.
 PyTorch hooks, so released code that explicitly invokes `child.forward(...)`
 still lies inside the declared interface boundary.
 
+## Executable type derivation and fail-closed semantic validation
+
+The algebra above assumes that a declared port really has the intended physical
+meaning.  Internal typed closure alone cannot prove that assumption: a wrong
+semantic exponent can be made self-consistent by compiling the same wrong
+conversion.  The current implementation therefore separates **where the
+physical port is** from **what exponent it carries**, and adds two independent
+layers around the compiler.
+
+First, `src/physical_type_graph.py` represents length types as integer unknowns
+`k` in `L^k` and propagates ordinary physical constraints:
+
+- equality/addition require equal exponents;
+- multiplication adds exponents;
+- division subtracts exponents;
+- inversion negates the exponent;
+- integer powers multiply the exponent.
+
+The declarative files `specs/{depthsplat,mvsplat,f4splat}.json` are now the
+single source of truth for both these physical relations and the semantic
+interface locations. `src/contract_spec.py` solves the type graph and compiles
+module paths, channel slices, structured output paths, and dimensionful literals
+into the same generic `ModuleContract` objects used by UnitTrace/UnitRepair.
+MVSplat channel positions are resolved from model attributes such as
+`cfg.depth_unet_feat_dim` and `cfg.gaussians_per_pixel`, rather than frozen into
+the adapter. The JSON files store type *names/relations* and never store compiled
+`exponent`, `power_of_a`, or repair-factor fields. `src/reconstruction_type_constraints.py`
+exposes the resolved type dictionaries for tests/reporting.
+
+For example, `metric_depth=L^1` implies
+`inverse_depth=L^-1`; additive inverse-depth/disparity residuals inherit the
+same exponent; `Gaussian scale=L^1` implies `covariance=L^2`.  The solver is
+conservative: an unanchored component remains unresolved and contradictory
+constraints are rejected rather than guessed through.
+
+Second, when an exponent is deliberately withheld, it can be treated as an
+**executable contract hypothesis**.  The real F4Splat and MVSplat searches
+enumerate `k in {-2,-1,0,1,2}` and accept a type only when exactly one candidate
+passes all of:
+
+1. exact native checkpoint identity;
+2. empirical typed re-audit closure;
+3. independent end-to-end physical boundary laws such as rendered RGB `L^0`,
+   metric depth / Gaussian means `L^1`, and covariance `L^2`.
+
+The two tested F4Splat scenes uniquely recover Gaussian scale `L^1`; the two
+tested MVSplat scenes uniquely recover the learned disparity-refiner type
+`L^-1`.  Zero accepted candidates and multiple accepted candidates both fail
+closed.  This is **not** arbitrary semantic discovery from Python source: the
+semantic port/path is still supplied by the model adapter.  What is now
+executable rather than duplicated by hand is the physical exponent derivation,
+candidate testing, and acceptance/rejection decision.
+
+A real F4Splat mutation control makes the distinction observable.  Correct
+`L^1` is accepted, while a missing scale contract and wrong `L^0`/`L^2`
+contracts are rejected on two real scenes even though all three wrong variants
+can make the internal typed re-audit report zero failed ports.  Their rendered
+RGB boundary law remains materially wrong, so `src/repair_validation.py`
+rejects the repair.
+
+Machine evidence:
+
+- `results/physical_type_constraint_summary.json`;
+- `results/contract_spec_summary.json`;
+- `results/f4splat_contract_hypothesis_search_scene{0,1}.json`;
+- `results/mvsplat_contract_hypothesis_search_scene{0,1}_2v.json`;
+- `results/f4splat_contract_robustness_scene{0,1}.json`.
+
 ## Falsifiable assumptions and non-claims
 
-1. **Semantic types are required.** UnitRepair does not infer that a tensor is
-   depth, inverse depth, covariance, or Gaussian scale from values alone.
+1. **Semantic ports are required.** UnitRepair does not infer from arbitrary
+   Python alone that a particular tensor/path is depth, inverse depth,
+   covariance, or Gaussian scale. Once the semantic port and physical relations
+   are supplied, exponents can be constraint-derived or executable-hypothesis
+   tested as described above.
 2. **The boundary must be complete.** Wrapping only an internal linear/conv layer
    while leaving a following non-homogeneous activation outside invalidates the
    proposition for the intended learned map.
@@ -129,6 +200,11 @@ still lies inside the declared interface boundary.
 
 `tests/test_unit_repair.py` exercises the propositions on an arbitrary biased
 `Conv2d -> tanh` interface, mixed dimensionless / inverse-length channels,
-nested structured Gaussian outputs, and direct `child.forward()` calls.  The
-real-network compiler validation and fixed-scene metamorphic experiments are
-separately verified by `experiments/verify_headline_claims.py`.
+nested structured Gaussian outputs, and direct `child.forward()` calls.
+`tests/test_physical_type_graph.py`, `tests/test_contract_spec.py`,
+`tests/test_reconstruction_type_constraints.py`, and `tests/test_repair_validation.py`
+cover declarative-spec compilation/dynamic slice resolution, conservative exponent propagation,
+contradiction/unresolved fail-closed behavior, live-contract correspondence,
+and semantic-certificate rejection. The real-network compiler validation and
+fixed-scene metamorphic experiments are separately verified by
+`experiments/verify_headline_claims.py`.

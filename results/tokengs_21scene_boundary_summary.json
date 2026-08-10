@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "model": "TokenGS released dl3dv_latent_2v_ssim checkpoint",
+    "protocol": "experiments/tokengs_21scene_boundary_prereg.json",
+    "manifest": "experiments/dl3dv_prevalence_manifest.json",
+    "files": 7,
+    "scenes": 21,
+    "unit_scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "scene_scale_cases": 84,
+    "interpretation": "distance mode is a deterministic canonicalization control: it closes the scale orbit but materially changes the released checkpoint's native mapping, so it is not counted as an identity-preserving UnitRepair success"
+  },
+  "preregistered_checks": {
+    "constant_raw_failure": {
+      "pass": 84,
+      "total": 84
+    },
+    "distance_rgb_success": {
+      "pass": 84,
+      "total": 84
+    },
+    "distance_means_success": {
+      "pass": 84,
+      "total": 84
+    },
+    "distance_scales_success": {
+      "pass": 84,
+      "total": 84
+    },
+    "native_intervention_material": {
+      "pass": 21,
+      "total": 21
+    },
+    "all_preregistered_case_checks_pass": true,
+    "all_native_interventions_material": true
+  },
+  "effect_sizes": {
+    "constant_rgb_rel_l2": {
+      "min": 0.14488598704338074,
+      "median": 0.32004424929618835,
+      "max": 0.6381078362464905
+    },
+    "distance_rgb_rel_l2": {
+      "min": 0.0,
+      "median": 0.00017813438171287999,
+      "max": 0.0005039404495619237
+    },
+    "distance_means_rel_l2": {
+      "min": 0.0,
+      "median": 0.0002125223181792535,
+      "max": 0.0008060842519626021
+    },
+    "distance_scales_rel_l2": {
+      "min": 0.0,
+      "median": 0.00042448812746442854,
+      "max": 0.0011340106138959527
+    },
+    "native_distance_intervention_rgb_rel_l2": {
+      "min": 0.20003394782543182,
+      "median": 0.26364606618881226,
+      "max": 0.6224499344825745
+    }
+  },
+  "evidence_files": [
+    "results/tokengs_21scene/tokengs_boundary_000021.json",
+    "results/tokengs_21scene/tokengs_boundary_000041.json",
+    "results/tokengs_21scene/tokengs_boundary_000009.json",
+    "results/tokengs_21scene/tokengs_boundary_000043.json",
+    "results/tokengs_21scene/tokengs_boundary_000019.json",
+    "results/tokengs_21scene/tokengs_boundary_000002.json",
+    "results/tokengs_21scene/tokengs_boundary_000025.json"
+  ]
+}

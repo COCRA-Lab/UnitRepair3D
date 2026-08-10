@@ -1,0 +1,28 @@
+{
+  "name": "TokenGS fixed-21-scene unit-boundary control",
+  "status": "prospectively locked before running TokenGS on any scene in the fixed 21-scene prevalence manifest",
+  "date": "2026-08-10",
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "checkpoint": "third_party/tokengs/checkpoints_26.06/dl3dv_latent_2v_ssim.safetensors",
+  "released_config": "eval_dl3dv_latent_2view_ssim",
+  "context_views": 2,
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "roles": {
+    "constant": "released constant scene-scale convention under an external passive world-unit change",
+    "distance": "repository-provided camera-distance canonicalization control, compared in its internal canonical gauge",
+    "native_intervention": "constant-vs-distance output difference at the original native scene; tests checkpoint-function identity rather than equivariance"
+  },
+  "thresholds": {
+    "constant_raw_failure_rgb_rel_l2_gt": 0.02,
+    "distance_gcg_success_rgb_rel_l2_lt": 0.005,
+    "distance_gcg_success_means_rel_l2_lt": 0.005,
+    "distance_gcg_success_scales_rel_l2_lt": 0.005,
+    "native_intervention_material_rgb_rel_l2_gt": 0.02
+  },
+  "predictions": {
+    "constant": "Most, ideally all, fixed-scene scale cases will show material primitive/RGB unit drift after external-coordinate undo.",
+    "distance": "The deterministic distance canonicalization will make scale GCG small because the external unit is normalized away.",
+    "native_intervention": "The same canonicalization will materially change the released checkpoint's native prediction on most scenes, so it is not an identity-preserving retrofit."
+  },
+  "reporting": "Report all 21 scenes and all 84 scene-scale cases without dropping failures. Report per-case constant failure and distance-GCG success fractions, per-scene native-intervention material-drift fraction, min/median/max, and never count distance mode as a UnitRepair success because it changes the native checkpoint function."
+}

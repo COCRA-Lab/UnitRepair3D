@@ -244,6 +244,102 @@ def main() -> None:
         checks,
     )
 
+    crossscale = load(R / "crossscale_21scene_summary.json")
+    check(
+        "Four-scale extension gives 252/252 raw failures and 252/252 compiler successes without retuning thresholds",
+        crossscale["aggregate"]["cases"] == 252
+        and crossscale["aggregate"]["raw_failures"] == 252
+        and crossscale["aggregate"]["compiled_successes"] == 252
+        and crossscale["aggregate"]["all_raw_fail"]
+        and crossscale["aggregate"]["all_compiled_pass"]
+        and all(crossscale["models"][m]["cases"] == 84 for m in ("DepthSplat", "MVSplat", "F4Splat")),
+        {
+            "aggregate": crossscale["aggregate"],
+            "per_model": {
+                m: {
+                    "cases": crossscale["models"][m]["cases"],
+                    "raw_median": crossscale["models"][m]["raw_rgb_mae"]["median"],
+                    "compiled_median": crossscale["models"][m]["compiled_rgb_mae"]["median"],
+                    "compiled_max": crossscale["models"][m]["compiled_rgb_mae"]["max"],
+                }
+                for m in ("DepthSplat", "MVSplat", "F4Splat")
+            },
+        },
+        "results/crossscale_21scene_summary.json",
+        checks,
+    )
+
+    multicheckpoint = load(R / "multicheckpoint_unit_evidence_summary.json")
+    check(
+        "Five released checkpoint instances across three architectures give 420/420 raw RGB failures and 420/420 compiled successes on the same frozen 21-scene four-scale protocol",
+        multicheckpoint["metadata"]["architectures"] == 3
+        and multicheckpoint["metadata"]["released_checkpoint_instances"] == 5
+        and multicheckpoint["metadata"]["physical_scenes"] == 21
+        and multicheckpoint["aggregate"]["cases"] == 420
+        and multicheckpoint["aggregate"]["raw_rgb_failures"] == 420
+        and multicheckpoint["aggregate"]["compiled_rgb_successes"] == 420
+        and multicheckpoint["aggregate"]["all_raw_fail"]
+        and multicheckpoint["aggregate"]["all_compiled_pass"]
+        and len(multicheckpoint["checkpoint_instances"]) == 5,
+        {
+            "metadata": multicheckpoint["metadata"],
+            "aggregate": multicheckpoint["aggregate"],
+            "per_checkpoint": {
+                name: {
+                    "cases": row["cases"],
+                    "raw_median": row["raw_rgb_mae"]["median"],
+                    "compiled_median": row["compiled_rgb_mae"]["median"],
+                }
+                for name, row in multicheckpoint["checkpoint_instances"].items()
+            },
+        },
+        "results/multicheckpoint_unit_evidence_summary.json",
+        checks,
+    )
+
+    re10k = load(R / "re10k_cross_arch_unit_summary.json")
+    check(
+        "Matched RE10K four-scale extension gives 16/16 raw failures and 16/16 compiler successes across two architectures",
+        re10k["aggregate"]["cases"] == 16
+        and re10k["aggregate"]["raw_rgb_failures"] == 16
+        and re10k["aggregate"]["compiled_rgb_successes"] == 16
+        and re10k["aggregate"]["all_raw_fail"]
+        and re10k["aggregate"]["all_compiled_pass"]
+        and re10k["DepthSplat_compiler_vs_legacy_dimensional"]["max_abs_rgb_mae_difference_across_separate_runs"] < 1e-8,
+        {
+            "aggregate": re10k["aggregate"],
+            "DepthSplat": re10k["DepthSplat"],
+            "MVSplat": re10k["MVSplat"],
+            "provenance": re10k["protocol"]["important_provenance"],
+        },
+        "results/re10k_cross_arch_unit_summary.json",
+        checks,
+    )
+
+    tok = load(R / "tokengs_21scene_boundary_summary.json")
+    tok_checks = tok["preregistered_checks"]
+    check(
+        "TokenGS 21-scene control shows canonicalization can close all 84 scale cases while violating native identity on all 21 scenes",
+        tok["metadata"]["scenes"] == 21
+        and tok["metadata"]["scene_scale_cases"] == 84
+        and tok_checks["constant_raw_failure"] == {"pass": 84, "total": 84}
+        and tok_checks["distance_rgb_success"] == {"pass": 84, "total": 84}
+        and tok_checks["distance_means_success"] == {"pass": 84, "total": 84}
+        and tok_checks["distance_scales_success"] == {"pass": 84, "total": 84}
+        and tok_checks["native_intervention_material"] == {"pass": 21, "total": 21}
+        and tok_checks["all_preregistered_case_checks_pass"]
+        and tok_checks["all_native_interventions_material"],
+        {
+            "cases": tok["metadata"]["scene_scale_cases"],
+            "constant_rgb_rel_l2": tok["effect_sizes"]["constant_rgb_rel_l2"],
+            "distance_rgb_rel_l2": tok["effect_sizes"]["distance_rgb_rel_l2"],
+            "native_intervention_rgb_rel_l2": tok["effect_sizes"]["native_distance_intervention_rgb_rel_l2"],
+            "checks": tok_checks,
+        },
+        "results/tokengs_21scene_boundary_summary.json",
+        checks,
+    )
+
     aggregate_cases = (
         ds_rgb["raw"]["case_total"]
         + raw_rgb["case_total"]
@@ -276,6 +372,115 @@ def main() -> None:
             "results/depthsplat_rgb_prevalence_21scene_summary.json",
             "results/mvsplat_21scene_summary.json",
             "results/f4splat_21scene_summary.json",
+        ],
+        checks,
+    )
+
+    robustness_files = [
+        R / "f4splat_contract_robustness_scene0.json",
+        R / "f4splat_contract_robustness_scene1.json",
+    ]
+    robustness = [load(path) for path in robustness_files]
+    wrong_names = ("missing_scale", "scale_L0", "scale_L2")
+    expected_acceptance = {
+        "correct": True,
+        "missing_scale": False,
+        "scale_L0": False,
+        "scale_L2": False,
+    }
+    check(
+        "Independent physical boundary laws reject missing/wrong semantic contracts on two real F4Splat scenes even when typed re-audit self-closes",
+        all(x["all_decisions_correct"] for x in robustness)
+        and all(x["observed_acceptance"] == expected_acceptance for x in robustness)
+        and all(x["variants"]["correct"]["repaired"]["failed_typed_ports"] == 0 for x in robustness)
+        and all(x["variants"]["correct"]["certificate"]["accepted"] for x in robustness)
+        and all(
+            x["variants"][name]["repaired"]["failed_typed_ports"] == 0
+            for x in robustness for name in wrong_names
+        )
+        and all(
+            not x["variants"][name]["certificate"]["accepted"]
+            for x in robustness for name in wrong_names
+        )
+        and all(
+            "boundary_law_failed:rendered_RGB_L0" in x["variants"][name]["certificate"]["rejection_reasons"]
+            for x in robustness for name in wrong_names
+        ),
+        {
+            "observed_acceptance": [x["observed_acceptance"] for x in robustness],
+            "typed_closure": [
+                {
+                    name: x["variants"][name]["repaired"]["failed_typed_ports"] == 0
+                    for name in ("correct", *wrong_names)
+                }
+                for x in robustness
+            ],
+            "rgb_mae": [
+                {name: x["variants"][name]["boundary"]["rgb_mae"] for name in ("correct", *wrong_names)}
+                for x in robustness
+            ],
+        },
+        ["results/f4splat_contract_robustness_scene0.json", "results/f4splat_contract_robustness_scene1.json"],
+        checks,
+    )
+
+    contract_specs = load(R / "contract_spec_summary.json")
+    check(
+        "Declarative contract specs store physical relations/semantic ports rather than compiled repair factors and resolve dynamic model-dependent slices",
+        contract_specs["all_pass"]
+        and contract_specs["specs_store_no_explicit_compiled_exponents_or_factors"]
+        and contract_specs["dynamic_mvsplat_resolution"]["moves_with_model_attributes"]
+        and contract_specs["compiled_plan_counts"] == {"DepthSplat": 6, "MVSplat": 3, "F4Splat_repair_group_only": 1}
+        and all(x["exact_identity_by_construction"] for x in contract_specs["native_identity_certificates"].values()),
+        {
+            "spec_files": contract_specs["spec_files"],
+            "forbidden_factor_keys": contract_specs["forbidden_compiled_factor_keys"],
+            "dynamic_mvsplat_resolution": contract_specs["dynamic_mvsplat_resolution"],
+            "compiled_plan_counts": contract_specs["compiled_plan_counts"],
+        },
+        "results/contract_spec_summary.json",
+        checks,
+    )
+
+    physical_types = load(R / "physical_type_constraint_summary.json")
+    check(
+        "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
+        physical_types["all_pass"]
+        and physical_types["all_live_contracts_match"]
+        and physical_types["fail_closed_controls"]["unanchored_component_consistent_but_unresolved"]
+        and physical_types["fail_closed_controls"]["contradictory_type_system_rejected"]
+        and physical_types["derived_exponents"]["DepthSplat"]["inverse_depth_residual"] == -1
+        and physical_types["derived_exponents"]["DepthSplat"]["gaussian_covariance"] == 2
+        and physical_types["derived_exponents"]["MVSplat"]["delta_disparity"] == -1
+        and physical_types["derived_exponents"]["F4Splat"]["gaussian_scale"] == 1,
+        physical_types,
+        "results/physical_type_constraint_summary.json",
+        checks,
+    )
+
+    f4_hypotheses = [
+        load(R / "f4splat_contract_hypothesis_search_scene0.json"),
+        load(R / "f4splat_contract_hypothesis_search_scene1.json"),
+    ]
+    mv_hypotheses = [
+        load(R / "mvsplat_contract_hypothesis_search_scene0_2v.json"),
+        load(R / "mvsplat_contract_hypothesis_search_scene1_2v.json"),
+    ]
+    check(
+        "Executable contract hypotheses uniquely recover F4Splat Gaussian scale L1 and MVSplat learned disparity-refiner L-1 on two real scenes each",
+        all(x["selection"]["unique"] and x["selection"]["selected_label"] == "L^1" and x["recovered_expected_type"] for x in f4_hypotheses)
+        and all(x["selection"]["unique"] and x["selection"]["selected_label"] == "L^-1" and x["recovered_expected_type"] for x in mv_hypotheses)
+        and all(x["selection"]["accepted_labels"] == ["L^1"] for x in f4_hypotheses)
+        and all(x["selection"]["accepted_labels"] == ["L^-1"] for x in mv_hypotheses),
+        {
+            "F4Splat": [x["selection"] for x in f4_hypotheses],
+            "MVSplat": [x["selection"] for x in mv_hypotheses],
+        },
+        [
+            "results/f4splat_contract_hypothesis_search_scene0.json",
+            "results/f4splat_contract_hypothesis_search_scene1.json",
+            "results/mvsplat_contract_hypothesis_search_scene0_2v.json",
+            "results/mvsplat_contract_hypothesis_search_scene1_2v.json",
         ],
         checks,
     )

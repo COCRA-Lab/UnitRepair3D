@@ -25,6 +25,8 @@ if str(ROOT) not in sys.path:
 import experiments.depthsplat_gcg as G
 import experiments.depthsplat_quality as Q
 import experiments.depthsplat_dimensional_render_all as D
+from src.reconstruction_contracts import full_depthsplat_plan
+from src.unit_repair import install_repair
 
 DEPTHSPLAT = ROOT / "third_party" / "depthsplat"
 DINOV2 = ROOT / "third_party" / "dinov2"
@@ -152,10 +154,16 @@ def run_one(args):
     target = G.to_device(target_cpu, device)
     model = make_encoder().eval().to(device)
     state = D.GaugeState()
-    cleanup = D.install_dimensional_adapter(model, state) if args.mode == "dimensional" else None
+    if args.mode == "dimensional":
+        cleanup = D.install_dimensional_adapter(model, state)
+    elif args.mode == "compiled":
+        installed = install_repair(model, full_depthsplat_plan(model), lambda: state.a)
+        cleanup = installed.close
+    else:
+        cleanup = None
 
     def predict(x):
-        set_unit_state(state, x, args.mode == "dimensional")
+        set_unit_state(state, x, args.mode in ("dimensional", "compiled"))
         with torch.inference_mode():
             return model(x, global_step=0, deterministic=True)
 
@@ -186,7 +194,7 @@ def run_one(args):
             metrics = image_consistency(reference_render, render_s)
             metrics.update({
                 "unit_ratio_a": state.a,
-                "expected_a": 1.0 / s if args.mode == "dimensional" else 1.0,
+                "expected_a": 1.0 / s if args.mode in ("dimensional", "compiled") else 1.0,
                 "depth_relative_mae": gcg.depth_gcg(reference["depths"], pred["depths"], gauge)["relative_mae"],
                 "cov_relative_mae": gcg.gaussian_geometry_gcg(
                     reference["gaussians"].means,
@@ -227,7 +235,7 @@ def run_one(args):
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--mode", choices=["raw", "dimensional"], default="dimensional")
+    p.add_argument("--mode", choices=["raw", "dimensional", "compiled"], default="dimensional")
     p.add_argument("--scene-index", type=int, choices=[0, 1], default=0)
     p.add_argument("--scales", type=float, nargs="+", default=[0.1, 0.5, 2.0, 10.0])
     p.add_argument("--render-chunk", type=int, default=3)

@@ -12,147 +12,40 @@ and the same compiler then generates those factors from the declared L^k types.
 from __future__ import annotations
 
 from dataclasses import asdict
+from pathlib import Path
 
+from .contract_spec import compile_contract_spec
 from .unit_repair import (
-    AttributeRule,
-    ChannelRule,
     FunctionLiteralContract,
     ModuleContract,
-    OutputPathRule,
     RepairPlan,
-    TensorPort,
     select_contracts_for_first_leak,
     select_contracts_for_groups,
     synthesize_plan,
 )
 
 
+SPEC_DIR = Path(__file__).resolve().parents[1] / "specs"
+
+
 def depthsplat_contracts(model) -> tuple[tuple[ModuleContract, ...], tuple[FunctionLiteralContract, ...]]:
-    modules = (
-        ModuleContract(
-            name="DepthSplat inverse-depth residual upsampler",
-            module_path="depth_predictor.upsampler",
-            input_ports=(TensorPort(
-                kwarg_name="depth",
-                rules=(ChannelRule(-1, label="coarse inverse depth"),),
-            ),),
-            output_rules=(ChannelRule(-1, label="inverse-depth residual"),),
-            trace_nodes=("low_inv", "residual_inv"),
-            repair_group="depthsplat_inverse_depth_refiner",
-        ),
-        ModuleContract(
-            name="DepthSplat Gaussian regressor metric-depth channel",
-            module_path="gaussian_regressor",
-            input_ports=(TensorPort(
-                arg_index=0,
-                rules=(ChannelRule(+1, start=3, stop=4, label="metric depth"),),
-            ),),
-            trace_nodes=("metric_depth",),
-            repair_group="depthsplat_gaussian_regressor",
-        ),
-        ModuleContract(
-            name="DepthSplat Gaussian metric-size output",
-            module_path="gaussian_adapter",
-            output_attributes=(
-                AttributeRule("covariances", +2),
-                AttributeRule("scales", +1, required=False),
-            ),
-            trace_nodes=("gaussian_cov",),
-            repair_group="depthsplat_gaussian_size",
-        ),
-    )
-    literals = (
-        FunctionLiteralContract(
-            name="DepthSplat projective-warp minimum Z",
-            module="src.model.encoder.unimatch.mv_unimatch",
-            function="warp_with_pose_depth_candidates",
-            kwarg_name="clamp_min_depth",
-            exponent=+1,
-            default_value=1e-3,
-            trace_nodes=("projective_warp",),
-        ),
-    )
-    return modules, literals
+    compiled = compile_contract_spec(SPEC_DIR / "depthsplat.json", model=model)
+    return compiled.module_contracts, compiled.literal_contracts
 
 
 def mvsplat_contracts(encoder) -> tuple[tuple[ModuleContract, ...], tuple[FunctionLiteralContract, ...]]:
-    disparity_channel = 3 + int(encoder.cfg.depth_unet_feat_dim)
-    gpp = int(encoder.cfg.gaussians_per_pixel)
-    modules = (
-        ModuleContract(
-            name="MVSplat full-resolution disparity-refiner input",
-            module_path="depth_predictor.refine_unet",
-            input_ports=(TensorPort(
-                arg_index=0,
-                rules=(ChannelRule(
-                    -1,
-                    start=disparity_channel,
-                    stop=disparity_channel + 1,
-                    label="coarse disparity",
-                ),),
-            ),),
-            trace_nodes=("coarse_disparity", "refine_feature"),
-            repair_group="mvsplat_disparity_refiner",
-        ),
-        ModuleContract(
-            name="MVSplat disparity-refiner output head",
-            module_path="depth_predictor.to_disparity",
-            output_rules=(ChannelRule(
-                -1,
-                start=0,
-                stop=gpp,
-                label="delta disparity",
-            ),),
-            trace_nodes=("delta_disparity",),
-            repair_group="mvsplat_disparity_refiner",
-        ),
-    )
-    literals = (
-        FunctionLiteralContract(
-            name="MVSplat projective-warp minimum Z",
-            module="src.model.encoder.costvolume.depth_predictor_multiview",
-            function="warp_with_pose_depth_candidates",
-            kwarg_name="clamp_min_depth",
-            exponent=+1,
-            default_value=1e-3,
-            trace_nodes=("projective_warp",),
-        ),
-    )
-    return modules, literals
+    compiled = compile_contract_spec(SPEC_DIR / "mvsplat.json", model=encoder)
+    return compiled.module_contracts, compiled.literal_contracts
 
 
 def f4splat_contracts(model) -> tuple[tuple[ModuleContract, ...], tuple[FunctionLiteralContract, ...]]:
     """Physical contracts at F4Splat's internal 3D-gauge postprocess boundary.
 
-    F4Splat is pose-free, so its meaningful passive unit intervention is on the
-    predicted backbone world gauge rather than an external input camera gauge.
-    The postprocess forwards predicted 3D means but constructs Gaussian sizes
-    with fixed numerical world-length constants.  Means are therefore a
-    diagnostic-only L^1 control; only sizes belong to a repair group.
+    The declarative spec marks Gaussian means as a diagnostic-only L^1 port and
+    Gaussian scales as the repairable L^1 carrier.
     """
-    modules = (
-        ModuleContract(
-            name="F4Splat predicted Gaussian means diagnostic",
-            module_path="encoder",
-            method_name="postprocess_3dgs",
-            output_paths=(OutputPathRule(
-                (0, "*", "means"), +1, label="Gaussian means"
-            ),),
-            trace_nodes=("f4splat_gaussian_means",),
-            repair_group="",
-        ),
-        ModuleContract(
-            name="F4Splat Gaussian metric-size postprocess",
-            module_path="encoder",
-            method_name="postprocess_3dgs",
-            output_paths=(OutputPathRule(
-                (0, "*", "scales"), +1, label="Gaussian scales"
-            ),),
-            trace_nodes=("f4splat_gaussian_scales",),
-            repair_group="f4splat_gaussian_size",
-        ),
-    )
-    return modules, ()
+    compiled = compile_contract_spec(SPEC_DIR / "f4splat.json", model=model)
+    return compiled.module_contracts, compiled.literal_contracts
 
 
 def full_depthsplat_plan(model) -> RepairPlan:

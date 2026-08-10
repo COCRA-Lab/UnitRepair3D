@@ -13,6 +13,7 @@
       {
         "name": "DepthSplat inverse-depth residual upsampler",
         "module_path": "depth_predictor.upsampler",
+        "method_name": "forward",
         "input_ports": [
           {
             "rules": [
@@ -38,6 +39,7 @@
           }
         ],
         "output_attributes": [],
+        "output_paths": [],
         "trace_nodes": [
           "low_inv",
           "residual_inv"
@@ -47,6 +49,7 @@
       {
         "name": "DepthSplat Gaussian regressor metric-depth channel",
         "module_path": "gaussian_regressor",
+        "method_name": "forward",
         "input_ports": [
           {
             "rules": [
@@ -64,6 +67,7 @@
         ],
         "output_rules": [],
         "output_attributes": [],
+        "output_paths": [],
         "trace_nodes": [
           "metric_depth"
         ],
@@ -72,6 +76,7 @@
       {
         "name": "DepthSplat Gaussian metric-size output",
         "module_path": "gaussian_adapter",
+        "method_name": "forward",
         "input_ports": [],
         "output_rules": [],
         "output_attributes": [
@@ -86,6 +91,7 @@
             "required": false
           }
         ],
+        "output_paths": [],
         "trace_nodes": [
           "gaussian_cov"
         ],
