@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "strict_verifier": {
+      "passed": 41,
+      "total": 41
+    },
+    "generator": "experiments/build_paper_figures.py",
+    "scientific_policy": "derived visualization only; no new model inference, thresholds, scene selection, or acceptance criteria"
+  },
+  "figures": {
+    "dl3dv99_raw_vs_compiled": {
+      "files": {
+        "pdf": "paper_assets/figures/fig_dl3dv99_raw_vs_compiled.pdf",
+        "png": "paper_assets/figures/fig_dl3dv99_raw_vs_compiled.png",
+        "pdf_sha256": "7074ba1301c8b1155092b6354412fb97805dd10d44d1aecf42f66d4517e8cfc9",
+        "png_sha256": "d37b4ba6cb3df689bc16567b2fc064f47885cce74f7b359a2aaef7bd31b35363"
+      },
+      "numbers": {
+        "DepthSplat": {
+          "raw": {
+            "cases": 198,
+            "min": 0.043582444389661155,
+            "median": 0.10739018147190413,
+            "max": 0.22651207943757376
+          },
+          "compiled": {
+            "cases": 198,
+            "min": 0.0,
+            "median": 0.00010686271222463498,
+            "max": 0.0004397306959920873
+          }
+        },
+        "MVSplat": {
+          "raw": {
+            "cases": 198,
+            "min": 0.04363785435756048,
+            "median": 0.07494152709841728,
+            "max": 0.16473750521739325
+          },
+          "compiled": {
+            "cases": 198,
+            "min": 0.0,
+            "median": 0.0003901428450869086,
+            "max": 0.00256733107380569
+          }
+        },
+        "F4Splat": {
+          "raw": {
+            "cases": 198,
+            "min": 0.04217887669801712,
+            "median": 0.0978287048637867,
+            "max": 0.21028026938438416
+          },
+          "compiled": {
+            "cases": 198,
+            "min": 0.0,
+            "median": 0.0,
+            "max": 9.381923860019015e-07
+          }
+        }
+      }
+    },
+    "acid_visual_vs_geometry": {
+      "files": {
+        "pdf": "paper_assets/figures/fig_acid_visual_vs_geometry.pdf",
+        "png": "paper_assets/figures/fig_acid_visual_vs_geometry.png",
+        "pdf_sha256": "031b27dac7770764ad264d4bdca3d505fbc1c384f0f003049813de8a5759f0a2",
+        "png_sha256": "5d48a35dc705d7b7c8166c8aa18479e39f8137c247e8fc429faa40f38322eeae"
+      },
+      "numbers": {
+        "DepthSplat": {
+          "rgb_at_or_below_0.01": 65,
+          "total": 188,
+          "low_rgb_geometry_min": 0.15263929963111877,
+          "low_rgb_geometry_median": 1.8103876113891602
+        },
+        "MVSplat": {
+          "rgb_at_or_below_0.01": 58,
+          "total": 188,
+          "low_rgb_geometry_min": 0.1590890735387802,
+          "low_rgb_geometry_median": 0.7640269994735718
+        }
+      }
+    },
+    "repair_closure_selection": {
+      "files": {
+        "pdf": "paper_assets/figures/fig_repair_closure_selection.pdf",
+        "png": "paper_assets/figures/fig_repair_closure_selection.png",
+        "pdf_sha256": "87a15f0082f1fd41c032999f97d9ba54e6998399a920cda6527c3136383a5d15",
+        "png_sha256": "0a405c5dcdd55b9353a07f2266edebb4f13c8a14149f61a3e488e3fefcbd668e"
+      },
+      "numbers": {
+        "DepthSplat": {
+          "none": {
+            "worst_boundary_ratio": 3048.992347717285,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "inverse_depth_refiner": {
+            "worst_boundary_ratio": 294.61647669474286,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "gaussian_regressor": {
+            "worst_boundary_ratio": 3049.0734100341797,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "gaussian_size": {
+            "worst_boundary_ratio": 3048.992347717285,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "inverse_depth_refiner+gaussian_regressor": {
+            "worst_boundary_ratio": 499.98388290405273,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "inverse_depth_refiner+gaussian_size": {
+            "worst_boundary_ratio": 138.83240520954132,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "gaussian_regressor+gaussian_size": {
+            "worst_boundary_ratio": 3049.0734100341797,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "inverse_depth_refiner+gaussian_regressor+gaussian_size": {
+            "worst_boundary_ratio": 0.0800610359874554,
+            "accepted": true,
+            "typed_closure": true
+          }
+        },
+        "MVSplat": {
+          "none": {
+            "worst_boundary_ratio": 177.7290940284729,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "input_only": {
+            "worst_boundary_ratio": 231.63373470306396,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "output_only": {
+            "worst_boundary_ratio": 155.5958390235901,
+            "accepted": false,
+            "typed_closure": false
+          },
+          "both": {
+            "worst_boundary_ratio": 0.2881019376218319,
+            "accepted": true,
+            "typed_closure": true
+          }
+        }
+      }
+    }
+  }
+}

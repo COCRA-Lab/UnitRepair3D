@@ -1,0 +1,188 @@
+{
+  "passed": 6,
+  "total": 6,
+  "all_pass": true,
+  "summary": "results/paper_figure_numbers.json",
+  "checks": [
+    {
+      "name": "figure generation is anchored to a fully passing strict verifier",
+      "pass": true,
+      "observed": {
+        "figure_summary": {
+          "passed": 41,
+          "total": 41
+        },
+        "headline": {
+          "passed": 41,
+          "total": 41
+        }
+      },
+      "expected": {
+        "passed": 41,
+        "total": 41
+      }
+    },
+    {
+      "name": "DL3DV-99 figure preserves 198 raw and 198 compiled cases per architecture",
+      "pass": true,
+      "observed": {
+        "DepthSplat": {
+          "raw": 198,
+          "compiled": 198
+        },
+        "MVSplat": {
+          "raw": 198,
+          "compiled": 198
+        },
+        "F4Splat": {
+          "raw": 198,
+          "compiled": 198
+        }
+      },
+      "expected": {
+        "DepthSplat": {
+          "raw": 198,
+          "compiled": 198
+        },
+        "MVSplat": {
+          "raw": 198,
+          "compiled": 198
+        },
+        "F4Splat": {
+          "raw": 198,
+          "compiled": 198
+        }
+      }
+    },
+    {
+      "name": "ACID figure preserves the preregistered low-RGB counting outcome",
+      "pass": true,
+      "observed": {
+        "DepthSplat": {
+          "total": 188,
+          "rgb_at_or_below_0.01": 65
+        },
+        "MVSplat": {
+          "total": 188,
+          "rgb_at_or_below_0.01": 58
+        }
+      },
+      "expected": {
+        "DepthSplat": {
+          "total": 188,
+          "rgb_at_or_below_0.01": 65
+        },
+        "MVSplat": {
+          "total": 188,
+          "rgb_at_or_below_0.01": 58
+        }
+      }
+    },
+    {
+      "name": "ACID low-RGB cases still contain strong geometric violations",
+      "pass": true,
+      "observed": {
+        "DepthSplat_low_rgb_geometry_min": 0.15263929963111877,
+        "MVSplat_low_rgb_geometry_min": 0.1590890735387802
+      },
+      "expected": "both minima > 0.05"
+    },
+    {
+      "name": "repair-closure figure has one unique accepted complete closure per architecture",
+      "pass": true,
+      "observed": {
+        "accepted": {
+          "DepthSplat": [
+            "inverse_depth_refiner+gaussian_regressor+gaussian_size"
+          ],
+          "MVSplat": [
+            "both"
+          ]
+        },
+        "typed_closure": {
+          "DepthSplat": [
+            "inverse_depth_refiner+gaussian_regressor+gaussian_size"
+          ],
+          "MVSplat": [
+            "both"
+          ]
+        }
+      },
+      "expected": {
+        "DepthSplat": [
+          "inverse_depth_refiner+gaussian_regressor+gaussian_size"
+        ],
+        "MVSplat": [
+          "both"
+        ]
+      }
+    },
+    {
+      "name": "all six final figure files exist, are nontrivial, and match recorded hashes",
+      "pass": true,
+      "observed": [
+        {
+          "figure": "dl3dv99_raw_vs_compiled",
+          "format": "pdf",
+          "path": "paper_assets/figures/fig_dl3dv99_raw_vs_compiled.pdf",
+          "exists": true,
+          "bytes": 20380,
+          "sha256": "7074ba1301c8b1155092b6354412fb97805dd10d44d1aecf42f66d4517e8cfc9",
+          "expected_sha256": "7074ba1301c8b1155092b6354412fb97805dd10d44d1aecf42f66d4517e8cfc9",
+          "pass": true
+        },
+        {
+          "figure": "dl3dv99_raw_vs_compiled",
+          "format": "png",
+          "path": "paper_assets/figures/fig_dl3dv99_raw_vs_compiled.png",
+          "exists": true,
+          "bytes": 85394,
+          "sha256": "d37b4ba6cb3df689bc16567b2fc064f47885cce74f7b359a2aaef7bd31b35363",
+          "expected_sha256": "d37b4ba6cb3df689bc16567b2fc064f47885cce74f7b359a2aaef7bd31b35363",
+          "pass": true
+        },
+        {
+          "figure": "acid_visual_vs_geometry",
+          "format": "pdf",
+          "path": "paper_assets/figures/fig_acid_visual_vs_geometry.pdf",
+          "exists": true,
+          "bytes": 26576,
+          "sha256": "031b27dac7770764ad264d4bdca3d505fbc1c384f0f003049813de8a5759f0a2",
+          "expected_sha256": "031b27dac7770764ad264d4bdca3d505fbc1c384f0f003049813de8a5759f0a2",
+          "pass": true
+        },
+        {
+          "figure": "acid_visual_vs_geometry",
+          "format": "png",
+          "path": "paper_assets/figures/fig_acid_visual_vs_geometry.png",
+          "exists": true,
+          "bytes": 193971,
+          "sha256": "5d48a35dc705d7b7c8166c8aa18479e39f8137c247e8fc429faa40f38322eeae",
+          "expected_sha256": "5d48a35dc705d7b7c8166c8aa18479e39f8137c247e8fc429faa40f38322eeae",
+          "pass": true
+        },
+        {
+          "figure": "repair_closure_selection",
+          "format": "pdf",
+          "path": "paper_assets/figures/fig_repair_closure_selection.pdf",
+          "exists": true,
+          "bytes": 19409,
+          "sha256": "87a15f0082f1fd41c032999f97d9ba54e6998399a920cda6527c3136383a5d15",
+          "expected_sha256": "87a15f0082f1fd41c032999f97d9ba54e6998399a920cda6527c3136383a5d15",
+          "pass": true
+        },
+        {
+          "figure": "repair_closure_selection",
+          "format": "png",
+          "path": "paper_assets/figures/fig_repair_closure_selection.png",
+          "exists": true,
+          "bytes": 72702,
+          "sha256": "0a405c5dcdd55b9353a07f2266edebb4f13c8a14149f61a3e488e3fefcbd668e",
+          "expected_sha256": "0a405c5dcdd55b9353a07f2266edebb4f13c8a14149f61a3e488e3fefcbd668e",
+          "pass": true
+        }
+      ],
+      "expected": "6 files; each >10kB; exact recorded SHA256"
+    }
+  ]
+}

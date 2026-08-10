@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Fail-closed verifier for paper figure assets.
+
+This script does not rerun model inference. It checks that the generated paper
+figures are exactly tied to the already-certified evidence summary, that the
+expected case counts and closure-selection outcomes are preserved, and that the
+committed PDF/PNG bytes match the recorded SHA256 hashes.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(path: str | Path):
+    p = Path(path)
+    if not p.is_absolute():
+        p = ROOT / p
+    return json.loads(p.read_text())
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def add(checks: list[dict], name: str, ok: bool, observed, expected) -> None:
+    checks.append({
+        "name": name,
+        "pass": bool(ok),
+        "observed": observed,
+        "expected": expected,
+    })
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summary", default="results/paper_figure_numbers.json")
+    ap.add_argument("--out", default="results/paper_figure_verification.json")
+    args = ap.parse_args()
+
+    summary = load(args.summary)
+    headline = load("results/headline_claim_verifier.json")
+    checks: list[dict] = []
+
+    strict = summary["metadata"]["strict_verifier"]
+    add(
+        checks,
+        "figure generation is anchored to a fully passing strict verifier",
+        strict == {"passed": 41, "total": 41}
+        and headline.get("passed") == 41
+        and headline.get("total") == 41,
+        {"figure_summary": strict, "headline": {"passed": headline.get("passed"), "total": headline.get("total")}},
+        {"passed": 41, "total": 41},
+    )
+
+    f1 = summary["figures"]["dl3dv99_raw_vs_compiled"]["numbers"]
+    f1_counts = {
+        model: {mode: int(f1[model][mode]["cases"]) for mode in ("raw", "compiled")}
+        for model in ("DepthSplat", "MVSplat", "F4Splat")
+    }
+    add(
+        checks,
+        "DL3DV-99 figure preserves 198 raw and 198 compiled cases per architecture",
+        all(v == {"raw": 198, "compiled": 198} for v in f1_counts.values()),
+        f1_counts,
+        {m: {"raw": 198, "compiled": 198} for m in f1_counts},
+    )
+
+    f2 = summary["figures"]["acid_visual_vs_geometry"]["numbers"]
+    f2_counts = {
+        "DepthSplat": {
+            "total": int(f2["DepthSplat"]["total"]),
+            "rgb_at_or_below_0.01": int(f2["DepthSplat"]["rgb_at_or_below_0.01"]),
+        },
+        "MVSplat": {
+            "total": int(f2["MVSplat"]["total"]),
+            "rgb_at_or_below_0.01": int(f2["MVSplat"]["rgb_at_or_below_0.01"]),
+        },
+    }
+    expected_f2 = {
+        "DepthSplat": {"total": 188, "rgb_at_or_below_0.01": 65},
+        "MVSplat": {"total": 188, "rgb_at_or_below_0.01": 58},
+    }
+    add(
+        checks,
+        "ACID figure preserves the preregistered low-RGB counting outcome",
+        f2_counts == expected_f2,
+        f2_counts,
+        expected_f2,
+    )
+    geom_ok = (
+        float(f2["DepthSplat"]["low_rgb_geometry_min"]) > 0.05
+        and float(f2["MVSplat"]["low_rgb_geometry_min"]) > 0.05
+    )
+    add(
+        checks,
+        "ACID low-RGB cases still contain strong geometric violations",
+        geom_ok,
+        {
+            "DepthSplat_low_rgb_geometry_min": f2["DepthSplat"]["low_rgb_geometry_min"],
+            "MVSplat_low_rgb_geometry_min": f2["MVSplat"]["low_rgb_geometry_min"],
+        },
+        "both minima > 0.05",
+    )
+
+    f3 = summary["figures"]["repair_closure_selection"]["numbers"]
+    accepted = {
+        model: sorted(name for name, row in candidates.items() if row["accepted"])
+        for model, candidates in f3.items()
+    }
+    typed = {
+        model: sorted(name for name, row in candidates.items() if row["typed_closure"])
+        for model, candidates in f3.items()
+    }
+    expected_closures = {
+        "DepthSplat": ["inverse_depth_refiner+gaussian_regressor+gaussian_size"],
+        "MVSplat": ["both"],
+    }
+    add(
+        checks,
+        "repair-closure figure has one unique accepted complete closure per architecture",
+        accepted == expected_closures and typed == expected_closures,
+        {"accepted": accepted, "typed_closure": typed},
+        expected_closures,
+    )
+
+    file_checks = []
+    for fig_name, fig in summary["figures"].items():
+        files = fig["files"]
+        for ext in ("pdf", "png"):
+            p = ROOT / files[ext]
+            expected_hash = files[f"{ext}_sha256"]
+            exists = p.is_file()
+            size = p.stat().st_size if exists else 0
+            observed_hash = sha256(p) if exists else None
+            ok = exists and size > 10_000 and observed_hash == expected_hash
+            file_checks.append({
+                "figure": fig_name,
+                "format": ext,
+                "path": str(p.relative_to(ROOT)),
+                "exists": exists,
+                "bytes": size,
+                "sha256": observed_hash,
+                "expected_sha256": expected_hash,
+                "pass": ok,
+            })
+    add(
+        checks,
+        "all six final figure files exist, are nontrivial, and match recorded hashes",
+        all(x["pass"] for x in file_checks) and len(file_checks) == 6,
+        file_checks,
+        "6 files; each >10kB; exact recorded SHA256",
+    )
+
+    passed = sum(1 for x in checks if x["pass"])
+    result = {
+        "passed": passed,
+        "total": len(checks),
+        "all_pass": passed == len(checks),
+        "summary": args.summary,
+        "checks": checks,
+    }
+    out = ROOT / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result["all_pass"] else 1)
+
+
+if __name__ == "__main__":
+    main()
