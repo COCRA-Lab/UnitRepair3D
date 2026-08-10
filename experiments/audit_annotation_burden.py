@@ -134,6 +134,25 @@ def main() -> None:
         "evidence": "results/port_location_multiscene_summary.json",
     }
 
+    closure_single = json.loads((ROOT / "results" / "repair_group_hypothesis_summary.json").read_text())
+    closure_multi = json.loads((ROOT / "results" / "repair_group_multiscene_summary.json").read_text())
+    closure_evidence = {
+        "architectures_with_executable_closure_search": 2,
+        "initial_real_checkpoint_studies_pass": bool(closure_single["all_pass"]),
+        "prospective_multiscene_replication_searches": int(closure_multi["aggregate"]["scene_searches"]),
+        "prospective_multiscene_correct_closure_recoveries": int(closure_multi["aggregate"]["correct_closure_recoveries"]),
+        "improper_candidates_accepted": int(closure_multi["aggregate"]["improper_candidates_accepted"]),
+        "all_candidates_native_exact": bool(closure_multi["aggregate"]["all_candidates_native_exact"]),
+        "candidate_grouping_generation_automatic": False,
+        "subset_enumeration_automatic": True,
+        "certificate_evaluation_and_minimal_selection_automatic": True,
+        "ambiguity_fails_closed": True,
+        "evidence": [
+            "results/repair_group_hypothesis_summary.json",
+            "results/repair_group_multiscene_summary.json",
+        ],
+    }
+
     payload = {
         "scope": {
             "models": list(MODELS),
@@ -143,18 +162,20 @@ def main() -> None:
         "models": models,
         "totals": totals,
         "location_hypothesis_evidence": location_evidence,
+        "closure_hypothesis_evidence": closure_evidence,
         "automation_boundary": {
             "automatic": [
                 "solve symbolic L^k exponents from anchors and physical relations",
                 "resolve declared dynamic channel bounds from frozen model attributes",
                 "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
+                "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
                 "synthesize checkpoint-unit conversion powers/factors",
                 "install native-identity wrappers and re-audit typed ports",
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
                 "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
-                "name repair groups that must be closed together",
+                "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space",
             ],
             "zero_annotation_claim_supported": False,
         },
@@ -166,6 +187,12 @@ def main() -> None:
             "location_selection_rejects_all_wrong_candidates": location_evidence["wrong_candidates_accepted"] == 0,
             "location_selection_preserves_native_identity": location_evidence["all_candidates_native_exact"],
             "candidate_generation_not_overclaimed_as_automatic": not location_evidence["candidate_generation_automatic"],
+            "closure_replication_is_8_of_8": closure_evidence["prospective_multiscene_replication_searches"] == 8 and closure_evidence["prospective_multiscene_correct_closure_recoveries"] == 8,
+            "closure_search_rejects_all_improper_candidates": closure_evidence["improper_candidates_accepted"] == 0,
+            "closure_search_preserves_native_identity": closure_evidence["all_candidates_native_exact"],
+            "closure_candidate_generation_not_overclaimed": not closure_evidence["candidate_grouping_generation_automatic"],
+            "closure_subset_enumeration_and_selection_automatic": closure_evidence["subset_enumeration_automatic"] and closure_evidence["certificate_evaluation_and_minimal_selection_automatic"],
+            "closure_ambiguity_fails_closed": closure_evidence["ambiguity_fails_closed"],
         },
     }
     payload["all_pass"] = all(payload["checks"].values())

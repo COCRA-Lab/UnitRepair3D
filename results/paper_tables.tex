@@ -55,3 +55,20 @@ Aggregate & 12 & 12/12 & 0 & -- \\
 \caption{Prospectively frozen semantic-port location replication. Candidate generation is source-derived and model-informed; given each fixed candidate set, executable certificates uniquely recover the expected location on all 12 new physical scenes while preserving native identity for every candidate.}
 \label{tab:port_location_replication}
 \end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Architecture & Scenes & Correct & Improper accept & Native exact \\
+\midrule
+DepthSplat & 4 & 4/4 & 0 & yes \\
+MVSplat & 4 & 4/4 & 0 & yes \\
+\midrule
+Aggregate & 8 & 8/8 & 0 & yes \\
+\bottomrule
+\end{tabular}
+\caption{Prospectively frozen repair closure-set replication. Semantic types/locations and physical literals are fixed; only learned-interface closure membership varies. The expected complete closure is recovered on all eight new scenes with no improper candidate accepted.}
+\label{tab:closure_selection_replication}
+\end{table}

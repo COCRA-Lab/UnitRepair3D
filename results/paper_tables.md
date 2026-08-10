@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **38/38 PASS**.
+Generated only after strict verifier **40/40 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -90,7 +90,17 @@ Candidate generation remains model-informed; given a source-derived candidate se
 
 All location candidates share the preregistered physical exponent within each architecture; only the semantic location changes. The 12 scenes are distinct from the earlier single held-out port-search demonstrations.
 
-## Table 7 — Native-gauge runtime sanity check
+## Table 7 — Prospectively replicated repair closure-set selection
+
+| Architecture | Candidate closure space | New physical scenes | Correct closure recoveries | Improper candidates accepted | All candidates native exact |
+| --- | --- | ---: | ---: | ---: | --- |
+| DepthSplat | all 8 subsets of 3 learned groups | 4 | 4/4 | 0 | yes |
+| MVSplat | none / input / output / both | 4 | 4/4 | 0 | yes |
+| **Aggregate** | — | **8** | **8/8** | **0** | **yes** |
+
+The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation remains model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.
+
+## Table 8 — Native-gauge runtime sanity check
 
 | Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |
 | --- | ---: | ---: | ---: | ---: |

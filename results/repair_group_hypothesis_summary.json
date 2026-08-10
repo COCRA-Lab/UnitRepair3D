@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "preregistration": "experiments/repair_group_hypothesis_prereg.json",
+    "preregistration_sha256": "6bdbbac48fac528813862bcad1a82828ed39429af7246010b35572a9bb286d89",
+    "scientific_scope": "closure-set selection among already typed and located interfaces; literals remain fixed correct"
+  },
+  "mvsplat": {
+    "selection": {
+      "accepted_labels": [
+        "both"
+      ],
+      "unique": true,
+      "selected_label": "both"
+    },
+    "closure_selection": {
+      "accepted_closures": [
+        [
+          "MVSplat disparity-refiner output head",
+          "MVSplat full-resolution disparity-refiner input"
+        ]
+      ],
+      "minimal_closures": [
+        [
+          "MVSplat disparity-refiner output head",
+          "MVSplat full-resolution disparity-refiner input"
+        ]
+      ],
+      "unique_minimal": true,
+      "selected_closure": [
+        "MVSplat disparity-refiner output head",
+        "MVSplat full-resolution disparity-refiner input"
+      ]
+    },
+    "candidate_maxima": {
+      "none": {
+        "rgb_mae": 0.08837015181779861,
+        "depth_rel_l2_after_undo": 3.4539918899536133,
+        "means_rel_l2_after_undo": 3.554581880569458,
+        "cov_rel_l2_after_undo": 1.4352391958236694
+      },
+      "input_only": {
+        "rgb_mae": 0.086244598031044,
+        "depth_rel_l2_after_undo": 4.501461982727051,
+        "means_rel_l2_after_undo": 4.632674694061279,
+        "cov_rel_l2_after_undo": 2.155609369277954
+      },
+      "output_only": {
+        "rgb_mae": 0.08421822637319565,
+        "depth_rel_l2_after_undo": 3.0237836837768555,
+        "means_rel_l2_after_undo": 3.1119167804718018,
+        "cov_rel_l2_after_undo": 2.1222851276397705
+      },
+      "both": {
+        "rgb_mae": 0.0004517800407484174,
+        "depth_rel_l2_after_undo": 0.005480221472680569,
+        "means_rel_l2_after_undo": 0.005639850161969662,
+        "cov_rel_l2_after_undo": 0.008643058128654957
+      }
+    }
+  },
+  "depthsplat": {
+    "accepted_group_subsets": [
+      [
+        "depthsplat_inverse_depth_refiner",
+        "depthsplat_gaussian_regressor",
+        "depthsplat_gaussian_size"
+      ]
+    ],
+    "closure_selection": {
+      "accepted_closures": [
+        [
+          "depthsplat_gaussian_regressor",
+          "depthsplat_gaussian_size",
+          "depthsplat_inverse_depth_refiner"
+        ]
+      ],
+      "minimal_closures": [
+        [
+          "depthsplat_gaussian_regressor",
+          "depthsplat_gaussian_size",
+          "depthsplat_inverse_depth_refiner"
+        ]
+      ],
+      "unique_minimal": true,
+      "selected_closure": [
+        "depthsplat_gaussian_regressor",
+        "depthsplat_gaussian_size",
+        "depthsplat_inverse_depth_refiner"
+      ]
+    },
+    "candidate_maxima": {
+      "none": {
+        "rgb_mae": 0.15047551691532135,
+        "depth_rel_l2_after_undo": 23.37628746032715,
+        "means_rel_l2_after_undo": 30.48992347717285,
+        "cov_rel_l2_after_undo": 8.702351570129395
+      },
+      "inverse_depth_refiner": {
+        "rgb_mae": 0.0820477306842804,
+        "depth_rel_l2_after_undo": 8.766775135882199e-05,
+        "means_rel_l2_after_undo": 0.0004595233767759055,
+        "cov_rel_l2_after_undo": 8.838494300842285
+      },
+      "gaussian_regressor": {
+        "rgb_mae": 0.2686590254306793,
+        "depth_rel_l2_after_undo": 23.37628746032715,
+        "means_rel_l2_after_undo": 30.490734100341797,
+        "cov_rel_l2_after_undo": 12.178884506225586
+      },
+      "gaussian_size": {
+        "rgb_mae": 0.28800657391548157,
+        "depth_rel_l2_after_undo": 23.37628746032715,
+        "means_rel_l2_after_undo": 30.48992347717285,
+        "cov_rel_l2_after_undo": 56.57847595214844
+      },
+      "inverse_depth_refiner+gaussian_regressor": {
+        "rgb_mae": 0.280184805393219,
+        "depth_rel_l2_after_undo": 8.766775135882199e-05,
+        "means_rel_l2_after_undo": 0.00011013002222171053,
+        "cov_rel_l2_after_undo": 14.999516487121582
+      },
+      "inverse_depth_refiner+gaussian_size": {
+        "rgb_mae": 0.27766481041908264,
+        "depth_rel_l2_after_undo": 8.766775135882199e-05,
+        "means_rel_l2_after_undo": 0.0004595233767759055,
+        "cov_rel_l2_after_undo": 2.212099075317383
+      },
+      "gaussian_regressor+gaussian_size": {
+        "rgb_mae": 0.15147443115711212,
+        "depth_rel_l2_after_undo": 23.37628746032715,
+        "means_rel_l2_after_undo": 30.490734100341797,
+        "cov_rel_l2_after_undo": 12.139272689819336
+      },
+      "inverse_depth_refiner+gaussian_regressor+gaussian_size": {
+        "rgb_mae": 0.0001601220719749108,
+        "depth_rel_l2_after_undo": 8.766775135882199e-05,
+        "means_rel_l2_after_undo": 0.00011013002222171053,
+        "cov_rel_l2_after_undo": 0.00047908295528031886
+      }
+    }
+  },
+  "checks": {
+    "protocol_hashes_match": true,
+    "mvsplat_unique_both": true,
+    "mvsplat_partial_closures_rejected": true,
+    "mvsplat_full_reaudit_closes_only_both": true,
+    "depthsplat_unique_full_subset": true,
+    "depthsplat_all_proper_subsets_rejected": true,
+    "depthsplat_full_reaudit_closes_only_full": true,
+    "all_candidates_native_exact": true
+  },
+  "all_pass": true
+}

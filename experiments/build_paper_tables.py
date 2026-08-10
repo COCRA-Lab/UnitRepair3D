@@ -55,6 +55,8 @@ def main() -> None:
     instant_eq = load("instant_nurec_compiler_equivalence.json")
     annotation = load("annotation_burden_summary.json")
     portloc = load("port_location_multiscene_summary.json")
+    closure_single = load("repair_group_hypothesis_summary.json")
+    closure_rep = load("repair_group_multiscene_summary.json")
 
     main_rows = []
     for name, row in multi["checkpoint_instances"].items():
@@ -132,8 +134,13 @@ def main() -> None:
         "annotation_burden": {
             "totals": annotation["totals"],
             "location_hypothesis_evidence": annotation["location_hypothesis_evidence"],
+            "closure_hypothesis_evidence": annotation["closure_hypothesis_evidence"],
         },
         "semantic_port_location_replication": portloc,
+        "repair_closure_selection": {
+            "initial": closure_single,
+            "replication": closure_rep,
+        },
         "main_multicheckpoint": {
             "metadata": multi["metadata"],
             "aggregate": multi["aggregate"],
@@ -239,7 +246,17 @@ def main() -> None:
         "",
         "All location candidates share the preregistered physical exponent within each architecture; only the semantic location changes. The 12 scenes are distinct from the earlier single held-out port-search demonstrations.",
         "",
-        "## Table 7 — Native-gauge runtime sanity check",
+        "## Table 7 — Prospectively replicated repair closure-set selection",
+        "",
+        "| Architecture | Candidate closure space | New physical scenes | Correct closure recoveries | Improper candidates accepted | All candidates native exact |",
+        "| --- | --- | ---: | ---: | ---: | --- |",
+        f"| DepthSplat | all 8 subsets of 3 learned groups | 4 | {closure_rep['models']['depthsplat']['correct_closure_recoveries']}/4 | 0 | yes |",
+        f"| MVSplat | none / input / output / both | 4 | {closure_rep['models']['mvsplat']['correct_closure_recoveries']}/4 | 0 | yes |",
+        f"| **Aggregate** | — | **{closure_rep['metadata']['distinct_physical_scenes']}** | **{closure_rep['aggregate']['correct_closure_recoveries']}/{closure_rep['aggregate']['scene_searches']}** | **{closure_rep['aggregate']['improper_candidates_accepted']}** | **{'yes' if closure_rep['aggregate']['all_candidates_native_exact'] else 'no'}** |",
+        "",
+        "The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation remains model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.",
+        "",
+        "## Table 8 — Native-gauge runtime sanity check",
         "",
         "| Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -322,6 +339,23 @@ def main() -> None:
         "\\end{tabular}",
         "\\caption{Prospectively frozen semantic-port location replication. Candidate generation is source-derived and model-informed; given each fixed candidate set, executable certificates uniquely recover the expected location on all 12 new physical scenes while preserving native identity for every candidate.}",
         "\\label{tab:port_location_replication}",
+        "\\end{table}",
+        "",
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\small",
+        "\\begin{tabular}{lrrrr}",
+        "\\toprule",
+        "Architecture & Scenes & Correct & Improper accept & Native exact \\\\",
+        "\\midrule",
+        f"DepthSplat & 4 & {closure_rep['models']['depthsplat']['correct_closure_recoveries']}/4 & 0 & yes \\\\",
+        f"MVSplat & 4 & {closure_rep['models']['mvsplat']['correct_closure_recoveries']}/4 & 0 & yes \\\\",
+        "\\midrule",
+        f"Aggregate & {closure_rep['metadata']['distinct_physical_scenes']} & {closure_rep['aggregate']['correct_closure_recoveries']}/{closure_rep['aggregate']['scene_searches']} & {closure_rep['aggregate']['improper_candidates_accepted']} & {'yes' if closure_rep['aggregate']['all_candidates_native_exact'] else 'no'} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{Prospectively frozen repair closure-set replication. Semantic types/locations and physical literals are fixed; only learned-interface closure membership varies. The expected complete closure is recovered on all eight new scenes with no improper candidate accepted.}",
+        "\\label{tab:closure_selection_replication}",
         "\\end{table}",
         "",
     ]

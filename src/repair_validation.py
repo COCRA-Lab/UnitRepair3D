@@ -13,6 +13,7 @@ machine-readable accept/reject certificate.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from itertools import combinations
 from typing import Iterable, Mapping
 
 
@@ -61,6 +62,93 @@ class HypothesisSelection:
             "unique": self.unique,
             "selected_label": self.selected_label,
         }
+
+
+@dataclass(frozen=True)
+class ClosureSelection:
+    """Fail-closed selection of an inclusion-minimal accepted repair closure.
+
+    A closure is a set of already-typed interface/group identifiers.  This class
+    deliberately says nothing about how those identifiers were proposed; it only
+    reasons over independently certified candidate sets.
+    """
+
+    accepted_closures: tuple[tuple[str, ...], ...]
+    minimal_closures: tuple[tuple[str, ...], ...]
+    unique_minimal: bool
+    selected_closure: tuple[str, ...] | None
+
+    def to_dict(self) -> dict:
+        return {
+            "accepted_closures": [list(x) for x in self.accepted_closures],
+            "minimal_closures": [list(x) for x in self.minimal_closures],
+            "unique_minimal": self.unique_minimal,
+            "selected_closure": None if self.selected_closure is None else list(self.selected_closure),
+        }
+
+
+def enumerate_group_subsets(
+    groups: Iterable[str], *, include_empty: bool = True
+) -> tuple[tuple[str, ...], ...]:
+    """Enumerate candidate closure subsets deterministically.
+
+    Group generation remains a model-facing responsibility.  Given a finite
+    candidate list, the generic search space is all subsets in increasing
+    cardinality while preserving the supplied group order. Duplicate identifiers
+    are rejected rather than silently merged.
+    """
+
+    items = tuple(str(x) for x in groups)
+    if len(set(items)) != len(items):
+        raise ValueError("repair-group identifiers must be unique")
+    start = 0 if include_empty else 1
+    return tuple(
+        tuple(subset)
+        for size in range(start, len(items) + 1)
+        for subset in combinations(items, size)
+    )
+
+
+def select_minimal_closure(
+    certificates: Mapping[object, RepairValidationCertificate],
+) -> ClosureSelection:
+    """Choose a repair closure only when one accepted set is inclusion-minimal.
+
+    Mapping keys may be any iterable of group identifiers (typically tuples or
+    frozensets). Zero accepted closures and multiple incomparable minimal
+    closures both fail closed. Accepted supersets do not create ambiguity when a
+    unique smaller accepted closure exists.
+    """
+
+    normalized: dict[frozenset[str], RepairValidationCertificate] = {}
+    for key, cert in certificates.items():
+        try:
+            closure = frozenset(str(x) for x in key)  # type: ignore[arg-type]
+        except TypeError as exc:
+            raise TypeError("closure-certificate keys must be iterable group identifiers") from exc
+        if closure in normalized:
+            raise ValueError(f"duplicate normalized closure: {sorted(closure)}")
+        normalized[closure] = cert
+
+    accepted_sets = [closure for closure, cert in normalized.items() if cert.accepted]
+    minimal_sets = [
+        closure
+        for closure in accepted_sets
+        if not any(other < closure for other in accepted_sets)
+    ]
+
+    def canonical(closure: frozenset[str]) -> tuple[str, ...]:
+        return tuple(sorted(closure))
+
+    accepted = tuple(sorted((canonical(x) for x in accepted_sets), key=lambda x: (len(x), x)))
+    minimal = tuple(sorted((canonical(x) for x in minimal_sets), key=lambda x: (len(x), x)))
+    unique = len(minimal) == 1
+    return ClosureSelection(
+        accepted_closures=accepted,
+        minimal_closures=minimal,
+        unique_minimal=unique,
+        selected_closure=minimal[0] if unique else None,
+    )
 
 
 def select_unique_hypothesis(

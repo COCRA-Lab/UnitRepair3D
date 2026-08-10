@@ -647,9 +647,21 @@ def main() -> None:
         and annotation_burden["location_hypothesis_evidence"]["all_candidates_native_exact"]
         and not annotation_burden["location_hypothesis_evidence"]["candidate_generation_automatic"]
         and annotation_burden["location_hypothesis_evidence"]["candidate_evaluation_and_unique_selection_automatic"]
+        and annotation_burden["closure_hypothesis_evidence"]["architectures_with_executable_closure_search"] == 2
+        and annotation_burden["closure_hypothesis_evidence"]["initial_real_checkpoint_studies_pass"]
+        and annotation_burden["closure_hypothesis_evidence"]["prospective_multiscene_replication_searches"] == 8
+        and annotation_burden["closure_hypothesis_evidence"]["prospective_multiscene_correct_closure_recoveries"] == 8
+        and annotation_burden["closure_hypothesis_evidence"]["improper_candidates_accepted"] == 0
+        and annotation_burden["closure_hypothesis_evidence"]["all_candidates_native_exact"]
+        and not annotation_burden["closure_hypothesis_evidence"]["candidate_grouping_generation_automatic"]
+        and annotation_burden["closure_hypothesis_evidence"]["subset_enumeration_automatic"]
+        and annotation_burden["closure_hypothesis_evidence"]["certificate_evaluation_and_minimal_selection_automatic"]
+        and annotation_burden["closure_hypothesis_evidence"]["ambiguity_fails_closed"]
         and not annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         {
             "totals": annotation_burden["totals"],
+            "location_hypothesis_evidence": annotation_burden["location_hypothesis_evidence"],
+            "closure_hypothesis_evidence": annotation_burden["closure_hypothesis_evidence"],
             "still_manual": annotation_burden["automation_boundary"]["still_manual"],
             "zero_annotation_claim_supported": annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         },
@@ -814,6 +826,57 @@ def main() -> None:
             },
         },
         "results/port_location_multiscene_summary.json",
+        checks,
+    )
+
+    group_single = load(R / "repair_group_hypothesis_summary.json")
+    check(
+        "Executable closure-set hypotheses uniquely recover complete learned repair closures on real MVSplat and DepthSplat scenes",
+        group_single["all_pass"]
+        and group_single["metadata"]["preregistration_sha256"] == "6bdbbac48fac528813862bcad1a82828ed39429af7246010b35572a9bb286d89"
+        and all(group_single["checks"].values())
+        and group_single["mvsplat"]["selection"] == {"accepted_labels": ["both"], "unique": True, "selected_label": "both"}
+        and group_single["mvsplat"]["closure_selection"]["unique_minimal"]
+        and group_single["depthsplat"]["closure_selection"]["unique_minimal"]
+        and len(group_single["depthsplat"]["accepted_group_subsets"]) == 1,
+        {
+            "MVSplat": {
+                "selection": group_single["mvsplat"]["selection"],
+                "closure_selection": group_single["mvsplat"]["closure_selection"],
+                "candidate_maxima": group_single["mvsplat"]["candidate_maxima"],
+            },
+            "DepthSplat": {
+                "accepted_group_subsets": group_single["depthsplat"]["accepted_group_subsets"],
+                "closure_selection": group_single["depthsplat"]["closure_selection"],
+                "candidate_maxima": group_single["depthsplat"]["candidate_maxima"],
+            },
+        },
+        "results/repair_group_hypothesis_summary.json",
+        checks,
+    )
+
+    group_rep = load(R / "repair_group_multiscene_summary.json")
+    check(
+        "Prospectively frozen closure-set replication recovers the preregistered complete closure on 8/8 new scenes",
+        group_rep["all_pass"]
+        and group_rep["metadata"]["preregistration_sha256"] == "a2607b6566882d492cd962c13bea2cff54844fd88c90a65a8d15b6927ee9ae40"
+        and group_rep["metadata"]["distinct_physical_scenes"] == 8
+        and group_rep["aggregate"] == {
+            "scene_searches": 8,
+            "correct_closure_recoveries": 8,
+            "improper_candidates_accepted": 0,
+            "all_candidates_native_exact": True,
+        }
+        and group_rep["models"]["depthsplat"]["scene_searches"] == 4
+        and group_rep["models"]["depthsplat"]["correct_closure_recoveries"] == 4
+        and group_rep["models"]["mvsplat"]["scene_searches"] == 4
+        and group_rep["models"]["mvsplat"]["correct_closure_recoveries"] == 4,
+        {
+            "aggregate": group_rep["aggregate"],
+            "DepthSplat": group_rep["models"]["depthsplat"],
+            "MVSplat": group_rep["models"]["mvsplat"],
+        },
+        "results/repair_group_multiscene_summary.json",
         checks,
     )
 

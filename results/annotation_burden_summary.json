@@ -135,18 +135,35 @@
     "candidate_evaluation_and_unique_selection_automatic": true,
     "evidence": "results/port_location_multiscene_summary.json"
   },
+  "closure_hypothesis_evidence": {
+    "architectures_with_executable_closure_search": 2,
+    "initial_real_checkpoint_studies_pass": true,
+    "prospective_multiscene_replication_searches": 8,
+    "prospective_multiscene_correct_closure_recoveries": 8,
+    "improper_candidates_accepted": 0,
+    "all_candidates_native_exact": true,
+    "candidate_grouping_generation_automatic": false,
+    "subset_enumeration_automatic": true,
+    "certificate_evaluation_and_minimal_selection_automatic": true,
+    "ambiguity_fails_closed": true,
+    "evidence": [
+      "results/repair_group_hypothesis_summary.json",
+      "results/repair_group_multiscene_summary.json"
+    ]
+  },
   "automation_boundary": {
     "automatic": [
       "solve symbolic L^k exponents from anchors and physical relations",
       "resolve declared dynamic channel bounds from frozen model attributes",
       "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
+      "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
       "synthesize checkpoint-unit conversion powers/factors",
       "install native-identity wrappers and re-audit typed ports"
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
       "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
-      "name repair groups that must be closed together"
+      "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space"
     ],
     "zero_annotation_claim_supported": false
   },
@@ -157,7 +174,13 @@
     "location_selection_replication_is_12_of_12": true,
     "location_selection_rejects_all_wrong_candidates": true,
     "location_selection_preserves_native_identity": true,
-    "candidate_generation_not_overclaimed_as_automatic": true
+    "candidate_generation_not_overclaimed_as_automatic": true,
+    "closure_replication_is_8_of_8": true,
+    "closure_search_rejects_all_improper_candidates": true,
+    "closure_search_preserves_native_identity": true,
+    "closure_candidate_generation_not_overclaimed": true,
+    "closure_subset_enumeration_and_selection_automatic": true,
+    "closure_ambiguity_fails_closed": true
   },
   "all_pass": true
 }

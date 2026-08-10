@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "preregistration": "experiments/repair_group_multiscene_replication_prereg.json",
+    "preregistration_sha256": "a2607b6566882d492cd962c13bea2cff54844fd88c90a65a8d15b6927ee9ae40",
+    "distinct_physical_scenes": 8
+  },
+  "models": {
+    "depthsplat": {
+      "scene_searches": 4,
+      "correct_closure_recoveries": 4,
+      "rows": [
+        {
+          "scene": "7a9f97660be8f2421b37dd413c898360532f17c6447c11515e8aded2d80eb99d",
+          "chunk": "000022.torch",
+          "correct": true,
+          "selected": [
+            "depthsplat_inverse_depth_refiner",
+            "depthsplat_gaussian_regressor",
+            "depthsplat_gaussian_size"
+          ]
+        },
+        {
+          "scene": "b5faa2a8ce980030125717352086bf9ec16c5d994bae3b3a732da3eb67cf4fa8",
+          "chunk": "000032.torch",
+          "correct": true,
+          "selected": [
+            "depthsplat_inverse_depth_refiner",
+            "depthsplat_gaussian_regressor",
+            "depthsplat_gaussian_size"
+          ]
+        },
+        {
+          "scene": "ef59aac437132bfc1dd45a7e1f8e4800978e7bb28bf98c4428d26fb3e1da3e90",
+          "chunk": "000044.torch",
+          "correct": true,
+          "selected": [
+            "depthsplat_inverse_depth_refiner",
+            "depthsplat_gaussian_regressor",
+            "depthsplat_gaussian_size"
+          ]
+        },
+        {
+          "scene": "3b7529dcccf7097cba31a989536035595e214b0f3775867fd3a62eb186870090",
+          "chunk": "000012.torch",
+          "correct": true,
+          "selected": [
+            "depthsplat_inverse_depth_refiner",
+            "depthsplat_gaussian_regressor",
+            "depthsplat_gaussian_size"
+          ]
+        }
+      ]
+    },
+    "mvsplat": {
+      "scene_searches": 4,
+      "correct_closure_recoveries": 4,
+      "rows": [
+        {
+          "scene": "06da796666297fe4c683c231edf56ec00148a6a52ab5bb159fe1be31f53a58df",
+          "chunk": "000000.torch",
+          "correct": true,
+          "selected": {
+            "accepted_labels": [
+              "both"
+            ],
+            "unique": true,
+            "selected_label": "both"
+          }
+        },
+        {
+          "scene": "cc08c0bdc34ddd2867705d0b17a86ec2a9d7c7926ce99070ed1fdc66a812de07",
+          "chunk": "000035.torch",
+          "correct": true,
+          "selected": {
+            "accepted_labels": [
+              "both"
+            ],
+            "unique": true,
+            "selected_label": "both"
+          }
+        },
+        {
+          "scene": "f004c810d94bac93f527606a2ff859d646f99fcac0868c6c6905b29c718fa37b",
+          "chunk": "000044.torch",
+          "correct": true,
+          "selected": {
+            "accepted_labels": [
+              "both"
+            ],
+            "unique": true,
+            "selected_label": "both"
+          }
+        },
+        {
+          "scene": "3bb3bb4d3e871d79eb71946cbab1e3afc7a8e33a661153033f32deb3e23d2e52",
+          "chunk": "000012.torch",
+          "correct": true,
+          "selected": {
+            "accepted_labels": [
+              "both"
+            ],
+            "unique": true,
+            "selected_label": "both"
+          }
+        }
+      ]
+    }
+  },
+  "aggregate": {
+    "scene_searches": 8,
+    "correct_closure_recoveries": 8,
+    "improper_candidates_accepted": 0,
+    "all_candidates_native_exact": true
+  },
+  "all_pass": true
+}

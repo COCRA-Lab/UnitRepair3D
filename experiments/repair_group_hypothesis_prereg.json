@@ -1,0 +1,64 @@
+{
+  "name": "UnitRepair3D repair-group and closure-set hypothesis study",
+  "status": "prospectively locked before any grouping-hypothesis model output",
+  "question": "Can native-identity + typed re-audit + independent physical boundary laws identify which already-typed learned interfaces must be closed together, reducing reliance on hand-declared repair-group membership?",
+  "common": {
+    "unit_scales": [0.25, 0.5, 2.0, 4.0],
+    "literal_policy": "all established nonzero-dimensional projective literal contracts remain enabled and correct in every candidate",
+    "semantic_policy": "all candidate ports keep their already validated semantic type, exponent, and location; only closure membership/subset changes",
+    "native_identity": "every candidate must preserve measured native outputs exactly at a=1",
+    "no_retuning": "do not alter scenes, candidates, thresholds, scales, semantic exponents, locations, or literal policy after observing outputs"
+  },
+  "mvsplat_interface_grouping": {
+    "scene": {"chunk": "000034.torch", "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94", "views": 2},
+    "source_contracts": [
+      "MVSplat full-resolution disparity-refiner input",
+      "MVSplat disparity-refiner output head"
+    ],
+    "candidate_closures": [
+      {"label": "none", "members": [], "expected_accept": false},
+      {"label": "input_only", "members": ["MVSplat full-resolution disparity-refiner input"], "expected_accept": false},
+      {"label": "output_only", "members": ["MVSplat disparity-refiner output head"], "expected_accept": false},
+      {"label": "both", "members": ["MVSplat full-resolution disparity-refiner input", "MVSplat disparity-refiner output head"], "expected_accept": true}
+    ],
+    "expected_unique_candidate": "both",
+    "boundary_thresholds": {
+      "rendered_rgb_mae_lt": 0.005,
+      "depth_rel_l2_after_undo_lt": 0.02,
+      "means_rel_l2_after_undo_lt": 0.02,
+      "covariance_rel_l2_after_undo_lt": 0.03,
+      "source": "experiments/mvsplat_21scene_unit_gcg_prereg.json; unchanged"
+    },
+    "claim_boundary": "If both is uniquely accepted, this supports executable inference of complete closure for this two-contract learned refiner interface. It does not prove arbitrary graph partitioning."
+  },
+  "depthsplat_group_subset": {
+    "scene": {"chunk": "000015.torch", "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a", "views": 2},
+    "repair_groups": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "candidate_policy": "enumerate all 2^3 subsets of the three established learned repair groups; literals remain fixed correct",
+    "expected_unique_candidate": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "boundary_thresholds": {
+      "rendered_rgb_mae_lt": 0.002,
+      "depth_rel_l2_after_undo_lt": 0.01,
+      "means_rel_l2_after_undo_lt": 0.01,
+      "covariance_rel_l2_after_undo_lt": 0.03,
+      "sources": [
+        "experiments/dl3dv_rgb_prevalence_prereg.json",
+        "results/depthsplat_prevalence_21scene_summary.json"
+      ]
+    },
+    "claim_boundary": "This asks whether independent physical laws identify the minimal complete subset among three already-known learned repair groups on a new scene. It does not discover semantic ports or types."
+  },
+  "acceptance": {
+    "mvsplat": "exactly one candidate closure passes and it is both input+output",
+    "depthsplat": "exactly one subset passes all frozen laws and it is the full three-group subset",
+    "wrong_candidate_reporting": "report every failed candidate and rejection reason; never drop or relabel a candidate"
+  }
+}

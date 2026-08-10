@@ -1,0 +1,46 @@
+{
+  "name": "UnitRepair3D multi-scene repair closure-set replication",
+  "status": "prospectively locked before any grouping result on these eight scenes",
+  "parent_protocol": "experiments/repair_group_hypothesis_prereg.json",
+  "parent_protocol_sha256": "6bdbbac48fac528813862bcad1a82828ed39429af7246010b35572a9bb286d89",
+  "selection_rule": "From the frozen 99-scene DL3DV manifest, exclude original 21-scene chunks and every scene previously used by exponent, port-location, port-location replication, or initial repair-group hypotheses. Allocate four distinct unused scenes to DepthSplat and four different unused scenes to MVSplat, preserving manifest traversal and lexicographic scene order. No model output is used for selection.",
+  "inherited_without_change": [
+    "semantic physical types and exponents",
+    "semantic port locations",
+    "repair-group candidate sets",
+    "projective literal policy",
+    "unit scales 0.25/0.5/2/4",
+    "native identity requirement",
+    "full correct contract re-audit",
+    "all RGB/depth/means/covariance thresholds"
+  ],
+  "depthsplat": {
+    "expected_unique_subset": [
+      "depthsplat_inverse_depth_refiner",
+      "depthsplat_gaussian_regressor",
+      "depthsplat_gaussian_size"
+    ],
+    "scenes": [
+      {"chunk": "000022.torch", "scene": "7a9f97660be8f2421b37dd413c898360532f17c6447c11515e8aded2d80eb99d"},
+      {"chunk": "000032.torch", "scene": "b5faa2a8ce980030125717352086bf9ec16c5d994bae3b3a732da3eb67cf4fa8"},
+      {"chunk": "000044.torch", "scene": "ef59aac437132bfc1dd45a7e1f8e4800978e7bb28bf98c4428d26fb3e1da3e90"},
+      {"chunk": "000012.torch", "scene": "3b7529dcccf7097cba31a989536035595e214b0f3775867fd3a62eb186870090"}
+    ]
+  },
+  "mvsplat": {
+    "expected_unique_candidate": "both",
+    "scenes": [
+      {"chunk": "000000.torch", "scene": "06da796666297fe4c683c231edf56ec00148a6a52ab5bb159fe1be31f53a58df"},
+      {"chunk": "000035.torch", "scene": "cc08c0bdc34ddd2867705d0b17a86ec2a9d7c7926ce99070ed1fdc66a812de07"},
+      {"chunk": "000044.torch", "scene": "f004c810d94bac93f527606a2ff859d646f99fcac0868c6c6905b29c718fa37b"},
+      {"chunk": "000012.torch", "scene": "3bb3bb4d3e871d79eb71946cbab1e3afc7a8e33a661153033f32deb3e23d2e52"}
+    ]
+  },
+  "acceptance": {
+    "depthsplat": "4/4 scenes uniquely accept only the full three-group subset",
+    "mvsplat": "4/4 scenes uniquely accept only input+output together",
+    "aggregate": "8/8 scene-level closure searches recover the preregistered expected closure; every candidate is native exact; no improper subset/partial closure is accepted",
+    "no_retuning": "preserve every failed scene/candidate and do not change any inherited factor after outcomes"
+  },
+  "claim_boundary": "This tests repeatability of closure-set inference within fixed, already-typed candidate groupings. It does not automate candidate partition generation over an arbitrary program graph."
+}
