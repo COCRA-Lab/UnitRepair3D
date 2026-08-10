@@ -1,0 +1,67 @@
+{
+  "name": "UnitRepair3D standard native NVS quality sanity on fixed 21-scene DL3DV cohort",
+  "status": "prospectively locked before any paired raw-native/compiler-native quality result",
+  "scientific_question": "Does installing UnitRepair at the released native convention preserve conventional novel-view quality exactly, while reporting the frozen checkpoints' ordinary PSNR/SSIM as a reviewer-facing sanity table?",
+  "scene_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "scene_manifest_sha256": "9c34b02612a4c23971b5acb7f4a54da0654a7ecb94be8eda28976e3fd12af31e",
+  "evaluation_index": "third_party/depthsplat/assets/dl3dv_start_0_distance_50_ctx_2v_video_0_50.json",
+  "evaluation_index_sha256": "434c3e1bd9395cf7f0f2f0dc787d15a9bddd87865891fd5817fdfa6e711ad46d",
+  "independent_physical_scenes": 21,
+  "context_views": 2,
+  "target_policy": "For every frozen scene, start from all 50 upstream evaluation target indices and remove exactly the two listed context indices. Evaluate all remaining 48 non-context novel views; no target subsampling or outcome-dependent filtering.",
+  "non_context_targets_per_scene": 48,
+  "models": {
+    "depthsplat": {
+      "checkpoint": "third_party/depthsplat/pretrained/depthsplat-gs-base-dl3dv-256x448-randview2-6-02c7b19d.pth",
+      "checkpoint_bytes": 483879091,
+      "checkpoint_sha256": "02c7b19d8d038f71b512ef434d42b49698c3288d8ed65b748c04bd43d298f37a",
+      "contract_spec": "specs/depthsplat.json",
+      "contract_spec_sha256": "99382d01ae1ae9f29910dec7f5f93747987e6c2840de2ff28742efab241cdb0c",
+      "image_shape": [256, 448],
+      "near": 0.5,
+      "far": 200.0
+    },
+    "mvsplat": {
+      "checkpoint": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+      "checkpoint_bytes": 48054594,
+      "checkpoint_sha256": "089e6ce7b43bc52970aae9132ad4884efddf6cd0b3e2a1104f3d3afdace243bc",
+      "contract_spec": "specs/mvsplat.json",
+      "contract_spec_sha256": "1b6fae0fb318ee4ba6b5cebb2838ea025236683c0214e7ef4b59804d488884da",
+      "image_shape": [256, 448],
+      "near": 0.5,
+      "far": 200.0
+    }
+  },
+  "metrics": {
+    "implementation": "shared upstream DepthSplat/MVSplat src/evaluation/metrics.py",
+    "implementation_sha256": "1fc75ca9f56e3ba2335ade00ea6466d74dbc7f6421d65d6c498eaf173fc0e2fb",
+    "reported": ["PSNR_dB", "SSIM"],
+    "aggregation": "report all per-target values and aggregate across all 1008 non-context target images per model",
+    "lpips_status": "not part of this frozen gate because the host has the lpips package but no complete locally frozen VGG16 weight; the attempted initialization left only a partial vgg16 checkpoint. Do not make a LPIPS claim from this protocol."
+  },
+  "paired_native_protocol": {
+    "raw": "run the unmodified released checkpoint at the native camera/bound convention and render all 48 GT novel targets",
+    "compiled": "in the same process install the unchanged declarative UnitRepair plan, set the unit carrier to a=1, rerun the identical native input, and render the identical 48 targets",
+    "required_model_identity": "all measured reconstruction tensors shared by the model output must be torch.equal where applicable",
+    "required_render_identity": "raw and compiler-native rendered RGB must be torch.equal for every pixel of every target; max_abs must be 0",
+    "required_metric_identity": "per-target PSNR and SSIM raw versus compiler-native must be exactly equal",
+    "absolute_quality_threshold": "none; absolute PSNR/SSIM are descriptive sanity metrics, because UnitRepair is a physical-correctness retrofit rather than a quality-improvement method"
+  },
+  "accounting": {
+    "novel_target_images_per_model_per_mode": 1008,
+    "novel_target_images_across_two_models_per_mode": 2016,
+    "paired_raw_plus_compiled_target_renders": 4032,
+    "independent_scene_count": 21,
+    "counting_note": "target-image renders are not independent physical scenes; scene count remains 21"
+  },
+  "acceptance": {
+    "scene_files_complete": "7 frozen chunks x 2 models",
+    "scene_coverage": "21/21 scenes per model",
+    "target_coverage": "1008/1008 non-context novel target images per model",
+    "model_native_identity": "21/21 scenes per model exact on all measured output fields",
+    "render_native_identity": "21/21 scenes per model and all 1008 targets per model torch.equal, max_abs=0",
+    "metric_native_identity": "all 1008 PSNR values and all 1008 SSIM values per model exactly equal raw versus compiled",
+    "no_retuning": "do not add a minimum PSNR/SSIM acceptance threshold after outcomes"
+  },
+  "claim_boundary": "This is a standard-metric presentation of checkpoint preservation, not evidence that UnitRepair improves native NVS quality and not an official leaderboard submission."
+}

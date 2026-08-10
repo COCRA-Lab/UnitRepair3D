@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 40,
-  "total": 40,
+  "passed": 41,
+  "total": 41,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1822,6 +1822,132 @@
         }
       },
       "evidence": "results/repair_group_multiscene_summary.json"
+    },
+    {
+      "name": "Standard 21-scene native NVS quality is exactly preserved across 4032 paired raw/compiler target renders",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "model_scene_pairs": 42,
+          "non_context_target_images_per_mode": 2016,
+          "paired_raw_plus_compiled_target_renders": 4032
+        },
+        "DepthSplat": {
+          "independent_scenes": 21,
+          "non_context_target_images": 1008,
+          "scene_level_model_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_render_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_psnr_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_ssim_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "render_max_abs_raw_vs_compiled": 0.0,
+          "raw_quality": {
+            "psnr_db": {
+              "min": 10.089437484741211,
+              "median": 21.104045867919922,
+              "mean": 21.047591937912834,
+              "max": 29.07029914855957
+            },
+            "ssim": {
+              "min": 0.4254772663116455,
+              "median": 0.7469208240509033,
+              "mean": 0.7255614898684952,
+              "max": 0.960244357585907
+            }
+          },
+          "compiled_quality": {
+            "psnr_db": {
+              "min": 10.089437484741211,
+              "median": 21.104045867919922,
+              "mean": 21.047591937912834,
+              "max": 29.07029914855957
+            },
+            "ssim": {
+              "min": 0.4254772663116455,
+              "median": 0.7469208240509033,
+              "mean": 0.7255614898684952,
+              "max": 0.960244357585907
+            }
+          },
+          "quality_identity": {
+            "psnr_all_target_values_exact": true,
+            "ssim_all_target_values_exact": true,
+            "max_abs_psnr_difference": 0.0,
+            "max_abs_ssim_difference": 0.0
+          },
+          "all_pass": true
+        },
+        "MVSplat": {
+          "independent_scenes": 21,
+          "non_context_target_images": 1008,
+          "scene_level_model_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_render_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_psnr_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "scene_level_ssim_native_exact": {
+            "pass": 21,
+            "total": 21
+          },
+          "render_max_abs_raw_vs_compiled": 0.0,
+          "raw_quality": {
+            "psnr_db": {
+              "min": 10.287381172180176,
+              "median": 15.979669094085693,
+              "mean": 16.25176118669056,
+              "max": 24.575477600097656
+            },
+            "ssim": {
+              "min": 0.22926868498325348,
+              "median": 0.46035008132457733,
+              "mean": 0.4755427787996947,
+              "max": 0.8798301219940186
+            }
+          },
+          "compiled_quality": {
+            "psnr_db": {
+              "min": 10.287381172180176,
+              "median": 15.979669094085693,
+              "mean": 16.25176118669056,
+              "max": 24.575477600097656
+            },
+            "ssim": {
+              "min": 0.22926868498325348,
+              "median": 0.46035008132457733,
+              "mean": 0.4755427787996947,
+              "max": 0.8798301219940186
+            }
+          },
+          "quality_identity": {
+            "psnr_all_target_values_exact": true,
+            "ssim_all_target_values_exact": true,
+            "max_abs_psnr_difference": 0.0,
+            "max_abs_ssim_difference": 0.0
+          },
+          "all_pass": true
+        },
+        "LPIPS_in_gate": false,
+        "LPIPS_reason": "not part of this frozen gate because the host has the lpips package but no complete locally frozen VGG16 weight; the attempted initialization left only a partial vgg16 checkpoint. Do not make a LPIPS claim from this protocol."
+      },
+      "evidence": "results/native_quality_21scene_summary.json"
     },
     {
       "name": "F4Splat typed audit automatically identifies the L1 Gaussian-size frontier and compiles the exact repair",

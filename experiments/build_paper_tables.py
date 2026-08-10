@@ -57,6 +57,7 @@ def main() -> None:
     portloc = load("port_location_multiscene_summary.json")
     closure_single = load("repair_group_hypothesis_summary.json")
     closure_rep = load("repair_group_multiscene_summary.json")
+    native_quality = load("native_quality_21scene_summary.json")
 
     main_rows = []
     for name, row in multi["checkpoint_instances"].items():
@@ -141,6 +142,7 @@ def main() -> None:
             "initial": closure_single,
             "replication": closure_rep,
         },
+        "native_nvs_quality": native_quality,
         "main_multicheckpoint": {
             "metadata": multi["metadata"],
             "aggregate": multi["aggregate"],
@@ -256,7 +258,16 @@ def main() -> None:
         "",
         "The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation remains model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.",
         "",
-        "## Table 8 — Native-gauge runtime sanity check",
+        "## Table 8 — Standard native NVS quality preserved exactly",
+        "",
+        "| Model | Novel GT targets | Raw PSNR mean | Compiled PSNR mean | Raw SSIM mean | Compiled SSIM mean | Max pixel diff |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| DepthSplat | {native_quality['models']['depthsplat']['non_context_target_images']} | {native_quality['models']['depthsplat']['raw_quality']['psnr_db']['mean']:.3f} | {native_quality['models']['depthsplat']['compiled_quality']['psnr_db']['mean']:.3f} | {native_quality['models']['depthsplat']['raw_quality']['ssim']['mean']:.4f} | {native_quality['models']['depthsplat']['compiled_quality']['ssim']['mean']:.4f} | {fmt(native_quality['models']['depthsplat']['render_max_abs_raw_vs_compiled'])} |",
+        f"| MVSplat | {native_quality['models']['mvsplat']['non_context_target_images']} | {native_quality['models']['mvsplat']['raw_quality']['psnr_db']['mean']:.3f} | {native_quality['models']['mvsplat']['compiled_quality']['psnr_db']['mean']:.3f} | {native_quality['models']['mvsplat']['raw_quality']['ssim']['mean']:.4f} | {native_quality['models']['mvsplat']['compiled_quality']['ssim']['mean']:.4f} | {fmt(native_quality['models']['mvsplat']['render_max_abs_raw_vs_compiled'])} |",
+        "",
+        f"Across {native_quality['aggregate']['non_context_target_images_per_mode']} non-context target images per mode ({native_quality['aggregate']['paired_raw_plus_compiled_target_renders']} paired renders), every raw-native/compiler-native rendered pixel and every per-target PSNR/SSIM value is exactly equal. Absolute quality is descriptive; UnitRepair does not claim native NVS improvement. LPIPS is not part of this frozen gate because a complete locally frozen VGG16 weight was unavailable on the host.",
+        "",
+        "## Table 9 — Native-gauge runtime sanity check",
         "",
         "| Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -359,6 +370,31 @@ def main() -> None:
         "\\end{table}",
         "",
     ]
+    tex += [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lrrrrr}",
+        r"\toprule",
+        r"Model & Targets & Raw PSNR & Comp. PSNR & Raw SSIM & Comp. SSIM \\",
+        r"\midrule",
+    ]
+    for label, key in (("DepthSplat", "depthsplat"), ("MVSplat", "mvsplat")):
+        row = native_quality["models"][key]
+        tex.append(
+            f"{label} & {row['non_context_target_images']} & {row['raw_quality']['psnr_db']['mean']:.3f} & "
+            f"{row['compiled_quality']['psnr_db']['mean']:.3f} & {row['raw_quality']['ssim']['mean']:.4f} & "
+            f"{row['compiled_quality']['ssim']['mean']:.4f} " + "\\\\"
+        )
+    tex += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Standard native novel-view quality on all 48 non-context views of each fixed DL3DV scene. Raw checkpoint and compiler-installed native predictions are pixel-exact, so PSNR/SSIM are unchanged. Absolute quality is descriptive, not an improvement claim.}",
+        r"\label{tab:native_quality_identity}",
+        r"\end{table}",
+        "",
+    ]
+
     OUT_TEX.write_text("\n".join(tex))
 
     print(f"STRICT_VERIFIER={verifier['passed']}/{verifier['total']}")

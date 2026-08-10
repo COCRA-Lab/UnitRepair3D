@@ -72,3 +72,18 @@ Aggregate & 8 & 8/8 & 0 & yes \\
 \caption{Prospectively frozen repair closure-set replication. Semantic types/locations and physical literals are fixed; only learned-interface closure membership varies. The expected complete closure is recovered on all eight new scenes with no improper candidate accepted.}
 \label{tab:closure_selection_replication}
 \end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Targets & Raw PSNR & Comp. PSNR & Raw SSIM & Comp. SSIM \\
+\midrule
+DepthSplat & 1008 & 21.048 & 21.048 & 0.7256 & 0.7256 \\
+MVSplat & 1008 & 16.252 & 16.252 & 0.4755 & 0.4755 \\
+\bottomrule
+\end{tabular}
+\caption{Standard native novel-view quality on all 48 non-context views of each fixed DL3DV scene. Raw checkpoint and compiler-installed native predictions are pixel-exact, so PSNR/SSIM are unchanged. Absolute quality is descriptive, not an improvement claim.}
+\label{tab:native_quality_identity}
+\end{table}

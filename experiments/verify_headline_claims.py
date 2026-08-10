@@ -880,6 +880,38 @@ def main() -> None:
         checks,
     )
 
+    native_quality = load(R / "native_quality_21scene_summary.json")
+    check(
+        "Standard 21-scene native NVS quality is exactly preserved across 4032 paired raw/compiler target renders",
+        native_quality["all_pass"]
+        and native_quality["metadata"]["preregistration_sha256"] == "ed1e428afae3b29cabf55497dbb903120f4b585d7370feda68aa53cb17cd8914"
+        and native_quality["metadata"]["independent_physical_scenes"] == 21
+        and native_quality["metadata"]["non_context_targets_per_scene"] == 48
+        and not native_quality["metadata"]["lpips_in_gate"]
+        and native_quality["aggregate"] == {
+            "model_scene_pairs": 42,
+            "non_context_target_images_per_mode": 2016,
+            "paired_raw_plus_compiled_target_renders": 4032,
+        }
+        and all(native_quality["models"][m]["non_context_target_images"] == 1008 for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["scene_level_model_native_exact"] == {"pass": 21, "total": 21} for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["scene_level_render_native_exact"] == {"pass": 21, "total": 21} for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["render_max_abs_raw_vs_compiled"] == 0.0 for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["quality_identity"]["psnr_all_target_values_exact"] for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["quality_identity"]["ssim_all_target_values_exact"] for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["quality_identity"]["max_abs_psnr_difference"] == 0.0 for m in ("depthsplat", "mvsplat"))
+        and all(native_quality["models"][m]["quality_identity"]["max_abs_ssim_difference"] == 0.0 for m in ("depthsplat", "mvsplat")),
+        {
+            "aggregate": native_quality["aggregate"],
+            "DepthSplat": native_quality["models"]["depthsplat"],
+            "MVSplat": native_quality["models"]["mvsplat"],
+            "LPIPS_in_gate": native_quality["metadata"]["lpips_in_gate"],
+            "LPIPS_reason": native_quality["metadata"]["lpips_reason"],
+        },
+        "results/native_quality_21scene_summary.json",
+        checks,
+    )
+
     f4_audits = [
         load(R / "audit_compile_f4splat_scene0_2v.json"),
         load(R / "audit_compile_f4splat_scene1_2v.json"),

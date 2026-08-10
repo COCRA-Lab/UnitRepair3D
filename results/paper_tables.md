@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **40/40 PASS**.
+Generated only after strict verifier **41/41 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -100,7 +100,16 @@ All location candidates share the preregistered physical exponent within each ar
 
 The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation remains model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.
 
-## Table 8 — Native-gauge runtime sanity check
+## Table 8 — Standard native NVS quality preserved exactly
+
+| Model | Novel GT targets | Raw PSNR mean | Compiled PSNR mean | Raw SSIM mean | Compiled SSIM mean | Max pixel diff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DepthSplat | 1008 | 21.048 | 21.048 | 0.7256 | 0.7256 | 0 |
+| MVSplat | 1008 | 16.252 | 16.252 | 0.4755 | 0.4755 | 0 |
+
+Across 2016 non-context target images per mode (4032 paired renders), every raw-native/compiler-native rendered pixel and every per-target PSNR/SSIM value is exactly equal. Absolute quality is descriptive; UnitRepair does not claim native NVS improvement. LPIPS is not part of this frozen gate because a complete locally frozen VGG16 weight was unavailable on the host.
+
+## Table 9 — Native-gauge runtime sanity check
 
 | Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |
 | --- | ---: | ---: | ---: | ---: |
