@@ -1,0 +1,52 @@
+{
+  "name": "MVSplat held-out sibling-channel semantic-port location search",
+  "status": "prospectively locked before any model output for this held-out port-location experiment",
+  "question": "Can an independent physical boundary certificate uniquely select the true coarse-disparity channel among adjacent refine_unet input channels when the physical exponent L^-1 is held fixed for every candidate?",
+  "model": {
+    "checkpoint": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+    "checkpoint_bytes": 48054594,
+    "checkpoint_sha256": "089e6ce7b43bc52970aae9132ad4884efddf6cd0b3e2a1104f3d3afdace243bc",
+    "source_file": "third_party/mvsplat/src/model/encoder/costvolume/depth_predictor_multiview.py",
+    "source_sha256": "c6fb1a8bb82877fbda73a9ce1d3a8e318f8b28187c656ecd3c81a2c6ba626334",
+    "declarative_spec": "specs/mvsplat.json",
+    "declarative_spec_sha256": "1b6fae0fb318ee4ba6b5cebb2838ea025236683c0214e7ef4b59804d488884da",
+    "depth_unet_feat_dim": 32,
+    "gaussians_per_pixel": 1
+  },
+  "heldout_scene": {
+    "parent_manifest": "experiments/dl3dv_99scene_manifest.json",
+    "selection_rule": "take the first chunk in the frozen 99-scene manifest that is not present in the original 21-scene manifest, then take the lexicographically first scene mapped to that chunk by the frozen local test index",
+    "chunk": "000034.torch",
+    "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+    "views": 2,
+    "relationship_to_prior_hypothesis_search": "outside the original seven-chunk/21-scene prevalence cohort and distinct from prior MVSplat exponent-hypothesis scenes"
+  },
+  "candidate_generation": {
+    "source_layout": "refine_unet input is cat(images[3], proj_feature[depth_unet_feat_dim], fullres_disps[1], pdf_max[1])",
+    "common_semantic_exponent": -1,
+    "fixed_correct_output_contract": "to_disparity output channel 0:gaussians_per_pixel remains L^-1 for every candidate",
+    "fixed_projective_literal_contract": true,
+    "candidates": [
+      {"label": "last_proj_feature", "input_slice": [34, 35], "source_semantics": "last channel of learned proj_feature", "expected_correct": false},
+      {"label": "coarse_disparity", "input_slice": [35, 36], "source_semantics": "fullres_disps", "expected_correct": true},
+      {"label": "pdf_max_confidence", "input_slice": [36, 37], "source_semantics": "pdf_max confidence", "expected_correct": false}
+    ]
+  },
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "boundary_thresholds": {
+    "source": "experiments/mvsplat_21scene_unit_gcg_prereg.json; unchanged",
+    "rendered_rgb_mae_lt": 0.005,
+    "depth_rel_l2_after_undo_lt": 0.02,
+    "means_rel_l2_after_undo_lt": 0.02,
+    "covariance_rel_l2_after_undo_lt": 0.03
+  },
+  "acceptance": {
+    "native_identity_exact_required_for_every_candidate": true,
+    "candidate_typed_reaudit_closure_required": true,
+    "all_four_independent_boundary_scales_required": true,
+    "unique_candidate_required": true,
+    "expected_unique_candidate": "coarse_disparity",
+    "wrong_candidate_behavior": "preserve rejection results; do not edit candidate set, thresholds, scales, or scene after observing outputs"
+  },
+  "claim_boundary": "This tests executable selection inside a small source-derived sibling-channel candidate set. It does not claim arbitrary source-code semantic port discovery or identifiability of physical meaning from scale orbits alone."
+}

@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "preregistration": "experiments/port_location_multiscene_replication_prereg.json",
+    "preregistration_sha256": "038a26337b489fec3b3cbc68dc0f8c6772e90bd2a94a636b57c9187edc067202",
+    "model": "f4splat",
+    "scene_index": 2,
+    "chunk": "000032.torch",
+    "scene": "b4f53094fd31dcc2de1c1d1fdfeffac5259e9bdf39d77b552ff948e4bdf1fd8e",
+    "scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "fixed_semantic_exponent": 1,
+    "claim_boundary": "This is repeated executable selection inside small source-derived sibling candidate sets. It still does not claim arbitrary semantic source-code analysis or that scale behavior alone identifies physical meaning."
+  },
+  "context_indices": [
+    0,
+    49
+  ],
+  "selection": {
+    "accepted_labels": [
+      "scales"
+    ],
+    "unique": true,
+    "selected_label": "scales"
+  },
+  "candidates": {
+    "means": {
+      "raw": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|L1 candidate:means",
+            "contract_name": "F4Splat replication L1 candidate means",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/means",
+            "label": "L1 candidate:means",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441183047457382,
+            "fit_margin": 1.6441183047457382,
+            "failed": false
+          }
+        ]
+      },
+      "selected_repair_groups": [],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 0,
+        "module_contracts": [],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [],
+          "conversions": [],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|L1 candidate:means",
+            "contract_name": "F4Splat replication L1 candidate means",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/means",
+            "label": "L1 candidate:means",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441183047457382,
+            "fit_margin": 1.6441183047457382,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.25": 0.20941872894763947,
+          "0.5": 0.06978963315486908,
+          "2.0": 0.14165742695331573,
+          "4.0": 0.2742837965488434
+        },
+        "means_relative_l2": {
+          "0.25": 0.0,
+          "0.5": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.2742837965488434,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales": {
+      "raw": {
+        "failed_typed_ports": 1,
+        "total_typed_ports": 1,
+        "first_failure": {
+          "contract_name": "F4Splat replication L1 candidate scales",
+          "repair_group": "f4splat_gaussian_size",
+          "side": "output_path:0/*/scales",
+          "label": "L1 candidate:scales",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "semantic_gap": 1.6441183047457382
+        },
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/scales|L1 candidate:scales",
+            "contract_name": "F4Splat replication L1 candidate scales",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/scales",
+            "label": "L1 candidate:scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 1.6441183047457382,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441183047457382,
+            "fit_margin": 1.6441183047457382,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 1,
+        "module_contracts": [
+          {
+            "name": "F4Splat replication L1 candidate scales",
+            "module_path": "encoder",
+            "method_name": "postprocess_3dgs",
+            "input_ports": [],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [
+              {
+                "path": [
+                  0,
+                  "*",
+                  "scales"
+                ],
+                "exponent": 1,
+                "required": true,
+                "label": "L1 candidate:scales"
+              }
+            ],
+            "trace_nodes": [
+              "f4splat_gaussian_scales"
+            ],
+            "repair_group": "f4splat_gaussian_size"
+          }
+        ],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "F4Splat replication L1 candidate scales",
+              "side": "output_path:0/*/scales",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/scales|L1 candidate:scales",
+            "contract_name": "F4Splat replication L1 candidate scales",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/scales",
+            "label": "L1 candidate:scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441183047457382,
+            "fit_margin": 1.6441183047457382,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.25": 0.0,
+          "0.5": 0.0,
+          "2.0": 0.0,
+          "4.0": 1.558098006171349e-07
+        },
+        "means_relative_l2": {
+          "0.25": 0.0,
+          "0.5": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 1.558098006171349e-07,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    }
+  },
+  "expected_unique_candidate": "scales",
+  "recovered_expected_port": true
+}

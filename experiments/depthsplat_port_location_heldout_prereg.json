@@ -1,0 +1,51 @@
+{
+  "name": "DepthSplat held-out Gaussian-regressor sibling-channel semantic-port location search",
+  "status": "prospectively locked before any model output for this held-out port-location experiment",
+  "question": "Can typed re-audit plus an independent rendered-RGB physical boundary certificate uniquely select the metric-depth channel among adjacent gaussian_regressor input channels when the physical exponent L^1 is fixed for every candidate?",
+  "model": {
+    "checkpoint": "third_party/depthsplat/pretrained/depthsplat-gs-base-dl3dv-256x448-randview2-6-02c7b19d.pth",
+    "checkpoint_bytes": 483879091,
+    "checkpoint_sha256": "02c7b19d8d038f71b512ef434d42b49698c3288d8ed65b748c04bd43d298f37a",
+    "source_file": "third_party/depthsplat/src/model/encoder/encoder_depthsplat.py",
+    "source_sha256": "6c886188080e3598ee25d2ec3614a249116a4df4aa34de1e34963575ee66fc03",
+    "declarative_spec": "specs/depthsplat.json",
+    "declarative_spec_sha256": "99382d01ae1ae9f29910dec7f5f93747987e6c2840de2ff28742efab241cdb0c"
+  },
+  "heldout_scene": {
+    "parent_manifest": "experiments/dl3dv_99scene_manifest.json",
+    "selection_rule": "take the second chunk in the frozen 99-scene manifest that is absent from the original 21-scene manifest, then take its lexicographically first scene from the frozen local test index",
+    "chunk": "000015.torch",
+    "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+    "views": 2,
+    "relationship_to_other_port_searches": "distinct physical scene and chunk from the MVSplat held-out sibling-channel experiment"
+  },
+  "candidate_generation": {
+    "source_layout": "gaussian_regressor input is cat(context RGB[3], metric depth[1], match_prob[1], upsampled features)",
+    "common_semantic_exponent": 1,
+    "fixed_correct_other_contracts": [
+      "DepthSplat inverse-depth residual upsampler",
+      "DepthSplat Gaussian metric-size output",
+      "DepthSplat projective-warp minimum Z literal"
+    ],
+    "candidates": [
+      {"label": "rgb_blue", "input_slice": [2, 3], "source_semantics": "third RGB channel", "expected_correct": false},
+      {"label": "metric_depth", "input_slice": [3, 4], "source_semantics": "metric depth", "expected_correct": true},
+      {"label": "match_probability", "input_slice": [4, 5], "source_semantics": "matching confidence", "expected_correct": false}
+    ]
+  },
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "boundary_thresholds": {
+    "source": "experiments/dl3dv_rgb_prevalence_prereg.json; unchanged",
+    "rendered_rgb_mae_lt": 0.002
+  },
+  "acceptance": {
+    "native_identity_exact_required_for_every_candidate": true,
+    "candidate_typed_reaudit_closure_required": true,
+    "all_four_render_boundary_scales_required": true,
+    "unique_candidate_required": true,
+    "expected_unique_candidate": "metric_depth",
+    "geometry_metrics": "report descriptively but do not introduce post-hoc acceptance thresholds",
+    "wrong_candidate_behavior": "preserve rejection results; do not edit candidate set, thresholds, scales, or scene after observing outputs"
+  },
+  "claim_boundary": "This tests executable location selection inside a small source-derived sibling-channel candidate set while all other known repair contracts are held correct. It does not claim arbitrary semantic source-code analysis."
+}

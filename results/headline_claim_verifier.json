@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 35,
-  "total": 35,
+  "passed": 38,
+  "total": 38,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1238,7 +1238,7 @@
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "attach semantic physical types to the correct model interface/path/scalar attribute",
+          "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
           "name repair groups that must be closed together"
         ],
         "zero_annotation_claim_supported": false
@@ -1364,6 +1364,106 @@
       ]
     },
     {
+      "name": "Held-out MVSplat sibling-channel hypotheses uniquely recover the coarse-disparity refiner input while holding L-1 fixed",
+      "pass": true,
+      "observed": {
+        "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+        "chunk": "000034.torch",
+        "scales": [
+          0.25,
+          0.5,
+          2.0,
+          4.0
+        ],
+        "selection": {
+          "accepted_labels": [
+            "coarse_disparity"
+          ],
+          "unique": true,
+          "selected_label": "coarse_disparity"
+        },
+        "candidates": {
+          "last_proj_feature": {
+            "slice": [
+              34,
+              35
+            ],
+            "failed_typed_ports": 2,
+            "accepted": false,
+            "rgb_mae": {
+              "0.25": 0.060264356434345245,
+              "0.5": 0.042441483587026596,
+              "2.0": 0.03653127700090408,
+              "4.0": 0.05225899815559387
+            }
+          },
+          "coarse_disparity": {
+            "slice": [
+              35,
+              36
+            ],
+            "failed_typed_ports": 0,
+            "accepted": true,
+            "rgb_mae": {
+              "0.25": 0.00014444963017012924,
+              "0.5": 0.0001560975651955232,
+              "2.0": 0.00014952986384741962,
+              "4.0": 0.00015104027988854796
+            }
+          },
+          "pdf_max_confidence": {
+            "slice": [
+              36,
+              37
+            ],
+            "failed_typed_ports": 2,
+            "accepted": false,
+            "rgb_mae": {
+              "0.25": 0.06416050344705582,
+              "0.5": 0.04841531440615654,
+              "2.0": 0.04980047419667244,
+              "4.0": 0.0707000270485878
+            }
+          }
+        }
+      },
+      "evidence": "results/mvsplat_port_location_heldout.json"
+    },
+    {
+      "name": "Held-out DepthSplat sibling-channel hypotheses uniquely recover the metric-depth gaussian-regressor input while holding L1 fixed",
+      "pass": true,
+      "observed": {
+        "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+        "selection": {
+          "accepted_labels": [
+            "metric_depth"
+          ],
+          "unique": true,
+          "selected_label": "metric_depth"
+        },
+        "candidate_slices": {
+          "rgb_blue": [
+            2,
+            3
+          ],
+          "metric_depth": [
+            3,
+            4
+          ],
+          "match_probability": [
+            4,
+            5
+          ]
+        },
+        "candidate_rgb_max": {
+          "rgb_blue": 0.21966587007045746,
+          "metric_depth": 0.00012756272917613387,
+          "match_probability": 0.347061425447464
+        }
+      },
+      "evidence": "results/depthsplat_port_location_heldout.json"
+    },
+    {
       "name": "Held-out executable port hypotheses uniquely recover the F4Splat Gaussian-scale sibling output while holding L1 fixed",
       "pass": true,
       "observed": {
@@ -1395,6 +1495,48 @@
         }
       },
       "evidence": "results/f4splat_port_hypothesis_heldout.json"
+    },
+    {
+      "name": "Prospectively frozen semantic-port location replication recovers the expected unique location on 12/12 new scenes across three architectures",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "scene_searches": 12,
+          "correct_unique_selections": 12,
+          "wrong_candidates_accepted": 0,
+          "all_candidates_native_exact": true
+        },
+        "per_model": {
+          "depthsplat": {
+            "scene_searches": 4,
+            "correct_unique_selections": 4,
+            "correct_candidate_rgb_mae": {
+              "min": 4.7823810746194795e-05,
+              "median": 8.908637391868979e-05,
+              "max": 0.00015844266454223543
+            }
+          },
+          "mvsplat": {
+            "scene_searches": 4,
+            "correct_unique_selections": 4,
+            "correct_candidate_rgb_mae": {
+              "min": 0.00017024861881509423,
+              "median": 0.0007692434592172503,
+              "max": 0.0017517588566988707
+            }
+          },
+          "f4splat": {
+            "scene_searches": 4,
+            "correct_unique_selections": 4,
+            "correct_candidate_rgb_mae": {
+              "min": 0.0,
+              "median": 0.0,
+              "max": 2.4703757617317024e-07
+            }
+          }
+        }
+      },
+      "evidence": "results/port_location_multiscene_summary.json"
     },
     {
       "name": "F4Splat typed audit automatically identifies the L1 Gaussian-size frontier and compiles the exact repair",

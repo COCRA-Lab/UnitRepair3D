@@ -640,6 +640,13 @@ def main() -> None:
         and annotation_burden["totals"]["typed_scalar_attribute_attachments"] == 1
         and annotation_burden["totals"]["derived_physical_types"] == 19
         and annotation_burden["totals"]["explicit_compiled_factor_fields"] == 0
+        and annotation_burden["location_hypothesis_evidence"]["architectures_with_executable_location_search"] == 3
+        and annotation_burden["location_hypothesis_evidence"]["prospective_multiscene_replication_searches"] == 12
+        and annotation_burden["location_hypothesis_evidence"]["prospective_multiscene_correct_unique_selections"] == 12
+        and annotation_burden["location_hypothesis_evidence"]["wrong_candidates_accepted"] == 0
+        and annotation_burden["location_hypothesis_evidence"]["all_candidates_native_exact"]
+        and not annotation_burden["location_hypothesis_evidence"]["candidate_generation_automatic"]
+        and annotation_burden["location_hypothesis_evidence"]["candidate_evaluation_and_unique_selection_automatic"]
         and not annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         {
             "totals": annotation_burden["totals"],
@@ -695,6 +702,64 @@ def main() -> None:
         checks,
     )
 
+    mvs_port = load(R / "mvsplat_port_location_heldout.json")
+    check(
+        "Held-out MVSplat sibling-channel hypotheses uniquely recover the coarse-disparity refiner input while holding L-1 fixed",
+        mvs_port["recovered_expected_port"]
+        and mvs_port["selection"]["unique"]
+        and mvs_port["selection"]["accepted_labels"] == ["coarse_disparity"]
+        and mvs_port["selection"]["selected_label"] == "coarse_disparity"
+        and set(mvs_port["candidates"]) == {"last_proj_feature", "coarse_disparity", "pdf_max_confidence"}
+        and all(all(v == 0.0 for v in c["native_identity"].values()) for c in mvs_port["candidates"].values())
+        and mvs_port["candidates"]["coarse_disparity"]["typed_reaudit"]["failed_typed_ports"] == 0
+        and mvs_port["candidates"]["coarse_disparity"]["certificate"]["accepted"]
+        and not mvs_port["candidates"]["last_proj_feature"]["certificate"]["accepted"]
+        and not mvs_port["candidates"]["pdf_max_confidence"]["certificate"]["accepted"]
+        and max(x["rgb_mae"] for x in mvs_port["candidates"]["coarse_disparity"]["boundary"].values()) < 0.005,
+        {
+            "scene": mvs_port["metadata"]["scene"],
+            "chunk": mvs_port["metadata"]["chunk"],
+            "scales": mvs_port["metadata"]["scales"],
+            "selection": mvs_port["selection"],
+            "candidates": {
+                name: {
+                    "slice": row["input_slice"],
+                    "failed_typed_ports": row["typed_reaudit"]["failed_typed_ports"],
+                    "accepted": row["certificate"]["accepted"],
+                    "rgb_mae": {s: x["rgb_mae"] for s, x in row["boundary"].items()},
+                }
+                for name, row in mvs_port["candidates"].items()
+            },
+        },
+        "results/mvsplat_port_location_heldout.json",
+        checks,
+    )
+
+    ds_port = load(R / "depthsplat_port_location_heldout.json")
+    check(
+        "Held-out DepthSplat sibling-channel hypotheses uniquely recover the metric-depth gaussian-regressor input while holding L1 fixed",
+        ds_port["metadata"]["preregistration_sha256"] == "f96deaa176b6729983a90e04eec063369534996136b41dbafbd89fe0eb09ff78"
+        and ds_port["selection"]["unique"]
+        and ds_port["selection"]["accepted_labels"] == ["metric_depth"]
+        and ds_port["selection"]["selected_label"] == "metric_depth"
+        and ds_port["recovered_expected_port"]
+        and ds_port["metadata"]["acceptance_boundary"]["geometry_used_for_acceptance"] is False
+        and all(all(float(v) == 0.0 for v in row["native_identity"].values()) for row in ds_port["candidates"].values())
+        and ds_port["candidates"]["metric_depth"]["typed_reaudit"]["failed_typed_ports"] == 0
+        and ds_port["candidates"]["metric_depth"]["certificate"]["accepted"]
+        and not ds_port["candidates"]["rgb_blue"]["certificate"]["accepted"]
+        and not ds_port["candidates"]["match_probability"]["certificate"]["accepted"]
+        and max(x["rgb_mae"] for x in ds_port["candidates"]["metric_depth"]["boundary"].values()) < 0.002,
+        {
+            "scene": ds_port["metadata"]["scene"],
+            "selection": ds_port["selection"],
+            "candidate_slices": {k: v["input_slice"] for k, v in ds_port["candidates"].items()},
+            "candidate_rgb_max": {k: max(x["rgb_mae"] for x in v["boundary"].values()) for k, v in ds_port["candidates"].items()},
+        },
+        "results/depthsplat_port_location_heldout.json",
+        checks,
+    )
+
     f4_port = load(R / "f4splat_port_hypothesis_heldout.json")
     check(
         "Held-out executable port hypotheses uniquely recover the F4Splat Gaussian-scale sibling output while holding L1 fixed",
@@ -716,6 +781,39 @@ def main() -> None:
             "scales_candidate_rgb_mae": f4_port["candidates"]["scales"]["boundary"]["rgb_mae"],
         },
         "results/f4splat_port_hypothesis_heldout.json",
+        checks,
+    )
+
+    port_rep = load(R / "port_location_multiscene_summary.json")
+    check(
+        "Prospectively frozen semantic-port location replication recovers the expected unique location on 12/12 new scenes across three architectures",
+        port_rep["all_pass"]
+        and port_rep["metadata"]["preregistration_sha256"] == "038a26337b489fec3b3cbc68dc0f8c6772e90bd2a94a636b57c9187edc067202"
+        and port_rep["metadata"]["distinct_physical_scenes"] == 12
+        and port_rep["aggregate"] == {
+            "scene_searches": 12,
+            "correct_unique_selections": 12,
+            "wrong_candidates_accepted": 0,
+            "all_candidates_native_exact": True,
+        }
+        and all(port_rep["models"][m]["scene_searches"] == 4 for m in ("depthsplat", "mvsplat", "f4splat"))
+        and all(port_rep["models"][m]["correct_unique_selections"] == 4 for m in ("depthsplat", "mvsplat", "f4splat"))
+        and all(port_rep["models"][m]["all_candidates_native_exact"] for m in ("depthsplat", "mvsplat", "f4splat"))
+        and port_rep["models"]["depthsplat"]["correct_candidate_rgb_mae"]["max"] < 0.002
+        and port_rep["models"]["mvsplat"]["correct_candidate_rgb_mae"]["max"] < 0.005
+        and port_rep["models"]["f4splat"]["correct_candidate_rgb_mae"]["max"] < 1e-5,
+        {
+            "aggregate": port_rep["aggregate"],
+            "per_model": {
+                m: {
+                    "scene_searches": port_rep["models"][m]["scene_searches"],
+                    "correct_unique_selections": port_rep["models"][m]["correct_unique_selections"],
+                    "correct_candidate_rgb_mae": port_rep["models"][m]["correct_candidate_rgb_mae"],
+                }
+                for m in ("depthsplat", "mvsplat", "f4splat")
+            },
+        },
+        "results/port_location_multiscene_summary.json",
         checks,
     )
 

@@ -1,0 +1,441 @@
+{
+  "metadata": {
+    "preregistration": "experiments/port_location_multiscene_replication_prereg.json",
+    "preregistration_sha256": "038a26337b489fec3b3cbc68dc0f8c6772e90bd2a94a636b57c9187edc067202",
+    "model": "mvsplat",
+    "scene_index": 2,
+    "chunk": "000044.torch",
+    "scene": "ed16328235c610f15405ff08711eaf15d88a0503884f3a9ccb5a0ee69cb4acb5",
+    "scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "fixed_semantic_exponent": -1,
+    "claim_boundary": "This is repeated executable selection inside small source-derived sibling candidate sets. It still does not claim arbitrary semantic source-code analysis or that scale behavior alone identifies physical meaning."
+  },
+  "context_indices": [
+    0,
+    49
+  ],
+  "target_indices": [
+    12,
+    24,
+    36
+  ],
+  "selection": {
+    "accepted_labels": [
+      "coarse_disparity"
+    ],
+    "unique": true,
+    "selected_label": "coarse_disparity"
+  },
+  "candidates": {
+    "last_proj_feature": {
+      "input_slice": [
+        34,
+        35
+      ],
+      "native_identity": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "covariances_max_abs": 0.0,
+        "opacities_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 1.644118420302998
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 1.644118420302998,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.644118420302998,
+            "fit_margin": 1.644118420302998,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 0.9610552898040013,
+            "semantic_gap": 1.9969889374345162,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.9969889374345162,
+            "fit_margin": 1.035933647630515,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.0812249407172203,
+          "depth_rel_l2_after_undo": 5.43962287902832,
+          "means_rel_l2_after_undo": 5.4263763427734375,
+          "cov_rel_l2_after_undo": 3.405977249145508
+        },
+        "0.5": {
+          "rgb_mae": 0.0642741322517395,
+          "depth_rel_l2_after_undo": 2.537132501602173,
+          "means_rel_l2_after_undo": 2.5309109687805176,
+          "cov_rel_l2_after_undo": 1.541854977607727
+        },
+        "2.0": {
+          "rgb_mae": 0.0625787153840065,
+          "depth_rel_l2_after_undo": 0.6572137475013733,
+          "means_rel_l2_after_undo": 0.6556175947189331,
+          "cov_rel_l2_after_undo": 0.854032576084137
+        },
+        "4.0": {
+          "rgb_mae": 0.07676411420106888,
+          "depth_rel_l2_after_undo": 0.7484015822410583,
+          "means_rel_l2_after_undo": 0.7465904355049133,
+          "cov_rel_l2_after_undo": 0.9597091674804688
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0812249407172203,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.43962287902832,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.4263763427734375,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.405977249145508,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "coarse_disparity": {
+      "input_slice": [
+        35,
+        36
+      ],
+      "native_identity": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "covariances_max_abs": 0.0,
+        "opacities_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": null,
+        "failed_typed_ports": 0,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.646961610522063e-05,
+            "semantic_gap": 3.646961610522063e-05,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 1.6440902968693931,
+            "fit_margin": 1.6440538272532879,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00034139012519485357,
+            "semantic_gap": 0.00034139012519485357,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 1.6440767994460301,
+            "fit_margin": 1.6437354093208352,
+            "failed": false
+          }
+        ]
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.0001712780212983489,
+          "depth_rel_l2_after_undo": 0.004860838875174522,
+          "means_rel_l2_after_undo": 0.00484984926879406,
+          "cov_rel_l2_after_undo": 0.010062506422400475
+        },
+        "0.5": {
+          "rgb_mae": 0.00017024861881509423,
+          "depth_rel_l2_after_undo": 0.005164516624063253,
+          "means_rel_l2_after_undo": 0.005152949132025242,
+          "cov_rel_l2_after_undo": 0.010594059713184834
+        },
+        "2.0": {
+          "rgb_mae": 0.00017146432946901768,
+          "depth_rel_l2_after_undo": 0.004858126398175955,
+          "means_rel_l2_after_undo": 0.004847715608775616,
+          "cov_rel_l2_after_undo": 0.009637968614697456
+        },
+        "4.0": {
+          "rgb_mae": 0.00017252608085982502,
+          "depth_rel_l2_after_undo": 0.005571590270847082,
+          "means_rel_l2_after_undo": 0.00555891077965498,
+          "cov_rel_l2_after_undo": 0.011514388956129551
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.00017252608085982502,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": true,
+            "value": 0.005571590270847082,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.00555891077965498,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": true,
+            "value": 0.011514388956129551,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    },
+    "pdf_max_confidence": {
+      "input_slice": [
+        36,
+        37
+      ],
+      "native_identity": {
+        "depth_max_abs": 0.0,
+        "means_max_abs": 0.0,
+        "covariances_max_abs": 0.0,
+        "opacities_max_abs": 0.0,
+        "rgb_max_abs": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "MVSplat full-resolution disparity-refiner input",
+          "repair_group": "mvsplat_disparity_refiner",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "label": "coarse disparity",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0001437991943195354,
+          "semantic_gap": 1.6441235274812487
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+            "contract_name": "MVSplat full-resolution disparity-refiner input",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "coarse disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001437991943195354,
+            "semantic_gap": 1.6441235274812487,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.6441158667145432,
+            "fit_margin": 1.6439720675202236,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+            "contract_name": "MVSplat disparity-refiner output head",
+            "repair_group": "mvsplat_disparity_refiner",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "delta disparity",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 1.0694140085998016,
+            "semantic_gap": 2.3845715991587784,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 2.3845715991587784,
+            "fit_margin": 1.3151575905589767,
+            "failed": true
+          }
+        ]
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.09096841514110565,
+          "depth_rel_l2_after_undo": 5.7921552658081055,
+          "means_rel_l2_after_undo": 5.778062343597412,
+          "cov_rel_l2_after_undo": 3.912810802459717
+        },
+        "0.5": {
+          "rgb_mae": 0.07130327075719833,
+          "depth_rel_l2_after_undo": 3.22009539604187,
+          "means_rel_l2_after_undo": 3.2122397422790527,
+          "cov_rel_l2_after_undo": 2.636446714401245
+        },
+        "2.0": {
+          "rgb_mae": 0.06947262585163116,
+          "depth_rel_l2_after_undo": 0.7279362678527832,
+          "means_rel_l2_after_undo": 0.7261708974838257,
+          "cov_rel_l2_after_undo": 0.9452213048934937
+        },
+        "4.0": {
+          "rgb_mae": 0.08661408722400665,
+          "depth_rel_l2_after_undo": 0.7943232655525208,
+          "means_rel_l2_after_undo": 0.7923978567123413,
+          "cov_rel_l2_after_undo": 1.0034021139144897
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.09096841514110565,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.7921552658081055,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.778062343597412,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.912810802459717,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    }
+  },
+  "expected_unique_candidate": "coarse_disparity",
+  "recovered_expected_port": true
+}

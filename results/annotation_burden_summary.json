@@ -121,16 +121,31 @@
     "derived_physical_types": 19,
     "explicit_compiled_factor_fields": 0
   },
+  "location_hypothesis_evidence": {
+    "architectures_with_executable_location_search": 3,
+    "location_forms": [
+      "tensor output path",
+      "tensor input channel slice"
+    ],
+    "prospective_multiscene_replication_searches": 12,
+    "prospective_multiscene_correct_unique_selections": 12,
+    "wrong_candidates_accepted": 0,
+    "all_candidates_native_exact": true,
+    "candidate_generation_automatic": false,
+    "candidate_evaluation_and_unique_selection_automatic": true,
+    "evidence": "results/port_location_multiscene_summary.json"
+  },
   "automation_boundary": {
     "automatic": [
       "solve symbolic L^k exponents from anchors and physical relations",
       "resolve declared dynamic channel bounds from frozen model attributes",
+      "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
       "synthesize checkpoint-unit conversion powers/factors",
       "install native-identity wrappers and re-audit typed ports"
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
-      "attach semantic physical types to the correct model interface/path/scalar attribute",
+      "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
       "name repair groups that must be closed together"
     ],
     "zero_annotation_claim_supported": false
@@ -138,7 +153,11 @@
   "checks": {
     "no_explicit_compiled_factor_fields": true,
     "one_length_anchor_per_current_model": true,
-    "semantic_attachment_count_is_nonzero": true
+    "semantic_attachment_count_is_nonzero": true,
+    "location_selection_replication_is_12_of_12": true,
+    "location_selection_rejects_all_wrong_candidates": true,
+    "location_selection_preserves_native_identity": true,
+    "candidate_generation_not_overclaimed_as_automatic": true
   },
   "all_pass": true
 }

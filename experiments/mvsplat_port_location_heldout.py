@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Held-out MVSplat sibling-channel semantic-port location search.
+
+Protocol: experiments/mvsplat_port_location_heldout_prereg.json.
+All candidates use the same correct L^-1 semantic exponent. Only the input
+channel slice of the complete learned disparity-refiner interface changes.
+Acceptance requires candidate-typed re-audit closure, exact native identity,
+and all four independently frozen RGB/geometry boundary laws.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "experiments"))
+
+import audit_compile_trace as A  # noqa: E402
+import mvsplat_21scene_unit_gcg as R  # noqa: E402
+import mvsplat_dimensional_render_all as MR  # noqa: E402
+import run_mvsplat_gcg as H  # noqa: E402
+from src.contract_trace import ContractPortTracer, fit_contract_ports  # noqa: E402
+from src.reconstruction_contracts import mvsplat_contracts, plan_to_dict  # noqa: E402
+from src.repair_validation import BoundaryLawCheck, certify_repair_candidate, select_unique_hypothesis  # noqa: E402
+from src.unit_repair import install_repair, synthesize_plan  # noqa: E402
+
+PREREG = ROOT / "experiments" / "mvsplat_port_location_heldout_prereg.json"
+LOCKED_PREREG_SHA = "857e00ba0f3b9573d5efe7a05e1421eedcc77406f6048aaee850a5842d97accb"
+OUT = ROOT / "results" / "mvsplat_port_location_heldout.json"
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for b in iter(lambda: f.read(8 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def rel_l2(candidate: torch.Tensor, reference: torch.Tensor) -> float:
+    n = torch.linalg.vector_norm((candidate.float() - reference.float()).reshape(-1))
+    d = torch.linalg.vector_norm(reference.float().reshape(-1)).clamp_min(1e-12)
+    return float((n / d).item())
+
+
+def max_abs(candidate: torch.Tensor, reference: torch.Tensor) -> float:
+    return float((candidate.float() - reference.float()).abs().max().item())
+
+
+def rgb_mae(candidate: torch.Tensor, reference: torch.Tensor) -> float:
+    return float((candidate.clamp(0, 1) - reference.clamp(0, 1)).abs().mean().item())
+
+
+def candidate_contracts(base_contracts, start: int, stop: int):
+    first, *rest = base_contracts
+    if len(first.input_ports) != 1 or len(first.input_ports[0].rules) != 1:
+        raise RuntimeError("unexpected MVSplat refine_unet contract shape")
+    port = first.input_ports[0]
+    rule = port.rules[0]
+    if rule.exponent != -1:
+        raise RuntimeError(f"expected fixed L^-1 input exponent, got {rule.exponent}")
+    first = replace(
+        first,
+        input_ports=(replace(port, rules=(replace(rule, start=start, stop=stop),)),),
+    )
+    return (first, *rest)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="cuda:0")
+    args = ap.parse_args()
+    if sha256(PREREG) != LOCKED_PREREG_SHA:
+        raise RuntimeError("held-out MVSplat port-location preregistration changed after lock")
+    pre = json.loads(PREREG.read_text())
+    checkpoint = ROOT / pre["model"]["checkpoint"]
+    source = ROOT / pre["model"]["source_file"]
+    spec = ROOT / pre["model"]["declarative_spec"]
+    if checkpoint.stat().st_size != int(pre["model"]["checkpoint_bytes"]) or sha256(checkpoint) != pre["model"]["checkpoint_sha256"]:
+        raise RuntimeError("checkpoint identity changed")
+    if sha256(source) != pre["model"]["source_sha256"] or sha256(spec) != pre["model"]["declarative_spec_sha256"]:
+        raise RuntimeError("source/spec identity changed")
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA required")
+    device = torch.device(args.device)
+    torch.cuda.set_device(device)
+    torch.manual_seed(0)
+    torch.set_float32_matmul_precision("high")
+
+    chunk = pre["heldout_scene"]["chunk"]
+    scene = pre["heldout_scene"]["scene"]
+    examples = R.load_chunk_examples(chunk)
+    if scene not in examples:
+        raise RuntimeError(f"held-out scene {scene} not in {chunk}")
+    context = R.make_context(examples[scene], scene)
+    context_indices = [int(x) for x in context["index"][0].tolist()]
+    target = R.make_target(examples[scene], scene, context_indices)
+
+    model = H.make_encoder(device, int(pre["heldout_scene"]["views"]))
+    base_contracts, literals = mvsplat_contracts(model)
+    correct_rule = base_contracts[0].input_ports[0].rules[0]
+    if (correct_rule.start, correct_rule.stop, correct_rule.exponent) != (35, 36, -1):
+        raise RuntimeError(f"live declarative contract moved unexpectedly: {correct_rule}")
+
+    def infer(batch_cpu):
+        dump = {}
+        with torch.inference_mode():
+            g = model(
+                R.to_device(batch_cpu, device),
+                global_step=300000,
+                deterministic=True,
+                visualization_dump=dump,
+                scene_names=[scene],
+            )
+        return g, dump["depth"]
+
+    ref_g, ref_depth = infer(context)
+    with torch.inference_mode():
+        ref_rgb = MR.render_all(ref_g, target, device, render_chunk=3)
+
+    infer_backend = A.load_backend("mvsplat")[2]
+    thresholds = pre["boundary_thresholds"]
+    scales = [float(x) for x in pre["unit_scales"]]
+    candidates = {}
+    certificates = {}
+    for cand in pre["candidate_generation"]["candidates"]:
+        label = str(cand["label"])
+        start, stop = map(int, cand["input_slice"])
+        contracts = candidate_contracts(base_contracts, start, stop)
+        plan = synthesize_plan(
+            contracts,
+            literals,
+            source=f"MVSplat held-out sibling-channel candidate {label}; fixed L^-1",
+        )
+        state = {"a": 1.0}
+        installed = install_repair(model, plan, lambda: state["a"])
+        tracer = ContractPortTracer(model, contracts).install()
+        try:
+            # Candidate-typed re-audit: wrong siblings can self-close and must
+            # still survive the independent end-to-end boundary certificate.
+            trace_ref, obs, order, endpoints, ratios = A.capture_suite(
+                model,
+                tracer,
+                H,
+                infer_backend,
+                context,
+                scene,
+                device,
+                scales,
+                state=state,
+            )
+            repaired_rows = fit_contract_ports(endpoints, order, trace_ref, obs)
+            repaired_summary = A.summarize(repaired_rows, 0.05)
+
+            state["a"] = 1.0
+            native_g, native_depth = infer(context)
+            with torch.inference_mode():
+                native_rgb = MR.render_all(native_g, target, device, render_chunk=3)
+            native = {
+                "depth_max_abs": max_abs(native_depth, ref_depth),
+                "means_max_abs": max_abs(native_g.means, ref_g.means),
+                "covariances_max_abs": max_abs(native_g.covariances, ref_g.covariances),
+                "opacities_max_abs": max_abs(native_g.opacities, ref_g.opacities),
+                "rgb_max_abs": max_abs(native_rgb, ref_rgb),
+            }
+
+            boundary = {}
+            for scale in scales:
+                scaled_context = R.transform(context, scale)
+                scaled_target = R.transform(target, scale)
+                state["a"] = A.inverse_span(scaled_context) / A.inverse_span(context)
+                g, depth = infer(scaled_context)
+                with torch.inference_mode():
+                    rgb = MR.render_all(g, scaled_target, device, render_chunk=3)
+                boundary[str(scale)] = {
+                    "rgb_mae": rgb_mae(rgb, ref_rgb),
+                    "depth_rel_l2_after_undo": rel_l2(depth / scale, ref_depth),
+                    "means_rel_l2_after_undo": rel_l2(g.means / scale, ref_g.means),
+                    "cov_rel_l2_after_undo": rel_l2(g.covariances / (scale * scale), ref_g.covariances),
+                }
+        finally:
+            tracer.close()
+            installed.close()
+
+        typed_closure = repaired_summary["failed_typed_ports"] == 0
+        native_exact = all(v == 0.0 for v in native.values())
+        max_rgb = max(x["rgb_mae"] for x in boundary.values())
+        max_depth = max(x["depth_rel_l2_after_undo"] for x in boundary.values())
+        max_means = max(x["means_rel_l2_after_undo"] for x in boundary.values())
+        max_cov = max(x["cov_rel_l2_after_undo"] for x in boundary.values())
+        cert = certify_repair_candidate(
+            native_identity=native_exact,
+            typed_closure=typed_closure,
+            boundary_checks=(
+                BoundaryLawCheck("rendered_RGB_L0", max_rgb < float(thresholds["rendered_rgb_mae_lt"]), max_rgb, float(thresholds["rendered_rgb_mae_lt"])),
+                BoundaryLawCheck("depth_L1", max_depth < float(thresholds["depth_rel_l2_after_undo_lt"]), max_depth, float(thresholds["depth_rel_l2_after_undo_lt"])),
+                BoundaryLawCheck("Gaussian_means_L1", max_means < float(thresholds["means_rel_l2_after_undo_lt"]), max_means, float(thresholds["means_rel_l2_after_undo_lt"])),
+                BoundaryLawCheck("Gaussian_covariance_L2", max_cov < float(thresholds["covariance_rel_l2_after_undo_lt"]), max_cov, float(thresholds["covariance_rel_l2_after_undo_lt"])),
+            ),
+        )
+        certificates[label] = cert
+        candidates[label] = {
+            "input_slice": [start, stop],
+            "fixed_semantic_exponent": -1,
+            "source_semantics": cand["source_semantics"],
+            "expected_correct": bool(cand["expected_correct"]),
+            "plan": plan_to_dict(plan),
+            "typed_reaudit": repaired_summary,
+            "unit_ratios": ratios,
+            "native_identity": native,
+            "boundary": boundary,
+            "certificate": cert.to_dict(),
+        }
+        print(json.dumps({
+            "candidate": label,
+            "slice": [start, stop],
+            "typed_closure": typed_closure,
+            "native_exact": native_exact,
+            "accepted": cert.accepted,
+            "max_rgb": max_rgb,
+            "max_depth": max_depth,
+            "max_means": max_means,
+            "max_cov": max_cov,
+            "reasons": list(cert.rejection_reasons),
+        }, sort_keys=True), flush=True)
+
+    selection = select_unique_hypothesis(certificates)
+    expected = pre["acceptance"]["expected_unique_candidate"]
+    payload = {
+        "metadata": {
+            "preregistration": str(PREREG.relative_to(ROOT)),
+            "preregistration_sha256": sha256(PREREG),
+            "model": "released MVSplat DL3DV checkpoint",
+            "checkpoint_sha256": sha256(checkpoint),
+            "source_sha256": sha256(source),
+            "spec_sha256": sha256(spec),
+            "chunk": chunk,
+            "scene": scene,
+            "context_indices": context_indices,
+            "target_indices": [int(x) for x in target["index"][0].tolist()],
+            "views": int(pre["heldout_scene"]["views"]),
+            "scales": scales,
+            "candidate_generation": pre["candidate_generation"],
+            "claim_boundary": pre["claim_boundary"],
+        },
+        "selection": selection.to_dict(),
+        "expected_unique_candidate": expected,
+        "recovered_expected_port": selection.unique and selection.selected_label == expected,
+        "candidates": candidates,
+    }
+    OUT.write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps({
+        "result": str(OUT),
+        "selection": selection.to_dict(),
+        "recovered_expected_port": payload["recovered_expected_port"],
+    }, indent=2), flush=True)
+    if not payload["recovered_expected_port"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

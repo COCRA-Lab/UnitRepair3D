@@ -1,0 +1,78 @@
+{
+  "name": "UnitRepair3D multi-scene semantic-port location replication",
+  "status": "prospectively locked before any model forward for these 12 replication scenes",
+  "question": "Do source-derived sibling candidate sets plus exact native identity, typed re-audit, and independent physical boundary laws repeatedly recover the same correct semantic location beyond the single held-out demonstrations?",
+  "parent_scene_pool": "experiments/dl3dv_99scene_manifest.json",
+  "selection_rule": "Exclude every scene used in any prior port-location search or preregistration. Traverse chunks in the frozen 99-scene manifest order after removing original 21-scene chunks, take lexicographically ordered unused scenes, and allocate four scenes per architecture across distinct chunks with no scene shared across architectures. Selection uses no model outputs.",
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "models": {
+    "depthsplat": {
+      "fixed_semantic_exponent": 1,
+      "candidate_source_layout": "gaussian_regressor input = RGB[0:3] | metric_depth[3:4] | match_probability[4:5] | learned_features",
+      "candidates": [
+        {"label": "rgb_blue", "input_slice": [2, 3], "expected_correct": false},
+        {"label": "metric_depth", "input_slice": [3, 4], "expected_correct": true},
+        {"label": "match_probability", "input_slice": [4, 5], "expected_correct": false}
+      ],
+      "expected_unique_candidate": "metric_depth",
+      "boundary": {"rendered_rgb_mae_lt": 0.002, "source": "experiments/dl3dv_rgb_prevalence_prereg.json; unchanged"},
+      "scenes": [
+        {"chunk": "000022.torch", "scene": "75fbbe467353cfdeb93bc1872144855576797be83a0c71c51155ee6b355d6d5e"},
+        {"chunk": "000000.torch", "scene": "032dee9fb0a8bc1b90871dc5fe950080d0bcd3caf166447f44e60ca50ac04ec7"},
+        {"chunk": "000032.torch", "scene": "b3bf9079b442c681749f6bd95cfb0659c6d844f2228b2f4fa4b602a0e3627b9a"},
+        {"chunk": "000035.torch", "scene": "c455899acfc8816353a55fade692d19d9c2bff68c8615f852931d5754848db74"}
+      ]
+    },
+    "mvsplat": {
+      "fixed_semantic_exponent": -1,
+      "candidate_source_layout": "refine_unet input = RGB[0:3] | proj_feature[3:35] | coarse_disparity[35:36] | pdf_max[36:37]",
+      "candidates": [
+        {"label": "last_proj_feature", "input_slice": [34, 35], "expected_correct": false},
+        {"label": "coarse_disparity", "input_slice": [35, 36], "expected_correct": true},
+        {"label": "pdf_max_confidence", "input_slice": [36, 37], "expected_correct": false}
+      ],
+      "expected_unique_candidate": "coarse_disparity",
+      "boundary": {
+        "rendered_rgb_mae_lt": 0.005,
+        "depth_rel_l2_after_undo_lt": 0.02,
+        "means_rel_l2_after_undo_lt": 0.02,
+        "covariance_rel_l2_after_undo_lt": 0.03,
+        "source": "experiments/mvsplat_21scene_unit_gcg_prereg.json; unchanged"
+      },
+      "scenes": [
+        {"chunk": "000034.torch", "scene": "c37109a55effe0000f8e40652ca935376e75bcb2a0b56de8eabd20a26e2a0f68"},
+        {"chunk": "000015.torch", "scene": "4ff8650b5c1140e98d957fbd1abbe2cfbbb416b37cb9f06f7f376956703801bb"},
+        {"chunk": "000044.torch", "scene": "ed16328235c610f15405ff08711eaf15d88a0503884f3a9ccb5a0ee69cb4acb5"},
+        {"chunk": "000012.torch", "scene": "3b16a10ec9b4ab71580958b634485a979ffd6df0d368dbbf6fc1c5ffacf46b7a"}
+      ]
+    },
+    "f4splat": {
+      "fixed_semantic_exponent": 1,
+      "candidate_source_layout": "encoder.postprocess_3dgs sibling outputs means versus scales",
+      "candidates": [
+        {"label": "means", "output_path": [0, "*", "means"], "expected_correct": false},
+        {"label": "scales", "output_path": [0, "*", "scales"], "expected_correct": true}
+      ],
+      "expected_unique_candidate": "scales",
+      "boundary": {
+        "rendered_rgb_mae_lt": 1e-5,
+        "gaussian_means_rel_l2_lt": 1e-6,
+        "source": "experiments/f4splat_contract_robustness.py; unchanged"
+      },
+      "scenes": [
+        {"chunk": "000022.torch", "scene": "7705a2edd022de9da3f8cead677287645986e982d9247a21e1992859a59f8335"},
+        {"chunk": "000000.torch", "scene": "0569e83fdc248a51fc0ab082ce5e2baff15755c53c207f545e6d02d91f01d166"},
+        {"chunk": "000032.torch", "scene": "b4f53094fd31dcc2de1c1d1fdfeffac5259e9bdf39d77b552ff948e4bdf1fd8e"},
+        {"chunk": "000035.torch", "scene": "cbd44beb04f9c98f2d2c5affff89a6e0a72c25f1aa0c6f660fbd9e4d26702f8b"}
+      ]
+    }
+  },
+  "acceptance": {
+    "per_scene": "exactly one candidate accepted and it equals the predeclared expected semantic location",
+    "aggregate": "12/12 scene-level searches recover the expected unique candidate",
+    "native_identity": "every candidate in every scene must preserve the native mapping exactly at a=1",
+    "no_retuning": "do not change scenes, candidates, exponents, scales, or thresholds after observing any replication output",
+    "counting_note": "12 scene-level port searches across 12 distinct physical scenes; each candidate evaluates four passive unit actions"
+  },
+  "claim_boundary": "This is repeated executable selection inside small source-derived sibling candidate sets. It still does not claim arbitrary semantic source-code analysis or that scale behavior alone identifies physical meaning."
+}

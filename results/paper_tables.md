@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **35/35 PASS**.
+Generated only after strict verifier **38/38 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -77,7 +77,20 @@ Executable unknown-exponent recovery:
 
 Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
 
-## Table 6 — Native-gauge runtime sanity check
+Candidate generation remains model-informed; given a source-derived candidate set, evaluation and unique fail-closed selection are executable.
+
+## Table 6 — Prospectively replicated semantic-port location selection
+
+| Architecture | Location form | New physical scenes | Unique correct selections | Wrong candidates accepted | All candidates native exact | Correct-candidate max RGB MAE |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| DepthSplat | input channel slice | 4 | 4/4 | 0 | yes | 1.584e-04 |
+| MVSplat | input channel slice | 4 | 4/4 | 0 | yes | 0.001752 |
+| F4Splat | output path | 4 | 4/4 | 0 | yes | 2.470e-07 |
+| **Aggregate** | — | **12** | **12/12** | **0** | **yes** | — |
+
+All location candidates share the preregistered physical exponent within each architecture; only the semantic location changes. The 12 scenes are distinct from the earlier single held-out port-search demonstrations.
+
+## Table 7 — Native-gauge runtime sanity check
 
 | Model | Raw median (ms) | Compiled median (ms) | Delta (ms) | Delta (%) |
 | --- | ---: | ---: | ---: | ---: |

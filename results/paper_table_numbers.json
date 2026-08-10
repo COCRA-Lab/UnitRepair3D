@@ -1,7 +1,7 @@
 {
   "strict_verifier": {
-    "passed": 35,
-    "total": 35
+    "passed": 38,
+    "total": 38
   },
   "independent_scene_breadth": {
     "rows": [
@@ -327,17 +327,248 @@
     "manual_vs_compiler_all_equal": true
   },
   "annotation_burden": {
-    "anchors": 4,
-    "symbolic_constraints": 13,
-    "module_interfaces": 7,
-    "typed_tensor_attachments": 9,
-    "typed_literal_attachments": 2,
-    "typed_scalar_attribute_attachments": 1,
-    "semantic_type_attachments": 12,
-    "dynamic_location_expressions": 3,
-    "unique_nonempty_repair_groups": 6,
-    "derived_physical_types": 19,
-    "explicit_compiled_factor_fields": 0
+    "totals": {
+      "anchors": 4,
+      "symbolic_constraints": 13,
+      "module_interfaces": 7,
+      "typed_tensor_attachments": 9,
+      "typed_literal_attachments": 2,
+      "typed_scalar_attribute_attachments": 1,
+      "semantic_type_attachments": 12,
+      "dynamic_location_expressions": 3,
+      "unique_nonempty_repair_groups": 6,
+      "derived_physical_types": 19,
+      "explicit_compiled_factor_fields": 0
+    },
+    "location_hypothesis_evidence": {
+      "architectures_with_executable_location_search": 3,
+      "location_forms": [
+        "tensor output path",
+        "tensor input channel slice"
+      ],
+      "prospective_multiscene_replication_searches": 12,
+      "prospective_multiscene_correct_unique_selections": 12,
+      "wrong_candidates_accepted": 0,
+      "all_candidates_native_exact": true,
+      "candidate_generation_automatic": false,
+      "candidate_evaluation_and_unique_selection_automatic": true,
+      "evidence": "results/port_location_multiscene_summary.json"
+    }
+  },
+  "semantic_port_location_replication": {
+    "metadata": {
+      "preregistration": "experiments/port_location_multiscene_replication_prereg.json",
+      "preregistration_sha256": "038a26337b489fec3b3cbc68dc0f8c6772e90bd2a94a636b57c9187edc067202",
+      "distinct_physical_scenes": 12,
+      "unit_scales": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "counting_note": "12 scene-level port searches across 12 distinct physical scenes; each candidate evaluates four passive unit actions"
+    },
+    "models": {
+      "depthsplat": {
+        "scene_searches": 4,
+        "correct_unique_selections": 4,
+        "all_candidates_native_exact": true,
+        "correct_candidate_rgb_mae": {
+          "min": 4.7823810746194795e-05,
+          "median": 8.908637391868979e-05,
+          "max": 0.00015844266454223543
+        },
+        "rows": [
+          {
+            "scene": "75fbbe467353cfdeb93bc1872144855576797be83a0c71c51155ee6b355d6d5e",
+            "chunk": "000022.torch",
+            "selection": {
+              "accepted_labels": [
+                "metric_depth"
+              ],
+              "unique": true,
+              "selected_label": "metric_depth"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "032dee9fb0a8bc1b90871dc5fe950080d0bcd3caf166447f44e60ca50ac04ec7",
+            "chunk": "000000.torch",
+            "selection": {
+              "accepted_labels": [
+                "metric_depth"
+              ],
+              "unique": true,
+              "selected_label": "metric_depth"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "b3bf9079b442c681749f6bd95cfb0659c6d844f2228b2f4fa4b602a0e3627b9a",
+            "chunk": "000032.torch",
+            "selection": {
+              "accepted_labels": [
+                "metric_depth"
+              ],
+              "unique": true,
+              "selected_label": "metric_depth"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "c455899acfc8816353a55fade692d19d9c2bff68c8615f852931d5754848db74",
+            "chunk": "000035.torch",
+            "selection": {
+              "accepted_labels": [
+                "metric_depth"
+              ],
+              "unique": true,
+              "selected_label": "metric_depth"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          }
+        ]
+      },
+      "mvsplat": {
+        "scene_searches": 4,
+        "correct_unique_selections": 4,
+        "all_candidates_native_exact": true,
+        "correct_candidate_rgb_mae": {
+          "min": 0.00017024861881509423,
+          "median": 0.0007692434592172503,
+          "max": 0.0017517588566988707
+        },
+        "rows": [
+          {
+            "scene": "c37109a55effe0000f8e40652ca935376e75bcb2a0b56de8eabd20a26e2a0f68",
+            "chunk": "000034.torch",
+            "selection": {
+              "accepted_labels": [
+                "coarse_disparity"
+              ],
+              "unique": true,
+              "selected_label": "coarse_disparity"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "4ff8650b5c1140e98d957fbd1abbe2cfbbb416b37cb9f06f7f376956703801bb",
+            "chunk": "000015.torch",
+            "selection": {
+              "accepted_labels": [
+                "coarse_disparity"
+              ],
+              "unique": true,
+              "selected_label": "coarse_disparity"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "ed16328235c610f15405ff08711eaf15d88a0503884f3a9ccb5a0ee69cb4acb5",
+            "chunk": "000044.torch",
+            "selection": {
+              "accepted_labels": [
+                "coarse_disparity"
+              ],
+              "unique": true,
+              "selected_label": "coarse_disparity"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "3b16a10ec9b4ab71580958b634485a979ffd6df0d368dbbf6fc1c5ffacf46b7a",
+            "chunk": "000012.torch",
+            "selection": {
+              "accepted_labels": [
+                "coarse_disparity"
+              ],
+              "unique": true,
+              "selected_label": "coarse_disparity"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          }
+        ]
+      },
+      "f4splat": {
+        "scene_searches": 4,
+        "correct_unique_selections": 4,
+        "all_candidates_native_exact": true,
+        "correct_candidate_rgb_mae": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 2.4703757617317024e-07
+        },
+        "rows": [
+          {
+            "scene": "7705a2edd022de9da3f8cead677287645986e982d9247a21e1992859a59f8335",
+            "chunk": "000022.torch",
+            "selection": {
+              "accepted_labels": [
+                "scales"
+              ],
+              "unique": true,
+              "selected_label": "scales"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "0569e83fdc248a51fc0ab082ce5e2baff15755c53c207f545e6d02d91f01d166",
+            "chunk": "000000.torch",
+            "selection": {
+              "accepted_labels": [
+                "scales"
+              ],
+              "unique": true,
+              "selected_label": "scales"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "b4f53094fd31dcc2de1c1d1fdfeffac5259e9bdf39d77b552ff948e4bdf1fd8e",
+            "chunk": "000032.torch",
+            "selection": {
+              "accepted_labels": [
+                "scales"
+              ],
+              "unique": true,
+              "selected_label": "scales"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          },
+          {
+            "scene": "cbd44beb04f9c98f2d2c5affff89a6e0a72c25f1aa0c6f660fbd9e4d26702f8b",
+            "chunk": "000035.torch",
+            "selection": {
+              "accepted_labels": [
+                "scales"
+              ],
+              "unique": true,
+              "selected_label": "scales"
+            },
+            "recovered_expected_port": true,
+            "all_candidates_native_exact": true
+          }
+        ]
+      }
+    },
+    "aggregate": {
+      "scene_searches": 12,
+      "correct_unique_selections": 12,
+      "wrong_candidates_accepted": 0,
+      "all_candidates_native_exact": true
+    },
+    "all_pass": true
   },
   "main_multicheckpoint": {
     "metadata": {

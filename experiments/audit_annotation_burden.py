@@ -120,6 +120,20 @@ def main() -> None:
         totals["derived_physical_types"] += len(derived)
         totals["explicit_compiled_factor_fields"] += len(forbidden)
 
+    port_summary_path = ROOT / "results" / "port_location_multiscene_summary.json"
+    port_summary = json.loads(port_summary_path.read_text())
+    location_evidence = {
+        "architectures_with_executable_location_search": 3,
+        "location_forms": ["tensor output path", "tensor input channel slice"],
+        "prospective_multiscene_replication_searches": int(port_summary["aggregate"]["scene_searches"]),
+        "prospective_multiscene_correct_unique_selections": int(port_summary["aggregate"]["correct_unique_selections"]),
+        "wrong_candidates_accepted": int(port_summary["aggregate"]["wrong_candidates_accepted"]),
+        "all_candidates_native_exact": bool(port_summary["aggregate"]["all_candidates_native_exact"]),
+        "candidate_generation_automatic": False,
+        "candidate_evaluation_and_unique_selection_automatic": True,
+        "evidence": "results/port_location_multiscene_summary.json",
+    }
+
     payload = {
         "scope": {
             "models": list(MODELS),
@@ -128,16 +142,18 @@ def main() -> None:
         },
         "models": models,
         "totals": totals,
+        "location_hypothesis_evidence": location_evidence,
         "automation_boundary": {
             "automatic": [
                 "solve symbolic L^k exponents from anchors and physical relations",
                 "resolve declared dynamic channel bounds from frozen model attributes",
+                "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
                 "synthesize checkpoint-unit conversion powers/factors",
                 "install native-identity wrappers and re-audit typed ports",
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "attach semantic physical types to the correct model interface/path/scalar attribute",
+                "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
                 "name repair groups that must be closed together",
             ],
             "zero_annotation_claim_supported": False,
@@ -146,6 +162,10 @@ def main() -> None:
             "no_explicit_compiled_factor_fields": not all_forbidden,
             "one_length_anchor_per_current_model": totals["anchors"] == len(MODELS),
             "semantic_attachment_count_is_nonzero": totals["semantic_type_attachments"] > 0,
+            "location_selection_replication_is_12_of_12": location_evidence["prospective_multiscene_replication_searches"] == 12 and location_evidence["prospective_multiscene_correct_unique_selections"] == 12,
+            "location_selection_rejects_all_wrong_candidates": location_evidence["wrong_candidates_accepted"] == 0,
+            "location_selection_preserves_native_identity": location_evidence["all_candidates_native_exact"],
+            "candidate_generation_not_overclaimed_as_automatic": not location_evidence["candidate_generation_automatic"],
         },
     }
     payload["all_pass"] = all(payload["checks"].values())
