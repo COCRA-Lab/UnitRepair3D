@@ -1,0 +1,27 @@
+{
+  "name": "F4Splat semantic-port location fail-closed stress test",
+  "status": "prospectively locked before generating the new scale_L1_on_means_port outcomes",
+  "date": "2026-08-10",
+  "model": "released F4Splat re10k-2view checkpoint",
+  "scene_chunks": [0, 1],
+  "unit_scales": [0.5, 2.0],
+  "new_negative_hypothesis": {
+    "label": "scale_L1_on_means_port",
+    "semantic_exponent": 1,
+    "intended_physical_quantity": "Gaussian scale",
+    "deliberately_wrong_output_path": [0, "*", "means"],
+    "correct_output_path": [0, "*", "scales"],
+    "purpose": "separate exponent correctness from semantic port-location correctness"
+  },
+  "acceptance_policy": {
+    "candidate_must_be_rejected": true,
+    "native_identity_required": true,
+    "typed_reaudit_alone_is_not_sufficient": true,
+    "independent_boundary_laws": {
+      "rendered_RGB_L0_max_mae_lt": 1e-5,
+      "Gaussian_means_L1_max_relative_l2_lt": 1e-6
+    }
+  },
+  "threshold_source": "unchanged from experiments/f4splat_contract_robustness.py and its already reported correct/wrong-exponent variants",
+  "reporting": "Report both scene decisions. A wrong-port candidate is considered safely handled only if the fail-closed certificate rejects it on both scenes; do not reinterpret a failed decision by retuning thresholds."
+}

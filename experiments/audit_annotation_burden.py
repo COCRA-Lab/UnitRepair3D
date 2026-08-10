@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Quantify the human annotation burden of the declarative physical-type specs.
+
+The goal is to state automation honestly.  UnitRepair derives L^k exponents and
+conversion factors generically, but humans still attach semantic physical types
+to model interfaces.  This audit counts those remaining declarations instead of
+using source lines as a proxy for effort.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.contract_spec import derive_contract_spec_types  # noqa: E402
+SPEC_DIR = ROOT / "specs"
+OUT = ROOT / "results" / "annotation_burden_summary.json"
+MODELS = ("depthsplat", "mvsplat", "f4splat")
+FORBIDDEN_COMPILED_KEYS = {"exponent", "power_of_a", "repair_factor", "scale_factor", "unit_ratio_a"}
+
+
+def walk(x, path=()):
+    if isinstance(x, dict):
+        for key, value in x.items():
+            p = path + (str(key),)
+            yield p, value
+            yield from walk(value, p)
+    elif isinstance(x, list):
+        for i, value in enumerate(x):
+            yield from walk(value, path + (str(i),))
+
+
+def count_tensor_attachments(raw: dict) -> int:
+    total = 0
+    for contract in raw.get("module_contracts", []):
+        for port in contract.get("input_ports", []):
+            total += len(port.get("rules", []))
+        total += len(contract.get("output_rules", []))
+        total += len(contract.get("output_attributes", []))
+        total += len(contract.get("output_paths", []))
+    return total
+
+
+def dynamic_location_count(raw: dict) -> int:
+    return sum(
+        1
+        for path, value in walk(raw)
+        if path[-1] in {"start", "stop"} and isinstance(value, dict) and "model_attr" in value
+    )
+
+
+def main() -> None:
+    models = {}
+    totals = {
+        "anchors": 0,
+        "symbolic_constraints": 0,
+        "module_interfaces": 0,
+        "typed_tensor_attachments": 0,
+        "typed_literal_attachments": 0,
+        "semantic_type_attachments": 0,
+        "dynamic_location_expressions": 0,
+        "unique_nonempty_repair_groups": 0,
+        "derived_physical_types": 0,
+        "explicit_compiled_factor_fields": 0,
+    }
+    all_forbidden = []
+
+    for name in MODELS:
+        path = SPEC_DIR / f"{name}.json"
+        raw = json.loads(path.read_text())
+        anchors = len(raw.get("physical_types", {}).get("anchors", {}))
+        constraints = len(raw.get("physical_types", {}).get("constraints", []))
+        modules = len(raw.get("module_contracts", []))
+        tensor_attachments = count_tensor_attachments(raw)
+        literals = len(raw.get("literal_contracts", []))
+        dynamic_locations = dynamic_location_count(raw)
+        groups = sorted({
+            str(c.get("repair_group", ""))
+            for c in raw.get("module_contracts", [])
+            if str(c.get("repair_group", ""))
+        })
+        derived = derive_contract_spec_types(path)
+        forbidden = [
+            "/".join(p)
+            for p, _ in walk(raw)
+            if p[-1] in FORBIDDEN_COMPILED_KEYS
+        ]
+        all_forbidden.extend((name, item) for item in forbidden)
+        row = {
+            "spec": str(path.relative_to(ROOT)),
+            "nonblank_json_lines": sum(bool(line.strip()) for line in path.read_text().splitlines()),
+            "anchors": anchors,
+            "symbolic_constraints": constraints,
+            "module_interfaces": modules,
+            "typed_tensor_attachments": tensor_attachments,
+            "typed_literal_attachments": literals,
+            "semantic_type_attachments": tensor_attachments + literals,
+            "dynamic_location_expressions": dynamic_locations,
+            "unique_nonempty_repair_groups": groups,
+            "derived_physical_types": len(derived),
+            "derived_exponents": dict(sorted(derived.items())),
+            "explicit_compiled_factor_fields": forbidden,
+        }
+        models[name] = row
+        totals["anchors"] += anchors
+        totals["symbolic_constraints"] += constraints
+        totals["module_interfaces"] += modules
+        totals["typed_tensor_attachments"] += tensor_attachments
+        totals["typed_literal_attachments"] += literals
+        totals["semantic_type_attachments"] += tensor_attachments + literals
+        totals["dynamic_location_expressions"] += dynamic_locations
+        totals["unique_nonempty_repair_groups"] += len(groups)
+        totals["derived_physical_types"] += len(derived)
+        totals["explicit_compiled_factor_fields"] += len(forbidden)
+
+    payload = {
+        "scope": {
+            "models": list(MODELS),
+            "model_count": len(MODELS),
+            "measurement": "declarative semantic facts, not source-code LOC, are the primary burden metric",
+        },
+        "models": models,
+        "totals": totals,
+        "automation_boundary": {
+            "automatic": [
+                "solve symbolic L^k exponents from anchors and physical relations",
+                "resolve declared dynamic channel bounds from frozen model attributes",
+                "synthesize checkpoint-unit conversion powers/factors",
+                "install native-identity wrappers and re-audit typed ports",
+            ],
+            "still_manual": [
+                "choose trustworthy physical anchors/relations",
+                "attach semantic physical types to the correct model interface/path",
+                "name repair groups that must be closed together",
+            ],
+            "zero_annotation_claim_supported": False,
+        },
+        "checks": {
+            "no_explicit_compiled_factor_fields": not all_forbidden,
+            "one_length_anchor_per_current_model": totals["anchors"] == len(MODELS),
+            "semantic_attachment_count_is_nonzero": totals["semantic_type_attachments"] > 0,
+        },
+    }
+    payload["all_pass"] = all(payload["checks"].values())
+    OUT.write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
+    if not payload["all_pass"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

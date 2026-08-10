@@ -12,18 +12,21 @@ The certificate separates three facts:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-from src.physical_type_graph import PhysicalTypeGraph
-from src.reconstruction_contracts import depthsplat_contracts, f4splat_contracts, mvsplat_contracts
-from src.reconstruction_type_constraints import (
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.physical_type_graph import PhysicalTypeGraph  # noqa: E402
+from src.reconstruction_contracts import depthsplat_contracts, f4splat_contracts, mvsplat_contracts  # noqa: E402
+from src.reconstruction_type_constraints import (  # noqa: E402
     depthsplat_physical_types,
     f4splat_physical_types,
     mvsplat_physical_types,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "physical_type_constraint_summary.json"
 
 

@@ -340,6 +340,30 @@ def main() -> None:
         checks,
     )
 
+    multiview = load(R / "multiview_compiler_portability_summary.json")
+    check(
+        "Unchanged declarative contracts port from 2-view to preregistered 4/6-view real inference with exact native identity",
+        multiview["all_pass"]
+        and multiview["observed_certificates"] == 8
+        and multiview["observed_scale_cases"] == 16
+        and multiview["metadata"]["independent_physical_scenes"] == 2
+        and multiview["all_spec_hashes_unchanged"]
+        and multiview["all_native_identity_exact"]
+        and multiview["all_raw_rgb_fail"]
+        and multiview["all_compiled_pass"]
+        and all(multiview["models"][m]["view_counts"] == [4, 6] for m in ("depthsplat", "mvsplat"))
+        and all(multiview["models"][m]["scale_cases"] == 8 for m in ("depthsplat", "mvsplat")),
+        {
+            "certificates": multiview["observed_certificates"],
+            "scale_cases": multiview["observed_scale_cases"],
+            "independent_physical_scenes": multiview["metadata"]["independent_physical_scenes"],
+            "DepthSplat": multiview["models"]["depthsplat"],
+            "MVSplat": multiview["models"]["mvsplat"],
+        },
+        "results/multiview_compiler_portability_summary.json",
+        checks,
+    )
+
     aggregate_cases = (
         ds_rgb["raw"]["case_total"]
         + raw_rgb["case_total"]
@@ -381,12 +405,13 @@ def main() -> None:
         R / "f4splat_contract_robustness_scene1.json",
     ]
     robustness = [load(path) for path in robustness_files]
-    wrong_names = ("missing_scale", "scale_L0", "scale_L2")
+    wrong_names = ("missing_scale", "scale_L0", "scale_L2", "scale_L1_on_means_port")
     expected_acceptance = {
         "correct": True,
         "missing_scale": False,
         "scale_L0": False,
         "scale_L2": False,
+        "scale_L1_on_means_port": False,
     }
     check(
         "Independent physical boundary laws reject missing/wrong semantic contracts on two real F4Splat scenes even when typed re-audit self-closes",
@@ -442,6 +467,25 @@ def main() -> None:
         checks,
     )
 
+    annotation_burden = load(R / "annotation_burden_summary.json")
+    check(
+        "Declarative adapters contain no hand-coded compiled factors and explicitly quantify the remaining semantic annotation burden",
+        annotation_burden["all_pass"]
+        and annotation_burden["totals"]["anchors"] == 3
+        and annotation_burden["totals"]["symbolic_constraints"] == 12
+        and annotation_burden["totals"]["semantic_type_attachments"] == 11
+        and annotation_burden["totals"]["derived_physical_types"] == 17
+        and annotation_burden["totals"]["explicit_compiled_factor_fields"] == 0
+        and not annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
+        {
+            "totals": annotation_burden["totals"],
+            "still_manual": annotation_burden["automation_boundary"]["still_manual"],
+            "zero_annotation_claim_supported": annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
+        },
+        "results/annotation_burden_summary.json",
+        checks,
+    )
+
     physical_types = load(R / "physical_type_constraint_summary.json")
     check(
         "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
@@ -482,6 +526,30 @@ def main() -> None:
             "results/mvsplat_contract_hypothesis_search_scene0_2v.json",
             "results/mvsplat_contract_hypothesis_search_scene1_2v.json",
         ],
+        checks,
+    )
+
+    f4_port = load(R / "f4splat_port_hypothesis_heldout.json")
+    check(
+        "Held-out executable port hypotheses uniquely recover the F4Splat Gaussian-scale sibling output while holding L1 fixed",
+        f4_port["metadata"]["semantic_exponent_shared_by_all_candidates"] == 1
+        and f4_port["selection"]["unique"]
+        and f4_port["selection"]["accepted_labels"] == ["scales"]
+        and f4_port["selection"]["selected_label"] == "scales"
+        and f4_port["recovered_correct_port"]
+        and not f4_port["candidates"]["means"]["certificate"]["accepted"]
+        and f4_port["candidates"]["means"]["repaired"]["failed_typed_ports"] == 0
+        and f4_port["candidates"]["scales"]["certificate"]["accepted"]
+        and f4_port["candidates"]["scales"]["repaired"]["failed_typed_ports"] == 0
+        and max(f4_port["candidates"]["scales"]["boundary"]["rgb_mae"].values()) < 1e-5,
+        {
+            "scene": f4_port["metadata"]["scene"],
+            "scales": f4_port["metadata"]["scales"],
+            "selection": f4_port["selection"],
+            "means_candidate_rgb_mae": f4_port["candidates"]["means"]["boundary"]["rgb_mae"],
+            "scales_candidate_rgb_mae": f4_port["candidates"]["scales"]["boundary"]["rgb_mae"],
+        },
+        "results/f4splat_port_hypothesis_heldout.json",
         checks,
     )
 

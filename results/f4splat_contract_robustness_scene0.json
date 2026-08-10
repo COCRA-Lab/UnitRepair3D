@@ -14,13 +14,15 @@
     "correct": true,
     "missing_scale": false,
     "scale_L0": false,
-    "scale_L2": false
+    "scale_L2": false,
+    "scale_L1_on_means_port": false
   },
   "observed_acceptance": {
     "correct": true,
     "missing_scale": false,
     "scale_L0": false,
-    "scale_L2": false
+    "scale_L2": false,
+    "scale_L1_on_means_port": false
   },
   "all_decisions_correct": true,
   "variants": {
@@ -595,6 +597,110 @@
         "rgb_mae": {
           "0.5": 0.1186431422829628,
           "2.0": 0.08267702162265778
+        },
+        "means_relative_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1186431422829628,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scale_L1_on_means_port": {
+      "raw": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|Gaussian scales L1 deliberately attached to means port",
+            "contract_name": "F4Splat deliberately misplaced Gaussian-size contract",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/means",
+            "label": "Gaussian scales L1 deliberately attached to means port",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "selected_repair_groups": [],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 0,
+        "module_contracts": [],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [],
+          "conversions": [],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/means|Gaussian scales L1 deliberately attached to means port",
+            "contract_name": "F4Splat deliberately misplaced Gaussian-size contract",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/means",
+            "label": "Gaussian scales L1 deliberately attached to means port",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.08267702162265778,
+          "2.0": 0.1186431422829628
         },
         "means_relative_l2": {
           "0.5": 0.0,

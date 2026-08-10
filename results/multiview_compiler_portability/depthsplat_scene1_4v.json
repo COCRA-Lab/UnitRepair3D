@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "model": "depthsplat",
+    "scene_index": 1,
+    "scene": "ff592398657b3dfe94153332861985194a3e3c9d199c4a3a27a0ce4038e81ade",
+    "views": 4,
+    "context_indices": [
+      0,
+      24,
+      36,
+      49
+    ],
+    "target_indices": [
+      12,
+      23,
+      35
+    ],
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "preregistration": "experiments/multiview_compiler_portability_prereg.json",
+    "spec": "specs/depthsplat.json",
+    "spec_sha256_before": "99382d01ae1ae9f29910dec7f5f93747987e6c2840de2ff28742efab241cdb0c",
+    "spec_sha256_after": "99382d01ae1ae9f29910dec7f5f93747987e6c2840de2ff28742efab241cdb0c",
+    "plan_conversion_count": 6,
+    "thresholds_reused_without_retuning": {
+      "source": "experiments/dl3dv_rgb_prevalence_prereg.json",
+      "raw_rgb_failure_mae_gt": 0.01,
+      "compiled_rgb_success_mae_lt": 0.002
+    }
+  },
+  "native_identity": {
+    "depth_max_abs": 0.0,
+    "means_max_abs": 0.0,
+    "cov_max_abs": 0.0,
+    "opacity_max_abs": 0.0,
+    "rgb_max_abs": 0.0
+  },
+  "raw": {
+    "0.5": {
+      "rgb_mae": 0.05834862217307091,
+      "depth_rel_l2_after_undo": 0.8750924468040466,
+      "means_rel_l2_after_undo": 0.8905351758003235,
+      "cov_rel_l2_after_undo": 0.920878529548645,
+      "opacity_rel_l2": 0.1663079708814621,
+      "raw_rgb_failure": true
+    },
+    "2.0": {
+      "rgb_mae": 0.07296871393918991,
+      "depth_rel_l2_after_undo": 1.657747745513916,
+      "means_rel_l2_after_undo": 1.7648981809616089,
+      "cov_rel_l2_after_undo": 1.822252631187439,
+      "opacity_rel_l2": 0.22814081609249115,
+      "raw_rgb_failure": true
+    }
+  },
+  "compiled": {
+    "0.5": {
+      "rgb_mae": 6.662578380201012e-05,
+      "depth_rel_l2_after_undo": 0.0001092993697966449,
+      "means_rel_l2_after_undo": 0.00011768375406973064,
+      "cov_rel_l2_after_undo": 0.001044515985995531,
+      "opacity_rel_l2": 0.0002984032907988876,
+      "unit_ratio_a": 2.0,
+      "expected_a": 2.0,
+      "compiled_rgb_success": true
+    },
+    "2.0": {
+      "rgb_mae": 6.628865958191454e-05,
+      "depth_rel_l2_after_undo": 0.00011614872346399352,
+      "means_rel_l2_after_undo": 0.0001241622376255691,
+      "cov_rel_l2_after_undo": 0.0010380417807027698,
+      "opacity_rel_l2": 0.00030796200735494494,
+      "unit_ratio_a": 0.5,
+      "expected_a": 0.5,
+      "compiled_rgb_success": true
+    }
+  },
+  "checks": {
+    "spec_hash_unchanged": true,
+    "native_identity_exact": true,
+    "all_raw_rgb_fail": true,
+    "all_compiled_rgb_pass": true,
+    "all_pass": true
+  }
+}

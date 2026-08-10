@@ -9,10 +9,12 @@ fail-closed candidate certificate rejects both cases using an independent final
 RGB invariance law.
 
 Variants:
-  correct       Gaussian scales are L^1 (the physical contract).
-  missing_scale remove the scale contract entirely.
-  scale_L0      deliberately misdeclare Gaussian scales as L^0.
-  scale_L2      deliberately misdeclare Gaussian scales as L^2.
+  correct                  Gaussian scales are L^1 (the physical contract).
+  missing_scale            remove the scale contract entirely.
+  scale_L0                 deliberately misdeclare Gaussian scales as L^0.
+  scale_L2                 deliberately misdeclare Gaussian scales as L^2.
+  scale_L1_on_means_port   keep the correct L^1 exponent but attach the repair
+                           contract to the wrong sibling output (means).
 
 All variants run the released F4Splat checkpoint. No third-party source is
 modified and every compiled wrapper remains exact identity at native gauge.
@@ -38,11 +40,26 @@ def make_variants(base_contracts):
     means = next(c for c in base_contracts if not c.repair_group)
     scale = next(c for c in base_contracts if c.repair_group == "f4splat_gaussian_size")
     rule = scale.output_paths[0]
+    wrong_port = replace(
+        scale,
+        name="F4Splat deliberately misplaced Gaussian-size contract",
+        output_paths=(
+            replace(
+                rule,
+                path=(0, "*", "means"),
+                label="Gaussian scales L1 deliberately attached to means port",
+            ),
+        ),
+    )
     return {
         "correct": (means, scale),
         "missing_scale": (means,),
         "scale_L0": (means, replace(scale, output_paths=(replace(rule, exponent=0),))),
         "scale_L2": (means, replace(scale, output_paths=(replace(rule, exponent=2),))),
+        # Do not also include the ordinary diagnostic means contract here: this
+        # variant is specifically a one-port location hypothesis.  The L1
+        # exponent itself remains correct; only its semantic attachment is wrong.
+        "scale_L1_on_means_port": (wrong_port,),
     }
 
 
@@ -209,6 +226,7 @@ def main():
         "missing_scale": False,
         "scale_L0": False,
         "scale_L2": False,
+        "scale_L1_on_means_port": False,
     }
     observed = {k: bool(v["certificate"]["accepted"]) for k, v in results.items()}
     if observed != expected:

@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 27,
-  "total": 27,
+  "passed": 30,
+  "total": 30,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -509,6 +509,68 @@
       "evidence": "results/tokengs_21scene_boundary_summary.json"
     },
     {
+      "name": "Unchanged declarative contracts port from 2-view to preregistered 4/6-view real inference with exact native identity",
+      "pass": true,
+      "observed": {
+        "certificates": 8,
+        "scale_cases": 16,
+        "independent_physical_scenes": 2,
+        "DepthSplat": {
+          "certificates": 4,
+          "scale_cases": 8,
+          "view_counts": [
+            4,
+            6
+          ],
+          "scene_indices": [
+            0,
+            1
+          ],
+          "native_identity_max_abs": 0.0,
+          "spec_hash_unchanged": true,
+          "all_raw_rgb_fail": true,
+          "all_compiled_pass": true,
+          "raw_rgb_mae": {
+            "min": 0.05051622539758682,
+            "median": 0.07887381315231323,
+            "max": 0.10333989560604095
+          },
+          "compiled_rgb_mae": {
+            "min": 6.219385977601632e-05,
+            "median": 7.340110460063443e-05,
+            "max": 8.606298797531053e-05
+          }
+        },
+        "MVSplat": {
+          "certificates": 4,
+          "scale_cases": 8,
+          "view_counts": [
+            4,
+            6
+          ],
+          "scene_indices": [
+            0,
+            1
+          ],
+          "native_identity_max_abs": 0.0,
+          "spec_hash_unchanged": true,
+          "all_raw_rgb_fail": true,
+          "all_compiled_pass": true,
+          "raw_rgb_mae": {
+            "min": 0.04831060394644737,
+            "median": 0.06112580560147762,
+            "max": 0.08163734525442123
+          },
+          "compiled_rgb_mae": {
+            "min": 0.00012113196135032922,
+            "median": 0.00017602147272555158,
+            "max": 0.0002134151291102171
+          }
+        }
+      },
+      "evidence": "results/multiview_compiler_portability_summary.json"
+    },
+    {
       "name": "Across three architectures, all 126 fixed scene-scale RGB metamorphic cases fail raw and pass typed repair",
       "pass": true,
       "observed": {
@@ -543,13 +605,15 @@
             "correct": true,
             "missing_scale": false,
             "scale_L0": false,
-            "scale_L2": false
+            "scale_L2": false,
+            "scale_L1_on_means_port": false
           },
           {
             "correct": true,
             "missing_scale": false,
             "scale_L0": false,
-            "scale_L2": false
+            "scale_L2": false,
+            "scale_L1_on_means_port": false
           }
         ],
         "typed_closure": [
@@ -557,13 +621,15 @@
             "correct": true,
             "missing_scale": true,
             "scale_L0": true,
-            "scale_L2": true
+            "scale_L2": true,
+            "scale_L1_on_means_port": true
           },
           {
             "correct": true,
             "missing_scale": true,
             "scale_L0": true,
-            "scale_L2": true
+            "scale_L2": true,
+            "scale_L1_on_means_port": true
           }
         ],
         "rgb_mae": [
@@ -583,6 +649,10 @@
             "scale_L2": {
               "0.5": 0.1186431422829628,
               "2.0": 0.08267702162265778
+            },
+            "scale_L1_on_means_port": {
+              "0.5": 0.08267702162265778,
+              "2.0": 0.1186431422829628
             }
           },
           {
@@ -601,6 +671,10 @@
             "scale_L2": {
               "0.5": 0.12871906161308289,
               "2.0": 0.13515636324882507
+            },
+            "scale_L1_on_means_port": {
+              "0.5": 0.13515636324882507,
+              "2.0": 0.12871906161308289
             }
           }
         ]
@@ -650,6 +724,31 @@
         }
       },
       "evidence": "results/contract_spec_summary.json"
+    },
+    {
+      "name": "Declarative adapters contain no hand-coded compiled factors and explicitly quantify the remaining semantic annotation burden",
+      "pass": true,
+      "observed": {
+        "totals": {
+          "anchors": 3,
+          "symbolic_constraints": 12,
+          "module_interfaces": 7,
+          "typed_tensor_attachments": 9,
+          "typed_literal_attachments": 2,
+          "semantic_type_attachments": 11,
+          "dynamic_location_expressions": 3,
+          "unique_nonempty_repair_groups": 5,
+          "derived_physical_types": 17,
+          "explicit_compiled_factor_fields": 0
+        },
+        "still_manual": [
+          "choose trustworthy physical anchors/relations",
+          "attach semantic physical types to the correct model interface/path",
+          "name repair groups that must be closed together"
+        ],
+        "zero_annotation_claim_supported": false
+      },
+      "evidence": "results/annotation_burden_summary.json"
     },
     {
       "name": "Executable physical constraints derive all live DepthSplat/MVSplat/F4Splat L^k contract exponents and fail closed on unresolved or contradictory systems",
@@ -760,6 +859,39 @@
         "results/mvsplat_contract_hypothesis_search_scene0_2v.json",
         "results/mvsplat_contract_hypothesis_search_scene1_2v.json"
       ]
+    },
+    {
+      "name": "Held-out executable port hypotheses uniquely recover the F4Splat Gaussian-scale sibling output while holding L1 fixed",
+      "pass": true,
+      "observed": {
+        "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+        "scales": [
+          0.25,
+          0.5,
+          2.0,
+          4.0
+        ],
+        "selection": {
+          "accepted_labels": [
+            "scales"
+          ],
+          "unique": true,
+          "selected_label": "scales"
+        },
+        "means_candidate_rgb_mae": {
+          "0.25": 0.086820088326931,
+          "0.5": 0.05886835604906082,
+          "2.0": 0.16158384084701538,
+          "4.0": 0.34602081775665283
+        },
+        "scales_candidate_rgb_mae": {
+          "0.25": 0.0,
+          "0.5": 0.0,
+          "2.0": 0.0,
+          "4.0": 2.7012987402486033e-07
+        }
+      },
+      "evidence": "results/f4splat_port_hypothesis_heldout.json"
     },
     {
       "name": "F4Splat typed audit automatically identifies the L1 Gaussian-size frontier and compiles the exact repair",

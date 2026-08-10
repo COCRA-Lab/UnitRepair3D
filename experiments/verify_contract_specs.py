@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-from src.contract_spec import compile_contract_spec
-from src.unit_repair import select_contracts_for_groups, synthesize_plan
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.contract_spec import compile_contract_spec  # noqa: E402
+from src.unit_repair import select_contracts_for_groups, synthesize_plan  # noqa: E402
 SPEC_DIR = ROOT / "specs"
 OUT = ROOT / "results" / "contract_spec_summary.json"
 

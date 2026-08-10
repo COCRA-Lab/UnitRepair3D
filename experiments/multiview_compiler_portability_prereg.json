@@ -1,0 +1,35 @@
+{
+  "name": "UnitRepair declarative-contract multi-view portability",
+  "status": "prospectively locked before any new 4-view/6-view compiled output is generated",
+  "date": "2026-08-10",
+  "scientific_role": "test whether the same declarative physical contracts and compiled repair plans generalize across context-view counts without editing specs or repair factors",
+  "models": {
+    "depthsplat": "released DepthSplat DL3DV checkpoint",
+    "mvsplat": "released MVSplat DL3DV checkpoint"
+  },
+  "scene_indices": [0, 1],
+  "context_views": [4, 6],
+  "unit_scales": [0.5, 2.0],
+  "target_selection": "From the official view-count-specific DL3DV target sequence, exclude context indices and choose floor(q*(N-1)) at q in {0.25,0.50,0.75}.",
+  "requirements": {
+    "spec_files_unchanged": ["specs/depthsplat.json", "specs/mvsplat.json"],
+    "paired_native_identity": "In the same process, compare the released native output before installing UnitRepair with the compiled wrapper at a=1; every measured tensor/render must have max_abs exactly 0.",
+    "raw_then_compiled": "Measure raw passive-unit cases before installing the compiler, then install the unchanged declarative plan and measure compiled cases."
+  },
+  "thresholds_reused_without_retuning": {
+    "depthsplat": {
+      "source": "experiments/dl3dv_rgb_prevalence_prereg.json",
+      "raw_rgb_failure_mae_gt": 0.01,
+      "compiled_rgb_success_mae_lt": 0.002
+    },
+    "mvsplat": {
+      "source": "experiments/mvsplat_21scene_unit_gcg_prereg.json",
+      "raw_rgb_failure_mae_gt": 0.02,
+      "compiled_rgb_success_mae_lt": 0.005,
+      "compiled_depth_rel_l2_lt": 0.02,
+      "compiled_means_rel_l2_lt": 0.02,
+      "compiled_cov_rel_l2_lt": 0.03
+    }
+  },
+  "reporting": "Report all 2 models x 2 scenes x 2 view counts x 2 scales = 16 paired scene-view-scale cases. Never count them as 16 independent scenes. Report raw failure, compiled success, exact native identity, and whether spec file hashes are unchanged from the preregistered run."
+}

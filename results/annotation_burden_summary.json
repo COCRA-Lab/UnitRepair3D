@@ -1,0 +1,118 @@
+{
+  "scope": {
+    "models": [
+      "depthsplat",
+      "mvsplat",
+      "f4splat"
+    ],
+    "model_count": 3,
+    "measurement": "declarative semantic facts, not source-code LOC, are the primary burden metric"
+  },
+  "models": {
+    "depthsplat": {
+      "spec": "specs/depthsplat.json",
+      "nonblank_json_lines": 56,
+      "anchors": 1,
+      "symbolic_constraints": 6,
+      "module_interfaces": 3,
+      "typed_tensor_attachments": 5,
+      "typed_literal_attachments": 1,
+      "semantic_type_attachments": 6,
+      "dynamic_location_expressions": 0,
+      "unique_nonempty_repair_groups": [
+        "depthsplat_gaussian_regressor",
+        "depthsplat_gaussian_size",
+        "depthsplat_inverse_depth_refiner"
+      ],
+      "derived_physical_types": 8,
+      "derived_exponents": {
+        "gaussian_covariance": 2,
+        "gaussian_scale": 1,
+        "inverse_depth": -1,
+        "inverse_depth_residual": -1,
+        "metric_depth": 1,
+        "projective_min_z": 1,
+        "refined_inverse_depth": -1,
+        "world_length": 1
+      },
+      "explicit_compiled_factor_fields": []
+    },
+    "mvsplat": {
+      "spec": "specs/mvsplat.json",
+      "nonblank_json_lines": 58,
+      "anchors": 1,
+      "symbolic_constraints": 4,
+      "module_interfaces": 2,
+      "typed_tensor_attachments": 2,
+      "typed_literal_attachments": 1,
+      "semantic_type_attachments": 3,
+      "dynamic_location_expressions": 3,
+      "unique_nonempty_repair_groups": [
+        "mvsplat_disparity_refiner"
+      ],
+      "derived_physical_types": 6,
+      "derived_exponents": {
+        "coarse_disparity": -1,
+        "delta_disparity": -1,
+        "metric_depth": 1,
+        "projective_min_z": 1,
+        "refined_disparity": -1,
+        "world_length": 1
+      },
+      "explicit_compiled_factor_fields": []
+    },
+    "f4splat": {
+      "spec": "specs/f4splat.json",
+      "nonblank_json_lines": 33,
+      "anchors": 1,
+      "symbolic_constraints": 2,
+      "module_interfaces": 2,
+      "typed_tensor_attachments": 2,
+      "typed_literal_attachments": 0,
+      "semantic_type_attachments": 2,
+      "dynamic_location_expressions": 0,
+      "unique_nonempty_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "derived_physical_types": 3,
+      "derived_exponents": {
+        "gaussian_mean": 1,
+        "gaussian_scale": 1,
+        "world_length": 1
+      },
+      "explicit_compiled_factor_fields": []
+    }
+  },
+  "totals": {
+    "anchors": 3,
+    "symbolic_constraints": 12,
+    "module_interfaces": 7,
+    "typed_tensor_attachments": 9,
+    "typed_literal_attachments": 2,
+    "semantic_type_attachments": 11,
+    "dynamic_location_expressions": 3,
+    "unique_nonempty_repair_groups": 5,
+    "derived_physical_types": 17,
+    "explicit_compiled_factor_fields": 0
+  },
+  "automation_boundary": {
+    "automatic": [
+      "solve symbolic L^k exponents from anchors and physical relations",
+      "resolve declared dynamic channel bounds from frozen model attributes",
+      "synthesize checkpoint-unit conversion powers/factors",
+      "install native-identity wrappers and re-audit typed ports"
+    ],
+    "still_manual": [
+      "choose trustworthy physical anchors/relations",
+      "attach semantic physical types to the correct model interface/path",
+      "name repair groups that must be closed together"
+    ],
+    "zero_annotation_claim_supported": false
+  },
+  "checks": {
+    "no_explicit_compiled_factor_fields": true,
+    "one_length_anchor_per_current_model": true,
+    "semantic_attachment_count_is_nonzero": true
+  },
+  "all_pass": true
+}

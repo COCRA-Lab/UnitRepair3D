@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "preregistration": "experiments/multiview_compiler_portability_prereg.json",
+    "expected_certificates": 8,
+    "expected_scale_cases": 16,
+    "independent_physical_scenes": 2,
+    "models": [
+      "depthsplat",
+      "mvsplat"
+    ],
+    "view_counts": [
+      4,
+      6
+    ],
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "counting_note": "16 scene-view-scale cases are not 16 independent physical scenes."
+  },
+  "observed_certificates": 8,
+  "observed_scale_cases": 16,
+  "exact_preregistered_grid": true,
+  "all_spec_hashes_unchanged": true,
+  "all_native_identity_exact": true,
+  "all_raw_rgb_fail": true,
+  "all_compiled_pass": true,
+  "all_pass": true,
+  "models": {
+    "depthsplat": {
+      "certificates": 4,
+      "scale_cases": 8,
+      "view_counts": [
+        4,
+        6
+      ],
+      "scene_indices": [
+        0,
+        1
+      ],
+      "native_identity_max_abs": 0.0,
+      "spec_hash_unchanged": true,
+      "all_raw_rgb_fail": true,
+      "all_compiled_pass": true,
+      "raw_rgb_mae": {
+        "min": 0.05051622539758682,
+        "median": 0.07887381315231323,
+        "max": 0.10333989560604095
+      },
+      "compiled_rgb_mae": {
+        "min": 6.219385977601632e-05,
+        "median": 7.340110460063443e-05,
+        "max": 8.606298797531053e-05
+      }
+    },
+    "mvsplat": {
+      "certificates": 4,
+      "scale_cases": 8,
+      "view_counts": [
+        4,
+        6
+      ],
+      "scene_indices": [
+        0,
+        1
+      ],
+      "native_identity_max_abs": 0.0,
+      "spec_hash_unchanged": true,
+      "all_raw_rgb_fail": true,
+      "all_compiled_pass": true,
+      "raw_rgb_mae": {
+        "min": 0.04831060394644737,
+        "median": 0.06112580560147762,
+        "max": 0.08163734525442123
+      },
+      "compiled_rgb_mae": {
+        "min": 0.00012113196135032922,
+        "median": 0.00017602147272555158,
+        "max": 0.0002134151291102171
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "F4Splat held-out semantic-port hypothesis selection",
+  "status": "prospectively locked before any held-out candidate inference",
+  "date": "2026-08-10",
+  "selection_rule": "Use the lexicographically first scene in the first chunk of the already frozen 21-scene DL3DV manifest; do not inspect candidate outcomes before locking.",
+  "chunk": "000021.torch",
+  "scene": "6e11e7f4fea305c7c4658d2c1f8df29e6f299330860cf48ffbf1c5ff8b96c0a8",
+  "official_context_indices": [0, 49],
+  "model": "released F4Splat re10k-2view checkpoint",
+  "semantic_type": {"name": "Gaussian world length", "exponent": 1},
+  "candidate_output_paths": {
+    "means": [0, "*", "means"],
+    "scales": [0, "*", "scales"]
+  },
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "candidate_policy": "Each candidate receives the same L1 semantic type and the same repair compiler; only output-path attachment differs.",
+  "independent_certificate": {
+    "native_identity_required": true,
+    "typed_reaudit_required": true,
+    "rendered_RGB_L0_max_mae_lt": 1e-5,
+    "Gaussian_means_L1_max_relative_l2_lt": 1e-6,
+    "empty_boundary_set_rejected": true
+  },
+  "primary_acceptance": "select_unique_hypothesis must accept exactly one candidate and selected_label must equal scales",
+  "reporting": "Report both candidate certificates, selected repair groups, typed closure, native identity, all four-scale RGB/means boundary metrics, and unique selection. Never count this as a new independent dataset."
+}
