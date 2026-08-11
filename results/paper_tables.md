@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **50/50 PASS**.
+Generated only after strict verifier **51/51 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 

@@ -31,13 +31,13 @@ Large datasets, released model checkpoints, and third-party source trees are del
 | Repair closure selection | 8 prospective scene/model searches | 8/8 complete closures recovered; 0 improper closures accepted |
 | Native NVS preservation | DepthSplat + MVSplat, 1008 novel targets/model | every model tensor, pixel, PSNR and SSIM value unchanged at native unit |
 | Contract-free interface discovery | 12 blind replication searches, 3 architectures | 12/12 automatic candidate searches succeed: input channels for DepthSplat/MVSplat and output attributes for F4Splat, without reading the target semantic location |
-| Joint location + physical-type synthesis | F4Splat declared postprocess boundary, 5 runtime-generated attributes × 5 exponents | exactly 1/25 hypotheses passes: `scales : L^1`; 24/24 alternatives rejected |
+| Joint location + physical-type synthesis | F4Splat declared postprocess boundary, 1 development + 4 task-held-out scenes | development: exactly 1/25 passes; prospective replication: 4/4 scenes independently select `scales : L^1` from 25 hypotheses each (100/100 evaluated) |
 | Prospective CEGIS closure synthesis | 8 search-held-out DepthSplat/MVSplat scenes | 8/8 close from zero learned contracts without `repair_group`, expected closure, or subset enumeration; DepthSplat takes 2 brackets, MVSplat 1 |
 | Internal unit-ABI mismatch | DepthSplat + MVSplat, meter/centimeter fault | local link dominates frozen global-scale compensation; DepthSplat exact, MVSplat strict 1e-5 gate remains negative |
 | Real repository configuration ABI | MVSplat released RE10K checkpoint, 2 real RE10K sequences | repo-default baseline normalization changes the released mapping materially on 1/2 sequences; compiler restores 2/2 to <4e-5 RGB MAE, with no monotonic GT-quality claim |
 | Repository-default dose response | 36 legal context pairs on the same 2 independent RE10K sequences | far-from-native baselines: 23/23 raw material changes; near-1 controls: 4/4 non-material; RGB/geometry Spearman 0.910/0.807; compiled recovery 36/36; frozen outer-adapter 1e-5 gate remains negative |
 | World-gauge convention ecosystem | 6 pre-existing pinned 3D repositories | 6/6 contain explicit source-level world-scale conventions; dynamic unit evidence exists for 5/6, PF3Plat remains static-only |
-| Strict executable claim ledger | committed artifacts | 50/50 checks pass |
+| Strict executable claim ledger | committed artifacts | 51/51 checks pass |
 
 The ACID raw-RGB prevalence preregistration is intentionally preserved as a **negative result** for the posed models: DepthSplat exceeds the frozen `0.01` raw-RGB threshold in 123/188 cases and MVSplat in 130/188, below the preregistered 90% prevalence gate. The post-hoc typed-geometry analysis does not relabel those cases; it shows that small RGB drift can coexist with large depth/mean/covariance unit-law error. See `paper_assets/figures/fig_acid_visual_vs_geometry.png` and the frozen JSON artifacts.
 
@@ -59,7 +59,7 @@ Expected top-level outcomes:
 
 ```text
 87 passed
-headline claims: 50 / 50
+headline claims: 51 / 51
 paper figure verification: 8 / 8
 ```
 

@@ -125,10 +125,18 @@ accepted: **`scales : L^1`**; all 24 alternatives are rejected. The evaluator
 does not expose the expected target to the runner, and the candidate-generation
 subprocess does not import UnitRepair semantic contracts.
 
+A separately committed prospective replication freezes four task-held-out
+scenes from four distinct DL3DV chunks before joint evaluation. The GPU runner
+reads an answer-free protocol; the expected `scales : L^1` outcome exists only
+in a separate preregistration. All **4/4** searches independently recover the
+same unique contract after evaluating 25 hypotheses each (**100 total**), with
+exact native identity for every candidate and no semantic-answer leakage.
+
 This is executable **contract synthesis inside a declared complete method
 boundary**, not arbitrary whole-program semantic inference. The
 `encoder.postprocess_3dgs` boundary is still supplied as a trustworthy scope.
-Machine evidence: `results/f4splat_joint_contract_synthesis.json`.
+Machine evidence: `results/f4splat_joint_contract_synthesis.json` and
+`results/f4splat_joint_contract_replication_summary.json`.
 
 ## Counterexample-guided repair-closure synthesis
 

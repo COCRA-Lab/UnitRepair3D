@@ -1,0 +1,1461 @@
+{
+  "metadata": {
+    "protocol": "experiments/f4splat_joint_contract_replication_protocol.json",
+    "protocol_sha256": "c08b3d0c57857b45e55640f9a00aded375c845d94dea91c2d58096e5103e410e",
+    "scene_index": 0,
+    "model": "F4Splat released re10k-2view checkpoint",
+    "chunk": "000018.torch",
+    "scene": "5a69d1027b477be4d2933b765723d57b272e0ace96be7885306464d54aa2c038",
+    "context_indices": [
+      0,
+      49
+    ],
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "task_held_out": true,
+    "candidate_generator_isolated": true,
+    "candidate_generator_imports_unitrepair_contracts": false,
+    "candidate_generator_reads_expected_candidate_set": false,
+    "evaluator_loaded_forbidden_semantic_modules": [],
+    "expected_target_visible_to_runner": false,
+    "claim_boundary": "This prospectively replicates joint physical contract synthesis inside an already-declared complete F4Splat postprocess method boundary. It withholds both the target output location and L^k exponent from the runner, but it still uses external RGB-L0 and Gaussian-means-L1 boundary laws and does not claim arbitrary whole-program semantic inference."
+  },
+  "generated_reliable_attributes": [
+    "harmonics",
+    "means",
+    "opacities",
+    "rotations",
+    "scales"
+  ],
+  "generator_leaf_orbits": [
+    {
+      "path": [
+        "gaussians",
+        0,
+        "means"
+      ],
+      "attribute": "means",
+      "best_fit_exponent": 1,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "harmonics"
+      ],
+      "attribute": "harmonics",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "opacities"
+      ],
+      "attribute": "opacities",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "scales"
+      ],
+      "attribute": "scales",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "rotations"
+      ],
+      "attribute": "rotations",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    }
+  ],
+  "candidate_exponents": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "candidate_count": 25,
+  "selection": {
+    "accepted_labels": [
+      "scales|L^1"
+    ],
+    "unique": true,
+    "selected_label": "scales|L^1"
+  },
+  "candidates": {
+    "harmonics|L^-2": {
+      "attribute": "harmonics",
+      "hypothesized_exponent": -2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.16070309281349182,
+          "2.0": 0.14135044813156128
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.16070309281349182,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "harmonics|L^-1": {
+      "attribute": "harmonics",
+      "hypothesized_exponent": -1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.09383732825517654,
+          "2.0": 0.13405220210552216
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.13405220210552216,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "harmonics|L^0": {
+      "attribute": "harmonics",
+      "hypothesized_exponent": 0,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": false,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 0,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "harmonics|L^1": {
+      "attribute": "harmonics",
+      "hypothesized_exponent": 1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.10345344245433807,
+          "2.0": 0.1670873910188675
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1670873910188675,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "harmonics|L^2": {
+      "attribute": "harmonics",
+      "hypothesized_exponent": 2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.12699395418167114,
+          "2.0": 0.20596648752689362
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.20596648752689362,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "means|L^-2": {
+      "attribute": "means",
+      "hypothesized_exponent": -2,
+      "empirical_raw_best_fit_exponent": 1,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.1548144817352295,
+          "2.0": 0.12615755200386047
+        },
+        "means_rel_l2": {
+          "0.5": 3.000000238418579,
+          "2.0": 0.7500000596046448
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1548144817352295,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.000000238418579,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:Gaussian_means_L1"
+        ]
+      }
+    },
+    "means|L^-1": {
+      "attribute": "means",
+      "hypothesized_exponent": -1,
+      "empirical_raw_best_fit_exponent": 1,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 0,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.06659860163927078,
+          "2.0": 0.09978261590003967
+        },
+        "means_rel_l2": {
+          "0.5": 1.0,
+          "2.0": 0.5
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.09978261590003967,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 1.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:Gaussian_means_L1"
+        ]
+      }
+    },
+    "means|L^0": {
+      "attribute": "means",
+      "hypothesized_exponent": 0,
+      "empirical_raw_best_fit_exponent": 1,
+      "repair_installed": true,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "means|L^1": {
+      "attribute": "means",
+      "hypothesized_exponent": 1,
+      "empirical_raw_best_fit_exponent": 1,
+      "repair_installed": false,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "means|L^2": {
+      "attribute": "means",
+      "hypothesized_exponent": 2,
+      "empirical_raw_best_fit_exponent": 1,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 2,
+        "aggregate_gap": 0.7905694150420948,
+        "margin": 1.3960373717489845
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.1506752371788025,
+          "2.0": 0.2751113474369049
+        },
+        "means_rel_l2": {
+          "0.5": 0.7500000596046448,
+          "2.0": 3.000000238418579
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.2751113474369049,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.000000238418579,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:Gaussian_means_L1"
+        ]
+      }
+    },
+    "opacities|L^-2": {
+      "attribute": "opacities",
+      "hypothesized_exponent": -2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.10422942787408829,
+          "2.0": 0.3235110342502594
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.3235110342502594,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "opacities|L^-1": {
+      "attribute": "opacities",
+      "hypothesized_exponent": -1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.08311663568019867,
+          "2.0": 0.25064536929130554
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.25064536929130554,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "opacities|L^0": {
+      "attribute": "opacities",
+      "hypothesized_exponent": 0,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": false,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 0,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "opacities|L^1": {
+      "attribute": "opacities",
+      "hypothesized_exponent": 1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.044286683201789856,
+          "2.0": 0.04780527576804161
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.04780527576804161,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "opacities|L^2": {
+      "attribute": "opacities",
+      "hypothesized_exponent": 2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.03716220334172249,
+          "2.0": 0.03703753277659416
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.03716220334172249,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations|L^-2": {
+      "attribute": "rotations",
+      "hypothesized_exponent": -2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.13652962446212769
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.13652962446212769,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations|L^-1": {
+      "attribute": "rotations",
+      "hypothesized_exponent": -1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295946598053
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295946598053,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations|L^0": {
+      "attribute": "rotations",
+      "hypothesized_exponent": 0,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": false,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 0,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations|L^1": {
+      "attribute": "rotations",
+      "hypothesized_exponent": 1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256242275238,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations|L^2": {
+      "attribute": "rotations",
+      "hypothesized_exponent": 2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.06482560187578201,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales|L^-2": {
+      "attribute": "scales",
+      "hypothesized_exponent": -2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.13356341421604156,
+          "2.0": 0.27271726727485657
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.27271726727485657,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales|L^-1": {
+      "attribute": "scales",
+      "hypothesized_exponent": -1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": -1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.12337357550859451,
+          "2.0": 0.23675860464572906
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.23675860464572906,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales|L^0": {
+      "attribute": "scales",
+      "hypothesized_exponent": 0,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": false,
+      "plan_conversion_count": 0,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 0,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0648256316781044,
+          "2.0": 0.1365295797586441
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales|L^1": {
+      "attribute": "scales",
+      "hypothesized_exponent": 1,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 1,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    },
+    "scales|L^2": {
+      "attribute": "scales",
+      "hypothesized_exponent": 2,
+      "empirical_raw_best_fit_exponent": 0,
+      "repair_installed": true,
+      "plan_conversion_count": 1,
+      "repaired_empirical_fit": {
+        "best_fit_exponent": 2,
+        "aggregate_gap": 0.0,
+        "margin": 0.7905694150420948
+      },
+      "native_identity_max_abs": {
+        "harmonics": 0.0,
+        "means": 0.0,
+        "opacities": 0.0,
+        "rotations": 0.0,
+        "scales": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.1365295797586441,
+          "2.0": 0.0648256316781044
+        },
+        "means_rel_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1365295797586441,
+            "threshold": 1e-05,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **50/50 checks pass**.
+Publication snapshot result: **51/51 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -147,7 +147,9 @@ For F4Splat, a process-isolated runtime generator that does not import UnitRepai
 
 Exactly one hypothesis passes exact native identity, typed closure, rendered-RGB `L^0`, and Gaussian-means `L^1`: **`scales : L^1`**. The other 24/24 hypotheses are rejected. For the accepted hypothesis the tested rendered-RGB and means boundary errors are exactly zero.
 
-This is a stronger automation result than the earlier fixed-exponent sibling selection, but its boundary is important: the complete `encoder.postprocess_3dgs` method boundary is declared in advance. The experiment does not claim arbitrary whole-program semantic inference.
+This was then prospectively replicated on four task-held-out scenes from four distinct chunks (`000018`, `000023`, `000026`, `000028`). The expected selection is absent from the execution protocol and GPU runner; it appears only in the separate preregistration. Each scene evaluates all 25 generated location-by-exponent hypotheses, for **100 total candidate evaluations**. All **4/4** searches uniquely select **`scales : L^1`**, every candidate is native exact at the checkpoint convention, and the deterministic summarizer reports zero semantic-answer leakage.
+
+This is a stronger automation result than the earlier fixed-exponent sibling selection, and the prospective 4/4 replication shows that the joint location/type result is not a single-scene artifact. Its boundary is still important: the complete `encoder.postprocess_3dgs` method boundary is declared in advance. The experiment does not claim arbitrary whole-program semantic inference.
 
 ## Instant-NuRec positive control
 

@@ -1228,6 +1228,42 @@ def main() -> None:
         checks,
     )
 
+    joint_rep = load(R / "f4splat_joint_contract_replication_summary.json")
+    joint_rep_agg = joint_rep["aggregate"]
+    check(
+        "Prospectively frozen answer-free F4Splat joint contract synthesis replicates on 4/4 task-held-out scenes, uniquely recovering scales:L^1 from 100 total location-by-exponent hypotheses",
+        joint_rep["all_pass"]
+        and joint_rep_agg["scene_searches"] == joint_rep_agg["successful_replications"] == 4
+        and joint_rep_agg["candidate_searches"] == 100
+        and joint_rep_agg["distinct_chunks"] == 4
+        and joint_rep["metadata"]["expected_selection"] == "scales|L^1"
+        and joint_rep["metadata"]["expected_selection_absent_from_runner_protocol"]
+        and all(row["candidate_count"] == 25 for row in joint_rep["rows"])
+        and all(row["selection"]["unique"] for row in joint_rep["rows"])
+        and all(row["selection"]["accepted_labels"] == ["scales|L^1"] for row in joint_rep["rows"])
+        and all(row["selection"]["selected_label"] == "scales|L^1" for row in joint_rep["rows"])
+        and all(row["all_candidates_native_exact"] for row in joint_rep["rows"])
+        and all(row["no_semantic_answer_leakage"] for row in joint_rep["rows"])
+        and all(row["full_location_by_exponent_grid"] for row in joint_rep["rows"])
+        and all(row["expected_candidate_certificate_passes"] for row in joint_rep["rows"])
+        and all(row["replication_success"] for row in joint_rep["rows"]),
+        {
+            "aggregate": joint_rep_agg,
+            "selections": [row["selection"] for row in joint_rep["rows"]],
+            "chunks": [row["chunk"] for row in joint_rep["rows"]],
+            "answer_free": all(row["no_semantic_answer_leakage"] for row in joint_rep["rows"]),
+            "claim_boundary": joint_rep["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/f4splat_joint_contract_replication_prereg.json",
+            "experiments/f4splat_joint_contract_replication_protocol.json",
+            "experiments/f4splat_joint_contract_replication.py",
+            "results/f4splat_joint_contract_replication/*.json",
+            "results/f4splat_joint_contract_replication_summary.json",
+        ],
+        checks,
+    )
+
     passed = sum(x["pass"] for x in checks)
     result = {"status": "PASS" if passed == len(checks) else "FAIL", "passed": passed, "total": len(checks), "checks": checks}
     out = ROOT / args.out

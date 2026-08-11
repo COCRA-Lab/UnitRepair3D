@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 87/87 tests, 50/50 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 87/87 tests, 51/51 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -162,6 +162,15 @@ results/f4splat_joint_contract_synthesis.json
 ```
 
 Exactly one of 25 hypotheses is accepted: `scales : L^1`. The other 24 are rejected by the unchanged native-identity, typed-closure, rendered-RGB `L^0`, and Gaussian-means `L^1` certificates. This is joint contract synthesis **inside an already-declared complete F4Splat postprocess boundary**, not arbitrary whole-program semantic inference.
+
+The development result was followed by a separately committed prospective replication. Four task-held-out scenes from four distinct later DL3DV chunks were frozen before joint evaluation. The GPU runner reads an answer-free execution protocol that contains neither the expected output attribute nor expected exponent; the expected `scales : L^1` selection is stored only in a separate preregistration. All **4/4** searches uniquely recover `scales : L^1`, evaluating 25 hypotheses per scene (**100 total hypotheses**) with exact native identity and no semantic-answer leakage.
+
+```text
+experiments/f4splat_joint_contract_replication_prereg.json
+experiments/f4splat_joint_contract_replication_protocol.json
+results/f4splat_joint_contract_replication/scene{0,1,2,3}.json
+results/f4splat_joint_contract_replication_summary.json
+```
 
 ### Prospective trace-bracket CEGIS closure synthesis
 

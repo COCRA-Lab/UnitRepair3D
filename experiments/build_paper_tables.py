@@ -62,6 +62,7 @@ def main() -> None:
     natural_cfg = load("mvsplat_re10k_default_preprocessor_abi_summary.json")
     ecosystem = load("physical_convention_ecosystem_inventory.json")
     joint = load("f4splat_joint_contract_synthesis.json")
+    joint_rep = load("f4splat_joint_contract_replication_summary.json")
     dose = load("mvsplat_re10k_default_preprocessor_dose_summary.json")
     cegis = load("trace_bracket_cegis_summary.json")
 
@@ -532,9 +533,10 @@ def main() -> None:
         r"Model & Locations & Exponents & Joint hypotheses & Unique accepted \\",
         r"\midrule",
         f"F4Splat & {len(joint['generated_reliable_attributes'])} & {len(joint['candidate_exponents'])} & {joint['candidate_count']} & {tex_escape(joint['selection']['selected_label'])} " + r"\\",
+        f"F4Splat blind repl. & 5 & 5 & {joint_rep['aggregate']['candidate_searches']} & {joint_rep['aggregate']['successful_replications']}/4 {tex_escape(joint_rep['metadata']['expected_selection'])} " + r"\\",
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{Joint output-location and physical-exponent synthesis inside the declared F4Splat postprocess boundary. A process-isolated runtime generator supplies locations; exactly one of 25 frozen location-by-type hypotheses survives all certificates.}",
+        r"\caption{Joint output-location and physical-exponent synthesis inside the declared F4Splat postprocess boundary. The development search accepts exactly one of 25 location-by-type hypotheses. A separately preregistered answer-free replication evaluates 100 additional hypotheses over four task-held-out scenes and uniquely recovers the same contract on 4/4.}",
         r"\label{tab:joint_contract_synthesis}",
         r"\end{table}",
         "",

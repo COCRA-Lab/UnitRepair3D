@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 50,
-  "total": 50,
+  "passed": 51,
+  "total": 51,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -2700,6 +2700,63 @@
         "src/trace_bracket.py",
         "results/trace_bracket_cegis/*.json",
         "results/trace_bracket_cegis_summary.json"
+      ]
+    },
+    {
+      "name": "Prospectively frozen answer-free F4Splat joint contract synthesis replicates on 4/4 task-held-out scenes, uniquely recovering scales:L^1 from 100 total location-by-exponent hypotheses",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "scene_searches": 4,
+          "successful_replications": 4,
+          "candidate_searches": 100,
+          "distinct_chunks": 4
+        },
+        "selections": [
+          {
+            "accepted_labels": [
+              "scales|L^1"
+            ],
+            "unique": true,
+            "selected_label": "scales|L^1"
+          },
+          {
+            "accepted_labels": [
+              "scales|L^1"
+            ],
+            "unique": true,
+            "selected_label": "scales|L^1"
+          },
+          {
+            "accepted_labels": [
+              "scales|L^1"
+            ],
+            "unique": true,
+            "selected_label": "scales|L^1"
+          },
+          {
+            "accepted_labels": [
+              "scales|L^1"
+            ],
+            "unique": true,
+            "selected_label": "scales|L^1"
+          }
+        ],
+        "chunks": [
+          "000018.torch",
+          "000023.torch",
+          "000026.torch",
+          "000028.torch"
+        ],
+        "answer_free": true,
+        "claim_boundary": "Success supports prospective scene-level replication of joint output-location and physical-exponent synthesis within the declared complete F4Splat postprocess boundary. It does not claim arbitrary method-boundary discovery or whole-program semantic inference."
+      },
+      "evidence": [
+        "experiments/f4splat_joint_contract_replication_prereg.json",
+        "experiments/f4splat_joint_contract_replication_protocol.json",
+        "experiments/f4splat_joint_contract_replication.py",
+        "results/f4splat_joint_contract_replication/*.json",
+        "results/f4splat_joint_contract_replication_summary.json"
       ]
     }
   ]

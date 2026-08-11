@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "preregistration": "experiments/f4splat_joint_contract_replication_prereg.json",
+    "preregistration_sha256": "64a724bced5759d2a16a2a9e4d9f5bddec7d29639bfb8d0cfcaf65625d349768",
+    "execution_protocol": "experiments/f4splat_joint_contract_replication_protocol.json",
+    "execution_protocol_sha256": "c08b3d0c57857b45e55640f9a00aded375c845d94dea91c2d58096e5103e410e",
+    "runner": "experiments/f4splat_joint_contract_replication.py",
+    "runner_sha256": "421e0f92bdb5d092c8e5111cf8ee7e2f0919a4e0c282f21b029f40348b8231bf",
+    "expected_selection": "scales|L^1",
+    "expected_selection_absent_from_runner_protocol": true,
+    "claim_boundary": "Success supports prospective scene-level replication of joint output-location and physical-exponent synthesis within the declared complete F4Splat postprocess boundary. It does not claim arbitrary method-boundary discovery or whole-program semantic inference."
+  },
+  "aggregate": {
+    "scene_searches": 4,
+    "successful_replications": 4,
+    "candidate_searches": 100,
+    "distinct_chunks": 4
+  },
+  "rows": [
+    {
+      "scene_index": 0,
+      "scene": "5a69d1027b477be4d2933b765723d57b272e0ace96be7885306464d54aa2c038",
+      "chunk": "000018.torch",
+      "generated_reliable_attributes": [
+        "harmonics",
+        "means",
+        "opacities",
+        "rotations",
+        "scales"
+      ],
+      "candidate_count": 25,
+      "selection": {
+        "accepted_labels": [
+          "scales|L^1"
+        ],
+        "unique": true,
+        "selected_label": "scales|L^1"
+      },
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_location_by_exponent_grid": true,
+      "expected_candidate_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 1,
+      "scene": "7da3db99059a436adf537bc23309a6a4db9e011696d086f3a64037f7497d9df7",
+      "chunk": "000023.torch",
+      "generated_reliable_attributes": [
+        "harmonics",
+        "means",
+        "opacities",
+        "rotations",
+        "scales"
+      ],
+      "candidate_count": 25,
+      "selection": {
+        "accepted_labels": [
+          "scales|L^1"
+        ],
+        "unique": true,
+        "selected_label": "scales|L^1"
+      },
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_location_by_exponent_grid": true,
+      "expected_candidate_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 2,
+      "scene": "91afb9910b042f7185c2b8e4b6b24b5785dae4542617b3f8005b5492f6d123f7",
+      "chunk": "000026.torch",
+      "generated_reliable_attributes": [
+        "harmonics",
+        "means",
+        "opacities",
+        "rotations",
+        "scales"
+      ],
+      "candidate_count": 25,
+      "selection": {
+        "accepted_labels": [
+          "scales|L^1"
+        ],
+        "unique": true,
+        "selected_label": "scales|L^1"
+      },
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_location_by_exponent_grid": true,
+      "expected_candidate_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 3,
+      "scene": "9e9a89ae6fed06d6e2f4749b4b0059f35ca97f848cedc4a14345999e746f7884",
+      "chunk": "000028.torch",
+      "generated_reliable_attributes": [
+        "harmonics",
+        "means",
+        "opacities",
+        "rotations",
+        "scales"
+      ],
+      "candidate_count": 25,
+      "selection": {
+        "accepted_labels": [
+          "scales|L^1"
+        ],
+        "unique": true,
+        "selected_label": "scales|L^1"
+      },
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_location_by_exponent_grid": true,
+      "expected_candidate_certificate_passes": true,
+      "replication_success": true
+    }
+  ],
+  "checks": {
+    "all_four_results_present": true,
+    "four_of_four_unique_expected_selection": true,
+    "all_answer_free": true,
+    "all_full_grids": true,
+    "all_candidates_native_exact": true,
+    "all_target_certificates_pass": true,
+    "distinct_chunks": true
+  },
+  "all_pass": true
+}
