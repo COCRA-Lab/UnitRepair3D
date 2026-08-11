@@ -1,0 +1,48 @@
+{
+  "name": "TokenGS dual-canonicalizer identifiability test",
+  "status": "frozen after camera-geometry-only factor comparison and before any bound-mode checkpoint inference",
+  "date": "2026-08-11",
+  "model": "TokenGS released dl3dv_latent_2v_ssim checkpoint",
+  "checkpoint": "third_party/tokengs/checkpoints_26.06/dl3dv_latent_2v_ssim.safetensors",
+  "source_manifest": "experiments/dl3dv_prevalence_manifest.json",
+  "scenes": 21,
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "source_provenance": {
+    "released_eval_preset": "eval_dl3dv_latent_2view_ssim",
+    "released_data_mode": "dl3dv_eval_scaled_0.15",
+    "released_camera_normalization_method": "mean_cam",
+    "released_camera_scale_method": "constant",
+    "options_sha256": "79b6b16c105fd113bbc3a386e68832b00a7f4f0132407cb2f6262e87e2a6e006",
+    "provider_sha256": "d0d187b020f7f8ddb37165955a45fede475eadb7628f30e68d2f3417b60908e7",
+    "existing_runner_sha256": "5974975184da03c655a44ef39acb09ffda7c071a18d62701d176782b1f5d0d4c",
+    "prior_boundary_prereg_sha256": "93ba52c3748ea69a04265f7a8ebebe23e1abcbe35f72a8db92bdb607552907f9"
+  },
+  "repository_scale_laws": {
+    "constant": "final_scene_scale = scene_scale = 0.15",
+    "distance": "final_scene_scale = 0.15 / max input-camera distance after mean-camera normalization",
+    "bound": "final_scene_scale = 0.15 / max absolute input-camera coordinate after mean-camera normalization"
+  },
+  "geometry_only_precheck": {
+    "reads_checkpoint_outputs": false,
+    "bound_over_distance_factor_min": 2.0051074831124147,
+    "bound_over_distance_factor_median": 2.1119333898705652,
+    "bound_over_distance_factor_max": 2.5318850055837268,
+    "constant_over_bound_factor_median": 2.331027984619141,
+    "constant_over_distance_factor_median": 4.777872085571289
+  },
+  "thresholds": {
+    "canonicalizer_rgb_rel_l2_lt": 0.005,
+    "canonicalizer_means_rel_l2_lt": 0.005,
+    "canonicalizer_scales_rel_l2_lt": 0.005,
+    "native_material_rgb_rel_l2_gt": 0.02
+  },
+  "predictions": {
+    "distance_scale_orbit": "84/84 scene-scale cases pass RGB, means, and scales closure gates in the canonical gauge",
+    "bound_scale_orbit": "84/84 scene-scale cases pass RGB, means, and scales closure gates in the canonical gauge",
+    "constant_vs_distance_native": "21/21 native scenes differ materially in RGB",
+    "constant_vs_bound_native": "21/21 native scenes differ materially in RGB",
+    "distance_vs_bound_native": "21/21 native scenes differ materially in RGB despite both satisfying the same global scale-orbit law"
+  },
+  "reporting_policy": "Report all 21 scenes, all 168 canonicalizer scene-scale evaluations, all three native pairwise mapping differences, and every failed gate. Do not retune thresholds or drop scenes after bound-mode inference.",
+  "claim_boundary": "This is an identifiability/control experiment, not a UnitRepair success. It tests whether multiple repository-supported homogeneous world canonicalizers can satisfy the same scale-equivariance test while disagreeing with the released checkpoint convention and with one another."
+}
