@@ -2405,7 +2405,8 @@
         },
         "source_validation": {
           "committed_inventory_exact": true,
-          "live_third_party_matches_inventory_if_present": true
+          "live_third_party_available": true,
+          "live_third_party_matches_inventory": true
         },
         "outcome": {
           "unit_ratio_matches_baseline": 2,
