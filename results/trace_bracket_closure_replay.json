@@ -1,0 +1,775 @@
+{
+  "metadata": {
+    "role": "retrospective algorithm-development replay over previously prospectively collected closure artifacts",
+    "reads_candidate_labels": false,
+    "reads_repair_group_fields": false,
+    "reads_expected_closure_fields": false,
+    "selection_signal": "execution-order first typed output counterexample plus nearest preceding reliable dimensionful typed input",
+    "claim_boundary": "This replay may motivate a new prospective CEGIS protocol; it is not itself prospective evidence and does not automate semantic type/location discovery."
+  },
+  "aggregate": {
+    "artifact_replays": 8,
+    "closed": 8,
+    "depthsplat_iterations": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "mvsplat_iterations": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "all_depthsplat_final_contract_sets_identical": true,
+    "all_mvsplat_final_contract_sets_identical": true
+  },
+  "rows": [
+    {
+      "model": "depthsplat",
+      "scene_index": 0,
+      "source": "results/repair_group_multiscene/depthsplat_scene0.json",
+      "closed": true,
+      "iterations": 2,
+      "final_contract_names": [
+        "DepthSplat Gaussian metric-size output",
+        "DepthSplat Gaussian regressor metric-depth channel",
+        "DepthSplat inverse-depth residual upsampler"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 4,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+              "contract_name": "DepthSplat inverse-depth residual upsampler",
+              "module_path": "depth_predictor.upsampler",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": 0,
+              "semantic_gap": 2.0261557281359868,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+                "contract_name": "DepthSplat inverse-depth residual upsampler",
+                "module_path": "depth_predictor.upsampler",
+                "side": "input:kw:depth",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 1.6885125292639892e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat inverse-depth residual upsampler"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 2,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 3,
+              "key": "gaussian_adapter|c0|output.covariances|covariances",
+              "contract_name": "DepthSplat Gaussian metric-size output",
+              "module_path": "gaussian_adapter",
+              "side": "output.covariances",
+              "semantic_exponent": 2,
+              "best_fit_exponent": 1,
+              "semantic_gap": 4.193213307806649,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 2,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 2,
+                "key": "gaussian_regressor|c0|input:arg0|metric depth",
+                "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+                "module_path": "gaussian_regressor",
+                "side": "input:arg0",
+                "semantic_exponent": 1,
+                "best_fit_exponent": 1,
+                "semantic_gap": 6.799972175364343e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "depthsplat",
+      "scene_index": 1,
+      "source": "results/repair_group_multiscene/depthsplat_scene1.json",
+      "closed": true,
+      "iterations": 2,
+      "final_contract_names": [
+        "DepthSplat Gaussian metric-size output",
+        "DepthSplat Gaussian regressor metric-depth channel",
+        "DepthSplat inverse-depth residual upsampler"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 4,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+              "contract_name": "DepthSplat inverse-depth residual upsampler",
+              "module_path": "depth_predictor.upsampler",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": 0,
+              "semantic_gap": 1.9645447901362223,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+                "contract_name": "DepthSplat inverse-depth residual upsampler",
+                "module_path": "depth_predictor.upsampler",
+                "side": "input:kw:depth",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 3.5280180350025795e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat inverse-depth residual upsampler"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 2,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 3,
+              "key": "gaussian_adapter|c0|output.covariances|covariances",
+              "contract_name": "DepthSplat Gaussian metric-size output",
+              "module_path": "gaussian_adapter",
+              "side": "output.covariances",
+              "semantic_exponent": 2,
+              "best_fit_exponent": 1,
+              "semantic_gap": 2.5497867494919713,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 2,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 2,
+                "key": "gaussian_regressor|c0|input:arg0|metric depth",
+                "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+                "module_path": "gaussian_regressor",
+                "side": "input:arg0",
+                "semantic_exponent": 1,
+                "best_fit_exponent": 1,
+                "semantic_gap": 8.324690562221332e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "depthsplat",
+      "scene_index": 2,
+      "source": "results/repair_group_multiscene/depthsplat_scene2.json",
+      "closed": true,
+      "iterations": 2,
+      "final_contract_names": [
+        "DepthSplat Gaussian metric-size output",
+        "DepthSplat Gaussian regressor metric-depth channel",
+        "DepthSplat inverse-depth residual upsampler"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 4,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+              "contract_name": "DepthSplat inverse-depth residual upsampler",
+              "module_path": "depth_predictor.upsampler",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": 0,
+              "semantic_gap": 1.9828013436141836,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+                "contract_name": "DepthSplat inverse-depth residual upsampler",
+                "module_path": "depth_predictor.upsampler",
+                "side": "input:kw:depth",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 1.7314070469715743e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat inverse-depth residual upsampler"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 2,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 3,
+              "key": "gaussian_adapter|c0|output.covariances|covariances",
+              "contract_name": "DepthSplat Gaussian metric-size output",
+              "module_path": "gaussian_adapter",
+              "side": "output.covariances",
+              "semantic_exponent": 2,
+              "best_fit_exponent": 1,
+              "semantic_gap": 3.864367011850157,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 2,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 2,
+                "key": "gaussian_regressor|c0|input:arg0|metric depth",
+                "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+                "module_path": "gaussian_regressor",
+                "side": "input:arg0",
+                "semantic_exponent": 1,
+                "best_fit_exponent": 1,
+                "semantic_gap": 7.941727579199673e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "depthsplat",
+      "scene_index": 3,
+      "source": "results/repair_group_multiscene/depthsplat_scene3.json",
+      "closed": true,
+      "iterations": 2,
+      "final_contract_names": [
+        "DepthSplat Gaussian metric-size output",
+        "DepthSplat Gaussian regressor metric-depth channel",
+        "DepthSplat inverse-depth residual upsampler"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 4,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+              "contract_name": "DepthSplat inverse-depth residual upsampler",
+              "module_path": "depth_predictor.upsampler",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": 0,
+              "semantic_gap": 1.972604713680401,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+                "contract_name": "DepthSplat inverse-depth residual upsampler",
+                "module_path": "depth_predictor.upsampler",
+                "side": "input:kw:depth",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 2.7586324244922988e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat inverse-depth residual upsampler"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 2,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 3,
+              "key": "gaussian_adapter|c0|output.covariances|covariances",
+              "contract_name": "DepthSplat Gaussian metric-size output",
+              "module_path": "gaussian_adapter",
+              "side": "output.covariances",
+              "semantic_exponent": 2,
+              "best_fit_exponent": 1,
+              "semantic_gap": 3.2630970661836285,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 2,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 2,
+                "key": "gaussian_regressor|c0|input:arg0|metric depth",
+                "contract_name": "DepthSplat Gaussian regressor metric-depth channel",
+                "module_path": "gaussian_regressor",
+                "side": "input:arg0",
+                "semantic_exponent": 1,
+                "best_fit_exponent": 1,
+                "semantic_gap": 9.660757141579428e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel"
+            ]
+          },
+          "next_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "DepthSplat Gaussian metric-size output",
+            "DepthSplat Gaussian regressor metric-depth channel",
+            "DepthSplat inverse-depth residual upsampler"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "mvsplat",
+      "scene_index": 0,
+      "source": "results/repair_group_multiscene/mvsplat_scene0.json",
+      "closed": true,
+      "iterations": 1,
+      "final_contract_names": [
+        "MVSplat disparity-refiner output head",
+        "MVSplat full-resolution disparity-refiner input"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 1,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+              "contract_name": "MVSplat disparity-refiner output head",
+              "module_path": "depth_predictor.to_disparity",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": -1,
+              "semantic_gap": 1.3978719676480107,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+                "contract_name": "MVSplat full-resolution disparity-refiner input",
+                "module_path": "depth_predictor.refine_unet",
+                "side": "input:arg0",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 4.315318756537404e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ]
+          },
+          "next_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "mvsplat",
+      "scene_index": 1,
+      "source": "results/repair_group_multiscene/mvsplat_scene1.json",
+      "closed": true,
+      "iterations": 1,
+      "final_contract_names": [
+        "MVSplat disparity-refiner output head",
+        "MVSplat full-resolution disparity-refiner input"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 1,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+              "contract_name": "MVSplat disparity-refiner output head",
+              "module_path": "depth_predictor.to_disparity",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": -1,
+              "semantic_gap": 0.9749465671541833,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+                "contract_name": "MVSplat full-resolution disparity-refiner input",
+                "module_path": "depth_predictor.refine_unet",
+                "side": "input:arg0",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 4.3677600949287696e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ]
+          },
+          "next_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "mvsplat",
+      "scene_index": 2,
+      "source": "results/repair_group_multiscene/mvsplat_scene2.json",
+      "closed": true,
+      "iterations": 1,
+      "final_contract_names": [
+        "MVSplat disparity-refiner output head",
+        "MVSplat full-resolution disparity-refiner input"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 1,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+              "contract_name": "MVSplat disparity-refiner output head",
+              "module_path": "depth_predictor.to_disparity",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": -1,
+              "semantic_gap": 1.0969488036213442,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+                "contract_name": "MVSplat full-resolution disparity-refiner input",
+                "module_path": "depth_predictor.refine_unet",
+                "side": "input:arg0",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 2.9825672668239967e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ]
+          },
+          "next_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "model": "mvsplat",
+      "scene_index": 3,
+      "source": "results/repair_group_multiscene/mvsplat_scene3.json",
+      "closed": true,
+      "iterations": 1,
+      "final_contract_names": [
+        "MVSplat disparity-refiner output head",
+        "MVSplat full-resolution disparity-refiner input"
+      ],
+      "trajectory": [
+        {
+          "installed_contract_names": [],
+          "failed_typed_ports": 1,
+          "certificate_accepted": false,
+          "certificate_rejection_reasons": [
+            "typed_reaudit_failed",
+            "boundary_law_failed:rendered_RGB_L0",
+            "boundary_law_failed:depth_L1",
+            "boundary_law_failed:Gaussian_means_L1",
+            "boundary_law_failed:Gaussian_covariance_L2"
+          ],
+          "proposal": {
+            "first_failure": {
+              "execution_index": 1,
+              "key": "depth_predictor.to_disparity|c0|output|delta disparity",
+              "contract_name": "MVSplat disparity-refiner output head",
+              "module_path": "depth_predictor.to_disparity",
+              "side": "output",
+              "semantic_exponent": -1,
+              "best_fit_exponent": -1,
+              "semantic_gap": 1.2905454129045557,
+              "failed": true
+            },
+            "nearest_upstream_execution_index": 0,
+            "nearest_upstream_inputs": [
+              {
+                "execution_index": 0,
+                "key": "depth_predictor.refine_unet|c0|input:arg0|coarse disparity",
+                "contract_name": "MVSplat full-resolution disparity-refiner input",
+                "module_path": "depth_predictor.refine_unet",
+                "side": "input:arg0",
+                "semantic_exponent": -1,
+                "best_fit_exponent": -1,
+                "semantic_gap": 7.956154852290566e-05,
+                "failed": false
+              }
+            ],
+            "bracket_contract_names": [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ]
+          },
+          "next_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ]
+        },
+        {
+          "installed_contract_names": [
+            "MVSplat disparity-refiner output head",
+            "MVSplat full-resolution disparity-refiner input"
+          ],
+          "failed_typed_ports": 0,
+          "certificate_accepted": true,
+          "certificate_rejection_reasons": []
+        }
+      ]
+    }
+  ],
+  "all_pass": true
+}
