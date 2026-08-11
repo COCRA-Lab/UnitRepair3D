@@ -1,0 +1,18 @@
+{
+  "name": "Prospective F4Splat joint physical contract synthesis replication",
+  "status": "frozen before any joint location-by-exponent evaluation on the four task-held-out scenes",
+  "date": "2026-08-11",
+  "execution_protocol": "experiments/f4splat_joint_contract_replication_protocol.json",
+  "execution_protocol_sha256": "c08b3d0c57857b45e55640f9a00aded375c845d94dea91c2d58096e5103e410e",
+  "runner": "experiments/f4splat_joint_contract_replication.py",
+  "runner_sha256": "421e0f92bdb5d092c8e5111cf8ee7e2f0919a4e0c282f21b029f40348b8231bf",
+  "development_result": "results/f4splat_joint_contract_synthesis.json",
+  "development_selection": "scales|L^1",
+  "expected_replication_selection": "scales|L^1",
+  "expected_selection_is_absent_from_execution_protocol": true,
+  "scene_count": 4,
+  "scene_selection": "one task-held-out scene from each of four distinct later DL3DV-99 chunks (000018, 000023, 000026, 000028), after excluding every scene referenced by targeted semantic, untyped-discovery, repair-closure, trace-bracket, internal-ABI, first-leak, ablation, contract-robustness, hypothesis-search, or prior joint-synthesis artifacts at freeze time; pure breadth/prevalence use does not disqualify a scene",
+  "primary_acceptance": "4/4 scene-level searches each produce exactly one accepted hypothesis and it is scales|L^1; every search evaluates the full automatically generated reliable-attribute x {-2,-1,0,1,2} grid, preserves exact native identity, passes candidate typed closure, rendered RGB L0, and Gaussian means L1, and reports all candidates",
+  "failure_policy": "any ambiguous search, different unique selection, missing candidate, certificate failure, runner semantic-answer leakage, or dropped scene is reported as a failed replication; no thresholds or candidate exponents may be changed after inference",
+  "claim_boundary": "Success supports prospective scene-level replication of joint output-location and physical-exponent synthesis within the declared complete F4Splat postprocess boundary. It does not claim arbitrary method-boundary discovery or whole-program semantic inference."
+}

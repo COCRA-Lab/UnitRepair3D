@@ -1,0 +1,51 @@
+{
+  "name": "F4Splat task-held-out joint location-by-exponent contract synthesis replication",
+  "status": "frozen before any joint location-by-exponent evaluation on these four scenes",
+  "date": "2026-08-11",
+  "model": "F4Splat released re10k-2view checkpoint",
+  "selection_role": "four task-held-out DL3DV scenes from distinct chunks; all belong to the pre-existing 99-scene breadth cohort but have zero references in targeted semantic, untyped-discovery, closure, ABI, first-leak, ablation, or prior joint-synthesis artifacts at freeze time",
+  "scenes": [
+    {
+      "chunk": "000018.torch",
+      "scene": "5a69d1027b477be4d2933b765723d57b272e0ace96be7885306464d54aa2c038",
+      "official_context_indices": [0, 49]
+    },
+    {
+      "chunk": "000023.torch",
+      "scene": "7da3db99059a436adf537bc23309a6a4db9e011696d086f3a64037f7497d9df7",
+      "official_context_indices": [0, 49]
+    },
+    {
+      "chunk": "000026.torch",
+      "scene": "91afb9910b042f7185c2b8e4b6b24b5785dae4542617b3f8005b5492f6d123f7",
+      "official_context_indices": [0, 49]
+    },
+    {
+      "chunk": "000028.torch",
+      "scene": "9e9a89ae6fed06d6e2f4749b4b0059f35ca97f848cedc4a14345999e746f7884",
+      "official_context_indices": [0, 49]
+    }
+  ],
+  "unit_scales": [0.5, 2.0],
+  "budget_ratio": 0.25,
+  "num_render_frames": 12,
+  "candidate_generator": "experiments/f4splat_untyped_output_generate.py",
+  "candidate_generator_sha256": "0ac9868d18aa91385936f9bcdf700f3e9d87128e6a73db8da3af23670baa6d4c",
+  "joint_evaluator_base": "experiments/f4splat_joint_contract_synthesis.py",
+  "joint_evaluator_base_sha256": "46bd47552975a909071bb33ea3e1532b30917f92a20c0ba0a090702fc6dde353",
+  "candidate_location_policy": "run the process-isolated output-tree unit-orbit generator and take every direct Gaussian tensor attribute whose integer-exponent fit has aggregate gap <0.05 and margin >0.15; the generator receives no target attribute, expected exponent, semantic spec, or expected candidate set",
+  "candidate_exponents": [-2, -1, 0, 1, 2],
+  "declared_complete_method_boundary": {
+    "module_path": "encoder",
+    "method_name": "postprocess_3dgs"
+  },
+  "boundary_thresholds": {
+    "rendered_rgb_mae_lt": 0.00001,
+    "gaussian_means_rel_l2_lt": 0.000001,
+    "typed_gap_lt": 0.05
+  },
+  "selection_policy": "enumerate the Cartesian product of automatically generated reliable attributes and the five frozen integer exponents; compile a candidate only when observed and hypothesized exponents differ; require exact native identity, candidate typed closure, rendered RGB L0, and Gaussian means L1; fail closed unless exactly one candidate is accepted",
+  "expected_target_visible_to_runner": false,
+  "reporting_policy": "report every generated attribute, all location-by-exponent candidates, every certificate component, and the unique-selection state for all four scenes; no failed or ambiguous scene may be dropped",
+  "claim_boundary": "This prospectively replicates joint physical contract synthesis inside an already-declared complete F4Splat postprocess method boundary. It withholds both the target output location and L^k exponent from the runner, but it still uses external RGB-L0 and Gaussian-means-L1 boundary laws and does not claim arbitrary whole-program semantic inference."
+}
