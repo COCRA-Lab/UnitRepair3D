@@ -114,7 +114,7 @@ The native NVS experiment is a checkpoint-preservation test, not a quality-impro
 
 ## Repository provenance
 
-This is the canonical UnitRepair3D repository. Before public release, its Git history was rewritten in place to remove internal execution traces, shared-server paths, and process-only submission notes while preserving the scientific source, specifications, protocols, experiment artifacts, and authorship. A recoverable pre-rewrite bundle is kept offline on the research host and is not part of the public repository. See [`PROVENANCE.md`](PROVENANCE.md).
+This is the canonical UnitRepair3D repository. Before public release, its Git history was rewritten in place to remove internal execution traces, shared-server paths, and process-only submission notes while preserving the scientific source, specifications, protocols, experiment artifacts, and authorship. A recoverable pre-rewrite bundle is kept outside the repository on the research host and is not part of the public repository. See [`PROVENANCE.md`](PROVENANCE.md).
 
 ## License
 
