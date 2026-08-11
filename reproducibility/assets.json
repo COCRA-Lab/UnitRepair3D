@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "publication_source_commit": "78bcd12b434011ae388c2fc1f7bdad4dd5ebf43c",
+  "third_party": [
+    {
+      "name": "DepthSplat",
+      "path": "third_party/depthsplat",
+      "url": "https://github.com/cvg/depthsplat.git",
+      "commit": "2dad25a7b9ba7c5537aba08463ef88d8511a06be"
+    },
+    {
+      "name": "MVSplat",
+      "path": "third_party/mvsplat",
+      "url": "https://github.com/donydchen/mvsplat.git",
+      "commit": "01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01"
+    },
+    {
+      "name": "F4Splat",
+      "path": "third_party/f4splat",
+      "url": "https://github.com/mlvlab/F4Splat.git",
+      "commit": "127ed096c1ab7c4aa65431dc659bc08592adbb22"
+    },
+    {
+      "name": "TokenGS",
+      "path": "third_party/tokengs",
+      "url": "https://github.com/nv-tlabs/TokenGS.git",
+      "commit": "b16269c500a8894cda342bc9cf406e31169541e3"
+    },
+    {
+      "name": "Instant-NuRec",
+      "path": "third_party/instant_nurec",
+      "url": "https://github.com/NVIDIA/instant-nurec.git",
+      "commit": "1ce2288e646548e61fea6100bc58de3acd4bc8d0"
+    },
+    {
+      "name": "PF3Plat",
+      "path": "third_party/pf3plat",
+      "url": "https://github.com/cvlab-kaist/PF3plat.git",
+      "commit": "ec4d1b294a3b9d54ed2123019214eed736858660",
+      "role": "static audit only; not counted as a released-checkpoint dynamic result"
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "DepthSplat DL3DV base",
+      "path": "third_party/depthsplat/pretrained/depthsplat-gs-base-dl3dv-256x448-randview2-6-02c7b19d.pth",
+      "bytes": 483879091,
+      "sha256": "02c7b19d8d038f71b512ef434d42b49698c3288d8ed65b748c04bd43d298f37a"
+    },
+    {
+      "name": "DepthSplat RE10K base",
+      "path": "third_party/depthsplat/pretrained/depthsplat-gs-base-re10k-256x256-view2-ca7b6795.pth",
+      "bytes": 483358081,
+      "sha256": "ca7b679526afd99773d7842958bd09234191b7561d31c1ee395c5a258ab17e10"
+    },
+    {
+      "name": "MVSplat DL3DV",
+      "path": "third_party/mvsplat/pretrained/mvsplat-dl3dv-256x448-randview2_6-089e6ce7.pth",
+      "bytes": 48054594,
+      "sha256": "089e6ce7b43bc52970aae9132ad4884efddf6cd0b3e2a1104f3d3afdace243bc"
+    },
+    {
+      "name": "MVSplat RE10K",
+      "path": "third_party/mvsplat/checkpoints/re10k-hf-mirror.ckpt",
+      "bytes": 48019233,
+      "sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a"
+    },
+    {
+      "name": "F4Splat RE10K 2-view",
+      "path": "third_party/f4splat/hub/f4splat/re10k-2view/model.safetensors",
+      "bytes": 4771611976,
+      "sha256": "5cc72e14667b0a1723731a1edbf187702c87f7bce6d02882068b90ba37a63441"
+    },
+    {
+      "name": "TokenGS DL3DV latent 2-view SSIM",
+      "path": "third_party/tokengs/checkpoints_26.06/dl3dv_latent_2v_ssim.safetensors",
+      "bytes": 1450856472,
+      "sha256": "57779787fdfe3edb758b9da01bd4911295044d2213e588bf9cf985b5ae9c3743"
+    },
+    {
+      "name": "Instant-NuRec PA-front 1.1.0",
+      "path": "third_party/instant_nurec/checkpoints/pth/instant_nurec_pa_front_1.1.0.pth",
+      "bytes": 730200087,
+      "sha256": "a3b707342cc12d910383f14c8bad4445dcaf42623ce2044394cf53693dfea94b"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "DL3DV 480p frozen 99-scene cohort",
+      "source": "haofeixu/dl3dv-480p-chunks",
+      "split": "test",
+      "local_root": "external_data/depthsplat/dl3dv_480p_test_large/test",
+      "manifest": "experiments/dl3dv_99scene_manifest.json",
+      "expected_chunks": 33,
+      "expected_independent_scenes": 99,
+      "expected_total_bytes": 8103964056,
+      "chunk_hash_field": "lfs_sha256"
+    },
+    {
+      "name": "ACID frozen 94-scene cohort",
+      "source": "third-party preprocessed ACID chunks; frozen files are byte/SHA-identical to the public lhmd/acid_torch author-ecosystem release",
+      "local_root": "external_data/acid_mirror_discovery/test",
+      "manifest": "experiments/acid_94scene_manifest.json",
+      "expected_chunks": 20,
+      "expected_independent_scenes": 94,
+      "chunk_hash_field": "lfs_sha256",
+      "provenance_boundary": "Do not relabel the discovery mirror as the original official ACID host. See results/acid_author_release_crosscheck.json."
+    }
+  ]
+}

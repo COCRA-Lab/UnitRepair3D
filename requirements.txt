@@ -1,2 +1,13 @@
-torch>=2.1
-pytest>=8.0
+# Core UnitRepair3D verification / paper-asset dependencies.
+# Full third-party model reruns may require additional upstream-pinned packages.
+torch>=2.5,<2.6
+torchvision>=0.20,<0.21
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+Pillow>=10
+PyYAML>=6
+einops>=0.7
+omegaconf>=2.3
+safetensors>=0.4
+pytest>=8

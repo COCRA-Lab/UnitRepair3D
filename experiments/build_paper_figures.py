@@ -36,7 +36,9 @@ def save(fig, stem: str) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     pdf = OUT / f"{stem}.pdf"
     png = OUT / f"{stem}.png"
-    fig.savefig(pdf, bbox_inches="tight")
+    # Suppress wall-clock PDF metadata so repeated generation is byte-stable.
+    pdf_metadata = {"Creator": "UnitRepair3D", "CreationDate": None, "ModDate": None}
+    fig.savefig(pdf, bbox_inches="tight", metadata=pdf_metadata)
     fig.savefig(png, dpi=220, bbox_inches="tight")
     plt.close(fig)
     return {

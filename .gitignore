@@ -1,19 +1,30 @@
-# Python
+# Python / local environments
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
-.venv24/
+.venv*/
 
-# Experiment outputs and external evaluation assets
-outputs/
-checkpoints/
+# Large external assets: never commit datasets, weights, or upstream checkouts
 external_data/
-results/*.log
-
-# Read-only baseline clones / external source snapshots. Never vendor them.
+checkpoints/
 third_party/
+outputs/
 
-# Local Auto-Research execution cache/traces are machine state, not paper artifacts.
-.aris/cache/
-.aris/traces/
+# Experiment/runtime logs and temporary state
+results/*.log
+*.log
+*.partial
+.aris/
+wandb/
+.cache/
+
+# Figure QA scratch space (final PDF/PNG files are tracked)
+paper_assets/figures/_pdfium_check/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
