@@ -1,0 +1,494 @@
+{
+  "metadata": {
+    "protocol": "experiments/tokengs_dual_canonicalizer_protocol.json",
+    "protocol_sha256": "858a1970b17a8bba4d312e050ff2b1926537667a8e456f401c26f87d9fe32c1d",
+    "model": "TokenGS released dl3dv_latent_2v_ssim checkpoint",
+    "chunk": "000025.torch",
+    "scales": [
+      0.25,
+      0.5,
+      2.0,
+      4.0
+    ],
+    "claim_boundary": "This is an identifiability/control experiment, not a UnitRepair success. It tests whether multiple repository-supported homogeneous world canonicalizers can satisfy the same scale-equivariance test while disagreeing with the released checkpoint convention and with one another."
+  },
+  "rows": [
+    {
+      "scene": "8fdc5130f0731360cc053f59049bfe6db509567457c5471c970292966cb34f17",
+      "chunk": "000025.torch",
+      "context_indices": [
+        0,
+        49
+      ],
+      "meta": {
+        "constant": {
+          "factor": 0.15,
+          "camera_rms": 0.33547425270080566
+        },
+        "distance": {
+          "factor": 0.03353461995720863,
+          "camera_rms": 0.07500000298023224
+        },
+        "bound": {
+          "factor": 0.08490580320358276,
+          "camera_rms": 0.18989138305187225
+        }
+      },
+      "native_pairwise": {
+        "constant_vs_distance": {
+          "means_rel_l2": 1.3089494705200195,
+          "scales_rel_l2": 0.7990732789039612,
+          "opacity_rel_l2": 0.9365024566650391,
+          "rgb_rel_l2": 0.28266024589538574,
+          "raw_mean_norm_ratio": 1.056746006011963,
+          "raw_scale_median_ratio": 0.514068603515625
+        },
+        "constant_vs_bound": {
+          "means_rel_l2": 1.2057855129241943,
+          "scales_rel_l2": 0.7244173288345337,
+          "opacity_rel_l2": 0.9029040336608887,
+          "rgb_rel_l2": 0.2721655070781708,
+          "raw_mean_norm_ratio": 1.193171501159668,
+          "raw_scale_median_ratio": 0.7823165655136108
+        },
+        "distance_vs_bound": {
+          "means_rel_l2": 0.6106594204902649,
+          "scales_rel_l2": 0.6820857524871826,
+          "opacity_rel_l2": 0.7620323300361633,
+          "rgb_rel_l2": 0.22097930312156677,
+          "raw_mean_norm_ratio": 1.1290996074676514,
+          "raw_scale_median_ratio": 1.5218136310577393
+        }
+      },
+      "native_checks": {
+        "constant_vs_distance_material": true,
+        "constant_vs_bound_material": true,
+        "distance_vs_bound_material": true
+      },
+      "scales": {
+        "0.25": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.0005987118347547948,
+            "scales_rel_l2": 0.0010877215536311269,
+            "opacity_rel_l2": 0.0008064826834015548,
+            "rgb_rel_l2": 0.0005039404495619237,
+            "raw_mean_norm_ratio": 0.9999886751174927,
+            "raw_scale_median_ratio": 0.9999980926513672
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.0004149074084125459,
+            "scales_rel_l2": 0.0005443146219477057,
+            "opacity_rel_l2": 0.0006528389640152454,
+            "rgb_rel_l2": 0.00017735706933308393,
+            "raw_mean_norm_ratio": 0.9999045729637146,
+            "raw_scale_median_ratio": 1.0000038146972656
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "0.5": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00024103434407152236,
+            "scales_rel_l2": 0.000470371131086722,
+            "opacity_rel_l2": 0.0005508693866431713,
+            "rgb_rel_l2": 0.00019872690609190613,
+            "raw_mean_norm_ratio": 0.9999927878379822,
+            "raw_scale_median_ratio": 1.0000410079956055
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.0003009224310517311,
+            "scales_rel_l2": 0.00047905134852044284,
+            "opacity_rel_l2": 0.0006464938051067293,
+            "rgb_rel_l2": 0.00017588984337635338,
+            "raw_mean_norm_ratio": 0.9999536871910095,
+            "raw_scale_median_ratio": 1.0000009536743164
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "2.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.0003463920729700476,
+            "scales_rel_l2": 0.0006186687387526035,
+            "opacity_rel_l2": 0.0006233493913896382,
+            "rgb_rel_l2": 0.0002675586147233844,
+            "raw_mean_norm_ratio": 0.9999837875366211,
+            "raw_scale_median_ratio": 1.0000672340393066
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00038733152905479074,
+            "scales_rel_l2": 0.0005647987127304077,
+            "opacity_rel_l2": 0.0006289152661338449,
+            "rgb_rel_l2": 0.00018232660659123212,
+            "raw_mean_norm_ratio": 0.9999294877052307,
+            "raw_scale_median_ratio": 1.000013828277588
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "4.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.0004618922539521009,
+            "scales_rel_l2": 0.0007843073690310121,
+            "opacity_rel_l2": 0.0006737732910551131,
+            "rgb_rel_l2": 0.0003113654092885554,
+            "raw_mean_norm_ratio": 0.9999974370002747,
+            "raw_scale_median_ratio": 1.0000734329223633
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00041843191138468683,
+            "scales_rel_l2": 0.0006451121880672872,
+            "opacity_rel_l2": 0.0006622065557166934,
+            "rgb_rel_l2": 0.00020343015785329044,
+            "raw_mean_norm_ratio": 0.9999539256095886,
+            "raw_scale_median_ratio": 1.000009536743164
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        }
+      }
+    },
+    {
+      "scene": "90cb7ef95384138c2370f13a9ae1698fb1b5bdd68e8b3d01f8e53d38933a4b92",
+      "chunk": "000025.torch",
+      "context_indices": [
+        0,
+        49
+      ],
+      "meta": {
+        "constant": {
+          "factor": 0.15,
+          "camera_rms": 0.5450873374938965
+        },
+        "distance": {
+          "factor": 0.02063889428973198,
+          "camera_rms": 0.07500000298023224
+        },
+        "bound": {
+          "factor": 0.04578979313373566,
+          "camera_rms": 0.16639624536037445
+        }
+      },
+      "native_pairwise": {
+        "constant_vs_distance": {
+          "means_rel_l2": 0.624104917049408,
+          "scales_rel_l2": 1.2160744667053223,
+          "opacity_rel_l2": 0.9465993642807007,
+          "rgb_rel_l2": 0.3552868366241455,
+          "raw_mean_norm_ratio": 1.3716789484024048,
+          "raw_scale_median_ratio": 1.1696304082870483
+        },
+        "constant_vs_bound": {
+          "means_rel_l2": 0.6198789477348328,
+          "scales_rel_l2": 0.8496201634407043,
+          "opacity_rel_l2": 0.8929073810577393,
+          "rgb_rel_l2": 0.327532023191452,
+          "raw_mean_norm_ratio": 1.015431523323059,
+          "raw_scale_median_ratio": 0.7250317335128784
+        },
+        "distance_vs_bound": {
+          "means_rel_l2": 0.45659586787223816,
+          "scales_rel_l2": 0.6541221141815186,
+          "opacity_rel_l2": 0.7501202821731567,
+          "rgb_rel_l2": 0.3210378587245941,
+          "raw_mean_norm_ratio": 0.7402836680412292,
+          "raw_scale_median_ratio": 0.6198810935020447
+        }
+      },
+      "native_checks": {
+        "constant_vs_distance_material": true,
+        "constant_vs_bound_material": true,
+        "distance_vs_bound_material": true
+      },
+      "scales": {
+        "0.25": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00032409155392087996,
+            "scales_rel_l2": 0.00043706022552214563,
+            "opacity_rel_l2": 0.0007072020671330392,
+            "rgb_rel_l2": 0.0002312211727257818,
+            "raw_mean_norm_ratio": 0.9999704360961914,
+            "raw_scale_median_ratio": 1.0000380277633667
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00028482312336564064,
+            "scales_rel_l2": 0.0005044713034294546,
+            "opacity_rel_l2": 0.0007885704981163144,
+            "rgb_rel_l2": 0.00024879403645172715,
+            "raw_mean_norm_ratio": 1.00002920627594,
+            "raw_scale_median_ratio": 1.0000829696655273
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "0.5": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00032409155392087996,
+            "scales_rel_l2": 0.00043706022552214563,
+            "opacity_rel_l2": 0.0007072020671330392,
+            "rgb_rel_l2": 0.0002312211727257818,
+            "raw_mean_norm_ratio": 0.9999704360961914,
+            "raw_scale_median_ratio": 1.0000380277633667
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00028482312336564064,
+            "scales_rel_l2": 0.0005044713034294546,
+            "opacity_rel_l2": 0.0007885704981163144,
+            "rgb_rel_l2": 0.00024879403645172715,
+            "raw_mean_norm_ratio": 1.00002920627594,
+            "raw_scale_median_ratio": 1.0000829696655273
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "2.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.0004498747584875673,
+            "scales_rel_l2": 0.0005593260866589844,
+            "opacity_rel_l2": 0.0006989782559685409,
+            "rgb_rel_l2": 0.0002916994271799922,
+            "raw_mean_norm_ratio": 0.999999463558197,
+            "raw_scale_median_ratio": 1.0000132322311401
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.0003072014660574496,
+            "scales_rel_l2": 0.0005680823232978582,
+            "opacity_rel_l2": 0.0007697429391555488,
+            "rgb_rel_l2": 0.0002545295865274966,
+            "raw_mean_norm_ratio": 1.0000513792037964,
+            "raw_scale_median_ratio": 1.00007164478302
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "4.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00042541424045339227,
+            "scales_rel_l2": 0.0005480815307237208,
+            "opacity_rel_l2": 0.00068478420143947,
+            "rgb_rel_l2": 0.00028392617241479456,
+            "raw_mean_norm_ratio": 1.0000004768371582,
+            "raw_scale_median_ratio": 1.0000896453857422
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.0002640259044710547,
+            "scales_rel_l2": 0.0004458179755602032,
+            "opacity_rel_l2": 0.0007492444128729403,
+            "rgb_rel_l2": 0.00021330866729840636,
+            "raw_mean_norm_ratio": 0.9999721646308899,
+            "raw_scale_median_ratio": 0.9999495148658752
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        }
+      }
+    },
+    {
+      "scene": "917e9c8985d353b0ee4c281f11fa84eb8550814562670cbb82cd0ec9c1194fe7",
+      "chunk": "000025.torch",
+      "context_indices": [
+        4,
+        49
+      ],
+      "meta": {
+        "constant": {
+          "factor": 0.15,
+          "camera_rms": 0.42841553688049316
+        },
+        "distance": {
+          "factor": 0.02625955082476139,
+          "camera_rms": 0.07499999552965164
+        },
+        "bound": {
+          "factor": 0.052825864404439926,
+          "camera_rms": 0.15087614953517914
+        }
+      },
+      "native_pairwise": {
+        "constant_vs_distance": {
+          "means_rel_l2": 0.5673918724060059,
+          "scales_rel_l2": 0.6156484484672546,
+          "opacity_rel_l2": 0.7177491188049316,
+          "rgb_rel_l2": 0.28567996621131897,
+          "raw_mean_norm_ratio": 0.5481417179107666,
+          "raw_scale_median_ratio": 0.4176839590072632
+        },
+        "constant_vs_bound": {
+          "means_rel_l2": 0.4798681139945984,
+          "scales_rel_l2": 0.5416267514228821,
+          "opacity_rel_l2": 0.6557417511940002,
+          "rgb_rel_l2": 0.2514772117137909,
+          "raw_mean_norm_ratio": 0.5675450563430786,
+          "raw_scale_median_ratio": 0.5534099340438843
+        },
+        "distance_vs_bound": {
+          "means_rel_l2": 0.3997519612312317,
+          "scales_rel_l2": 0.5134835839271545,
+          "opacity_rel_l2": 0.5730459690093994,
+          "rgb_rel_l2": 0.18696311116218567,
+          "raw_mean_norm_ratio": 1.0353984832763672,
+          "raw_scale_median_ratio": 1.3249489068984985
+        }
+      },
+      "native_checks": {
+        "constant_vs_distance_material": true,
+        "constant_vs_bound_material": true,
+        "distance_vs_bound_material": true
+      },
+      "scales": {
+        "0.25": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.0002894704230129719,
+            "scales_rel_l2": 0.0005227035144343972,
+            "opacity_rel_l2": 0.000657538534142077,
+            "rgb_rel_l2": 0.00017706447397358716,
+            "raw_mean_norm_ratio": 1.0000542402267456,
+            "raw_scale_median_ratio": 0.9999933242797852
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00014543674478773028,
+            "scales_rel_l2": 0.0003231251903343946,
+            "opacity_rel_l2": 0.000536194653250277,
+            "rgb_rel_l2": 0.0001464235974708572,
+            "raw_mean_norm_ratio": 0.9999988079071045,
+            "raw_scale_median_ratio": 1.0000429153442383
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "0.5": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00023941337713040411,
+            "scales_rel_l2": 0.00041975302156060934,
+            "opacity_rel_l2": 0.0006125786458142102,
+            "rgb_rel_l2": 0.00015618075849488378,
+            "raw_mean_norm_ratio": 0.9999381303787231,
+            "raw_scale_median_ratio": 0.999974250793457
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00014916197687853128,
+            "scales_rel_l2": 0.0003518091107252985,
+            "opacity_rel_l2": 0.0005557762342505157,
+            "rgb_rel_l2": 0.0001611607294762507,
+            "raw_mean_norm_ratio": 1.0000193119049072,
+            "raw_scale_median_ratio": 1.0000133514404297
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "2.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00025920465122908354,
+            "scales_rel_l2": 0.0004853243881370872,
+            "opacity_rel_l2": 0.0006705852574668825,
+            "rgb_rel_l2": 0.00017784179362934083,
+            "raw_mean_norm_ratio": 1.000032663345337,
+            "raw_scale_median_ratio": 0.9999389052391052
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.0001446106325602159,
+            "scales_rel_l2": 0.0003207821282558143,
+            "opacity_rel_l2": 0.0005442122928798199,
+            "rgb_rel_l2": 0.00014923840353731066,
+            "raw_mean_norm_ratio": 0.9999995827674866,
+            "raw_scale_median_ratio": 1.000011920928955
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        },
+        "4.0": {
+          "distance_internal_gcg": {
+            "means_rel_l2": 0.00024734961334615946,
+            "scales_rel_l2": 0.00045809775474481285,
+            "opacity_rel_l2": 0.0007107109995558858,
+            "rgb_rel_l2": 0.00017842696979641914,
+            "raw_mean_norm_ratio": 1.0000550746917725,
+            "raw_scale_median_ratio": 0.9999871253967285
+          },
+          "bound_internal_gcg": {
+            "means_rel_l2": 0.00014980928972363472,
+            "scales_rel_l2": 0.00033621443435549736,
+            "opacity_rel_l2": 0.0005601937882602215,
+            "rgb_rel_l2": 0.00014930032193660736,
+            "raw_mean_norm_ratio": 1.0000025033950806,
+            "raw_scale_median_ratio": 1.0000128746032715
+          },
+          "checks": {
+            "distance_rgb": true,
+            "distance_means": true,
+            "distance_scales": true,
+            "bound_rgb": true,
+            "bound_means": true,
+            "bound_scales": true
+          }
+        }
+      }
+    }
+  ]
+}

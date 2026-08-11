@@ -470,8 +470,8 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
 
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 51 or verifier["total"] != 51:
-        raise RuntimeError(f"strict verifier must be exactly 51/51 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 52 or verifier["total"] != 52:
+        raise RuntimeError(f"strict verifier must be exactly 52/52 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
@@ -497,7 +497,7 @@ def main() -> None:
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "51/51",
+        "strict_verifier": "52/52",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

@@ -41,6 +41,7 @@ def main() -> None:
 
     multi = load("multicheckpoint_unit_evidence_summary.json")
     tok = load("tokengs_21scene_boundary_summary.json")
+    tok_dual = load("tokengs_dual_canonicalizer_summary.json")
     physical = load("physical_type_constraint_summary.json")
     overhead = load("unitrepair_overhead_summary.json")
     re10k = load("re10k_cross_arch_unit_summary.json")
@@ -159,6 +160,7 @@ def main() -> None:
         "tokengs_control": {
             "checks": tok["preregistered_checks"],
             "effect_sizes": tok["effect_sizes"],
+            "dual_canonicalizer": tok_dual,
         },
         "physical_types": type_rows,
         "hypothesis_recovery": automation,
@@ -229,6 +231,9 @@ def main() -> None:
         f"| Released constant mode fails passive-unit RGB | {tok['preregistered_checks']['constant_raw_failure']['pass']}/{tok['preregistered_checks']['constant_raw_failure']['total']} | median RGB rel-L2 {fmt(tok['effect_sizes']['constant_rgb_rel_l2']['median'])} |",
         f"| Distance canonicalization closes RGB | {tok['preregistered_checks']['distance_rgb_success']['pass']}/{tok['preregistered_checks']['distance_rgb_success']['total']} | median RGB rel-L2 {fmt(tok['effect_sizes']['distance_rgb_rel_l2']['median'])} |",
         f"| Distance canonicalization changes native mapping | {tok['preregistered_checks']['native_intervention_material']['pass']}/{tok['preregistered_checks']['native_intervention_material']['total']} | median RGB rel-L2 {fmt(tok['effect_sizes']['native_distance_intervention_rgb_rel_l2']['median'])} |",
+        f"| Bound canonicalization closes RGB | {tok_dual['canonicalizer_checks']['bound_rgb']}/84 | median RGB rel-L2 {fmt(tok_dual['effect_sizes']['bound_rgb_rel_l2']['median'])} |",
+        f"| Bound canonicalization changes released native mapping | {tok_dual['native_material_counts']['constant_vs_bound']}/21 | median RGB rel-L2 {fmt(tok_dual['effect_sizes']['native_rgb_rel_l2']['constant_vs_bound']['median'])} |",
+        f"| Distance and bound disagree at native scene | {tok_dual['native_material_counts']['distance_vs_bound']}/21 | median RGB rel-L2 {fmt(tok_dual['effect_sizes']['native_rgb_rel_l2']['distance_vs_bound']['median'])} |",
         "",
         "## Table 5 — Executable physical typing",
         "",

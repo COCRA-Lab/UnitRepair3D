@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **51/51 checks pass**.
+Publication snapshot result: **52/52 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -172,7 +172,19 @@ experiments/tokengs_21scene_boundary_prereg.json
 results/tokengs_21scene_boundary_summary.json
 ```
 
-The released constant-normalization mode fails the tested unit orbit. Distance canonicalization closes 84/84 scene-scale cases, but changes the checkpoint's native mapping on 21/21 scenes. This demonstrates why equivariance closure alone is insufficient for an identity-preserving frozen-checkpoint retrofit.
+The released constant-normalization mode fails the tested unit orbit. Distance canonicalization closes 84/84 scene-scale cases, but changes the checkpoint's native mapping on 21/21 scenes. This already shows that orbit closure is insufficient for an identity-preserving frozen-checkpoint retrofit.
+
+A separately preregistered identifiability study then evaluates the repository's distinct `bound` canonicalizer without changing the prior thresholds. The result is stronger: **distance and bound each pass RGB, means, and scales closure gates on 84/84 cases**, for 168 canonicalizer scene-scale evaluations. Nevertheless, released constant vs distance, released constant vs bound, and distance vs bound all differ materially in native RGB on **21/21 scenes**. The canonical gauges are not numerically equivalent: `bound_factor / distance_factor` ranges from `2.005` to `2.532` (median `2.112`). Native RGB rel-L2 medians are `0.264`, `0.210`, and `0.209` for the three pairings, respectively.
+
+This establishes the control principle used by UnitRepair3D: **equivariance is a falsification/correctness test, not an ABI selector**. Native checkpoint identity and an independent semantic contract are necessary to decide which equivariant representation convention is compatible with a frozen model.
+
+Additional artifacts:
+
+```text
+experiments/tokengs_dual_canonicalizer_protocol.json
+results/tokengs_dual_canonicalizer/*.json
+results/tokengs_dual_canonicalizer_summary.json
+```
 
 ## Native NVS preservation
 

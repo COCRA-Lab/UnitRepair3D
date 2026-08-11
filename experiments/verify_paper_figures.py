@@ -54,11 +54,11 @@ def main() -> None:
     add(
         checks,
         "figure generation is anchored to a fully passing strict verifier",
-        strict == {"passed": 51, "total": 51}
-        and headline.get("passed") == 51
-        and headline.get("total") == 51,
+        strict == {"passed": 52, "total": 52}
+        and headline.get("passed") == 52
+        and headline.get("total") == 52,
         {"figure_summary": strict, "headline": {"passed": headline.get("passed"), "total": headline.get("total")}},
-        {"passed": 51, "total": 51},
+        {"passed": 52, "total": 52},
     )
 
     f1 = summary["figures"]["dl3dv99_raw_vs_compiled"]["numbers"]

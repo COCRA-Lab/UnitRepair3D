@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **51/51 PASS**.
+Generated only after strict verifier **52/52 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -47,6 +47,9 @@ Instant-NuRec is an explicit-carrier positive control, not another UnitRepair bu
 | Released constant mode fails passive-unit RGB | 84/84 | median RGB rel-L2 0.320044 |
 | Distance canonicalization closes RGB | 84/84 | median RGB rel-L2 1.781e-04 |
 | Distance canonicalization changes native mapping | 21/21 | median RGB rel-L2 0.263646 |
+| Bound canonicalization closes RGB | 84/84 | median RGB rel-L2 1.662e-04 |
+| Bound canonicalization changes released native mapping | 21/21 | median RGB rel-L2 0.209757 |
+| Distance and bound disagree at native scene | 21/21 | median RGB rel-L2 0.209017 |
 
 ## Table 5 — Executable physical typing
 

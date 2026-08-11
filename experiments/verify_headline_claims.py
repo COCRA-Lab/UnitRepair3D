@@ -340,6 +340,59 @@ def main() -> None:
         checks,
     )
 
+    tok_dual = load(R / "tokengs_dual_canonicalizer_summary.json")
+    tok_dual_checks = tok_dual["checks"]
+    tok_dual_effect = tok_dual["effect_sizes"]
+    check(
+        "TokenGS demonstrates equivariance non-identifiability: two distinct repository-supported canonicalizers each close all 84 scale cases while all three native pairwise mappings differ materially on 21/21 scenes",
+        tok_dual["all_pass"]
+        and tok_dual["metadata"]["scenes"] == 21
+        and tok_dual["metadata"]["scene_scale_cases_per_canonicalizer"] == 84
+        and tok_dual["metadata"]["canonicalizer_scene_scale_evaluations"] == 168
+        and tok_dual["canonicalizer_checks"] == {
+            "distance_rgb": 84,
+            "distance_means": 84,
+            "distance_scales": 84,
+            "bound_rgb": 84,
+            "bound_means": 84,
+            "bound_scales": 84,
+        }
+        and tok_dual["native_material_counts"] == {
+            "constant_vs_distance": 21,
+            "constant_vs_bound": 21,
+            "distance_vs_bound": 21,
+        }
+        and tok_dual_effect["distance_rgb_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["bound_rgb_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["distance_means_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["bound_means_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["distance_scales_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["bound_scales_rel_l2"]["max"] < 0.005
+        and tok_dual_effect["native_rgb_rel_l2"]["constant_vs_distance"]["min"] > 0.02
+        and tok_dual_effect["native_rgb_rel_l2"]["constant_vs_bound"]["min"] > 0.02
+        and tok_dual_effect["native_rgb_rel_l2"]["distance_vs_bound"]["min"] > 0.02
+        and tok_dual_effect["factor_ratios"]["bound_over_distance"]["min"] > 2.0
+        and all(tok_dual_checks.values()),
+        {
+            "canonicalizer_checks": tok_dual["canonicalizer_checks"],
+            "native_material_counts": tok_dual["native_material_counts"],
+            "canonicalizer_orbit_errors": {
+                "distance_rgb": tok_dual_effect["distance_rgb_rel_l2"],
+                "bound_rgb": tok_dual_effect["bound_rgb_rel_l2"],
+            },
+            "native_pairwise_rgb": tok_dual_effect["native_rgb_rel_l2"],
+            "factor_ratios": tok_dual_effect["factor_ratios"],
+            "claim_boundary": tok_dual["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/tokengs_dual_canonicalizer_protocol.json",
+            "experiments/tokengs_dual_canonicalizer.py",
+            "results/tokengs_dual_canonicalizer/*.json",
+            "results/tokengs_dual_canonicalizer_summary.json",
+        ],
+        checks,
+    )
+
     multiview = load(R / "multiview_compiler_portability_summary.json")
     check(
         "Unchanged declarative contracts port from 2-view to preregistered 4/6-view real inference with exact native identity",

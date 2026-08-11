@@ -1,7 +1,7 @@
 {
   "strict_verifier": {
-    "passed": 51,
-    "total": 51
+    "passed": 52,
+    "total": 52
   },
   "independent_scene_breadth": {
     "rows": [
@@ -1106,6 +1106,126 @@
         "median": 0.26364606618881226,
         "max": 0.6224499344825745
       }
+    },
+    "dual_canonicalizer": {
+      "metadata": {
+        "protocol": "experiments/tokengs_dual_canonicalizer_protocol.json",
+        "protocol_sha256": "858a1970b17a8bba4d312e050ff2b1926537667a8e456f401c26f87d9fe32c1d",
+        "runner": "experiments/tokengs_dual_canonicalizer.py",
+        "runner_sha256": "e508e5774b09877d7d0898ab5ed41d6a1c745b1f96baaa4bbd1cfd0213e00ec6",
+        "model": "TokenGS released dl3dv_latent_2v_ssim checkpoint",
+        "scenes": 21,
+        "unit_scales": [
+          0.25,
+          0.5,
+          2.0,
+          4.0
+        ],
+        "scene_scale_cases_per_canonicalizer": 84,
+        "canonicalizer_scene_scale_evaluations": 168,
+        "claim_boundary": "This is an identifiability/control experiment, not a UnitRepair success. It tests whether multiple repository-supported homogeneous world canonicalizers can satisfy the same scale-equivariance test while disagreeing with the released checkpoint convention and with one another."
+      },
+      "canonicalizer_checks": {
+        "distance_rgb": 84,
+        "distance_means": 84,
+        "distance_scales": 84,
+        "bound_rgb": 84,
+        "bound_means": 84,
+        "bound_scales": 84
+      },
+      "native_material_counts": {
+        "constant_vs_distance": 21,
+        "constant_vs_bound": 21,
+        "distance_vs_bound": 21
+      },
+      "effect_sizes": {
+        "distance_rgb_rel_l2": {
+          "min": 0.0,
+          "median": 0.00017813438171287999,
+          "max": 0.0005039404495619237
+        },
+        "distance_means_rel_l2": {
+          "min": 0.0,
+          "median": 0.0002125223181792535,
+          "max": 0.0008060842519626021
+        },
+        "distance_scales_rel_l2": {
+          "min": 0.0,
+          "median": 0.00042448812746442854,
+          "max": 0.0011340106138959527
+        },
+        "bound_rgb_rel_l2": {
+          "min": 0.0,
+          "median": 0.00016615799540886655,
+          "max": 0.0005006503779441118
+        },
+        "bound_means_rel_l2": {
+          "min": 0.0,
+          "median": 0.000186988698260393,
+          "max": 0.000493859697598964
+        },
+        "bound_scales_rel_l2": {
+          "min": 0.0,
+          "median": 0.00036076956894248724,
+          "max": 0.0009480568114668131
+        },
+        "native_rgb_rel_l2": {
+          "constant_vs_distance": {
+            "min": 0.20003394782543182,
+            "median": 0.26364606618881226,
+            "max": 0.6224499344825745
+          },
+          "constant_vs_bound": {
+            "min": 0.09987378120422363,
+            "median": 0.20975685119628906,
+            "max": 0.5826876759529114
+          },
+          "distance_vs_bound": {
+            "min": 0.15905976295471191,
+            "median": 0.2090167999267578,
+            "max": 0.3895581066608429
+          }
+        },
+        "factor_ratios": {
+          "bound_over_distance": {
+            "min": 2.0051074001976796,
+            "median": 2.111933525345052,
+            "max": 2.531885058245049
+          },
+          "constant_over_distance": {
+            "min": 2.5747309278786257,
+            "median": 4.777871764193691,
+            "max": 7.616143069246394
+          },
+          "constant_over_bound": {
+            "min": 1.2689136728912958,
+            "median": 2.3310279158430607,
+            "max": 3.7983716326095713
+          }
+        }
+      },
+      "checks": {
+        "all_21_scenes_present": true,
+        "distance_rgb_84_of_84": true,
+        "distance_means_84_of_84": true,
+        "distance_scales_84_of_84": true,
+        "bound_rgb_84_of_84": true,
+        "bound_means_84_of_84": true,
+        "bound_scales_84_of_84": true,
+        "constant_vs_distance_native_21_of_21": true,
+        "constant_vs_bound_native_21_of_21": true,
+        "distance_vs_bound_native_21_of_21": true
+      },
+      "all_pass": true,
+      "evidence_files": [
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000021.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000041.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000009.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000043.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000019.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000002.json",
+        "results/tokengs_dual_canonicalizer/tokengs_dual_000025.json"
+      ]
     }
   },
   "physical_types": [

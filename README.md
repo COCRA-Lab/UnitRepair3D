@@ -36,12 +36,13 @@ Large datasets, released model checkpoints, and third-party source trees are del
 | Internal unit-ABI mismatch | DepthSplat + MVSplat, meter/centimeter fault | local link dominates frozen global-scale compensation; DepthSplat exact, MVSplat strict 1e-5 gate remains negative |
 | Real repository configuration ABI | MVSplat released RE10K checkpoint, 2 real RE10K sequences | repo-default baseline normalization changes the released mapping materially on 1/2 sequences; compiler restores 2/2 to <4e-5 RGB MAE, with no monotonic GT-quality claim |
 | Repository-default dose response | 36 legal context pairs on the same 2 independent RE10K sequences | far-from-native baselines: 23/23 raw material changes; near-1 controls: 4/4 non-material; RGB/geometry Spearman 0.910/0.807; compiled recovery 36/36; frozen outer-adapter 1e-5 gate remains negative |
+| Equivariance non-identifiability | TokenGS, 21 scenes, distance + bound canonicalizers | both distinct canonicalizers close 84/84 scale cases; constant↔distance, constant↔bound, and distance↔bound native mappings differ materially on 21/21 scenes |
 | World-gauge convention ecosystem | 6 pre-existing pinned 3D repositories | 6/6 contain explicit source-level world-scale conventions; dynamic unit evidence exists for 5/6, PF3Plat remains static-only |
-| Strict executable claim ledger | committed artifacts | 51/51 checks pass |
+| Strict executable claim ledger | committed artifacts | 52/52 checks pass |
 
 The ACID raw-RGB prevalence preregistration is intentionally preserved as a **negative result** for the posed models: DepthSplat exceeds the frozen `0.01` raw-RGB threshold in 123/188 cases and MVSplat in 130/188, below the preregistered 90% prevalence gate. The post-hoc typed-geometry analysis does not relabel those cases; it shows that small RGB drift can coexist with large depth/mean/covariance unit-law error. See `paper_assets/figures/fig_acid_visual_vs_geometry.png` and the frozen JSON artifacts.
 
-Instant-NuRec is a separate positive control with an explicit `scene_rescale : L^-1` checkpoint unit carrier. TokenGS is a boundary/negative control: distance canonicalization can close its scale orbit but changes the released checkpoint's native mapping, so it is **not** counted as an identity-preserving UnitRepair success.
+Instant-NuRec is a separate positive control with an explicit `scene_rescale : L^-1` checkpoint unit carrier. TokenGS is a boundary/identifiability control: two numerically distinct repository canonicalizers (`distance` and `bound`) both close the same scale orbit, yet both change the released checkpoint's native mapping and also disagree with each other on every tested scene. Neither is counted as an identity-preserving UnitRepair success; the result shows that equivariance closure alone cannot select a frozen-checkpoint ABI.
 
 ## Quick verification from a clone
 
@@ -59,7 +60,7 @@ Expected top-level outcomes:
 
 ```text
 87 passed
-headline claims: 51 / 51
+headline claims: 52 / 52
 paper figure verification: 8 / 8
 ```
 

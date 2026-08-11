@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 87/87 tests, 51/51 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 87/87 tests, 52/52 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -374,6 +374,20 @@ python experiments/summarize_tokengs_21scene_boundary.py
 ```
 
 Distance canonicalization closes the tested scale orbit but changes the released checkpoint's native function; the result is deliberately kept as a negative identity control.
+
+The stronger preregistered identifiability control adds the repository's distinct `bound` canonicalizer. Its protocol was committed before any bound-mode checkpoint inference:
+
+```text
+experiments/tokengs_dual_canonicalizer_protocol.json
+```
+
+Run the same seven frozen chunks with `experiments/tokengs_dual_canonicalizer.py`, then summarize with:
+
+```bash
+python experiments/summarize_tokengs_dual_canonicalizer.py
+```
+
+Both `distance` and `bound` pass RGB/means/scales scale-orbit gates on 84/84 cases each (168 canonicalizer scene-scale evaluations total), even though their normalization factors differ by at least `2.005x` on every scene. At the native scene, all three pairwise mappings—released constant vs distance, released constant vs bound, and distance vs bound—differ materially on 21/21 scenes. This is evidence that equivariance closure is non-identifying, not a UnitRepair success.
 
 
 ### I. Contract-free interface discovery and internal unit-ABI benchmark
