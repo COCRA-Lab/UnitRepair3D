@@ -1,0 +1,683 @@
+{
+  "name": "MVSplat repository-default baseline-normalization dose-response on real RE10K sequences",
+  "status": "frozen after geometry-only context-pair selection and before any model inference on these 36 context pairs",
+  "date": "2026-08-11",
+  "upstream_configuration_provenance": {
+    "dataset_default": "third_party/mvsplat/config/dataset/re10k.yaml",
+    "dataset_default_make_baseline_1": true,
+    "dataset_default_baseline_scale_bounds": true,
+    "bounded_sampler": "third_party/mvsplat/config/dataset/view_sampler_dataset_specific_config/bounded_re10k.yaml",
+    "final_legal_context_separation_range": [
+      45,
+      192
+    ],
+    "implementation": "third_party/mvsplat/src/dataset/dataset_re10k.py",
+    "official_released_experiment": "third_party/mvsplat/config/experiment/re10k.yaml",
+    "official_make_baseline_1": false,
+    "official_baseline_scale_bounds": false,
+    "official_near": 1.0,
+    "official_far": 100.0,
+    "official_image_shape": [
+      256,
+      256
+    ]
+  },
+  "checkpoint": "third_party/mvsplat/checkpoints/re10k-hf-mirror.ckpt",
+  "pair_generation": {
+    "separations": [
+      45,
+      75,
+      105,
+      135,
+      165,
+      192
+    ],
+    "start_fractions": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "targets_at_interval_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "selection_reads_model_outputs": false,
+    "pairs": [
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 45,
+        "start_fraction": 0.1,
+        "context": [
+          23,
+          68
+        ],
+        "target": [
+          34,
+          46,
+          57
+        ],
+        "geometry_only_baseline": 0.8351054787635803,
+        "abs_log_baseline": 0.18019724023666617
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 45,
+        "start_fraction": 0.5,
+        "context": [
+          116,
+          161
+        ],
+        "target": [
+          127,
+          138,
+          150
+        ],
+        "geometry_only_baseline": 0.6623847484588623,
+        "abs_log_baseline": 0.4119087008457508
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 45,
+        "start_fraction": 0.9,
+        "context": [
+          210,
+          255
+        ],
+        "target": [
+          221,
+          232,
+          244
+        ],
+        "geometry_only_baseline": 0.5585520267486572,
+        "abs_log_baseline": 0.5824075103823774
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 75,
+        "start_fraction": 0.1,
+        "context": [
+          20,
+          95
+        ],
+        "target": [
+          39,
+          58,
+          76
+        ],
+        "geometry_only_baseline": 1.349258303642273,
+        "abs_log_baseline": 0.299555036762842
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 75,
+        "start_fraction": 0.5,
+        "context": [
+          102,
+          177
+        ],
+        "target": [
+          121,
+          140,
+          158
+        ],
+        "geometry_only_baseline": 1.0983902215957642,
+        "abs_log_baseline": 0.09384567302464521
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 75,
+        "start_fraction": 0.9,
+        "context": [
+          183,
+          258
+        ],
+        "target": [
+          202,
+          220,
+          239
+        ],
+        "geometry_only_baseline": 0.9210898876190186,
+        "abs_log_baseline": 0.08219764964009318
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 105,
+        "start_fraction": 0.1,
+        "context": [
+          17,
+          122
+        ],
+        "target": [
+          43,
+          70,
+          96
+        ],
+        "geometry_only_baseline": 1.8143062591552734,
+        "abs_log_baseline": 0.5957031682889684
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 105,
+        "start_fraction": 0.5,
+        "context": [
+          86,
+          191
+        ],
+        "target": [
+          112,
+          138,
+          165
+        ],
+        "geometry_only_baseline": 1.5256787538528442,
+        "abs_log_baseline": 0.4224393955323207
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 105,
+        "start_fraction": 0.9,
+        "context": [
+          156,
+          261
+        ],
+        "target": [
+          182,
+          208,
+          235
+        ],
+        "geometry_only_baseline": 1.3203765153884888,
+        "abs_log_baseline": 0.27791693485606317
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 135,
+        "start_fraction": 0.1,
+        "context": [
+          14,
+          149
+        ],
+        "target": [
+          48,
+          82,
+          115
+        ],
+        "geometry_only_baseline": 2.2584710121154785,
+        "abs_log_baseline": 0.8146880410137602
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 135,
+        "start_fraction": 0.5,
+        "context": [
+          72,
+          207
+        ],
+        "target": [
+          106,
+          140,
+          173
+        ],
+        "geometry_only_baseline": 1.9618533849716187,
+        "abs_log_baseline": 0.6738896310174174
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 135,
+        "start_fraction": 0.9,
+        "context": [
+          129,
+          264
+        ],
+        "target": [
+          163,
+          196,
+          230
+        ],
+        "geometry_only_baseline": 1.7459720373153687,
+        "abs_log_baseline": 0.5573114420058705
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 165,
+        "start_fraction": 0.1,
+        "context": [
+          11,
+          176
+        ],
+        "target": [
+          52,
+          94,
+          135
+        ],
+        "geometry_only_baseline": 2.6899571418762207,
+        "abs_log_baseline": 0.9895252610988039
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 165,
+        "start_fraction": 0.5,
+        "context": [
+          56,
+          221
+        ],
+        "target": [
+          97,
+          138,
+          180
+        ],
+        "geometry_only_baseline": 2.41644287109375,
+        "abs_log_baseline": 0.8822965708457048
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 165,
+        "start_fraction": 0.9,
+        "context": [
+          102,
+          267
+        ],
+        "target": [
+          143,
+          184,
+          226
+        ],
+        "geometry_only_baseline": 2.1908864974975586,
+        "abs_log_baseline": 0.7843062552995534
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 192,
+        "start_fraction": 0.1,
+        "context": [
+          9,
+          201
+        ],
+        "target": [
+          57,
+          105,
+          153
+        ],
+        "geometry_only_baseline": 3.023482084274292,
+        "abs_log_baseline": 1.1064091752213612
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 192,
+        "start_fraction": 0.5,
+        "context": [
+          43,
+          235
+        ],
+        "target": [
+          91,
+          139,
+          187
+        ],
+        "geometry_only_baseline": 2.826429843902588,
+        "abs_log_baseline": 1.0390143759875892
+      },
+      {
+        "scene": "000c3ab189999a83",
+        "chunk": "000000.torch",
+        "separation": 192,
+        "start_fraction": 0.9,
+        "context": [
+          77,
+          269
+        ],
+        "target": [
+          125,
+          173,
+          221
+        ],
+        "geometry_only_baseline": 2.6240921020507812,
+        "abs_log_baseline": 0.9647349703327702
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 45,
+        "start_fraction": 0.1,
+        "context": [
+          23,
+          68
+        ],
+        "target": [
+          34,
+          46,
+          57
+        ],
+        "geometry_only_baseline": 0.38641995191574097,
+        "abs_log_baseline": 0.9508305425841308
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 45,
+        "start_fraction": 0.5,
+        "context": [
+          114,
+          159
+        ],
+        "target": [
+          125,
+          136,
+          148
+        ],
+        "geometry_only_baseline": 0.43679505586624146,
+        "abs_log_baseline": 0.8282911736030445
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 45,
+        "start_fraction": 0.9,
+        "context": [
+          205,
+          250
+        ],
+        "target": [
+          216,
+          228,
+          239
+        ],
+        "geometry_only_baseline": 0.48727306723594666,
+        "abs_log_baseline": 0.7189306000301919
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 75,
+        "start_fraction": 0.1,
+        "context": [
+          20,
+          95
+        ],
+        "target": [
+          39,
+          58,
+          76
+        ],
+        "geometry_only_baseline": 0.6502130627632141,
+        "abs_log_baseline": 0.4304551809370046
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 75,
+        "start_fraction": 0.5,
+        "context": [
+          99,
+          174
+        ],
+        "target": [
+          118,
+          136,
+          155
+        ],
+        "geometry_only_baseline": 0.7330974340438843,
+        "abs_log_baseline": 0.310476660903471
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 75,
+        "start_fraction": 0.9,
+        "context": [
+          178,
+          253
+        ],
+        "target": [
+          197,
+          216,
+          234
+        ],
+        "geometry_only_baseline": 0.8058255910873413,
+        "abs_log_baseline": 0.21588794811992462
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 105,
+        "start_fraction": 0.1,
+        "context": [
+          17,
+          122
+        ],
+        "target": [
+          43,
+          70,
+          96
+        ],
+        "geometry_only_baseline": 0.9313576221466064,
+        "abs_log_baseline": 0.07111194856001407
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 105,
+        "start_fraction": 0.5,
+        "context": [
+          84,
+          189
+        ],
+        "target": [
+          110,
+          136,
+          163
+        ],
+        "geometry_only_baseline": 1.0281956195831299,
+        "abs_log_baseline": 0.027805440353135116
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 105,
+        "start_fraction": 0.9,
+        "context": [
+          151,
+          256
+        ],
+        "target": [
+          177,
+          204,
+          230
+        ],
+        "geometry_only_baseline": 1.1070480346679688,
+        "abs_log_baseline": 0.10169704453575433
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 135,
+        "start_fraction": 0.1,
+        "context": [
+          14,
+          149
+        ],
+        "target": [
+          48,
+          82,
+          115
+        ],
+        "geometry_only_baseline": 1.2145447731018066,
+        "abs_log_baseline": 0.19436933424109995
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 135,
+        "start_fraction": 0.5,
+        "context": [
+          69,
+          204
+        ],
+        "target": [
+          103,
+          136,
+          170
+        ],
+        "geometry_only_baseline": 1.3139052391052246,
+        "abs_log_baseline": 0.27300380110363265
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 135,
+        "start_fraction": 0.9,
+        "context": [
+          124,
+          259
+        ],
+        "target": [
+          158,
+          192,
+          225
+        ],
+        "geometry_only_baseline": 1.4173566102981567,
+        "abs_log_baseline": 0.3487935947469299
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 165,
+        "start_fraction": 0.1,
+        "context": [
+          11,
+          176
+        ],
+        "target": [
+          52,
+          94,
+          135
+        ],
+        "geometry_only_baseline": 1.5131902694702148,
+        "abs_log_baseline": 0.4142201833240071
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 165,
+        "start_fraction": 0.5,
+        "context": [
+          54,
+          219
+        ],
+        "target": [
+          95,
+          136,
+          178
+        ],
+        "geometry_only_baseline": 1.6080679893493652,
+        "abs_log_baseline": 0.4750334517966037
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 165,
+        "start_fraction": 0.9,
+        "context": [
+          97,
+          262
+        ],
+        "target": [
+          138,
+          180,
+          221
+        ],
+        "geometry_only_baseline": 1.7007529735565186,
+        "abs_log_baseline": 0.5310710786210541
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 192,
+        "start_fraction": 0.1,
+        "context": [
+          8,
+          200
+        ],
+        "target": [
+          56,
+          104,
+          152
+        ],
+        "geometry_only_baseline": 1.7860125303268433,
+        "abs_log_baseline": 0.5799854982901909
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 192,
+        "start_fraction": 0.5,
+        "context": [
+          40,
+          232
+        ],
+        "target": [
+          88,
+          136,
+          184
+        ],
+        "geometry_only_baseline": 1.8698010444641113,
+        "abs_log_baseline": 0.6258320318716232
+      },
+      {
+        "scene": "6ca4076fadf3200e",
+        "chunk": "000001.torch",
+        "separation": 192,
+        "start_fraction": 0.9,
+        "context": [
+          73,
+          265
+        ],
+        "target": [
+          121,
+          169,
+          217
+        ],
+        "geometry_only_baseline": 1.9528411626815796,
+        "abs_log_baseline": 0.6692853186749396
+      }
+    ]
+  },
+  "conditions": {
+    "official_native": "released checkpoint under official experiment convention",
+    "repo_default_raw": "same checkpoint after upstream dataset-default baseline normalization",
+    "repo_default_compiled": "same normalized API with existing declarative UnitRepair compiler",
+    "outer_unit_adapter": "simple known-global-unit baseline that converts normalized camera/bounds back to checkpoint units before the model and returns to normalized rendering convention"
+  },
+  "thresholds": {
+    "raw_rgb_material_mae_gt": 0.01,
+    "compiled_rgb_mae_lt": 0.005,
+    "compiled_geometry_max_rel_l2_lt": 0.02,
+    "outer_adapter_rgb_mae_lt": 1e-05,
+    "compiled_abs_psnr_delta_db_lt": 0.05,
+    "compiled_abs_ssim_delta_lt": 0.001,
+    "far_baseline_factor": 1.5,
+    "far_raw_material_fraction_ge": 0.75,
+    "near_baseline_factor": 1.1,
+    "near_raw_nonmaterial_fraction_ge": 1.0,
+    "spearman_abs_log_baseline_vs_raw_geometry_ge": 0.6,
+    "far_median_geometry_improvement_ge": 20.0
+  },
+  "reporting_policy": "Report all 36 pairs, all continuous mapping and GT-quality metrics, both positive and negative gates. No pair may be dropped after inference.",
+  "claim_boundary": "This tests a real configuration-composition surface in the pinned MVSplat repository. The official experiment intentionally disables the dataset default, so this is not an upstream bug claim. The dose-response experiment tests compatibility when independently reused default preprocessing is composed with the released checkpoint."
+}
