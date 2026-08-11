@@ -12,7 +12,7 @@ UnitRepair3D treats **world gauge as a software ABI** for frozen feed-forward 3D
 
 - `src/` — physical type graph, semantic contracts, UnitTrace, UnitRepair compiler, validation certificates, and unit-gauge utilities.
 - `specs/` — declarative adapters for DepthSplat, MVSplat, F4Splat, and Instant-NuRec. The specs contain semantic physical relations and attachment locations, **not hand-written repair factors**.
-- `tests/` — 79 unit tests covering dimensional types, compiler behavior, tracing, fail-closed constraints, repair-group selection, and native identity logic.
+- `tests/` — 82 unit tests covering dimensional types, compiler behavior, tracing, fail-closed constraints, repair-group selection, and native identity logic.
 - `experiments/` — frozen protocols, preregistrations, GPU runners, summarizers, paper-table/figure builders, and executable claim verifiers.
 - `results/` — committed machine-readable result artifacts used by the verifiers and paper-asset generators.
 - `paper_assets/` — verifier-backed figures and captions.
@@ -55,7 +55,7 @@ bash scripts/verify_release.sh
 Expected top-level outcomes:
 
 ```text
-79 passed
+82 passed
 headline claims: 47 / 47
 paper figure verification: 7 / 7
 ```

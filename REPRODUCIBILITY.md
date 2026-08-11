@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 79/79 tests, 47/47 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 82/82 tests, 47/47 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 

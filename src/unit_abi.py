@@ -6,10 +6,11 @@ single globally reparameterized scene, but it is insufficient when a pipeline
 contains independently frozen components whose numeric length conventions are
 not the same, or when a unit conversion is introduced at an internal API.
 
-This module keeps the original compiler untouched and adds two primitives:
+This module keeps the original compiler untouched and adds three primitives:
 
 * :func:`link_tensor_units` converts a typed tensor between two numeric unit
   ABIs without changing the represented physical quantity.
+* :class:`PhysicalInterfaceLink` bundles multiple `L^k` carriers into one composable source/target ABI boundary.
 * :func:`install_multigauge_repair` installs one compiled RepairPlan while
   resolving a potentially different current/reference ratio per contract.
 
@@ -63,6 +64,137 @@ class UnitABI:
     def ratio_to(self, target: "UnitABI") -> float:
         """Return u_source / u_target for numeric source -> target conversion."""
         return float(self.length_unit / target.length_unit)
+
+
+@dataclass(frozen=True)
+class TypedPhysicalPort:
+    """One named physical carrier crossing a software interface.
+
+    ``exponent`` is the length exponent ``k`` in ``L^k``.  A port is deliberately
+    just a name plus a physical exponent: shapes, dtypes, and application-level
+    semantics remain responsibilities of the surrounding model adapter.
+    """
+
+    name: str
+    exponent: int
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("TypedPhysicalPort.name must be non-empty")
+        object.__setattr__(self, "exponent", int(self.exponent))
+
+
+@dataclass(frozen=True)
+class PhysicalInterfaceLink:
+    """A composable ABI link for all typed carriers on one component boundary.
+
+    The link says that the *same physical quantities* are emitted in ``source``
+    numerical units and consumed in ``target`` numerical units.  Different ports
+    may carry different powers of length, so one interface can convert depth
+    (``L^1``), inverse depth (``L^-1``), covariance (``L^2``), and appearance
+    (``L^0``) with one shared world-gauge ratio.
+
+    This is intentionally a software-linking primitive rather than a semantic
+    inference primitive.  Unknown ports fail closed; callers must provide the
+    physical exponents by declaration or an independently certified synthesis
+    procedure.
+    """
+
+    name: str
+    source: UnitABI
+    target: UnitABI
+    ports: tuple[TypedPhysicalPort, ...]
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("PhysicalInterfaceLink.name must be non-empty")
+        names = [p.name for p in self.ports]
+        if not names:
+            raise ValueError("PhysicalInterfaceLink requires at least one typed port")
+        if len(set(names)) != len(names):
+            raise ValueError("PhysicalInterfaceLink port names must be unique")
+
+    @property
+    def source_unit_over_target_unit(self) -> float:
+        return self.source.ratio_to(self.target)
+
+    def port(self, name: str) -> TypedPhysicalPort:
+        for item in self.ports:
+            if item.name == name:
+                return item
+        raise KeyError(f"unknown physical ABI port {name!r} on {self.name!r}")
+
+    def factor(self, name: str) -> float:
+        """Return the numeric source -> target factor for one typed port."""
+        p = self.port(name)
+        return float(self.source_unit_over_target_unit ** p.exponent)
+
+    def convert(self, name: str, x: Tensor) -> Tensor:
+        """Convert one named carrier while preserving its physical quantity."""
+        p = self.port(name)
+        return link_tensor_units(
+            x,
+            exponent=p.exponent,
+            source_unit_over_target_unit=self.source_unit_over_target_unit,
+        )
+
+    def inverse(self, *, name: str | None = None) -> "PhysicalInterfaceLink":
+        return PhysicalInterfaceLink(
+            name=name or f"inverse({self.name})",
+            source=self.target,
+            target=self.source,
+            ports=self.ports,
+        )
+
+    def compose(
+        self,
+        next_link: "PhysicalInterfaceLink",
+        *,
+        name: str | None = None,
+    ) -> "PhysicalInterfaceLink":
+        """Compose two adjacent links and fail closed on incompatible ABIs/ports."""
+        if self.target != next_link.source:
+            raise ValueError(
+                "cannot compose physical ABI links with different intermediate ABIs"
+            )
+        left = {(p.name, p.exponent) for p in self.ports}
+        right = {(p.name, p.exponent) for p in next_link.ports}
+        if left != right:
+            raise ValueError(
+                "cannot compose physical ABI links with different typed port sets"
+            )
+        return PhysicalInterfaceLink(
+            name=name or f"{self.name}>>{next_link.name}",
+            source=self.source,
+            target=next_link.target,
+            ports=self.ports,
+        )
+
+    def certificate(self) -> dict:
+        """Return a deterministic audit record of every typed conversion factor."""
+        ratio = self.source_unit_over_target_unit
+        rows = [
+            {
+                "port": p.name,
+                "length_exponent": p.exponent,
+                "factor": float(ratio ** p.exponent),
+            }
+            for p in self.ports
+        ]
+        return {
+            "name": self.name,
+            "source_abi": {
+                "name": self.source.name,
+                "length_unit": self.source.length_unit,
+            },
+            "target_abi": {
+                "name": self.target.name,
+                "length_unit": self.target.length_unit,
+            },
+            "source_unit_over_target_unit": ratio,
+            "ports": rows,
+            "exact_identity_link": self.source == self.target,
+        }
 
 
 def link_tensor_units(

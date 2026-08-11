@@ -5,6 +5,8 @@ import torch
 from torch import nn
 
 from src.unit_abi import (
+    PhysicalInterfaceLink,
+    TypedPhysicalPort,
     UnitABI,
     UnitGaugeRegistry,
     install_multigauge_repair,
@@ -48,6 +50,71 @@ def test_unit_abi_rejects_nonpositive_units_and_ratios():
     with pytest.raises(ValueError):
         link_tensor_units(
             torch.ones(1), exponent=1, source_unit_over_target_unit=0.0
+        )
+
+
+def test_physical_interface_link_converts_mixed_length_powers():
+    meters = UnitABI("meter checkpoint", 1.0)
+    centimeters = UnitABI("centimeter API", 0.01)
+    link = PhysicalInterfaceLink(
+        "metric API",
+        meters,
+        centimeters,
+        (
+            TypedPhysicalPort("depth", 1),
+            TypedPhysicalPort("disparity", -1),
+            TypedPhysicalPort("covariance", 2),
+            TypedPhysicalPort("rgb", 0),
+        ),
+    )
+    assert link.factor("depth") == pytest.approx(100.0)
+    assert link.factor("disparity") == pytest.approx(0.01)
+    assert link.factor("covariance") == pytest.approx(10000.0)
+    assert torch.equal(link.convert("depth", torch.tensor([2.0])), torch.tensor([200.0]))
+    assert torch.equal(link.convert("disparity", torch.tensor([0.5])), torch.tensor([0.005]))
+    rgb = torch.tensor([0.2, 0.7])
+    assert link.convert("rgb", rgb) is rgb
+
+
+def test_physical_interface_links_compose_and_invert_exactly():
+    ports = (TypedPhysicalPort("depth", 1), TypedPhysicalPort("inverse_depth", -1))
+    meters = UnitABI("m", 1.0)
+    centimeters = UnitABI("cm", 0.01)
+    millimeters = UnitABI("mm", 0.001)
+    m_to_cm = PhysicalInterfaceLink("m->cm", meters, centimeters, ports)
+    cm_to_mm = PhysicalInterfaceLink("cm->mm", centimeters, millimeters, ports)
+    m_to_mm = m_to_cm.compose(cm_to_mm)
+    x = torch.tensor([1.25])
+    assert torch.equal(m_to_mm.convert("depth", x), torch.tensor([1250.0]))
+    assert torch.allclose(
+        m_to_mm.inverse().convert("depth", m_to_mm.convert("depth", x)), x
+    )
+    cert = m_to_mm.certificate()
+    assert cert["source_unit_over_target_unit"] == pytest.approx(1000.0)
+    factors = {row["port"]: row["factor"] for row in cert["ports"]}
+    assert factors == pytest.approx({"depth": 1000.0, "inverse_depth": 0.001})
+
+
+def test_physical_interface_link_fails_closed_on_unknown_or_incompatible_ports():
+    meters = UnitABI("m", 1.0)
+    centimeters = UnitABI("cm", 0.01)
+    millimeters = UnitABI("mm", 0.001)
+    depth = PhysicalInterfaceLink(
+        "depth", meters, centimeters, (TypedPhysicalPort("depth", 1),)
+    )
+    with pytest.raises(KeyError):
+        depth.convert("covariance", torch.ones(1))
+    with pytest.raises(ValueError):
+        depth.compose(
+            PhysicalInterfaceLink(
+                "wrong-mid", millimeters, meters, (TypedPhysicalPort("depth", 1),)
+            )
+        )
+    with pytest.raises(ValueError):
+        depth.compose(
+            PhysicalInterfaceLink(
+                "wrong-port", centimeters, meters, (TypedPhysicalPort("depth", 2),)
+            )
         )
 
 

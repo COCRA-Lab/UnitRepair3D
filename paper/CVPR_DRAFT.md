@@ -94,6 +94,8 @@ so the internal mismatch survives every outer global compensation scale. This is
 
 `UnitGaugeRegistry` assigns a potentially different current/reference ratio to each contract or repair group. `install_multigauge_repair` delegates each local contract to the original UnitRepair compiler and fails closed on missing or nonpositive gauge bindings.
 
+For component composition, we expose the same semantics as a typed software-linking IR. A `PhysicalInterfaceLink` names source and target gauges and a set of physical ports, allowing one boundary to convert depth (`L^1`), inverse depth (`L^-1`), covariance (`L^2`), and appearance (`L^0`) with one ratio. Links compose only when the intermediate ABI and typed port sets agree; inversion and identity certificates are executable. Thus preprocessing conventions, internal learned interfaces, and explicit checkpoint carriers can share one linker abstraction rather than separate project-specific normalization code.
+
 ## 4. Runtime Candidate Generation and Semantic Certification
 
 The original system could automatically evaluate a supplied candidate set but still relied on model/source-informed candidate generation. We separate **location proposal** from **semantic proof**.
