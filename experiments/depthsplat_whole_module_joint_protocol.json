@@ -1,0 +1,33 @@
+{
+  "name": "DepthSplat task-held-out whole-model module-by-channel-by-physical-exponent synthesis",
+  "status": "frozen before any whole-model scanner or candidate-certificate evaluation on these four task-held-out scenes",
+  "date": "2026-08-11",
+  "model": "DepthSplat released DL3DV checkpoint",
+  "scene_selection_role": "four DL3DV-99 scenes from distinct chunks with zero references in targeted semantic, untyped-discovery, repair-closure, trace-bracket, internal-ABI, first-leak, ablation, contract-robustness, hypothesis-search, joint-synthesis, or boundary-ranking artifacts at freeze time; pure breadth/prevalence use does not disqualify a scene",
+  "scenes": [
+    {"chunk": "000011.torch", "scene": "374ffd0c5ff8e544f588f1da3ce0d5b69dc39ff3af95d7ccec480fe5e533c45e"},
+    {"chunk": "000013.torch", "scene": "41036716da7efda334c1d434c4141d15642e0e02f881a01b6c8c36f8bea64c45"},
+    {"chunk": "000014.torch", "scene": "484c0aca40c1087f196d2caf3c8cb463864c08e60b98326ca02eb6dae8ce4984"},
+    {"chunk": "000042.torch", "scene": "e78f8cebd2bd93d960bfaeac18fac0bb2524f15c44288903cd20b73e599e8a81"}
+  ],
+  "whole_model_candidate_generator": "experiments/untyped_boundary_anomaly_scan.py",
+  "whole_model_candidate_generator_sha256": "81ed23aec0720f52bba453a8b23d1f7cbd4e25ecf7023290a9850a3f33d75819",
+  "development_ranking_rule": "experiments/replay_boundary_histogram_ranking.py",
+  "development_ranking_rule_sha256": "7720f784443bc80517b09b3859995ec590fe057f4ea4648ac276d1da74d528ea",
+  "fixed_surrounding_contract_spec": "experiments/depthsplat_whole_module_fixed_context.json",
+  "fixed_surrounding_contract_spec_sha256": "19cc4f6ddcec11c6c48c0b339a4fe99bfd6434c2b0b4e942237f1f189e6da6b1",
+  "candidate_generator_scales": [0.5, 2.0],
+  "candidate_generator_top_modules": 5,
+  "candidate_channel_policy": "for each of the first five positive deduplicated module candidates, emit the maximum-L0-residual center channel and its immediate valid siblings; the module rank itself uses only sparse empirical-exponent histogram disagreement and does not require a reliable dissenting exponent",
+  "candidate_exponents": [-2, -1, 0, 1, 2],
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "boundary_thresholds": {
+    "rendered_rgb_mae_lt": 0.002,
+    "typed_gap_lt": 0.05
+  },
+  "selection_policy": "cross every runtime-generated top-module, local-channel, and frozen integer exponent candidate; compile it together with the target-free fixed surrounding contracts; require exact checkpoint-native identity, full typed re-audit closure, rendered RGB L0 at all four unit actions, and unique acceptance",
+  "fail_closed_policy": "fail and report if fewer than five positive module candidates are generated, if the selected hypothesis is not unique, if any scanner/protocol/spec hash changes, if any expected target is visible to the execution runner, or if any scene result is missing; top-K, scenes, thresholds, exponent family, and channel-neighborhood policy may not be changed after held-out inference",
+  "expected_target_visible_to_runner": false,
+  "reporting_policy": "report the complete top-five module ranking, each module's channel orbit, every module-by-channel-by-exponent candidate, all certificate components, and all four scenes even on ambiguity or failure",
+  "claim_boundary": "This tests prospective whole-model learned-input discovery plus joint channel/type synthesis for one previously validated DepthSplat physical interface while other surrounding contracts remain fixed in a target-free spec. It removes the supplied target module path for this tested interface; it is not arbitrary whole-program semantic inference, scalar/literal discovery, or a claim that every physical interface must have a sparse channel-histogram signature."
+}

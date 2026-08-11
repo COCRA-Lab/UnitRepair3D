@@ -1,0 +1,47 @@
+{
+  "name": "DepthSplat fixed surrounding contracts for held-out whole-model input discovery",
+  "physical_types": {
+    "anchors": {
+      "inverse_depth": -1,
+      "inverse_depth_residual": -1,
+      "gaussian_scale": 1,
+      "gaussian_covariance": 2,
+      "projective_min_z": 1
+    },
+    "constraints": []
+  },
+  "module_contracts": [
+    {
+      "name": "DepthSplat fixed inverse-depth residual upsampler",
+      "module_path": "depth_predictor.upsampler",
+      "input_ports": [
+        {"kwarg_name": "depth", "rules": [{"type": "inverse_depth", "label": "coarse inverse depth"}]}
+      ],
+      "output_rules": [{"type": "inverse_depth_residual", "label": "inverse-depth residual"}],
+      "trace_nodes": ["fixed_low_inv", "fixed_residual_inv"],
+      "repair_group": "fixed_inverse_depth_refiner"
+    },
+    {
+      "name": "DepthSplat fixed Gaussian metric-size output",
+      "module_path": "gaussian_adapter",
+      "output_attributes": [
+        {"attribute": "covariances", "type": "gaussian_covariance"},
+        {"attribute": "scales", "type": "gaussian_scale", "required": false}
+      ],
+      "trace_nodes": ["fixed_gaussian_cov"],
+      "repair_group": "fixed_gaussian_size"
+    }
+  ],
+  "literal_contracts": [
+    {
+      "name": "DepthSplat fixed projective-warp minimum Z",
+      "module": "src.model.encoder.unimatch.mv_unimatch",
+      "function": "warp_with_pose_depth_candidates",
+      "kwarg_name": "clamp_min_depth",
+      "type": "projective_min_z",
+      "default_value": 0.001,
+      "trace_nodes": ["fixed_projective_warp"]
+    }
+  ],
+  "claim_boundary": "This fixed context intentionally contains no held-out learned input module, channel, semantic type name, or exponent. It supplies only previously validated surrounding interfaces and the projective length literal."
+}

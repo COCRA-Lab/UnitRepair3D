@@ -1,0 +1,25 @@
+{
+  "name": "Expected-result preregistration for DepthSplat whole-model module-by-channel-by-type synthesis",
+  "status": "frozen before any held-out whole-model scanner or candidate-certificate evaluation; this file is not read by the execution runner",
+  "date": "2026-08-11",
+  "execution_protocol": "experiments/depthsplat_whole_module_joint_protocol.json",
+  "execution_protocol_sha256": "b1d171f910a09c1090eddb7a15334c020a20b106bb038f01ab9c393359939e5c",
+  "execution_runner": "experiments/depthsplat_whole_module_joint.py",
+  "execution_runner_sha256": "a993c176966e6c13612da2a9417c83dd6eca97134b582ff535cc334f5d77b369",
+  "target_free_support": "experiments/depthsplat_answer_free_support.py",
+  "target_free_support_sha256": "231dd864d3659ccb8d0b347a580703d34a23e5a1ed276263d2d2947e0ff12ead",
+  "deterministic_summarizer": "experiments/summarize_depthsplat_whole_module_joint.py",
+  "deterministic_summarizer_sha256": "ca2faa50a9c6de76c7ac81d68b1bef956b2868a4405a83217eef47cbef43d1ca",
+  "expected": {
+    "module_path": "gaussian_regressor",
+    "input_port": "arg0",
+    "channel": 3,
+    "physical_exponent": 1,
+    "unique_selection_required": true,
+    "scene_successes_required": 4,
+    "scene_total": 4,
+    "module_must_be_within_frozen_top_k": 5
+  },
+  "negative_outcome_policy": "If the expected module is absent from the frozen top five on any scene, if the generated local channel neighborhood excludes channel 3, if the unique accepted hypothesis differs from the expected module/channel/exponent, or if any native/typed/RGB certificate gate fails, preserve the failure and do not expand top-K, modify the ranker, change scenes, tune thresholds, or alter the exponent family.",
+  "interpretation_boundary": "A 4/4 success would support prospective removal of the supplied module path for this tested learned input interface under fixed surrounding contracts. It would not establish universal whole-program semantic inference."
+}
