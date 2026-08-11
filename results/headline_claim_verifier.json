@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 41,
-  "total": 41,
+  "passed": 45,
+  "total": 45,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1268,7 +1268,7 @@
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
+          "semantically certify scanner-generated candidates; discover complete method boundaries for structured outputs; generate scalar-attribute candidates or locations outside the current scanner scopes",
           "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space"
         ],
         "zero_annotation_claim_supported": false
@@ -2027,6 +2027,251 @@
         "results/rgb_prevalence/depthsplat_compiled_*.json",
         "results/mvsplat_21scene/mvsplat_compiled_*.json"
       ]
+    },
+    {
+      "name": "Runtime unit-orbit candidate generation succeeds on 12/12 blind replications across three architectures without reading the target semantic location during candidate generation",
+      "pass": true,
+      "observed": {
+        "DepthSplat": {
+          "successes": 4,
+          "total": 4,
+          "form": "input channel"
+        },
+        "MVSplat": {
+          "successes": 4,
+          "total": 4,
+          "form": "input channel"
+        },
+        "F4Splat": {
+          "successes": 4,
+          "total": 4,
+          "form": "output attribute",
+          "generated_set": [
+            "harmonics",
+            "opacities",
+            "rotations",
+            "scales"
+          ],
+          "selected": "scales"
+        },
+        "scope": "automatic output-attribute candidate generation inside an already-declared complete F4Splat postprocess interface; semantic L1 assignment and complete method-boundary discovery are not automatic"
+      },
+      "evidence": [
+        "results/untyped_interface_scan_*_blind*.json",
+        "results/f4splat_untyped_output_replication_*.json"
+      ]
+    },
+    {
+      "name": "Internal centimeter/meter ABI faults are not rescued by the frozen global-scale grid; local linking is exact for DepthSplat and materially better but misses the strict 1e-5 MVSplat gate",
+      "pass": true,
+      "observed": {
+        "DepthSplat": {
+          "best_global_scale": "4.0",
+          "best_global_metrics": {
+            "status": "ok",
+            "rgb_mae": 0.19629274308681488,
+            "depth_rel_l2_after_undo": 4.470657825469971,
+            "means_rel_l2_after_undo": 4.551263809204102,
+            "cov_rel_l2_after_undo": 2.655993938446045
+          },
+          "best_global_max_metric": 4.551263809204102,
+          "centimeter_local_metrics": {
+            "rgb_mae": 0.0,
+            "depth_rel_l2_after_undo": 0.0,
+            "means_rel_l2_after_undo": 0.0,
+            "cov_rel_l2_after_undo": 0.0
+          },
+          "centimeter_local_max_metric": 0.0,
+          "centimeter_strict_1e5_gate": true,
+          "minimax_improvement_best_global_over_local": 4.5512638092041013e+30,
+          "binary_exact_local_metrics": {
+            "rgb_mae": 0.0,
+            "depth_rel_l2_after_undo": 0.0,
+            "means_rel_l2_after_undo": 0.0,
+            "cov_rel_l2_after_undo": 0.0
+          },
+          "binary_exact": true
+        },
+        "MVSplat": {
+          "best_global_scale": "1.0",
+          "best_global_metrics": {
+            "status": "ok",
+            "rgb_mae": 0.0677449107170105,
+            "depth_rel_l2_after_undo": 0.6557286977767944,
+            "means_rel_l2_after_undo": 0.6742282509803772,
+            "cov_rel_l2_after_undo": 0.992798388004303
+          },
+          "best_global_max_metric": 0.992798388004303,
+          "centimeter_local_metrics": {
+            "rgb_mae": 9.980380855267867e-05,
+            "depth_rel_l2_after_undo": 0.0027224612422287464,
+            "means_rel_l2_after_undo": 0.0027992515824735165,
+            "cov_rel_l2_after_undo": 0.007243138272315264
+          },
+          "centimeter_local_max_metric": 0.007243138272315264,
+          "centimeter_strict_1e5_gate": false,
+          "minimax_improvement_best_global_over_local": 137.06743550637142,
+          "binary_exact_local_metrics": {
+            "rgb_mae": 0.0,
+            "depth_rel_l2_after_undo": 0.0,
+            "means_rel_l2_after_undo": 0.0,
+            "cov_rel_l2_after_undo": 0.0
+          },
+          "binary_exact": true
+        },
+        "important_negative": "MVSplat centimeter/meter local link does not satisfy the frozen 1e-5 gate"
+      },
+      "evidence": [
+        "results/internal_unit_abi_fault_depthsplat.json",
+        "results/internal_unit_abi_fault_mvsplat.json"
+      ]
+    },
+    {
+      "name": "Power-of-two internal ABI diagnostic restores both real checkpoints exactly, isolating the MVSplat centimeter residual to floating-point unit round-trip amplification",
+      "pass": true,
+      "observed": {
+        "depthsplat": {
+          "rgb_mae": 0.0,
+          "depth_rel_l2_after_undo": 0.0,
+          "means_rel_l2_after_undo": 0.0,
+          "cov_rel_l2_after_undo": 0.0
+        },
+        "mvsplat": {
+          "rgb_mae": 0.0,
+          "depth_rel_l2_after_undo": 0.0,
+          "means_rel_l2_after_undo": 0.0,
+          "cov_rel_l2_after_undo": 0.0
+        }
+      },
+      "evidence": [
+        "results/internal_unit_abi_binary_control_depthsplat.json",
+        "results/internal_unit_abi_binary_control_mvsplat.json"
+      ]
+    },
+    {
+      "name": "Internal centimeter/meter ABI linking replicates on 8/8 additional model-scene pairs with material fault, >20x minimax recovery, bounded local error, and exact power-of-two controls",
+      "pass": true,
+      "observed": {
+        "depthsplat": {
+          "scene_searches": 4,
+          "passes": 4,
+          "fault_max_range": [
+            36.13750457763672,
+            50.04656982421875
+          ],
+          "local_max_range": [
+            0.0,
+            0.0
+          ],
+          "improvement_range": [
+            3.6137504577636716e+31,
+            5.004656982421874e+31
+          ],
+          "binary_exact_scenes": 4,
+          "rows": [
+            {
+              "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94",
+              "chunk": "000034.torch",
+              "centimeter_fault_max_error": 36.13750457763672,
+              "centimeter_local_max_error": 0.0,
+              "centimeter_minimax_improvement": 3.6137504577636716e+31,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_depthsplat_0.json"
+            },
+            {
+              "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a",
+              "chunk": "000015.torch",
+              "centimeter_fault_max_error": 49.791500091552734,
+              "centimeter_local_max_error": 0.0,
+              "centimeter_minimax_improvement": 4.979150009155273e+31,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_depthsplat_1.json"
+            },
+            {
+              "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792",
+              "chunk": "000017.torch",
+              "centimeter_fault_max_error": 41.42442321777344,
+              "centimeter_local_max_error": 0.0,
+              "centimeter_minimax_improvement": 4.142442321777343e+31,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_depthsplat_2.json"
+            },
+            {
+              "scene": "ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a",
+              "chunk": "000036.torch",
+              "centimeter_fault_max_error": 50.04656982421875,
+              "centimeter_local_max_error": 0.0,
+              "centimeter_minimax_improvement": 5.004656982421874e+31,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_depthsplat_3.json"
+            }
+          ]
+        },
+        "mvsplat": {
+          "scene_searches": 4,
+          "passes": 4,
+          "fault_max_range": [
+            0.9992594718933105,
+            1.0002638101577759
+          ],
+          "local_max_range": [
+            0.007014001253992319,
+            0.008906341157853603
+          ],
+          "improvement_range": [
+            112.19640637863557,
+            142.59530874552772
+          ],
+          "binary_exact_scenes": 4,
+          "rows": [
+            {
+              "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94",
+              "chunk": "000034.torch",
+              "centimeter_fault_max_error": 1.0001636743545532,
+              "centimeter_local_max_error": 0.007014001253992319,
+              "centimeter_minimax_improvement": 142.59530874552772,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_mvsplat_0.json"
+            },
+            {
+              "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a",
+              "chunk": "000015.torch",
+              "centimeter_fault_max_error": 1.0002638101577759,
+              "centimeter_local_max_error": 0.007754376158118248,
+              "centimeter_minimax_improvement": 128.993459920122,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_mvsplat_1.json"
+            },
+            {
+              "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792",
+              "chunk": "000017.torch",
+              "centimeter_fault_max_error": 0.9992594718933105,
+              "centimeter_local_max_error": 0.008906341157853603,
+              "centimeter_minimax_improvement": 112.19640637863557,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_mvsplat_2.json"
+            },
+            {
+              "scene": "ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a",
+              "chunk": "000036.torch",
+              "centimeter_fault_max_error": 1.0000721216201782,
+              "centimeter_local_max_error": 0.007800817955285311,
+              "centimeter_minimax_improvement": 128.20093063992044,
+              "binary_exact": true,
+              "all_pass": true,
+              "evidence": "results/internal_unit_abi_multiscene_mvsplat_3.json"
+            }
+          ]
+        }
+      },
+      "evidence": "results/internal_unit_abi_multiscene_*.json"
     }
   ]
 }

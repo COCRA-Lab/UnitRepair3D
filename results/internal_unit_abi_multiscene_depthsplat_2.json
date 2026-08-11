@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "protocol": "experiments/internal_unit_abi_multiscene_protocol.json",
+    "protocol_sha256": "c04bb7d0d5100ec9a662433711958b180d8b7300aa10a293a6b26ed1cb527bc4",
+    "model": "depthsplat",
+    "scene_index": 2,
+    "chunk": "000017.torch",
+    "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792",
+    "claim_boundary": "This replication tests robustness of a deliberately injected internal integration-fault class. It does not claim that the upstream repositories currently contain a meter/centimeter integration bug. The earlier MVSplat 1e-5 centimeter gate remains a negative result."
+  },
+  "centimeter_fault": {
+    "rgb_mae": 0.12374112010002136,
+    "depth_rel_l2": 0.0,
+    "means_rel_l2": 0.0019264648435637355,
+    "cov_rel_l2": 41.42442321777344
+  },
+  "centimeter_fault_max_error": 41.42442321777344,
+  "centimeter_local": {
+    "rgb_mae": 0.0,
+    "depth_rel_l2": 0.0,
+    "means_rel_l2": 0.0,
+    "cov_rel_l2": 0.0
+  },
+  "centimeter_local_max_error": 0.0,
+  "centimeter_minimax_improvement": 4.142442321777343e+31,
+  "binary_local": {
+    "rgb_mae": 0.0,
+    "depth_rel_l2": 0.0,
+    "means_rel_l2": 0.0,
+    "cov_rel_l2": 0.0
+  },
+  "checks": {
+    "fault_material": true,
+    "local_cm_bounded": true,
+    "local_improvement": true,
+    "binary_exact": true
+  },
+  "all_pass": true
+}

@@ -970,6 +970,74 @@ def main() -> None:
             checks,
         )
 
+    abi_ext = load(R / "unit_abi_extension_summary.json")
+    scan = abi_ext["untyped_interface_scan"]
+    f4_auto = abi_ext["f4_untyped_output_candidate_generation"]
+    check(
+        "Runtime unit-orbit candidate generation succeeds on 12/12 blind replications across three architectures without reading the target semantic location during candidate generation",
+        abi_ext["checks"]["automatic_candidate_generation_12_of_12"]
+        and scan["depthsplat"]["rank1_successes"] == scan["depthsplat"]["scene_searches"] == 4
+        and scan["mvsplat"]["rank1_successes"] == scan["mvsplat"]["scene_searches"] == 4
+        and f4_auto["replication"]["passes"] == f4_auto["replication"]["scene_searches"] == 4
+        and f4_auto["replication"]["all_unique_scales"]
+        and all(not row["uses_contract_specs"] and not row["uses_known_semantic_port_locations"] for m in scan.values() for row in m["rows"])
+        and f4_auto["replication"]["all_generation_isolated"]
+        and all(row["candidate_generation_isolated_subprocess"] and not row["candidate_generation_imports_unitrepair_contracts"] and not row["candidate_generation_reads_expected_candidate_set"] and not row["candidate_generation_reads_known_output_path"] for row in f4_auto["replication"]["rows"]),
+        {
+            "DepthSplat": {"successes": scan["depthsplat"]["rank1_successes"], "total": scan["depthsplat"]["scene_searches"], "form": "input channel"},
+            "MVSplat": {"successes": scan["mvsplat"]["rank1_successes"], "total": scan["mvsplat"]["scene_searches"], "form": "input channel"},
+            "F4Splat": {"successes": f4_auto["replication"]["passes"], "total": f4_auto["replication"]["scene_searches"], "form": "output attribute", "generated_set": f4_auto["replication"]["rows"][0]["generated_candidate_attributes"], "selected": "scales"},
+            "scope": f4_auto["scope"],
+        },
+        ["results/untyped_interface_scan_*_blind*.json", "results/f4splat_untyped_output_replication_*.json"],
+        checks,
+    )
+
+    abi = abi_ext["internal_unit_abi"]
+    check(
+        "Internal centimeter/meter ABI faults are not rescued by the frozen global-scale grid; local linking is exact for DepthSplat and materially better but misses the strict 1e-5 MVSplat gate",
+        abi_ext["checks"]["depthsplat_cm_local_link_exact"]
+        and abi_ext["checks"]["mvsplat_cm_strict_gate_preserved_negative"]
+        and abi_ext["checks"]["mvsplat_cm_local_link_materially_beats_global_grid"]
+        and abi["depthsplat"]["best_global_max_metric"] > 1.0
+        and abi["depthsplat"]["centimeter_local_max_metric"] == 0.0
+        and abi["mvsplat"]["best_global_max_metric"] > 0.5
+        and 0.0 < abi["mvsplat"]["centimeter_local_max_metric"] < 0.01,
+        {
+            "DepthSplat": abi["depthsplat"],
+            "MVSplat": abi["mvsplat"],
+            "important_negative": "MVSplat centimeter/meter local link does not satisfy the frozen 1e-5 gate",
+        },
+        ["results/internal_unit_abi_fault_depthsplat.json", "results/internal_unit_abi_fault_mvsplat.json"],
+        checks,
+    )
+
+    check(
+        "Power-of-two internal ABI diagnostic restores both real checkpoints exactly, isolating the MVSplat centimeter residual to floating-point unit round-trip amplification",
+        abi_ext["checks"]["binary_exact_control_both_exact"]
+        and abi["depthsplat"]["binary_exact"]
+        and abi["mvsplat"]["binary_exact"],
+        {m: abi[m]["binary_exact_local_metrics"] for m in ("depthsplat", "mvsplat")},
+        ["results/internal_unit_abi_binary_control_depthsplat.json", "results/internal_unit_abi_binary_control_mvsplat.json"],
+        checks,
+    )
+
+    abi_rep = abi_ext["internal_unit_abi_multiscene_replication"]
+    check(
+        "Internal centimeter/meter ABI linking replicates on 8/8 additional model-scene pairs with material fault, >20x minimax recovery, bounded local error, and exact power-of-two controls",
+        abi_ext["checks"]["internal_abi_multiscene_replication_8_of_8"]
+        and abi_rep["depthsplat"]["passes"] == abi_rep["depthsplat"]["scene_searches"] == 4
+        and abi_rep["mvsplat"]["passes"] == abi_rep["mvsplat"]["scene_searches"] == 4
+        and abi_rep["depthsplat"]["local_max_range"][1] == 0.0
+        and abi_rep["mvsplat"]["local_max_range"][1] < 0.02
+        and abi_rep["mvsplat"]["improvement_range"][0] > 20.0
+        and abi_rep["depthsplat"]["binary_exact_scenes"] == 4
+        and abi_rep["mvsplat"]["binary_exact_scenes"] == 4,
+        abi_rep,
+        "results/internal_unit_abi_multiscene_*.json",
+        checks,
+    )
+
     passed = sum(x["pass"] for x in checks)
     result = {"status": "PASS" if passed == len(checks) else "FAIL", "passed": passed, "total": len(checks), "checks": checks}
     out = ROOT / args.out

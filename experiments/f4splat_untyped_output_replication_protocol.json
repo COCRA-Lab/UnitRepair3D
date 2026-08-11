@@ -1,0 +1,17 @@
+{
+  "name": "F4Splat scanner-generated output candidate multiscene replication",
+  "status": "frozen after one held-out generated-candidate success and before inference on these four replication scenes",
+  "role": "replicate output-attribute candidate generation/selection; scenes are held out from all prior semantic-port, closure, untyped-candidate, and ABI search/development experiments, though they belong to the pre-existing fixed 99-scene breadth cohort",
+  "scenes": [
+    {"chunk": "000021.torch", "scene": "70eac6ff18a1daae4eeccc5eb18723eaf7e029a77e79c79d9573f7bac59ba92b", "official_context_indices": [0, 49]},
+    {"chunk": "000041.torch", "scene": "df29c225863d0173e060b1f3fde4e6eb5a57a4e4edabd397026ba1a028aeb39e", "official_context_indices": [3, 49]},
+    {"chunk": "000009.torch", "scene": "2cbfe28643b6636f9c70813cae7625aa858a352109493ac70fb429ce94dd55b3", "official_context_indices": [0, 49]},
+    {"chunk": "000043.torch", "scene": "eb4cf52988f805e6fce11d1b239fa9de32eb157364cff06ebac0aa50e0a46567", "official_context_indices": [0, 49]}
+  ],
+  "unit_scales": [0.5, 2.0],
+  "budget_ratio": 0.25,
+  "expected_generated_attributes": ["scales", "opacities", "harmonics", "rotations"],
+  "expected_unique_selected_attribute": "scales",
+  "acceptance": "4/4 scenes must generate exactly the frozen four-attribute candidate set without reading semantic specs or the known scale path, and the unchanged native/typed/physical-boundary certificate must uniquely select scales",
+  "claim_boundary": "The scanner automates output-attribute candidate generation inside the already-declared complete F4Splat postprocess interface; complete method-boundary discovery and semantic L^1 assignment remain outside this claim."
+}

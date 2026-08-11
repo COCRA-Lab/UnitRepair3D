@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "model": "depthsplat",
+    "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "uses_contract_specs": false,
+    "uses_known_semantic_port_locations": false,
+    "selection_role": "candidate generation only; empirical exponents are not semantic type certificates",
+    "captured_modules": 558
+  },
+  "ranked_candidates": [
+    {
+      "execution_index": 446,
+      "module_path": "depth_predictor.upsampler.concat_projects.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        353,
+        64,
+        112
+      ],
+      "channels": 353,
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 352
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 352
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 352,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 2.890802229923831e-05,
+          "fit_margin": 0.7905122908077507,
+          "l0_gap": 0.7905602735713053
+        }
+      ],
+      "mixed_dimension_score": 0.7905122908077507
+    },
+    {
+      "execution_index": 0,
+      "module_path": "depth_predictor",
+      "input_port": "arg0",
+      "shape": [
+        1,
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 2,
+      "best_fit_exponent_counts": {
+        "0": 2
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 1,
+      "module_path": "depth_predictor.backbone",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 2,
+      "module_path": "depth_predictor.backbone.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 3,
+      "module_path": "depth_predictor.backbone.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 4,
+      "module_path": "depth_predictor.backbone.relu1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 5,
+      "module_path": "depth_predictor.backbone.layer1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 6,
+      "module_path": "depth_predictor.backbone.layer1.0",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 7,
+      "module_path": "depth_predictor.backbone.layer1.0.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 8,
+      "module_path": "depth_predictor.backbone.layer1.0.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    }
+  ]
+}

@@ -58,6 +58,7 @@ def main() -> None:
     closure_single = load("repair_group_hypothesis_summary.json")
     closure_rep = load("repair_group_multiscene_summary.json")
     native_quality = load("native_quality_21scene_summary.json")
+    abi_ext = load("unit_abi_extension_summary.json")
 
     main_rows = []
     for name, row in multi["checkpoint_instances"].items():
@@ -156,6 +157,7 @@ def main() -> None:
         "physical_types": type_rows,
         "hypothesis_recovery": automation,
         "runtime_overhead": overhead,
+        "unit_abi_extension": abi_ext,
     }
     OUT_JSON.write_text(json.dumps(numbers, indent=2) + "\n")
 
@@ -235,7 +237,7 @@ def main() -> None:
         "",
         f"Current declarative burden across four typed adapters: {annotation['totals']['anchors']} anchors, {annotation['totals']['symbolic_constraints']} symbolic relations, {annotation['totals']['semantic_type_attachments']} semantic attachments, {annotation['totals']['derived_physical_types']} derived physical types, and {annotation['totals']['explicit_compiled_factor_fields']} explicit compiled-factor fields.",
         "",
-        "Candidate generation remains model-informed; given a source-derived candidate set, evaluation and unique fail-closed selection are executable.",
+        "The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation now replicates across three architectures: mixed input interfaces/channels for DepthSplat/MVSplat and structured output attributes inside the declared F4Splat postprocess interface. Semantic typing, complete structured method-boundary discovery, and repair grouping remain nonzero-annotation.",
         "",
         "## Table 6 — Prospectively replicated semantic-port location selection",
         "",
@@ -280,6 +282,26 @@ def main() -> None:
     md += [
         "",
         "The F4Splat negative delta is timing noise, not a speedup claim. The timing study is a descriptive single-scene sanity check, not an architecture-wide upper bound.",
+        "",
+        "## Table 10 — Contract-free runtime interface candidate generation",
+        "",
+        "| Model | Location form | Replication searches | Candidate success | Generated location detail | Target semantic location read? |",
+        "| --- | --- | ---: | ---: | --- | --- |",
+        f"| DepthSplat | input channel | 4 | {abi_ext['untyped_interface_scan']['depthsplat']['rank1_successes']}/4 | channel 352, empirical `L^-1` | no |",
+        f"| MVSplat | input channel | 4 | {abi_ext['untyped_interface_scan']['mvsplat']['rank1_successes']}/4 | channel 35, empirical `L^-1` | no |",
+        f"| F4Splat | output attribute | 4 | {abi_ext['f4_untyped_output_candidate_generation']['replication']['passes']}/4 | four generated siblings; certificate uniquely selects `scales` | no |",
+        f"| **Aggregate** | — | **12** | **{abi_ext['untyped_interface_scan']['depthsplat']['rank1_successes'] + abi_ext['untyped_interface_scan']['mvsplat']['rank1_successes'] + abi_ext['f4_untyped_output_candidate_generation']['replication']['passes']}/12** | — | **no** |",
+        "",
+        "Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses only; semantic type, complete method boundaries for structured outputs, and repair grouping are not inferred automatically.",
+        "",
+        "## Table 11 — Internal unit-ABI mismatch versus global compensation",
+        "",
+        "| Model | Best global scale | Best-global max error | Local cm/m max error | Frozen cm/m `1e-5` gate | Binary-exact local control |",
+        "| --- | ---: | ---: | ---: | --- | --- |",
+        f"| DepthSplat | {abi_ext['internal_unit_abi']['depthsplat']['best_global_scale']} | {fmt(abi_ext['internal_unit_abi']['depthsplat']['best_global_max_metric'])} | {fmt(abi_ext['internal_unit_abi']['depthsplat']['centimeter_local_max_metric'])} | {'PASS' if abi_ext['internal_unit_abi']['depthsplat']['centimeter_strict_1e5_gate'] else 'FAIL'} | {'exact' if abi_ext['internal_unit_abi']['depthsplat']['binary_exact'] else 'nonzero'} |",
+        f"| MVSplat | {abi_ext['internal_unit_abi']['mvsplat']['best_global_scale']} | {fmt(abi_ext['internal_unit_abi']['mvsplat']['best_global_max_metric'])} | {fmt(abi_ext['internal_unit_abi']['mvsplat']['centimeter_local_max_metric'])} | {'PASS' if abi_ext['internal_unit_abi']['mvsplat']['centimeter_strict_1e5_gate'] else 'FAIL'} | {'exact' if abi_ext['internal_unit_abi']['mvsplat']['binary_exact'] else 'nonzero'} |",
+        "",
+        "The MVSplat centimeter/meter gate is intentionally negative. The separately labeled power-of-two diagnostic is exact on both checkpoints and diagnoses finite-precision round-trip amplification; it does not relabel the centimeter result.",
         "",
         "## Separate cross-dataset replication",
         "",
@@ -391,6 +413,40 @@ def main() -> None:
         r"\end{tabular}",
         r"\caption{Standard native novel-view quality on all 48 non-context views of each fixed DL3DV scene. Raw checkpoint and compiler-installed native predictions are pixel-exact, so PSNR/SSIM are unchanged. Absolute quality is descriptive, not an improvement claim.}",
         r"\label{tab:native_quality_identity}",
+        r"\end{table}",
+        "",
+    ]
+
+    tex += [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{llrrl}",
+        r"\toprule",
+        r"Model & Location form & Searches & Success & Generated detail \\",
+        r"\midrule",
+        f"DepthSplat & input channel & 4 & {abi_ext['untyped_interface_scan']['depthsplat']['rank1_successes']}/4 & ch. 352, $L^{{-1}}$ " + "\\\\",
+        f"MVSplat & input channel & 4 & {abi_ext['untyped_interface_scan']['mvsplat']['rank1_successes']}/4 & ch. 35, $L^{{-1}}$ " + "\\\\",
+        f"F4Splat & output attribute & 4 & {abi_ext['f4_untyped_output_candidate_generation']['replication']['passes']}/4 & scales selected " + "\\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Runtime unit-orbit candidate generation on 12 search-held-out model/scene replications across three architectures. Candidate generation does not read the target semantic location; empirical unit orbits do not certify semantics.}",
+        r"\label{tab:untyped_interface_scan}",
+        r"\end{table}",
+        "",
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lrrll}",
+        r"\toprule",
+        r"Model & Global max & Local cm max & cm gate & binary ctrl. \\",
+        r"\midrule",
+        f"DepthSplat & {fmt(abi_ext['internal_unit_abi']['depthsplat']['best_global_max_metric'])} & {fmt(abi_ext['internal_unit_abi']['depthsplat']['centimeter_local_max_metric'])} & {'PASS' if abi_ext['internal_unit_abi']['depthsplat']['centimeter_strict_1e5_gate'] else 'FAIL'} & {'exact' if abi_ext['internal_unit_abi']['depthsplat']['binary_exact'] else 'nonzero'} " + "\\\\",
+        f"MVSplat & {fmt(abi_ext['internal_unit_abi']['mvsplat']['best_global_max_metric'])} & {fmt(abi_ext['internal_unit_abi']['mvsplat']['centimeter_local_max_metric'])} & {'PASS' if abi_ext['internal_unit_abi']['mvsplat']['centimeter_strict_1e5_gate'] else 'FAIL'} & {'exact' if abi_ext['internal_unit_abi']['mvsplat']['binary_exact'] else 'nonzero'} " + "\\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Internal meter/centimeter unit-ABI fault. The local link dominates the frozen whole-model global-scale grid, but MVSplat intentionally retains its failed strict $10^{-5}$ gate. A separately labeled power-of-two numerical control is exact for both models.}",
+        r"\label{tab:internal_unit_abi}",
         r"\end{table}",
         "",
     ]

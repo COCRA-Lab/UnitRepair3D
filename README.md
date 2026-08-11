@@ -12,7 +12,7 @@ UnitRepair3D treats passive changes of world length unit as a metamorphic test f
 
 - `src/` — physical type graph, semantic contracts, UnitTrace, UnitRepair compiler, validation certificates, and unit-gauge utilities.
 - `specs/` — declarative adapters for DepthSplat, MVSplat, F4Splat, and Instant-NuRec. The specs contain semantic physical relations and attachment locations, **not hand-written repair factors**.
-- `tests/` — 74 unit tests covering dimensional types, compiler behavior, tracing, fail-closed constraints, repair-group selection, and native identity logic.
+- `tests/` — 79 unit tests covering dimensional types, compiler behavior, tracing, fail-closed constraints, repair-group selection, and native identity logic.
 - `experiments/` — frozen protocols, preregistrations, GPU runners, summarizers, paper-table/figure builders, and executable claim verifiers.
 - `results/` — committed machine-readable result artifacts used by the verifiers and paper-asset generators.
 - `paper_assets/` — verifier-backed figures and captions.
@@ -30,7 +30,9 @@ Large datasets, released model checkpoints, and third-party source trees are del
 | Semantic port selection | 12 prospective scene/model searches | 12/12 unique correct selections; 0 wrong candidates accepted |
 | Repair closure selection | 8 prospective scene/model searches | 8/8 complete closures recovered; 0 improper closures accepted |
 | Native NVS preservation | DepthSplat + MVSplat, 1008 novel targets/model | every model tensor, pixel, PSNR and SSIM value unchanged at native unit |
-| Strict executable claim ledger | committed artifacts | 41/41 checks pass |
+| Contract-free interface discovery | 12 blind replication searches, 3 architectures | 12/12 automatic candidate searches succeed: input channels for DepthSplat/MVSplat and output attributes for F4Splat, without reading the target semantic location |
+| Internal unit-ABI mismatch | DepthSplat + MVSplat, meter/centimeter fault | local link dominates frozen global-scale compensation; DepthSplat exact, MVSplat strict 1e-5 gate remains negative |
+| Strict executable claim ledger | committed artifacts | 45/45 checks pass |
 
 The ACID raw-RGB prevalence preregistration is intentionally preserved as a **negative result** for the posed models: DepthSplat exceeds the frozen `0.01` raw-RGB threshold in 123/188 cases and MVSplat in 130/188, below the preregistered 90% prevalence gate. The post-hoc typed-geometry analysis does not relabel those cases; it shows that small RGB drift can coexist with large depth/mean/covariance unit-law error. See `paper_assets/figures/fig_acid_visual_vs_geometry.png` and the frozen JSON artifacts.
 
@@ -51,14 +53,16 @@ bash scripts/verify_release.sh
 Expected top-level outcomes:
 
 ```text
-74 passed
-headline claims: 41 / 41
-paper figure verification: 6 / 6
+79 passed
+headline claims: 45 / 45
+paper figure verification: 7 / 7
 ```
 
 Use `python -m pytest`, not a bare `pytest` executable, so the interpreter is unambiguous across virtual environments.
 
 ## Inspect and compile a physical contract
+
+The strengthened method boundary is summarized in [`method/PHYSICAL_UNIT_ABI.md`](method/PHYSICAL_UNIT_ABI.md): known global unit transport is treated as a baseline, while internal unit-ABI mismatches and contract-free runtime candidate generation are the nontrivial extension.
 
 The declarative specifications derive `L^k` exponents symbolically. For example:
 

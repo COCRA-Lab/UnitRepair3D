@@ -1,0 +1,36 @@
+{
+  "name": "Internal physical-unit ABI fault benchmark",
+  "status": "frozen before first execution of this benchmark",
+  "scientific_question": "Can a unit mismatch introduced at one internal learned API be repaired by a single whole-model external scale change, or does it require a local typed unit link?",
+  "scene": {
+    "chunk": "000034.torch",
+    "key": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+    "selection": "first scene in the first DL3DV-99 chunk outside the earlier 21-scene prevalence manifest; selected before benchmark inference"
+  },
+  "source_unit_over_checkpoint_unit": 0.01,
+  "interpretation": "synthetic but software-realistic meter/centimeter API mismatch at one internal physical tensor port; no checkpoint weights are changed",
+  "models": {
+    "depthsplat": {
+      "interface": "gaussian_regressor input channel 3",
+      "physical_exponent": 1,
+      "fault": "upstream provider exposes the metric-depth channel numerically in centimeters while the frozen regressor ABI remains meters"
+    },
+    "mvsplat": {
+      "interface": "depth_predictor.refine_unet input channel cfg.depth_unet_feat_dim+3",
+      "physical_exponent": -1,
+      "fault": "upstream provider exposes coarse disparity under a centimeter length unit while the frozen refiner ABI remains meters"
+    }
+  },
+  "global_compensation_scales": [0.01, 0.03, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 10.0, 30.0, 100.0],
+  "primary_metrics": [
+    "rendered RGB MAE to the unfaulted native checkpoint",
+    "depth relative L2 after external-scale undo",
+    "Gaussian-mean relative L2 after external-scale undo",
+    "Gaussian-covariance relative L2 after external-scale undo"
+  ],
+  "success_definition": {
+    "local_link": "all reported metrics <= 1e-5 on the native external input",
+    "global_compensation": "reported descriptively over the complete frozen grid; no post-hoc grid refinement is used for the headline comparison"
+  },
+  "claim_boundary": "This is an internal integration-fault benchmark, not evidence that the upstream released repositories themselves exchange meters and centimeters at runtime. It tests a deployment/composition failure mode that whole-model passive-unit canonicalization does not target."
+}

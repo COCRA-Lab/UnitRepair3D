@@ -1,0 +1,683 @@
+{
+  "metadata": {
+    "protocol": "experiments/f4splat_untyped_output_candidate_protocol.json",
+    "protocol_sha256": "ec28e91f225dda4214eba0353fc121c2b0978d27d6c414048aa3de0d9b3ff453",
+    "model": "F4Splat released re10k-2view",
+    "chunk": "000017.torch",
+    "scene": "5a27c00f525f5484b7aa0d0107051253bf7bb395bde0b3a4486ff8c52fb4965e",
+    "context_indices": [
+      0,
+      49
+    ],
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "candidate_generation_isolated_subprocess": true,
+    "candidate_generation_imports_unitrepair_contracts": false,
+    "candidate_generation_reads_expected_candidate_set": false,
+    "candidate_generation_reads_known_output_path": false,
+    "evaluation_complete_interface": "encoder.postprocess_3dgs",
+    "claim_boundary": "This automates output-attribute candidate generation inside an already-declared complete interface. It does not automatically discover the complete method boundary or infer semantic physical type from empirical scaling alone."
+  },
+  "leaf_orbits": [
+    {
+      "path": [
+        "gaussians",
+        0,
+        "means"
+      ],
+      "attribute": "means",
+      "best_fit_exponent": 1,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "harmonics"
+      ],
+      "attribute": "harmonics",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "opacities"
+      ],
+      "attribute": "opacities",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "scales"
+      ],
+      "attribute": "scales",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    },
+    {
+      "path": [
+        "gaussians",
+        0,
+        "rotations"
+      ],
+      "attribute": "rotations",
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948
+    }
+  ],
+  "generated_candidate_attributes": [
+    "harmonics",
+    "opacities",
+    "rotations",
+    "scales"
+  ],
+  "selection": {
+    "accepted_labels": [
+      "scales"
+    ],
+    "unique": true,
+    "selected_label": "scales"
+  },
+  "expected_selected_attribute": "scales",
+  "recovered_correct_port": true,
+  "candidates": {
+    "harmonics": {
+      "raw": {
+        "failed_typed_ports": 1,
+        "total_typed_ports": 1,
+        "first_failure": {
+          "contract_name": "F4Splat generated L1 candidate:harmonics",
+          "repair_group": "f4splat_gaussian_size",
+          "side": "output_path:0/*/harmonics",
+          "label": "generated L1:harmonics",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/harmonics|generated L1:harmonics",
+            "contract_name": "F4Splat generated L1 candidate:harmonics",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/harmonics",
+            "label": "generated L1:harmonics",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 1,
+        "module_contracts": [
+          {
+            "name": "F4Splat generated L1 candidate:harmonics",
+            "module_path": "encoder",
+            "method_name": "postprocess_3dgs",
+            "input_ports": [],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [
+              {
+                "path": [
+                  0,
+                  "*",
+                  "harmonics"
+                ],
+                "exponent": 1,
+                "required": true,
+                "label": "generated L1:harmonics"
+              }
+            ],
+            "trace_nodes": [
+              "f4splat_gaussian_scales"
+            ],
+            "repair_group": "f4splat_gaussian_size"
+          }
+        ],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "F4Splat generated L1 candidate:harmonics",
+              "side": "output_path:0/*/harmonics",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/harmonics|generated L1:harmonics",
+            "contract_name": "F4Splat generated L1 candidate:harmonics",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/harmonics",
+            "label": "generated L1:harmonics",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.11030296236276627,
+          "2.0": 0.14870646595954895
+        },
+        "means_relative_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.14870646595954895,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "opacities": {
+      "raw": {
+        "failed_typed_ports": 1,
+        "total_typed_ports": 1,
+        "first_failure": {
+          "contract_name": "F4Splat generated L1 candidate:opacities",
+          "repair_group": "f4splat_gaussian_size",
+          "side": "output_path:0/*/opacities",
+          "label": "generated L1:opacities",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/opacities|generated L1:opacities",
+            "contract_name": "F4Splat generated L1 candidate:opacities",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/opacities",
+            "label": "generated L1:opacities",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 1,
+        "module_contracts": [
+          {
+            "name": "F4Splat generated L1 candidate:opacities",
+            "module_path": "encoder",
+            "method_name": "postprocess_3dgs",
+            "input_ports": [],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [
+              {
+                "path": [
+                  0,
+                  "*",
+                  "opacities"
+                ],
+                "exponent": 1,
+                "required": true,
+                "label": "generated L1:opacities"
+              }
+            ],
+            "trace_nodes": [
+              "f4splat_gaussian_scales"
+            ],
+            "repair_group": "f4splat_gaussian_size"
+          }
+        ],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "F4Splat generated L1 candidate:opacities",
+              "side": "output_path:0/*/opacities",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/opacities|generated L1:opacities",
+            "contract_name": "F4Splat generated L1 candidate:opacities",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/opacities",
+            "label": "generated L1:opacities",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.04126657545566559,
+          "2.0": 0.043093133717775345
+        },
+        "means_relative_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.043093133717775345,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "rotations": {
+      "raw": {
+        "failed_typed_ports": 1,
+        "total_typed_ports": 1,
+        "first_failure": {
+          "contract_name": "F4Splat generated L1 candidate:rotations",
+          "repair_group": "f4splat_gaussian_size",
+          "side": "output_path:0/*/rotations",
+          "label": "generated L1:rotations",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/rotations|generated L1:rotations",
+            "contract_name": "F4Splat generated L1 candidate:rotations",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/rotations",
+            "label": "generated L1:rotations",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 1,
+        "module_contracts": [
+          {
+            "name": "F4Splat generated L1 candidate:rotations",
+            "module_path": "encoder",
+            "method_name": "postprocess_3dgs",
+            "input_ports": [],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [
+              {
+                "path": [
+                  0,
+                  "*",
+                  "rotations"
+                ],
+                "exponent": 1,
+                "required": true,
+                "label": "generated L1:rotations"
+              }
+            ],
+            "trace_nodes": [
+              "f4splat_gaussian_scales"
+            ],
+            "repair_group": "f4splat_gaussian_size"
+          }
+        ],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "F4Splat generated L1 candidate:rotations",
+              "side": "output_path:0/*/rotations",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/rotations|generated L1:rotations",
+            "contract_name": "F4Splat generated L1 candidate:rotations",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/rotations",
+            "label": "generated L1:rotations",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.06258539110422134,
+          "2.0": 0.14564700424671173
+        },
+        "means_relative_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.14564700424671173,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "scales": {
+      "raw": {
+        "failed_typed_ports": 1,
+        "total_typed_ports": 1,
+        "first_failure": {
+          "contract_name": "F4Splat generated L1 candidate:scales",
+          "repair_group": "f4splat_gaussian_size",
+          "side": "output_path:0/*/scales",
+          "label": "generated L1:scales",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/scales|generated L1:scales",
+            "contract_name": "F4Splat generated L1 candidate:scales",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/scales",
+            "label": "generated L1:scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          }
+        ]
+      },
+      "selected_repair_groups": [
+        "f4splat_gaussian_size"
+      ],
+      "plan": {
+        "source": "semantic-contract robustness stress candidate",
+        "conversion_count": 1,
+        "module_contracts": [
+          {
+            "name": "F4Splat generated L1 candidate:scales",
+            "module_path": "encoder",
+            "method_name": "postprocess_3dgs",
+            "input_ports": [],
+            "output_rules": [],
+            "output_attributes": [],
+            "output_paths": [
+              {
+                "path": [
+                  0,
+                  "*",
+                  "scales"
+                ],
+                "exponent": 1,
+                "required": true,
+                "label": "generated L1:scales"
+              }
+            ],
+            "trace_nodes": [
+              "f4splat_gaussian_scales"
+            ],
+            "repair_group": "f4splat_gaussian_size"
+          }
+        ],
+        "literal_contracts": [],
+        "identity_certificate": {
+          "native_inverse_length_ratio": 1.0,
+          "all_factors_at_native_gauge": [
+            1.0
+          ],
+          "conversions": [
+            {
+              "contract": "F4Splat generated L1 candidate:scales",
+              "side": "output_path:0/*/scales",
+              "power_of_a": -1
+            }
+          ],
+          "exact_identity_by_construction": true
+        }
+      },
+      "repaired": {
+        "failed_typed_ports": 0,
+        "total_typed_ports": 1,
+        "first_failure": null,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "encoder#postprocess_3dgs|c0|output_path:0/*/scales|generated L1:scales",
+            "contract_name": "F4Splat generated L1 candidate:scales",
+            "repair_group": "f4splat_gaussian_size",
+            "module_path": "encoder",
+            "side": "output_path:0/*/scales",
+            "label": "generated L1:scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity_max_abs": {
+        "means": 0.0,
+        "scales": 0.0,
+        "opacities": 0.0,
+        "harmonics": 0.0,
+        "context_translation": 0.0
+      },
+      "boundary": {
+        "rgb_mae": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        },
+        "means_relative_l2": {
+          "0.5": 0.0,
+          "2.0": 0.0
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-05,
+            "detail": "max MAE versus native rendering over passive unit actions"
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-06,
+            "detail": "max relative L2 after expected L1 scaling"
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "passed": 6,
-  "total": 6,
+  "passed": 7,
+  "total": 7,
   "all_pass": true,
   "summary": "results/paper_figure_numbers.json",
   "checks": [
@@ -9,17 +9,17 @@
       "pass": true,
       "observed": {
         "figure_summary": {
-          "passed": 41,
-          "total": 41
+          "passed": 45,
+          "total": 45
         },
         "headline": {
-          "passed": 41,
-          "total": 41
+          "passed": 45,
+          "total": 45
         }
       },
       "expected": {
-        "passed": 41,
-        "total": 41
+        "passed": 45,
+        "total": 45
       }
     },
     {
@@ -118,7 +118,102 @@
       }
     },
     {
-      "name": "all six final figure files exist, are nontrivial, and match recorded hashes",
+      "name": "unit-ABI figure preserves 12/12 automatic candidate-generation replications and 8/8 internal-ABI multiscene passes",
+      "pass": true,
+      "observed": {
+        "scanner": {
+          "labels": [
+            "DS1",
+            "DS2",
+            "DS3",
+            "DS4",
+            "MV1",
+            "MV2",
+            "MV3",
+            "MV4"
+          ],
+          "top_scores": [
+            0.7905122908077507,
+            0.7905489248295474,
+            0.7905251864874226,
+            0.7905424897143984,
+            0.7905319839228424,
+            0.7904914492954576,
+            0.790486926688151,
+            0.790530847127606
+          ],
+          "runner_up_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.7905319839228424,
+            0.7904914492954576,
+            0.790486926688151,
+            0.790530847127606
+          ],
+          "input_rank1_successes": 8,
+          "input_total": 8,
+          "f4_output_successes": 4,
+          "f4_output_total": 4,
+          "combined_successes": 12,
+          "combined_total": 12
+        },
+        "replication": {
+          "depthsplat": {
+            "scenes": 4,
+            "passes": 4,
+            "fault_max_range": [
+              36.13750457763672,
+              50.04656982421875
+            ],
+            "local_max_range": [
+              0.0,
+              0.0
+            ],
+            "improvement_range": [
+              3.6137504577636716e+31,
+              5.004656982421874e+31
+            ],
+            "binary_exact_scenes": 4
+          },
+          "mvsplat": {
+            "scenes": 4,
+            "passes": 4,
+            "fault_max_range": [
+              0.9992594718933105,
+              1.0002638101577759
+            ],
+            "local_max_range": [
+              0.007014001253992319,
+              0.008906341157853603
+            ],
+            "improvement_range": [
+              112.19640637863557,
+              142.59530874552772
+            ],
+            "binary_exact_scenes": 4
+          }
+        },
+        "development_global_grid": {
+          "depthsplat": {
+            "best_global_scale": "4.0",
+            "best_global_max_metric": 4.551263809204102,
+            "centimeter_local_max_metric": 0.0,
+            "centimeter_strict_1e5_gate": true
+          },
+          "mvsplat": {
+            "best_global_scale": "1.0",
+            "best_global_max_metric": 0.992798388004303,
+            "centimeter_local_max_metric": 0.007243138272315264,
+            "centimeter_strict_1e5_gate": false
+          }
+        }
+      },
+      "expected": "12/12 candidate generation; 4/4 ABI replication/model; Depth local max 0; MVS local max <0.02; dev MVS strict gate remains FAIL"
+    },
+    {
+      "name": "all eight final figure files exist, are nontrivial, and match recorded hashes",
       "pass": true,
       "observed": [
         {
@@ -180,9 +275,29 @@
           "sha256": "0a405c5dcdd55b9353a07f2266edebb4f13c8a14149f61a3e488e3fefcbd668e",
           "expected_sha256": "0a405c5dcdd55b9353a07f2266edebb4f13c8a14149f61a3e488e3fefcbd668e",
           "pass": true
+        },
+        {
+          "figure": "unit_abi_discovery_and_linking",
+          "format": "pdf",
+          "path": "paper_assets/figures/fig_unit_abi_discovery_and_linking.pdf",
+          "exists": true,
+          "bytes": 22310,
+          "sha256": "78e7ec0abe3fda92d240d0eff5e281aef64ba2d8f1ec2449af41504fc59cdd07",
+          "expected_sha256": "78e7ec0abe3fda92d240d0eff5e281aef64ba2d8f1ec2449af41504fc59cdd07",
+          "pass": true
+        },
+        {
+          "figure": "unit_abi_discovery_and_linking",
+          "format": "png",
+          "path": "paper_assets/figures/fig_unit_abi_discovery_and_linking.png",
+          "exists": true,
+          "bytes": 181834,
+          "sha256": "eecbd18d74e96e172d34735a753fa5c04954465a9a963571ba3c2d405617a4bd",
+          "expected_sha256": "eecbd18d74e96e172d34735a753fa5c04954465a9a963571ba3c2d405617a4bd",
+          "pass": true
         }
       ],
-      "expected": "6 files; each >10kB; exact recorded SHA256"
+      "expected": "8 files; each >10kB; exact recorded SHA256"
     }
   ]
 }

@@ -37,8 +37,8 @@ print(f"physical type constraints: {'PASS' if physical['all_pass'] else 'FAIL'}"
 print(f"contract specs: {'PASS' if contracts['all_pass'] else 'FAIL'}")
 if not (
     headline['status'] == 'PASS'
-    and headline['passed'] == headline['total'] == 41
-    and figures['all_pass'] and figures['passed'] == figures['total'] == 6
+    and headline['passed'] == headline['total'] == 45
+    and figures['all_pass'] and figures['passed'] == figures['total'] == 7
     and physical['all_pass']
     and contracts['all_pass']
 ):

@@ -1,8 +1,8 @@
 {
   "metadata": {
     "strict_verifier": {
-      "passed": 41,
-      "total": 41
+      "passed": 45,
+      "total": 45
     },
     "generator": "experiments/build_paper_figures.py",
     "scientific_policy": "derived visualization only; no new model inference, thresholds, scene selection, or acceptance criteria"
@@ -152,6 +152,104 @@
             "worst_boundary_ratio": 0.2881019376218319,
             "accepted": true,
             "typed_closure": true
+          }
+        }
+      }
+    },
+    "unit_abi_discovery_and_linking": {
+      "files": {
+        "pdf": "paper_assets/figures/fig_unit_abi_discovery_and_linking.pdf",
+        "png": "paper_assets/figures/fig_unit_abi_discovery_and_linking.png",
+        "pdf_sha256": "78e7ec0abe3fda92d240d0eff5e281aef64ba2d8f1ec2449af41504fc59cdd07",
+        "png_sha256": "eecbd18d74e96e172d34735a753fa5c04954465a9a963571ba3c2d405617a4bd"
+      },
+      "numbers": {
+        "scanner": {
+          "labels": [
+            "DS1",
+            "DS2",
+            "DS3",
+            "DS4",
+            "MV1",
+            "MV2",
+            "MV3",
+            "MV4"
+          ],
+          "top_scores": [
+            0.7905122908077507,
+            0.7905489248295474,
+            0.7905251864874226,
+            0.7905424897143984,
+            0.7905319839228424,
+            0.7904914492954576,
+            0.790486926688151,
+            0.790530847127606
+          ],
+          "runner_up_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.7905319839228424,
+            0.7904914492954576,
+            0.790486926688151,
+            0.790530847127606
+          ],
+          "input_rank1_successes": 8,
+          "input_total": 8,
+          "f4_output_successes": 4,
+          "f4_output_total": 4,
+          "combined_successes": 12,
+          "combined_total": 12
+        },
+        "replication": {
+          "depthsplat": {
+            "scenes": 4,
+            "passes": 4,
+            "fault_max_range": [
+              36.13750457763672,
+              50.04656982421875
+            ],
+            "local_max_range": [
+              0.0,
+              0.0
+            ],
+            "improvement_range": [
+              3.6137504577636716e+31,
+              5.004656982421874e+31
+            ],
+            "binary_exact_scenes": 4
+          },
+          "mvsplat": {
+            "scenes": 4,
+            "passes": 4,
+            "fault_max_range": [
+              0.9992594718933105,
+              1.0002638101577759
+            ],
+            "local_max_range": [
+              0.007014001253992319,
+              0.008906341157853603
+            ],
+            "improvement_range": [
+              112.19640637863557,
+              142.59530874552772
+            ],
+            "binary_exact_scenes": 4
+          }
+        },
+        "development_global_grid": {
+          "depthsplat": {
+            "best_global_scale": "4.0",
+            "best_global_max_metric": 4.551263809204102,
+            "centimeter_local_max_metric": 0.0,
+            "centimeter_strict_1e5_gate": true
+          },
+          "mvsplat": {
+            "best_global_scale": "1.0",
+            "best_global_max_metric": 0.992798388004303,
+            "centimeter_local_max_metric": 0.007243138272315264,
+            "centimeter_strict_1e5_gate": false
           }
         }
       }

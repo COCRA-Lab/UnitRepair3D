@@ -254,7 +254,7 @@ This is an internal representation-gauge test, not an external-camera benchmark 
 
 Tracked data: `results/f4splat_internal_unit_gcg_summary.json`.
 
-**Current-runtime reproduction note:** a fresh primitive-only rerun on both scenes at `s={0.5,2}` exactly reproduces the causal primitive result (means/opacity/harmonics gap `0`, raw scale gap `1.0/0.5`, repaired scale gap `0`). The current server rasterizer extension is API-incompatible with the F4Splat fork (`projmatrix_raw` mismatch), so the older render rows above are retained as prior Stage-0 artifacts while the newly rerun primitive evidence is renderer-independent. Fresh files: `results/f4splat_internal_gcg_scene0_2v.jsonl`, `results/f4splat_internal_gcg_scene1_2v.jsonl`.
+**Historical renderer note for the early mechanistic audit:** a fresh primitive-only rerun on both scenes at `s={0.5,2}` exactly reproduces the causal primitive result (means/opacity/harmonics gap `0`, raw scale gap `1.0/0.5`, repaired scale gap `0`). The current server rasterizer extension is API-incompatible with the F4Splat fork (`projmatrix_raw` mismatch), so the older render rows above are retained as prior Stage-0 artifacts while the newly rerun primitive evidence is renderer-independent. Fresh files: `results/f4splat_internal_gcg_scene0_2v.jsonl`, `results/f4splat_internal_gcg_scene1_2v.jsonl`.
 
 ## 6. PF3plat (pose-free residual-risk candidate, static audit only)
 
@@ -332,6 +332,6 @@ If an explicit gauge carrier is available (camera bounds, a known preprocessing 
 ## 9. Audit limitations
 
 - This audit establishes concrete failures in the tested released checkpoints and code paths; it does not claim all 3D reconstruction models violate units equivariance.
-- The official extracted DL3DV subset currently used here has two scenes. Cross-model evidence reduces architecture-specific risk, but broader scene/dataset evaluation is still required for prevalence claims.
+- The earliest mechanistic probes in this audit used two DL3DV scenes. Later frozen extensions in `docs/RESULTS.md` supersede that breadth limitation with 99 independent DL3DV scenes and 94 ACID scenes; the two-scene rows here remain mechanism-localization evidence rather than the prevalence estimate.
 - Exact units-equivariant machine learning is established prior art; the research contribution must be the 3D reconstruction diagnosis, benchmark, typed repair and empirical consequences.
 - The all-target DepthSplat and MVSplat image-space protocols have now been freshly reproduced in the current `.venv`, including an extended `1e-3` to `1e3` unit stress test. F4Splat's official default `gsplat` CUDA extension cannot compile on this server because the CUDA toolkit is unavailable, so its dynamic image result uses a covariance rasterization readout built on the already-working `diff_gaussian_rasterization` API. The F4 image numbers are therefore a gauge-consistency diagnostic, not an official-renderer quality benchmark.

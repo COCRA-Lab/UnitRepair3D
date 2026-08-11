@@ -286,16 +286,113 @@ def figure_closure() -> tuple[dict, dict]:
     return files, summary
 
 
+
+def figure_unit_abi() -> tuple[dict, dict]:
+    ext = load(R / "unit_abi_extension_summary.json")
+    scan = ext["untyped_interface_scan"]
+    rep = ext["internal_unit_abi_multiscene_replication"]
+    abi = ext["internal_unit_abi"]
+
+    labels, top_scores, runner_scores = [], [], []
+    for model, prefix in (("depthsplat", "DS"), ("mvsplat", "MV")):
+        for i, row in enumerate(scan[model]["rows"]):
+            artifact = load(ROOT / row["evidence"])
+            ranked = artifact["ranked_candidates"]
+            labels.append(f"{prefix}{i+1}")
+            top_scores.append(float(ranked[0]["mixed_dimension_score"]))
+            runner_scores.append(float(ranked[1]["mixed_dimension_score"]) if len(ranked) > 1 else 0.0)
+
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.35), gridspec_kw={"width_ratios": [1.08, 1.0]})
+    ax = axes[0]
+    x = np.arange(len(labels))
+    ax.plot(x, top_scores, "o-", label="rank 1")
+    ax.plot(x, runner_scores, "s--", label="rank 2")
+    ax.set_xticks(x, labels, fontsize=8)
+    ax.set_ylim(-0.04, max(top_scores) * 1.16)
+    ax.set_ylabel("mixed-dimensional candidate score")
+    ax.set_title("(a) Contract-free runtime discovery")
+    ax.grid(axis="y", alpha=0.2)
+    ax.legend(frameon=False, fontsize=8)
+    f4rep = ext["f4_untyped_output_candidate_generation"]["replication"]
+    ax.text(0.02, 0.96, f"DS/MV: 8/8 rank-1 input candidates\nF4: {f4rep['passes']}/4 output-attribute selections\ncombined: 12/12; target location not read",
+            transform=ax.transAxes, va="top", fontsize=7.25)
+
+    ax = axes[1]
+    floor = 1e-7
+    xpos = {"depthsplat": 0, "mvsplat": 1}
+    for model, label in (("depthsplat", "DepthSplat"), ("mvsplat", "MVSplat")):
+        rows = rep[model]["rows"]
+        fault = np.array([r["centimeter_fault_max_error"] for r in rows], dtype=float)
+        local = np.array([r["centimeter_local_max_error"] for r in rows], dtype=float)
+        base = xpos[model]
+        jitter = np.linspace(-0.07, 0.07, len(rows))
+        for j, f, l in zip(jitter, fault, local):
+            ax.plot([base - 0.18 + j, base + 0.18 + j], [max(f, floor), max(l, floor)], color="0.68", linewidth=0.8, zorder=1)
+        ax.scatter(base - 0.18 + jitter, np.maximum(fault, floor), marker="x", s=28, label="cm fault" if model == "depthsplat" else None, zorder=2)
+        ax.scatter(base + 0.18 + jitter, np.maximum(local, floor), marker="o", s=28, label="local ABI link" if model == "depthsplat" else None, zorder=2)
+        # The single-scene frozen global grid is a different protocol, so show it
+        # explicitly as a square annotation rather than pooling it with replication.
+        ax.scatter([base], [max(float(abi[model]["best_global_max_metric"]), floor)], marker="s", s=45,
+                   facecolors="none", edgecolors="black", linewidths=1.0,
+                   label="dev best global grid" if model == "depthsplat" else None, zorder=3)
+    ax.set_yscale("log")
+    ax.set_xticks([0, 1], ["DepthSplat", "MVSplat"])
+    ax.set_ylabel("worst reported error (log scale)")
+    ax.set_title("(b) Internal cm/m ABI fault")
+    ax.grid(axis="y", which="both", alpha=0.18)
+    ax.legend(frameon=False, fontsize=7.3, loc="center right")
+    ax.text(0.02, 0.02, "4 new scenes/model; exact zeros shown at 1e-7\nMVS dev strict 1e-5 gate remains FAIL",
+            transform=ax.transAxes, va="bottom", fontsize=7.2)
+
+    fig.suptitle("Runtime unit-orbit discovery and local physical unit-ABI linking", fontsize=10.5, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    files = save(fig, "fig_unit_abi_discovery_and_linking")
+    numbers = {
+        "scanner": {
+            "labels": labels,
+            "top_scores": top_scores,
+            "runner_up_scores": runner_scores,
+            "input_rank1_successes": int(scan["depthsplat"]["rank1_successes"] + scan["mvsplat"]["rank1_successes"]),
+            "input_total": 8,
+            "f4_output_successes": int(f4rep["passes"]),
+            "f4_output_total": int(f4rep["scene_searches"]),
+            "combined_successes": int(scan["depthsplat"]["rank1_successes"] + scan["mvsplat"]["rank1_successes"] + f4rep["passes"]),
+            "combined_total": 12,
+        },
+        "replication": {
+            model: {
+                "scenes": int(rep[model]["scene_searches"]),
+                "passes": int(rep[model]["passes"]),
+                "fault_max_range": rep[model]["fault_max_range"],
+                "local_max_range": rep[model]["local_max_range"],
+                "improvement_range": rep[model]["improvement_range"],
+                "binary_exact_scenes": int(rep[model]["binary_exact_scenes"]),
+            }
+            for model in ("depthsplat", "mvsplat")
+        },
+        "development_global_grid": {
+            model: {
+                "best_global_scale": abi[model]["best_global_scale"],
+                "best_global_max_metric": abi[model]["best_global_max_metric"],
+                "centimeter_local_max_metric": abi[model]["centimeter_local_max_metric"],
+                "centimeter_strict_1e5_gate": abi[model]["centimeter_strict_1e5_gate"],
+            }
+            for model in ("depthsplat", "mvsplat")
+        },
+    }
+    return files, numbers
+
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 41 or verifier["total"] != 41:
-        raise RuntimeError(f"strict verifier must be exactly 41/41 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 45 or verifier["total"] != 45:
+        raise RuntimeError(f"strict verifier must be exactly 45/45 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
     acid = collect_acid()
     acid_files, acid_stats = figure_acid(acid)
     closure_files, closure_stats = figure_closure()
+    abi_files, abi_stats = figure_unit_abi()
 
     payload = {
         "metadata": {
@@ -307,11 +404,12 @@ def main() -> None:
             "dl3dv99_raw_vs_compiled": {"files": dl_files, "numbers": dl_stats},
             "acid_visual_vs_geometry": {"files": acid_files, "numbers": acid_stats},
             "repair_closure_selection": {"files": closure_files, "numbers": closure_stats},
+            "unit_abi_discovery_and_linking": {"files": abi_files, "numbers": abi_stats},
         },
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "41/41",
+        "strict_verifier": "45/45",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "protocol": "experiments/internal_unit_abi_fault_protocol.json",
+    "protocol_sha256": "e8ca6913265d5cea613c96f2e324e06db3d4df2c1cd118885b1883920924ab5e",
+    "scene": {
+      "chunk": "000034.torch",
+      "key": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+      "selection": "first scene in the first DL3DV-99 chunk outside the earlier 21-scene prevalence manifest; selected before benchmark inference"
+    },
+    "source_unit_over_checkpoint_unit": 0.01,
+    "claim_boundary": "This is an internal integration-fault benchmark, not evidence that the upstream released repositories themselves exchange meters and centimeters at runtime. It tests a deployment/composition failure mode that whole-model passive-unit canonicalization does not target."
+  },
+  "model": "MVSplat",
+  "interface": "depth_predictor.refine_unet input channel 35",
+  "source_numeric_fault_factor": 0.01,
+  "global_compensation": {
+    "0.01": {
+      "status": "ok",
+      "rgb_mae": 0.07828647643327713,
+      "depth_rel_l2_after_undo": 0.7457011342048645,
+      "means_rel_l2_after_undo": 0.7667474150657654,
+      "cov_rel_l2_after_undo": 0.9986366033554077
+    },
+    "0.03": {
+      "status": "ok",
+      "rgb_mae": 0.08129198849201202,
+      "depth_rel_l2_after_undo": 0.7442333102226257,
+      "means_rel_l2_after_undo": 0.7652379870414734,
+      "cov_rel_l2_after_undo": 0.9989398717880249
+    },
+    "0.1": {
+      "status": "ok",
+      "rgb_mae": 0.08531400561332703,
+      "depth_rel_l2_after_undo": 0.7377662062644958,
+      "means_rel_l2_after_undo": 0.758588433265686,
+      "cov_rel_l2_after_undo": 0.999138355255127
+    },
+    "0.25": {
+      "status": "ok",
+      "rgb_mae": 0.0840907096862793,
+      "depth_rel_l2_after_undo": 0.722326934337616,
+      "means_rel_l2_after_undo": 0.7427128553390503,
+      "cov_rel_l2_after_undo": 0.9990077614784241
+    },
+    "0.5": {
+      "status": "ok",
+      "rgb_mae": 0.07843390107154846,
+      "depth_rel_l2_after_undo": 0.6921949982643127,
+      "means_rel_l2_after_undo": 0.7117290496826172,
+      "cov_rel_l2_after_undo": 1.0009677410125732
+    },
+    "1.0": {
+      "status": "ok",
+      "rgb_mae": 0.0677449107170105,
+      "depth_rel_l2_after_undo": 0.6557286977767944,
+      "means_rel_l2_after_undo": 0.6742282509803772,
+      "cov_rel_l2_after_undo": 0.992798388004303
+    },
+    "2.0": {
+      "status": "ok",
+      "rgb_mae": 0.06741351634263992,
+      "depth_rel_l2_after_undo": 1.8901971578598022,
+      "means_rel_l2_after_undo": 1.9435317516326904,
+      "cov_rel_l2_after_undo": 1.0051943063735962
+    },
+    "4.0": {
+      "status": "ok",
+      "rgb_mae": 0.06533663719892502,
+      "depth_rel_l2_after_undo": 5.807298183441162,
+      "means_rel_l2_after_undo": 5.971088886260986,
+      "cov_rel_l2_after_undo": 1.4969136714935303
+    },
+    "10.0": {
+      "status": "ok",
+      "rgb_mae": 0.06739678233861923,
+      "depth_rel_l2_after_undo": 7.201440811157227,
+      "means_rel_l2_after_undo": 7.404358386993408,
+      "cov_rel_l2_after_undo": 1.7737659215927124
+    },
+    "30.0": {
+      "status": "ok",
+      "rgb_mae": 0.0744091123342514,
+      "depth_rel_l2_after_undo": 9.112618446350098,
+      "means_rel_l2_after_undo": 9.369392395019531,
+      "cov_rel_l2_after_undo": 2.228785753250122
+    },
+    "100.0": {
+      "status": "ok",
+      "rgb_mae": 0.07439468801021576,
+      "depth_rel_l2_after_undo": 9.198094367980957,
+      "means_rel_l2_after_undo": 9.457259178161621,
+      "cov_rel_l2_after_undo": 2.3226540088653564
+    }
+  },
+  "best_global_scale_on_frozen_grid": "1.0",
+  "best_global_metrics": {
+    "status": "ok",
+    "rgb_mae": 0.0677449107170105,
+    "depth_rel_l2_after_undo": 0.6557286977767944,
+    "means_rel_l2_after_undo": 0.6742282509803772,
+    "cov_rel_l2_after_undo": 0.992798388004303
+  },
+  "local_link_metrics": {
+    "rgb_mae": 9.980380855267867e-05,
+    "depth_rel_l2_after_undo": 0.0027224612422287464,
+    "means_rel_l2_after_undo": 0.0027992515824735165,
+    "cov_rel_l2_after_undo": 0.007243138272315264
+  },
+  "local_link_all_le_1e-5": false
+}

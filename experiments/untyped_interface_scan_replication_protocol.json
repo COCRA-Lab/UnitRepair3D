@@ -1,0 +1,20 @@
+{
+  "name": "Untyped mixed-dimensional interface scanner blind replication",
+  "status": "frozen after one development-scene pilot and before any inference on these four selected physical scenes",
+  "candidate_generation": "scan runtime tensor inputs of all named modules; no UnitRepair contract/spec is read; fit per-channel integer L^k orbit over scales 0.5 and 2.0; rank clean mixed-dimensional inputs",
+  "unit_scales": [0.5, 2.0],
+  "models": ["depthsplat", "mvsplat"],
+  "scenes": [
+    {"chunk": "000034.torch", "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b"},
+    {"chunk": "000015.torch", "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83"},
+    {"chunk": "000017.torch", "scene": "565553aa894be621e8b4773cac288e60ad0c2cf7edb621be62b348c9a0f78380"},
+    {"chunk": "000036.torch", "scene": "cd9c981eeb4a9091547af19181b382698e9d9eee0a838c7c9783a8a268af6aee"}
+  ],
+  "scene_selection": "first available scene from the first four DL3DV-99 chunks outside the original 21-scene cohort after excluding all 20 scenes used by previous semantic-port and closure-search replications",
+  "locked_expected_neighborhoods": {
+    "depthsplat": "depth_predictor.upsampler subtree with a single reliable inverse-length input channel; no exact child path or channel index is supplied to the scanner",
+    "mvsplat": "depth_predictor.refine_unet subtree with a single reliable inverse-length input channel; no exact child path or channel index is supplied to the scanner"
+  },
+  "primary_success": "for each model/scene, rank-1 nonzero-score candidate lies in the locked expected neighborhood and exposes exactly one reliable nonzero L^-1 channel",
+  "claim_boundary": "The scanner generates interface candidates without semantic location annotations; empirical exponents are not semantic types and final repair acceptance still requires independent physical certificates."
+}

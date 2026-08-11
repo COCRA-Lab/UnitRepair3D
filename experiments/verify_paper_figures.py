@@ -54,11 +54,11 @@ def main() -> None:
     add(
         checks,
         "figure generation is anchored to a fully passing strict verifier",
-        strict == {"passed": 41, "total": 41}
-        and headline.get("passed") == 41
-        and headline.get("total") == 41,
+        strict == {"passed": 45, "total": 45}
+        and headline.get("passed") == 45
+        and headline.get("total") == 45,
         {"figure_summary": strict, "headline": {"passed": headline.get("passed"), "total": headline.get("total")}},
-        {"passed": 41, "total": 41},
+        {"passed": 45, "total": 45},
     )
 
     f1 = summary["figures"]["dl3dv99_raw_vs_compiled"]["numbers"]
@@ -132,6 +132,21 @@ def main() -> None:
         expected_closures,
     )
 
+    f4 = summary["figures"]["unit_abi_discovery_and_linking"]["numbers"]
+    add(
+        checks,
+        "unit-ABI figure preserves 12/12 automatic candidate-generation replications and 8/8 internal-ABI multiscene passes",
+        int(f4["scanner"]["combined_successes"]) == int(f4["scanner"]["combined_total"]) == 12
+        and int(f4["scanner"]["input_rank1_successes"]) == int(f4["scanner"]["input_total"]) == 8
+        and int(f4["scanner"]["f4_output_successes"]) == int(f4["scanner"]["f4_output_total"]) == 4
+        and all(f4["replication"][m]["passes"] == f4["replication"][m]["scenes"] == 4 for m in ("depthsplat", "mvsplat"))
+        and f4["replication"]["depthsplat"]["local_max_range"][1] == 0.0
+        and f4["replication"]["mvsplat"]["local_max_range"][1] < 0.02
+        and f4["development_global_grid"]["mvsplat"]["centimeter_strict_1e5_gate"] is False,
+        f4,
+        "12/12 candidate generation; 4/4 ABI replication/model; Depth local max 0; MVS local max <0.02; dev MVS strict gate remains FAIL",
+    )
+
     file_checks = []
     for fig_name, fig in summary["figures"].items():
         files = fig["files"]
@@ -154,10 +169,10 @@ def main() -> None:
             })
     add(
         checks,
-        "all six final figure files exist, are nontrivial, and match recorded hashes",
-        all(x["pass"] for x in file_checks) and len(file_checks) == 6,
+        "all eight final figure files exist, are nontrivial, and match recorded hashes",
+        all(x["pass"] for x in file_checks) and len(file_checks) == 8,
         file_checks,
-        "6 files; each >10kB; exact recorded SHA256",
+        "8 files; each >10kB; exact recorded SHA256",
     )
 
     passed = sum(1 for x in checks if x["pass"])

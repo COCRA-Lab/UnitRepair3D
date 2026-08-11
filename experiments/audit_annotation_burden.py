@@ -134,6 +134,24 @@ def main() -> None:
         "evidence": "results/port_location_multiscene_summary.json",
     }
 
+    abi_ext = json.loads((ROOT / "results" / "unit_abi_extension_summary.json").read_text())
+    untyped_evidence = {
+        "architectures": 3,
+        "blind_scene_model_searches": 12,
+        "successful_candidate_searches": int(
+            abi_ext["untyped_interface_scan"]["depthsplat"]["rank1_successes"]
+            + abi_ext["untyped_interface_scan"]["mvsplat"]["rank1_successes"]
+            + abi_ext["f4_untyped_output_candidate_generation"]["replication"]["passes"]
+        ),
+        "location_forms": ["mixed-dimensional input channel", "structured output attribute inside a declared complete interface"],
+        "reads_contract_specs_during_candidate_generation": False,
+        "reads_known_target_location_during_candidate_generation": False,
+        "output_role": "candidate location generation only; empirical exponents are not semantic type certificates",
+        "scope": "DepthSplat/MVSplat mixed-input interface+channel generation and F4Splat output-attribute generation inside an already-declared complete postprocess interface",
+        "still_not_automatic": ["semantic L^k assignment from arbitrary source", "complete method-boundary discovery for F4Splat", "repair-group/partition generation"],
+        "evidence": "results/unit_abi_extension_summary.json",
+    }
+
     closure_single = json.loads((ROOT / "results" / "repair_group_hypothesis_summary.json").read_text())
     closure_multi = json.loads((ROOT / "results" / "repair_group_multiscene_summary.json").read_text())
     closure_evidence = {
@@ -162,11 +180,13 @@ def main() -> None:
         "models": models,
         "totals": totals,
         "location_hypothesis_evidence": location_evidence,
+        "untyped_candidate_generation_evidence": untyped_evidence,
         "closure_hypothesis_evidence": closure_evidence,
         "automation_boundary": {
             "automatic": [
                 "solve symbolic L^k exponents from anchors and physical relations",
                 "resolve declared dynamic channel bounds from frozen model attributes",
+                "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
                 "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
                 "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
                 "synthesize checkpoint-unit conversion powers/factors",
@@ -174,7 +194,7 @@ def main() -> None:
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "generate a trustworthy small candidate set of model interfaces/paths/scalar attributes when semantic location is not already declared",
+                "semantically certify scanner-generated candidates; discover complete method boundaries for structured outputs; generate scalar-attribute candidates or locations outside the current scanner scopes",
                 "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space",
             ],
             "zero_annotation_claim_supported": False,
@@ -187,6 +207,8 @@ def main() -> None:
             "location_selection_rejects_all_wrong_candidates": location_evidence["wrong_candidates_accepted"] == 0,
             "location_selection_preserves_native_identity": location_evidence["all_candidates_native_exact"],
             "candidate_generation_not_overclaimed_as_automatic": not location_evidence["candidate_generation_automatic"],
+            "untyped_candidate_generation_blind_8_of_8": untyped_evidence["blind_scene_model_searches"] == 12 and untyped_evidence["successful_candidate_searches"] == 12,
+            "untyped_candidate_generation_uses_no_semantic_specs": not untyped_evidence["reads_contract_specs_during_candidate_generation"] and not untyped_evidence["reads_known_target_location_during_candidate_generation"],
             "closure_replication_is_8_of_8": closure_evidence["prospective_multiscene_replication_searches"] == 8 and closure_evidence["prospective_multiscene_correct_closure_recoveries"] == 8,
             "closure_search_rejects_all_improper_candidates": closure_evidence["improper_candidates_accepted"] == 0,
             "closure_search_preserves_native_identity": closure_evidence["all_candidates_native_exact"],

@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **41/41 PASS**.
+Generated only after strict verifier **45/45 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -77,7 +77,7 @@ Executable unknown-exponent recovery:
 
 Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
 
-Candidate generation remains model-informed; given a source-derived candidate set, evaluation and unique fail-closed selection are executable.
+The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation now replicates across three architectures: mixed input interfaces/channels for DepthSplat/MVSplat and structured output attributes inside the declared F4Splat postprocess interface. Semantic typing, complete structured method-boundary discovery, and repair grouping remain nonzero-annotation.
 
 ## Table 6 — Prospectively replicated semantic-port location selection
 
@@ -118,6 +118,26 @@ Across 2016 non-context target images per mode (4032 paired renders), every raw-
 | f4splat | 134.051 | 133.876 | -0.175 | -0.13% |
 
 The F4Splat negative delta is timing noise, not a speedup claim. The timing study is a descriptive single-scene sanity check, not an architecture-wide upper bound.
+
+## Table 10 — Contract-free runtime interface candidate generation
+
+| Model | Location form | Replication searches | Candidate success | Generated location detail | Target semantic location read? |
+| --- | --- | ---: | ---: | --- | --- |
+| DepthSplat | input channel | 4 | 4/4 | channel 352, empirical `L^-1` | no |
+| MVSplat | input channel | 4 | 4/4 | channel 35, empirical `L^-1` | no |
+| F4Splat | output attribute | 4 | 4/4 | four generated siblings; certificate uniquely selects `scales` | no |
+| **Aggregate** | — | **12** | **12/12** | — | **no** |
+
+Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses only; semantic type, complete method boundaries for structured outputs, and repair grouping are not inferred automatically.
+
+## Table 11 — Internal unit-ABI mismatch versus global compensation
+
+| Model | Best global scale | Best-global max error | Local cm/m max error | Frozen cm/m `1e-5` gate | Binary-exact local control |
+| --- | ---: | ---: | ---: | --- | --- |
+| DepthSplat | 4.0 | 4.551264 | 0 | PASS | exact |
+| MVSplat | 1.0 | 0.992798 | 0.007243 | FAIL | exact |
+
+The MVSplat centimeter/meter gate is intentionally negative. The separately labeled power-of-two diagnostic is exact on both checkpoints and diagnoses finite-precision round-trip amplification; it does not relabel the centimeter result.
 
 ## Separate cross-dataset replication
 

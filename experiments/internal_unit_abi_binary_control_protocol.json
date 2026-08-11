@@ -1,0 +1,10 @@
+{
+  "name": "Binary-exact internal unit-ABI round-trip control",
+  "status": "post-hoc numerical diagnostic frozen after the centimeter/meter MVSplat local-link gate failed",
+  "motivation": "0.01 and 100 are not exactly representable/invertible in float32. Use source/checkpoint unit ratio 0.125=1/8 so both the injected source representation and inverse ABI link are powers of two and should be exact absent other effects.",
+  "scene": {"chunk": "000034.torch", "key": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b"},
+  "source_unit_over_checkpoint_unit": 0.125,
+  "models": ["depthsplat", "mvsplat"],
+  "external_scale": 1.0,
+  "claim_boundary": "This diagnostic explains numerical behavior only; it does not replace or relabel the frozen centimeter/meter benchmark result."
+}

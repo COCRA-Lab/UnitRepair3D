@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 74/74 tests, 41/41 strict headline checks, and 6/6 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 79/79 tests, 45/45 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -300,6 +300,25 @@ python experiments/summarize_tokengs_21scene_boundary.py
 ```
 
 Distance canonicalization closes the tested scale orbit but changes the released checkpoint's native function; the result is deliberately kept as a negative identity control.
+
+
+### I. Contract-free interface discovery and internal unit-ABI benchmark
+
+The runtime candidate generators do not read the target semantic location while generating candidates. DepthSplat/MVSplat scan mixed-dimensional module inputs, while F4Splat recursively scans structured output attributes inside an already-declared complete postprocess interface:
+
+```bash
+python experiments/untyped_interface_scan.py --model depthsplat --device cuda:0
+python experiments/untyped_interface_scan.py --model mvsplat --device cuda:0
+python experiments/f4splat_untyped_output_candidate.py --device cuda:0
+```
+
+The frozen replications cover 12 search-held-out model/scene searches across three architectures (4 per architecture) and are summarized by:
+
+```bash
+python experiments/summarize_unit_abi_extension.py
+```
+
+The internal meter/centimeter ABI fault protocol is `experiments/internal_unit_abi_fault_protocol.json`. Its MVSplat `1e-5` local-link gate is intentionally preserved as a negative result. `experiments/internal_unit_abi_binary_control_protocol.json` is a separately labeled post-hoc power-of-two numerical diagnostic. See `method/PHYSICAL_UNIT_ABI.md` for the global-vs-internal problem boundary.
 
 ## 7. Rebuild summaries, tables, and figures
 

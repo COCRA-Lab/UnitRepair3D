@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "model": "mvsplat",
+    "scene": "cd9c981eeb4a9091547af19181b382698e9d9eee0a838c7c9783a8a268af6aee",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "uses_contract_specs": false,
+    "uses_known_semantic_port_locations": false,
+    "selection_role": "candidate generation only; empirical exponents are not semantic type certificates",
+    "captured_modules": 459
+  },
+  "ranked_candidates": [
+    {
+      "execution_index": 219,
+      "module_path": "depth_predictor.refine_unet",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "channels": 37,
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 35,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.4204456299748786e-05,
+          "fit_margin": 0.790530847127606,
+          "l0_gap": 0.7905650515839058
+        }
+      ],
+      "mixed_dimension_score": 0.790530847127606
+    },
+    {
+      "execution_index": 220,
+      "module_path": "depth_predictor.refine_unet.0",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "channels": 37,
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 35,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.4204456299748786e-05,
+          "fit_margin": 0.790530847127606,
+          "l0_gap": 0.7905650515839058
+        }
+      ],
+      "mixed_dimension_score": 0.790530847127606
+    },
+    {
+      "execution_index": 350,
+      "module_path": "depth_predictor.refine_unet.3.output_blocks.1.1.norm",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-2": 1,
+        "-1": 4,
+        "0": 22,
+        "1": 4,
+        "2": 1
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 4
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 6,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.08769559723721794,
+          "fit_margin": 0.600584177885134,
+          "l0_gap": 0.688279775122352
+        }
+      ],
+      "mixed_dimension_score": 0.300292088942567
+    },
+    {
+      "execution_index": 297,
+      "module_path": "depth_predictor.refine_unet.3.input_blocks.9.1.norm",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-2": 1,
+        "-1": 8,
+        "0": 19,
+        "1": 4
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 2
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 7,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.0732600669238473,
+          "fit_margin": 0.5944211519552755,
+          "l0_gap": 0.6676812188791228
+        }
+      ],
+      "mixed_dimension_score": 0.14860528798881886
+    },
+    {
+      "execution_index": 296,
+      "module_path": "depth_predictor.refine_unet.3.input_blocks.9.1.proj_out",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-2": 2,
+        "-1": 10,
+        "0": 18,
+        "1": 2
+      },
+      "reliable_exponent_counts": {
+        "-1": 2,
+        "0": 1
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 22,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.09813360769775906,
+          "fit_margin": 0.6067010371770338,
+          "l0_gap": 0.7242995975503335
+        },
+        {
+          "channel": 26,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.06629485126822145,
+          "fit_margin": 0.6290229417454999,
+          "l0_gap": 0.6953177930137213
+        }
+      ],
+      "mixed_dimension_score": 0.07723274868265836
+    },
+    {
+      "execution_index": 0,
+      "module_path": "backbone",
+      "input_port": "arg0",
+      "shape": [
+        1,
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 2,
+      "best_fit_exponent_counts": {
+        "0": 2
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 1,
+      "module_path": "backbone.backbone",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 2,
+      "module_path": "backbone.backbone.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 3,
+      "module_path": "backbone.backbone.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 4,
+      "module_path": "backbone.backbone.relu1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    }
+  ]
+}

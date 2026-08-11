@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **41/41 checks pass**.
+Publication snapshot result: **45/45 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -181,3 +181,46 @@ Regenerate and verify with:
 ```bash
 bash scripts/regenerate_paper_assets.sh
 ```
+
+## Contract-free mixed-dimensional interface discovery
+
+Primary artifacts:
+
+```text
+experiments/untyped_interface_scan_replication_protocol.json
+results/untyped_interface_scan_depthsplat_blind{0,1,2,3}.json
+results/untyped_interface_scan_mvsplat_blind{0,1,2,3}.json
+results/unit_abi_extension_summary.json
+```
+
+After one development-scene pilot, four new DL3DV physical scenes were frozen outside the original 21-scene cohort and outside all previous semantic-port/closure-search scenes. The scanner does not read `specs/*.json` or known UnitRepair semantic locations.
+
+Across the DepthSplat/MVSplat input scanner, the rank-1 mixed-dimensional candidate is in the locked expected first-leak neighborhood in 8/8 cases. DepthSplat gives the same upsampler boundary and unique empirical `L^-1` channel 352 on 4/4 scenes; MVSplat gives `depth_predictor.refine_unet` and unique empirical `L^-1` channel 35 on 4/4 scenes.
+
+A separate F4Splat output-tree generator recursively enumerates reliable `L^0` Gaussian siblings in a process isolated from UnitRepair semantic contracts and without reading the target scale path. On 4/4 search-held-out replication scenes it generates the same four attributes (`harmonics`, `opacities`, `rotations`, `scales`), after which the unchanged native-identity + typed-closure + independent RGB/means certificate uniquely accepts `scales`. The combined automatic candidate-generation result is therefore **12/12 searches across three architectures and two location forms**.
+
+This is **automatic candidate generation, not automatic semantic typing**. Empirical exponents generate location hypotheses; physical meaning, the shared semantic `L^k` hypothesis, complete method-boundary discovery for structured outputs, and repair grouping remain separate proof obligations.
+
+## Internal physical unit-ABI mismatch
+
+Primary artifacts:
+
+```text
+method/PHYSICAL_UNIT_ABI.md
+experiments/internal_unit_abi_fault_protocol.json
+results/internal_unit_abi_fault_depthsplat.json
+results/internal_unit_abi_fault_mvsplat.json
+experiments/internal_unit_abi_binary_control_protocol.json
+results/internal_unit_abi_binary_control_depthsplat.json
+results/internal_unit_abi_binary_control_mvsplat.json
+```
+
+A frozen meter/centimeter integration-fault protocol changes one internal physical API while leaving the external camera convention native. A whole-model external-scale grid is therefore a deliberately strong but mismatched baseline.
+
+- DepthSplat: best global-grid minimax error is `4.5513`; the local centimeter-to-meter link is exactly zero on RGB/depth/means/covariance.
+- MVSplat: best global-grid minimax error is `0.9928`; the local link reduces the maximum reported error to `0.007243`, but **fails** the frozen `1e-5` local-link gate.
+- A separately labeled post-hoc `1/8` power-of-two ABI diagnostic is exactly zero for both checkpoints, showing that the MVSplat centimeter residual is consistent with finite-precision round-trip amplification. It does not relabel the failed centimeter gate.
+
+The benchmark injects a realistic *class* of component-integration error; it does not claim the upstream repositories themselves currently exchange meters and centimeters incorrectly.
+
+A separate replication protocol frozen after the single-scene development study evaluates four additional scenes per posed model. All 8/8 model-scene runs meet the replication gates: DepthSplat local linking is exactly zero on all four scenes; MVSplat local worst-error lies between approximately `0.0070` and `0.0089`, improving the centimeter fault by roughly `112–143x`; every power-of-two control is exact. This replication does not replace the earlier stricter MVSplat `1e-5` failure.

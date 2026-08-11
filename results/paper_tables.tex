@@ -87,3 +87,34 @@ MVSplat & 1008 & 16.252 & 16.252 & 0.4755 & 0.4755 \\
 \caption{Standard native novel-view quality on all 48 non-context views of each fixed DL3DV scene. Raw checkpoint and compiler-installed native predictions are pixel-exact, so PSNR/SSIM are unchanged. Absolute quality is descriptive, not an improvement claim.}
 \label{tab:native_quality_identity}
 \end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrl}
+\toprule
+Model & Location form & Searches & Success & Generated detail \\
+\midrule
+DepthSplat & input channel & 4 & 4/4 & ch. 352, $L^{-1}$ \\
+MVSplat & input channel & 4 & 4/4 & ch. 35, $L^{-1}$ \\
+F4Splat & output attribute & 4 & 4/4 & scales selected \\
+\bottomrule
+\end{tabular}
+\caption{Runtime unit-orbit candidate generation on 12 search-held-out model/scene replications across three architectures. Candidate generation does not read the target semantic location; empirical unit orbits do not certify semantics.}
+\label{tab:untyped_interface_scan}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrll}
+\toprule
+Model & Global max & Local cm max & cm gate & binary ctrl. \\
+\midrule
+DepthSplat & 4.551264 & 0 & PASS & exact \\
+MVSplat & 0.992798 & 0.007243 & FAIL & exact \\
+\bottomrule
+\end{tabular}
+\caption{Internal meter/centimeter unit-ABI fault. The local link dominates the frozen whole-model global-scale grid, but MVSplat intentionally retains its failed strict $10^{-5}$ gate. A separately labeled power-of-two numerical control is exact for both models.}
+\label{tab:internal_unit_abi}
+\end{table}

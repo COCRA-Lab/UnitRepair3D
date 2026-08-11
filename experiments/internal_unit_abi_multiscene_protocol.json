@@ -1,0 +1,23 @@
+{
+  "name": "Internal physical-unit ABI multiscene replication",
+  "status": "frozen after the single-scene centimeter/meter benchmark and binary diagnostic, before any inference on these four replication scenes",
+  "role": "independent-scene robustness replication; it does not replace the earlier single-scene frozen 1e-5 gate",
+  "scenes": [
+    {"chunk": "000034.torch", "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94"},
+    {"chunk": "000015.torch", "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a"},
+    {"chunk": "000017.torch", "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792"},
+    {"chunk": "000036.torch", "scene": "ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a"}
+  ],
+  "selection": "one additional unused scene from each scanner-replication chunk, excluding the original 21-scene cohort, all prior semantic-port/closure scenes, all scanner blind scenes, and the ABI development scene",
+  "models": ["depthsplat", "mvsplat"],
+  "centimeter_source_unit_over_checkpoint_unit": 0.01,
+  "binary_source_unit_over_checkpoint_unit": 0.125,
+  "acceptance": {
+    "centimeter_fault_max_error_gte": 0.05,
+    "centimeter_local_max_error_lt": 0.02,
+    "centimeter_minimax_improvement_gt": 20.0,
+    "binary_local_all_metrics_exact_zero": true
+  },
+  "metrics": ["rgb_mae", "depth_rel_l2", "means_rel_l2", "cov_rel_l2"],
+  "claim_boundary": "This replication tests robustness of a deliberately injected internal integration-fault class. It does not claim that the upstream repositories currently contain a meter/centimeter integration bug. The earlier MVSplat 1e-5 centimeter gate remains a negative result."
+}

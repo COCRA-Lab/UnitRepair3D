@@ -1,0 +1,268 @@
+{
+  "metadata": {
+    "model": "mvsplat",
+    "scene": "565553aa894be621e8b4773cac288e60ad0c2cf7edb621be62b348c9a0f78380",
+    "scales": [
+      0.5,
+      2.0
+    ],
+    "uses_contract_specs": false,
+    "uses_known_semantic_port_locations": false,
+    "selection_role": "candidate generation only; empirical exponents are not semantic type certificates",
+    "captured_modules": 459
+  },
+  "ranked_candidates": [
+    {
+      "execution_index": 219,
+      "module_path": "depth_predictor.refine_unet",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "channels": 37,
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 35,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.816537912161253e-05,
+          "fit_margin": 0.790486926688151,
+          "l0_gap": 0.7905482671799677
+        }
+      ],
+      "mixed_dimension_score": 0.790486926688151
+    },
+    {
+      "execution_index": 220,
+      "module_path": "depth_predictor.refine_unet.0",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "channels": 37,
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 36
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 35,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 4.816537912161253e-05,
+          "fit_margin": 0.790486926688151,
+          "l0_gap": 0.7905482671799677
+        }
+      ],
+      "mixed_dimension_score": 0.790486926688151
+    },
+    {
+      "execution_index": 333,
+      "module_path": "depth_predictor.refine_unet.3.output_blocks.0.1.proj_out",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-2": 1,
+        "-1": 6,
+        "0": 23,
+        "1": 2
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 3
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 15,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.05503313855389422,
+          "fit_margin": 0.653629000089908,
+          "l0_gap": 0.7086621386438022
+        }
+      ],
+      "mixed_dimension_score": 0.24511087503371548
+    },
+    {
+      "execution_index": 350,
+      "module_path": "depth_predictor.refine_unet.3.output_blocks.1.1.norm",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-1": 7,
+        "0": 22,
+        "1": 3
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 3
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 5,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.06691604957734466,
+          "fit_margin": 0.637753582208311,
+          "l0_gap": 0.7046696317856558
+        }
+      ],
+      "mixed_dimension_score": 0.23915759332811665
+    },
+    {
+      "execution_index": 296,
+      "module_path": "depth_predictor.refine_unet.3.input_blocks.9.1.proj_out",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        32,
+        448
+      ],
+      "channels": 32,
+      "best_fit_exponent_counts": {
+        "-2": 1,
+        "-1": 9,
+        "0": 22
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 1
+      },
+      "reliable_nonzero_channels": [
+        {
+          "channel": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 0.08739451992741482,
+          "fit_margin": 0.5915020472662782,
+          "l0_gap": 0.8420002349238321
+        }
+      ],
+      "mixed_dimension_score": 0.07393775590828477
+    },
+    {
+      "execution_index": 0,
+      "module_path": "backbone",
+      "input_port": "arg0",
+      "shape": [
+        1,
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 2,
+      "best_fit_exponent_counts": {
+        "0": 2
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 1,
+      "module_path": "backbone.backbone",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 2,
+      "module_path": "backbone.backbone.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "channels": 3,
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 3,
+      "module_path": "backbone.backbone.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    },
+    {
+      "execution_index": 4,
+      "module_path": "backbone.backbone.relu1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "channels": 64,
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "reliable_nonzero_channels": [],
+      "mixed_dimension_score": 0.0
+    }
+  ]
+}

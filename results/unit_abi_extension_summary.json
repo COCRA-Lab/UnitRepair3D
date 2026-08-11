@@ -1,0 +1,488 @@
+{
+  "metadata": {
+    "scanner_protocol": "experiments/untyped_interface_scan_replication_protocol.json",
+    "scanner_protocol_sha256": "0b3656a016c1fd8525b124bc91450818d135e9ddd5420d4324fd2d5f98dac101",
+    "internal_abi_protocol": "experiments/internal_unit_abi_fault_protocol.json",
+    "internal_abi_protocol_sha256": "e8ca6913265d5cea613c96f2e324e06db3d4df2c1cd118885b1883920924ab5e",
+    "binary_control_protocol": "experiments/internal_unit_abi_binary_control_protocol.json",
+    "binary_control_protocol_sha256": "73cdf29edeafc1d68a4a347b7cfbdafdad5796e9ed24f33d0fd57f645d209d1c",
+    "claim_boundary": "Untyped scanning is automatic candidate generation, not automatic semantic typing. The cm/m MVSplat 1e-5 gate is negative and remains negative; the power-of-two control is explicitly post-hoc numerical diagnosis."
+  },
+  "untyped_interface_scan": {
+    "depthsplat": {
+      "scene_searches": 4,
+      "rank1_successes": 4,
+      "rows": [
+        {
+          "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+          "chunk": "000034.torch",
+          "rank1_module": "depth_predictor.upsampler.concat_projects.1",
+          "rank1_score": 0.7905122908077507,
+          "nonzero_channels": [
+            {
+              "channel": 352,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.890802229923831e-05,
+              "fit_margin": 0.7905122908077507,
+              "l0_gap": 0.7905602735713053
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_depthsplat_blind0.json"
+        },
+        {
+          "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+          "chunk": "000015.torch",
+          "rank1_module": "depth_predictor.upsampler.concat_projects.1",
+          "rank1_score": 0.7905489248295474,
+          "nonzero_channels": [
+            {
+              "channel": 352,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 1.8840956249429025e-05,
+              "fit_margin": 0.7905489248295474,
+              "l0_gap": 0.7905677657857969
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_depthsplat_blind1.json"
+        },
+        {
+          "scene": "565553aa894be621e8b4773cac288e60ad0c2cf7edb621be62b348c9a0f78380",
+          "chunk": "000017.torch",
+          "rank1_module": "depth_predictor.upsampler.concat_projects.1",
+          "rank1_score": 0.7905251864874226,
+          "nonzero_channels": [
+            {
+              "channel": 352,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.7453316870077702e-05,
+              "fit_margin": 0.7905251864874226,
+              "l0_gap": 0.7905526398042927
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_depthsplat_blind2.json"
+        },
+        {
+          "scene": "cd9c981eeb4a9091547af19181b382698e9d9eee0a838c7c9783a8a268af6aee",
+          "chunk": "000036.torch",
+          "rank1_module": "depth_predictor.upsampler.concat_projects.1",
+          "rank1_score": 0.7905424897143984,
+          "nonzero_channels": [
+            {
+              "channel": 352,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.4069758911648096e-05,
+              "fit_margin": 0.7905424897143984,
+              "l0_gap": 0.7905665594733101
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_depthsplat_blind3.json"
+        }
+      ]
+    },
+    "mvsplat": {
+      "scene_searches": 4,
+      "rank1_successes": 4,
+      "rows": [
+        {
+          "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+          "chunk": "000034.torch",
+          "rank1_module": "depth_predictor.refine_unet",
+          "rank1_score": 0.7905319839228424,
+          "nonzero_channels": [
+            {
+              "channel": 35,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 2.3407782759233795e-05,
+              "fit_margin": 0.7905319839228424,
+              "l0_gap": 0.7905638735753858
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_mvsplat_blind0.json"
+        },
+        {
+          "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+          "chunk": "000015.torch",
+          "rank1_module": "depth_predictor.refine_unet",
+          "rank1_score": 0.7904914492954576,
+          "nonzero_channels": [
+            {
+              "channel": 35,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 7.82296350912364e-05,
+              "fit_margin": 0.7904914492954576,
+              "l0_gap": 0.7905797818163308
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_mvsplat_blind1.json"
+        },
+        {
+          "scene": "565553aa894be621e8b4773cac288e60ad0c2cf7edb621be62b348c9a0f78380",
+          "chunk": "000017.torch",
+          "rank1_module": "depth_predictor.refine_unet",
+          "rank1_score": 0.790486926688151,
+          "nonzero_channels": [
+            {
+              "channel": 35,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 4.816537912161253e-05,
+              "fit_margin": 0.790486926688151,
+              "l0_gap": 0.7905482671799677
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_mvsplat_blind2.json"
+        },
+        {
+          "scene": "cd9c981eeb4a9091547af19181b382698e9d9eee0a838c7c9783a8a268af6aee",
+          "chunk": "000036.torch",
+          "rank1_module": "depth_predictor.refine_unet",
+          "rank1_score": 0.790530847127606,
+          "nonzero_channels": [
+            {
+              "channel": 35,
+              "best_fit_exponent": -1,
+              "best_fit_gap": 3.4204456299748786e-05,
+              "fit_margin": 0.790530847127606,
+              "l0_gap": 0.7905650515839058
+            }
+          ],
+          "uses_contract_specs": false,
+          "uses_known_semantic_port_locations": false,
+          "pass": true,
+          "evidence": "results/untyped_interface_scan_mvsplat_blind3.json"
+        }
+      ]
+    }
+  },
+  "internal_unit_abi": {
+    "depthsplat": {
+      "best_global_scale": "4.0",
+      "best_global_metrics": {
+        "status": "ok",
+        "rgb_mae": 0.19629274308681488,
+        "depth_rel_l2_after_undo": 4.470657825469971,
+        "means_rel_l2_after_undo": 4.551263809204102,
+        "cov_rel_l2_after_undo": 2.655993938446045
+      },
+      "best_global_max_metric": 4.551263809204102,
+      "centimeter_local_metrics": {
+        "rgb_mae": 0.0,
+        "depth_rel_l2_after_undo": 0.0,
+        "means_rel_l2_after_undo": 0.0,
+        "cov_rel_l2_after_undo": 0.0
+      },
+      "centimeter_local_max_metric": 0.0,
+      "centimeter_strict_1e5_gate": true,
+      "minimax_improvement_best_global_over_local": 4.5512638092041013e+30,
+      "binary_exact_local_metrics": {
+        "rgb_mae": 0.0,
+        "depth_rel_l2_after_undo": 0.0,
+        "means_rel_l2_after_undo": 0.0,
+        "cov_rel_l2_after_undo": 0.0
+      },
+      "binary_exact": true
+    },
+    "mvsplat": {
+      "best_global_scale": "1.0",
+      "best_global_metrics": {
+        "status": "ok",
+        "rgb_mae": 0.0677449107170105,
+        "depth_rel_l2_after_undo": 0.6557286977767944,
+        "means_rel_l2_after_undo": 0.6742282509803772,
+        "cov_rel_l2_after_undo": 0.992798388004303
+      },
+      "best_global_max_metric": 0.992798388004303,
+      "centimeter_local_metrics": {
+        "rgb_mae": 9.980380855267867e-05,
+        "depth_rel_l2_after_undo": 0.0027224612422287464,
+        "means_rel_l2_after_undo": 0.0027992515824735165,
+        "cov_rel_l2_after_undo": 0.007243138272315264
+      },
+      "centimeter_local_max_metric": 0.007243138272315264,
+      "centimeter_strict_1e5_gate": false,
+      "minimax_improvement_best_global_over_local": 137.06743550637142,
+      "binary_exact_local_metrics": {
+        "rgb_mae": 0.0,
+        "depth_rel_l2_after_undo": 0.0,
+        "means_rel_l2_after_undo": 0.0,
+        "cov_rel_l2_after_undo": 0.0
+      },
+      "binary_exact": true
+    }
+  },
+  "internal_unit_abi_multiscene_replication": {
+    "depthsplat": {
+      "scene_searches": 4,
+      "passes": 4,
+      "fault_max_range": [
+        36.13750457763672,
+        50.04656982421875
+      ],
+      "local_max_range": [
+        0.0,
+        0.0
+      ],
+      "improvement_range": [
+        3.6137504577636716e+31,
+        5.004656982421874e+31
+      ],
+      "binary_exact_scenes": 4,
+      "rows": [
+        {
+          "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94",
+          "chunk": "000034.torch",
+          "centimeter_fault_max_error": 36.13750457763672,
+          "centimeter_local_max_error": 0.0,
+          "centimeter_minimax_improvement": 3.6137504577636716e+31,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_depthsplat_0.json"
+        },
+        {
+          "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a",
+          "chunk": "000015.torch",
+          "centimeter_fault_max_error": 49.791500091552734,
+          "centimeter_local_max_error": 0.0,
+          "centimeter_minimax_improvement": 4.979150009155273e+31,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_depthsplat_1.json"
+        },
+        {
+          "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792",
+          "chunk": "000017.torch",
+          "centimeter_fault_max_error": 41.42442321777344,
+          "centimeter_local_max_error": 0.0,
+          "centimeter_minimax_improvement": 4.142442321777343e+31,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_depthsplat_2.json"
+        },
+        {
+          "scene": "ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a",
+          "chunk": "000036.torch",
+          "centimeter_fault_max_error": 50.04656982421875,
+          "centimeter_local_max_error": 0.0,
+          "centimeter_minimax_improvement": 5.004656982421874e+31,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_depthsplat_3.json"
+        }
+      ]
+    },
+    "mvsplat": {
+      "scene_searches": 4,
+      "passes": 4,
+      "fault_max_range": [
+        0.9992594718933105,
+        1.0002638101577759
+      ],
+      "local_max_range": [
+        0.007014001253992319,
+        0.008906341157853603
+      ],
+      "improvement_range": [
+        112.19640637863557,
+        142.59530874552772
+      ],
+      "binary_exact_scenes": 4,
+      "rows": [
+        {
+          "scene": "c37726ce770ac50a2cf5c0f43022f0268e26da0d777cd8e3a3418c4eed03fd94",
+          "chunk": "000034.torch",
+          "centimeter_fault_max_error": 1.0001636743545532,
+          "centimeter_local_max_error": 0.007014001253992319,
+          "centimeter_minimax_improvement": 142.59530874552772,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_mvsplat_0.json"
+        },
+        {
+          "scene": "50c46cf8b8b22c8d2ffdef8964b05ddbceaef312c9a9ff331d1ecebfd223f72a",
+          "chunk": "000015.torch",
+          "centimeter_fault_max_error": 1.0002638101577759,
+          "centimeter_local_max_error": 0.007754376158118248,
+          "centimeter_minimax_improvement": 128.993459920122,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_mvsplat_1.json"
+        },
+        {
+          "scene": "599ca3e04cae3ec83affc426af7d0d7ab36eb91cd8e539edbc13070a4d455792",
+          "chunk": "000017.torch",
+          "centimeter_fault_max_error": 0.9992594718933105,
+          "centimeter_local_max_error": 0.008906341157853603,
+          "centimeter_minimax_improvement": 112.19640637863557,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_mvsplat_2.json"
+        },
+        {
+          "scene": "ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a",
+          "chunk": "000036.torch",
+          "centimeter_fault_max_error": 1.0000721216201782,
+          "centimeter_local_max_error": 0.007800817955285311,
+          "centimeter_minimax_improvement": 128.20093063992044,
+          "binary_exact": true,
+          "all_pass": true,
+          "evidence": "results/internal_unit_abi_multiscene_mvsplat_3.json"
+        }
+      ]
+    }
+  },
+  "f4_untyped_output_candidate_generation": {
+    "development_heldout": {
+      "generated_candidate_attributes": [
+        "harmonics",
+        "opacities",
+        "rotations",
+        "scales"
+      ],
+      "selection": {
+        "accepted_labels": [
+          "scales"
+        ],
+        "unique": true,
+        "selected_label": "scales"
+      },
+      "recovered_correct_port": true,
+      "candidate_generation_isolated_subprocess": true,
+      "candidate_generation_imports_unitrepair_contracts": false,
+      "candidate_generation_reads_expected_candidate_set": false,
+      "candidate_generation_reads_known_output_path": false
+    },
+    "replication": {
+      "scene_searches": 4,
+      "passes": 4,
+      "all_candidate_sets_identical": true,
+      "all_unique_scales": true,
+      "all_generation_isolated": true,
+      "rows": [
+        {
+          "scene": "70eac6ff18a1daae4eeccc5eb18723eaf7e029a77e79c79d9573f7bac59ba92b",
+          "chunk": "000021.torch",
+          "generated_candidate_attributes": [
+            "harmonics",
+            "opacities",
+            "rotations",
+            "scales"
+          ],
+          "selection": {
+            "accepted_labels": [
+              "scales"
+            ],
+            "unique": true,
+            "selected_label": "scales"
+          },
+          "all_pass": true,
+          "candidate_generation_isolated_subprocess": true,
+          "candidate_generation_imports_unitrepair_contracts": false,
+          "candidate_generation_reads_expected_candidate_set": false,
+          "candidate_generation_reads_known_output_path": false,
+          "evidence": "results/f4splat_untyped_output_replication_0.json"
+        },
+        {
+          "scene": "df29c225863d0173e060b1f3fde4e6eb5a57a4e4edabd397026ba1a028aeb39e",
+          "chunk": "000041.torch",
+          "generated_candidate_attributes": [
+            "harmonics",
+            "opacities",
+            "rotations",
+            "scales"
+          ],
+          "selection": {
+            "accepted_labels": [
+              "scales"
+            ],
+            "unique": true,
+            "selected_label": "scales"
+          },
+          "all_pass": true,
+          "candidate_generation_isolated_subprocess": true,
+          "candidate_generation_imports_unitrepair_contracts": false,
+          "candidate_generation_reads_expected_candidate_set": false,
+          "candidate_generation_reads_known_output_path": false,
+          "evidence": "results/f4splat_untyped_output_replication_1.json"
+        },
+        {
+          "scene": "2cbfe28643b6636f9c70813cae7625aa858a352109493ac70fb429ce94dd55b3",
+          "chunk": "000009.torch",
+          "generated_candidate_attributes": [
+            "harmonics",
+            "opacities",
+            "rotations",
+            "scales"
+          ],
+          "selection": {
+            "accepted_labels": [
+              "scales"
+            ],
+            "unique": true,
+            "selected_label": "scales"
+          },
+          "all_pass": true,
+          "candidate_generation_isolated_subprocess": true,
+          "candidate_generation_imports_unitrepair_contracts": false,
+          "candidate_generation_reads_expected_candidate_set": false,
+          "candidate_generation_reads_known_output_path": false,
+          "evidence": "results/f4splat_untyped_output_replication_2.json"
+        },
+        {
+          "scene": "eb4cf52988f805e6fce11d1b239fa9de32eb157364cff06ebac0aa50e0a46567",
+          "chunk": "000043.torch",
+          "generated_candidate_attributes": [
+            "harmonics",
+            "opacities",
+            "rotations",
+            "scales"
+          ],
+          "selection": {
+            "accepted_labels": [
+              "scales"
+            ],
+            "unique": true,
+            "selected_label": "scales"
+          },
+          "all_pass": true,
+          "candidate_generation_isolated_subprocess": true,
+          "candidate_generation_imports_unitrepair_contracts": false,
+          "candidate_generation_reads_expected_candidate_set": false,
+          "candidate_generation_reads_known_output_path": false,
+          "evidence": "results/f4splat_untyped_output_replication_3.json"
+        }
+      ]
+    },
+    "scope": "automatic output-attribute candidate generation inside an already-declared complete F4Splat postprocess interface; semantic L1 assignment and complete method-boundary discovery are not automatic"
+  },
+  "checks": {
+    "untyped_blind_scan_8_of_8": true,
+    "depthsplat_cm_local_link_exact": true,
+    "mvsplat_cm_strict_gate_preserved_negative": true,
+    "mvsplat_cm_local_link_materially_beats_global_grid": true,
+    "binary_exact_control_both_exact": true,
+    "internal_abi_multiscene_replication_8_of_8": true,
+    "f4_untyped_output_replication_4_of_4": true,
+    "automatic_candidate_generation_12_of_12": true
+  },
+  "all_checks_pass": true
+}

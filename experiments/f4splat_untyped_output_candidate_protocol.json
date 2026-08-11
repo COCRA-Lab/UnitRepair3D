@@ -1,0 +1,16 @@
+{
+  "name": "F4Splat untyped output-path candidate generation",
+  "status": "frozen after one structure-only development probe and before candidate certificate evaluation on this held-out scene",
+  "chunk": "000017.torch",
+  "scene": "5a27c00f525f5484b7aa0d0107051253bf7bb395bde0b3a4486ff8c52fb4965e",
+  "official_context_indices": [0, 49],
+  "unit_scales": [0.5, 2.0],
+  "budget_ratio": 0.25,
+  "candidate_generation": "recursively flatten returned scene tensors; within gaussians/0, fit empirical integer unit exponents under the already-established internal predicted-world scale action; generate all reliable L^0 sibling attributes as possible missing L^1 world-length outputs. No UnitRepair semantic spec or known Gaussian-scale path is read during candidate generation.",
+  "expected_generated_attributes": ["scales", "opacities", "harmonics", "rotations"],
+  "shared_candidate_semantic_hypothesis": "L^1 world length",
+  "declared_complete_interface_for_evaluation": "encoder.postprocess_3dgs",
+  "expected_unique_selected_attribute": "scales",
+  "acceptance": "the generated candidate set must match the frozen set and the unchanged native-identity + typed-closure + independent RGB/means boundary certificate must uniquely accept scales",
+  "claim_boundary": "This automates output-attribute candidate generation inside an already-declared complete interface. It does not automatically discover the complete method boundary or infer semantic physical type from empirical scaling alone."
+}

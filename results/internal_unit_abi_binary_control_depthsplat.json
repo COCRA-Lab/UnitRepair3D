@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "protocol": "experiments/internal_unit_abi_binary_control_protocol.json",
+    "protocol_sha256": "73cdf29edeafc1d68a4a347b7cfbdafdad5796e9ed24f33d0fd57f645d209d1c",
+    "claim_boundary": "This diagnostic explains numerical behavior only; it does not replace or relabel the frozen centimeter/meter benchmark result."
+  },
+  "model": "DepthSplat",
+  "interface": "gaussian_regressor input channel 3",
+  "source_numeric_fault_factor": 8.0,
+  "global_compensation": {
+    "1.0": {
+      "status": "ok",
+      "rgb_mae": 0.14271098375320435,
+      "depth_rel_l2_after_undo": 0.0,
+      "means_rel_l2_after_undo": 0.0008119239355437458,
+      "cov_rel_l2_after_undo": 12.581724166870117
+    }
+  },
+  "best_global_scale_on_frozen_grid": "1.0",
+  "best_global_metrics": {
+    "status": "ok",
+    "rgb_mae": 0.14271098375320435,
+    "depth_rel_l2_after_undo": 0.0,
+    "means_rel_l2_after_undo": 0.0008119239355437458,
+    "cov_rel_l2_after_undo": 12.581724166870117
+  },
+  "local_link_metrics": {
+    "rgb_mae": 0.0,
+    "depth_rel_l2_after_undo": 0.0,
+    "means_rel_l2_after_undo": 0.0,
+    "cov_rel_l2_after_undo": 0.0
+  },
+  "local_link_all_le_1e-5": true
+}
