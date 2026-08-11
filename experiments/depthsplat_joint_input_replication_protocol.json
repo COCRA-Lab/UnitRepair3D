@@ -1,0 +1,28 @@
+{
+  "name": "DepthSplat task-held-out joint input-channel by physical-exponent synthesis replication",
+  "status": "frozen after one development scene and before any joint evaluation on these four task-held-out scenes",
+  "date": "2026-08-11",
+  "model": "DepthSplat released DL3DV checkpoint",
+  "declared_method_boundary": "gaussian_regressor",
+  "scene_selection_role": "four task-held-out DL3DV-99 scenes from distinct later chunks with zero references in targeted semantic, untyped-discovery, repair-closure, trace-bracket, internal-ABI, first-leak, ablation, contract-robustness, hypothesis-search, or prior joint-input artifacts at freeze time; pure breadth/prevalence use does not disqualify a scene",
+  "scenes": [
+    {"chunk": "000031.torch", "scene": "adf35184a12d4cfa3f4248b87aa5adb4f39f179df460d6d76136e13d37299a2a"},
+    {"chunk": "000033.torch", "scene": "b92b499c9bf92327d5f3a44c9db49bde3400dcb1cfec48d6488831e2b304d0bb"},
+    {"chunk": "000036.torch", "scene": "d1b3a0b37acc72207295b05e8c359f8b43bf879eb882c60747cfc6d3c7d8efa3"},
+    {"chunk": "000039.torch", "scene": "dac9796dd69e1c25277e29d7e30af4f21e3b575d62a0a208c2b3d1211e2d5d77"}
+  ],
+  "unit_scales": [0.25, 0.5, 2.0, 4.0],
+  "candidate_generator_scales": [0.5, 2.0],
+  "candidate_exponents": [-2, -1, 0, 1, 2],
+  "candidate_generator": "experiments/depthsplat_untyped_regressor_generate.py",
+  "candidate_generator_sha256": "eb2e2ae26ab6b7b8ac86a970476cdbbe0579fd8dc32e0d819bda39144365528e",
+  "candidate_location_policy": "at the declared boundary, fit every input channel under the passive unit orbit, rank channels by deviation from L0, and emit the strongest anomaly plus its immediate valid siblings; candidate generation imports no UnitRepair semantic contract/spec and reads no expected channel or exponent",
+  "boundary_thresholds": {
+    "rendered_rgb_mae_lt": 0.002,
+    "typed_gap_lt": 0.05
+  },
+  "selection_policy": "cross every runtime-generated channel with the five frozen integer exponents; hold already validated contracts at all other learned boundaries and literals fixed; replace the target boundary with only the candidate contract; require exact checkpoint-native identity, full typed re-audit closure, rendered RGB L0 at all four unit actions, and unique acceptance",
+  "expected_target_visible_to_runner": false,
+  "reporting_policy": "report the complete generator channel orbit, anomaly ranking, every channel-by-exponent candidate, all certificate components, and every scene even on ambiguity or failure; no threshold, scene, exponent, or location candidate may be changed after inference",
+  "claim_boundary": "This tests joint input-channel location and physical-exponent synthesis inside an already-declared DepthSplat learned input boundary. The target boundary's existing semantic rule is excluded without reading its channel or exponent. Other previously validated contracts remain fixed. This is not arbitrary whole-program semantic inference."
+}

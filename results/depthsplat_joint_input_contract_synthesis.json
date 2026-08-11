@@ -1,0 +1,3232 @@
+{
+  "metadata": {
+    "role": "development study; not prospective",
+    "chunk": "000015.torch",
+    "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+    "declared_method_boundary": "gaussian_regressor",
+    "candidate_generator": "experiments/depthsplat_untyped_regressor_generate.py",
+    "candidate_generator_metadata": {
+      "model": "DepthSplat released DL3DV checkpoint",
+      "chunk": "000015.torch",
+      "scene": "4ae797d07b6d1644c9db6919c8cc8c0d28d72be45108ac7a3abf8dc21b599d83",
+      "module_path": "gaussian_regressor",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        101,
+        256,
+        448
+      ],
+      "scales": [
+        0.5,
+        2.0
+      ],
+      "imports_unitrepair_contracts": false,
+      "reads_semantic_spec": false,
+      "reads_expected_channel": false,
+      "reads_expected_exponent": false,
+      "selection_role": "location candidate generation only"
+    },
+    "anomaly": {
+      "center_channel": 3,
+      "center_l0_gap": 10.167623554271481,
+      "runner_up_l0_gap": 0.00012433373972784155,
+      "gap_ratio": 81776.86584934827
+    },
+    "candidate_exponents": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "target_live_contract_rule_read_for_search": false,
+    "other_semantic_contracts_fixed": true,
+    "claim_boundary": "joint input-channel and L^k synthesis inside a declared learned input boundary"
+  },
+  "generated_candidate_channels": [
+    2,
+    3,
+    4
+  ],
+  "generator_channel_orbits": [
+    {
+      "channel": 0,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 1,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 2,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 3,
+      "best_fit_exponent": 2,
+      "best_fit_gap": 2.110949889555456,
+      "fit_margin": 2.680744050798331,
+      "l0_gap": 10.167623554271481
+    },
+    {
+      "channel": 4,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.00012433373972784153,
+      "fit_margin": 0.7904235186409105,
+      "l0_gap": 0.00012433373972784155
+    },
+    {
+      "channel": 5,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 6,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 7,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 8,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 9,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 10,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 11,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 12,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 13,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 14,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 15,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 16,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 17,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 18,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 19,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 20,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 21,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 22,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 23,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 24,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 25,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 26,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 27,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 28,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 29,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 30,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 31,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 32,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 33,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 34,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 35,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 36,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 37,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 38,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 39,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 40,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 41,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 42,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 43,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 44,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 45,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 46,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 47,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 48,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 49,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 50,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 51,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 52,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 53,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 54,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 55,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 56,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 57,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 58,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 59,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 60,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 61,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 62,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 63,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 64,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 65,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 66,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 67,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 68,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 69,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 70,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 71,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 72,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 73,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 74,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 75,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 76,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 77,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 78,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 79,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 80,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 81,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 82,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 83,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 84,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 85,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 86,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 87,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 88,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 89,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 90,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 91,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 92,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 93,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 94,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 95,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 96,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 97,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 98,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 99,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    },
+    {
+      "channel": 100,
+      "best_fit_exponent": 0,
+      "best_fit_gap": 0.0,
+      "fit_margin": 0.7905694150420948,
+      "l0_gap": 0.0
+    }
+  ],
+  "candidate_count": 15,
+  "selection": {
+    "accepted_labels": [
+      "ch3|L^1"
+    ],
+    "unique": true,
+    "selected_label": "ch3|L^1"
+  },
+  "candidates": {
+    "ch2|L^-2": {
+      "channel": 2,
+      "hypothesized_exponent": -2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch2:L^-2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch2:L^-2",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 7.672049998697897
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch2:L^-2",
+            "contract_name": "joint input ch2:L^-2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch2:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 7.672049998697897,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441181891884795,
+            "fit_margin": 1.6441181891884795,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 2.043402369387376,
+            "semantic_gap": 2.043402369387376,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 8.31695185673669,
+            "fit_margin": 6.273549487349314,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.5200523027203396,
+            "semantic_gap": 1.3697849448736523,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.3697849448736523,
+            "fit_margin": 0.8497326421533127,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.1989283710718155,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0004194440261926502,
+          "cov": 0.7808460593223572
+        },
+        "0.5": {
+          "rgb_mae": 0.11405014246702194,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00032025377731770277,
+          "cov": 0.5228405594825745
+        },
+        "2.0": {
+          "rgb_mae": 0.10354799777269363,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0005418935907073319,
+          "cov": 0.9371061325073242
+        },
+        "4.0": {
+          "rgb_mae": 0.17379789054393768,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0015382335986942053,
+          "cov": 4.003054141998291
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1989283710718155,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch2|L^-1": {
+      "channel": 2,
+      "hypothesized_exponent": -1,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch2:L^-1",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch2:L^-1",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 1.6441181891884795
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch2:L^-1",
+            "contract_name": "joint input ch2:L^-1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch2:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 1.6441181891884795,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441181891884795,
+            "fit_margin": 1.6441181891884795,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.2874179370110304,
+            "semantic_gap": 1.2874179370110304,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.484520179276179,
+            "fit_margin": 4.1971022422651485,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.4620853512820151,
+            "semantic_gap": 0.9993508024622303,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9993508024622303,
+            "fit_margin": 0.5372654511802152,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.1998508870601654,
+          "depth": 8.885221905075014e-05,
+          "means": 0.00041250453796237707,
+          "cov": 0.78159099817276
+        },
+        "0.5": {
+          "rgb_mae": 0.11538545042276382,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0003122021444141865,
+          "cov": 0.5245797634124756
+        },
+        "2.0": {
+          "rgb_mae": 0.11623890697956085,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0003823457518592477,
+          "cov": 0.8991063237190247
+        },
+        "4.0": {
+          "rgb_mae": 0.18038144707679749,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0006949033704586327,
+          "cov": 2.341268539428711
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.1998508870601654,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch2|L^0": {
+      "channel": 2,
+      "hypothesized_exponent": 0,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 3,
+          "contract_name": "DepthSplat Gaussian metric-size output",
+          "repair_group": "depthsplat_gaussian_size",
+          "module_path": "gaussian_adapter",
+          "side": "output.covariances",
+          "label": "covariances",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 2,
+          "best_fit_gap": 1.1778219542691435,
+          "semantic_gap": 1.1778219542691435
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch2:L^0",
+            "contract_name": "joint input ch2:L^0",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch2:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441181891884795,
+            "fit_margin": 1.6441181891884795,
+            "failed": false
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.1778219542691435,
+            "semantic_gap": 1.1778219542691435,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.05154773479213,
+            "fit_margin": 3.873725780522986,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.4560724582932983,
+            "semantic_gap": 0.9446059094373931,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9446059094373931,
+            "fit_margin": 0.4885334511440948,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.20347337424755096,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0004013779398519546,
+          "cov": 0.7857344746589661
+        },
+        "0.5": {
+          "rgb_mae": 0.11839460581541061,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00031073292484506965,
+          "cov": 0.5297057032585144
+        },
+        "2.0": {
+          "rgb_mae": 0.12276958674192429,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00035488454159349203,
+          "cov": 0.8703584671020508
+        },
+        "4.0": {
+          "rgb_mae": 0.19207727909088135,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0005645549390465021,
+          "cov": 2.0665712356567383
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.20347337424755096,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch2|L^1": {
+      "channel": 2,
+      "hypothesized_exponent": 1,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch2:L^1",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch2:L^1",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 1.6441181891884795
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch2:L^1",
+            "contract_name": "joint input ch2:L^1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch2:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 1.6441181891884795,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441181891884795,
+            "fit_margin": 1.6441181891884795,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.154130219119985,
+            "semantic_gap": 1.154130219119985,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 4.926241702936276,
+            "fit_margin": 3.7721114838162917,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.4487815230085727,
+            "semantic_gap": 0.9348471484248442,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9348471484248442,
+            "fit_margin": 0.48606562541627146,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.21966587007045746,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0005896732327528298,
+          "cov": 0.8074715733528137
+        },
+        "0.5": {
+          "rgb_mae": 0.12548011541366577,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00035640824353322387,
+          "cov": 0.5442900657653809
+        },
+        "2.0": {
+          "rgb_mae": 0.1258128434419632,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00036326650297269225,
+          "cov": 0.8524073362350464
+        },
+        "4.0": {
+          "rgb_mae": 0.19509252905845642,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0005710495170205832,
+          "cov": 1.9937573671340942
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.21966587007045746,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch2|L^2": {
+      "channel": 2,
+      "hypothesized_exponent": 2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch2:L^2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch2:L^2",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 7.672049998697897
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch2:L^2",
+            "contract_name": "joint input ch2:L^2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch2:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 7.672049998697897,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6441181891884795,
+            "fit_margin": 1.6441181891884795,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.1557393452577813,
+            "semantic_gap": 1.1557393452577813,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 4.890366714094977,
+            "fit_margin": 3.734627368837196,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.7549568988003671,
+            "semantic_gap": 0.9541249687007862,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9541249687007862,
+            "fit_margin": 0.19916806990041913,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.3015700578689575,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0016146973939612508,
+          "cov": 0.8830369114875793
+        },
+        "0.5": {
+          "rgb_mae": 0.1438760757446289,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0005397506174631417,
+          "cov": 0.5787668824195862
+        },
+        "2.0": {
+          "rgb_mae": 0.12715832889080048,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00037195798358879983,
+          "cov": 0.8417443037033081
+        },
+        "4.0": {
+          "rgb_mae": 0.1956668198108673,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0005757476319558918,
+          "cov": 1.9738028049468994
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.3015700578689575,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch3|L^-2": {
+      "channel": 3,
+      "hypothesized_exponent": -2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch3:L^-2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch3:L^-2",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 1,
+          "best_fit_gap": 9.238440371485235e-05,
+          "semantic_gap": 31.700949467812944
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch3:L^-2",
+            "contract_name": "joint input ch3:L^-2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch3:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 9.238440371485235e-05,
+            "semantic_gap": 31.700949467812944,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.6441148856159622,
+            "fit_margin": 1.6440225012122474,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 13.775280678587812,
+            "semantic_gap": 13.775280678587812,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 54.69728004106438,
+            "fit_margin": 40.92199936247657,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.9532900525158359,
+            "semantic_gap": 7.822570085857487,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 7.822570085857487,
+            "fit_margin": 5.869280033341651,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.27094903588294983,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0007966954144649208,
+          "cov": 0.9513887166976929
+        },
+        "0.5": {
+          "rgb_mae": 0.2365318089723587,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00046203663805499673,
+          "cov": 0.8981528282165527
+        },
+        "2.0": {
+          "rgb_mae": 0.21389544010162354,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0008824248216114938,
+          "cov": 4.30732536315918
+        },
+        "4.0": {
+          "rgb_mae": 0.21273835003376007,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0019203962292522192,
+          "cov": 27.658395767211914
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.27094903588294983,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch3|L^-1": {
+      "channel": 3,
+      "hypothesized_exponent": -1,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch3:L^-1",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch3:L^-1",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 1,
+          "best_fit_gap": 9.238440371485235e-05,
+          "semantic_gap": 7.672116202047235
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch3:L^-1",
+            "contract_name": "joint input ch3:L^-1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch3:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 9.238440371485235e-05,
+            "semantic_gap": 7.672116202047235,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.6441148856159622,
+            "fit_margin": 1.6440225012122474,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 4.669532329928282,
+            "semantic_gap": 4.669532329928282,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 18.548032018091238,
+            "fit_margin": 13.878499688162956,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.7709603449562497,
+            "semantic_gap": 3.083918249131169,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 3.083918249131169,
+            "fit_margin": 2.3129579041749198,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.2522571384906769,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0005305886152200401,
+          "cov": 0.937196671962738
+        },
+        "0.5": {
+          "rgb_mae": 0.20347224175930023,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00040141778299584985,
+          "cov": 0.7857344746589661
+        },
+        "2.0": {
+          "rgb_mae": 0.19207213819026947,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0005675526917912066,
+          "cov": 2.06660795211792
+        },
+        "4.0": {
+          "rgb_mae": 0.21832096576690674,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0012324695708230138,
+          "cov": 9.20431137084961
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.2522571384906769,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch3|L^0": {
+      "channel": 3,
+      "hypothesized_exponent": 0,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch3:L^0",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch3:L^0",
+          "semantic_exponent": 0,
+          "best_fit_exponent": 1,
+          "best_fit_gap": 9.238440371485235e-05,
+          "semantic_gap": 1.6441352123675927
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch3:L^0",
+            "contract_name": "joint input ch3:L^0",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch3:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 9.238440371485235e-05,
+            "semantic_gap": 1.6441352123675927,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.6441148856159622,
+            "fit_margin": 1.6440225012122474,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.1778219542691435,
+            "semantic_gap": 1.1778219542691435,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.05154773479213,
+            "fit_margin": 3.873725780522986,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.4560724582932983,
+            "semantic_gap": 0.9446059094373931,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9446059094373931,
+            "fit_margin": 0.4885334511440948,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.20347337424755096,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0004013779398519546,
+          "cov": 0.7857344746589661
+        },
+        "0.5": {
+          "rgb_mae": 0.11839460581541061,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00031073292484506965,
+          "cov": 0.5297057032585144
+        },
+        "2.0": {
+          "rgb_mae": 0.12276958674192429,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00035488454159349203,
+          "cov": 0.8703584671020508
+        },
+        "4.0": {
+          "rgb_mae": 0.19207727909088135,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0005645549390465021,
+          "cov": 2.0665712356567383
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.20347337424755096,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch3|L^1": {
+      "channel": 3,
+      "hypothesized_exponent": 1,
+      "typed_reaudit": {
+        "first_failure": null,
+        "failed_typed_ports": 0,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch3:L^1",
+            "contract_name": "joint input ch3:L^1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch3:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 9.238440371485235e-05,
+            "semantic_gap": 9.238440371485235e-05,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.6441148856159622,
+            "fit_margin": 1.6440225012122474,
+            "failed": false
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.0004378266373161671,
+            "semantic_gap": 0.0004378266373161671,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.6440377487860471,
+            "fit_margin": 1.643599922148731,
+            "failed": false
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.00032725241771776575,
+            "semantic_gap": 0.00032725241771776575,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441336920357181,
+            "fit_margin": 1.6438064396180003,
+            "failed": false
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.0001265777973458171,
+          "depth": 8.885221905075014e-05,
+          "means": 0.00010135622869711369,
+          "cov": 0.0005360661307349801
+        },
+        "0.5": {
+          "rgb_mae": 0.00012756272917613387,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00010160714737139642,
+          "cov": 0.0005368798738345504
+        },
+        "2.0": {
+          "rgb_mae": 0.00012058277206961066,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00011376458132872358,
+          "cov": 0.0005664632772095501
+        },
+        "4.0": {
+          "rgb_mae": 0.00011876931239385158,
+          "depth": 9.176514140563086e-05,
+          "means": 0.00010546165140112862,
+          "cov": 0.0005504152504727244
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.00012756272917613387,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    },
+    "ch3|L^2": {
+      "channel": 3,
+      "hypothesized_exponent": 2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch3:L^2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch3:L^2",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 1,
+          "best_fit_gap": 9.238440371485235e-05,
+          "semantic_gap": 1.6441148856159622
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch3:L^2",
+            "contract_name": "joint input ch3:L^2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch3:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 9.238440371485235e-05,
+            "semantic_gap": 1.6441148856159622,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.6441148856159622,
+            "fit_margin": 1.6440225012122474,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.779482289993188,
+            "semantic_gap": 1.1778882989388055,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.1778882989388055,
+            "fit_margin": 0.3984060089456175,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.45606390599525237,
+            "semantic_gap": 0.944600838371689,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.944600838371689,
+            "fit_margin": 0.4885369323764366,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.1920764148235321,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0005588411004282534,
+          "cov": 2.066580057144165
+        },
+        "0.5": {
+          "rgb_mae": 0.12277653813362122,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00034923412022180855,
+          "cov": 0.870360791683197
+        },
+        "2.0": {
+          "rgb_mae": 0.11839690059423447,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0003168446710333228,
+          "cov": 0.5297032594680786
+        },
+        "4.0": {
+          "rgb_mae": 0.2034725397825241,
+          "depth": 9.176514140563086e-05,
+          "means": 0.00040359501144848764,
+          "cov": 0.7857300043106079
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.2034725397825241,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch4|L^-2": {
+      "channel": 4,
+      "hypothesized_exponent": -2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch4:L^-2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch4:L^-2",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0001677862969414673,
+          "semantic_gap": 7.672071896896729
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch4:L^-2",
+            "contract_name": "joint input ch4:L^-2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch4:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001677862969414673,
+            "semantic_gap": 7.672071896896729,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.644119075139677,
+            "fit_margin": 1.6439512888427357,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 3.887029795236553,
+            "semantic_gap": 3.887029795236553,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 15.506690608527055,
+            "fit_margin": 11.619660813290501,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.8575208931631269,
+            "semantic_gap": 2.9995203162430255,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 2.9995203162430255,
+            "fit_margin": 2.1419994230798984,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.1530907303094864,
+          "depth": 8.885221905075014e-05,
+          "means": 0.000766150071285665,
+          "cov": 0.7056379318237305
+        },
+        "0.5": {
+          "rgb_mae": 0.07549328356981277,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0005582392914220691,
+          "cov": 0.4456212520599365
+        },
+        "2.0": {
+          "rgb_mae": 0.08669494092464447,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0011907304869964719,
+          "cov": 1.130974292755127
+        },
+        "4.0": {
+          "rgb_mae": 0.42112788558006287,
+          "depth": 9.176514140563086e-05,
+          "means": 0.002467232523486018,
+          "cov": 7.838713645935059
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.42112788558006287,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch4|L^-1": {
+      "channel": 4,
+      "hypothesized_exponent": -1,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch4:L^-1",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch4:L^-1",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0001677862969414673,
+          "semantic_gap": 1.6441237993810298
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch4:L^-1",
+            "contract_name": "joint input ch4:L^-1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch4:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001677862969414673,
+            "semantic_gap": 1.6441237993810298,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.644119075139677,
+            "fit_margin": 1.6439512888427357,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.23253905383879,
+            "semantic_gap": 1.23253905383879,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.211592308172409,
+            "fit_margin": 3.979053254333619,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.5488689846437765,
+            "semantic_gap": 1.2460117180040091,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.2460117180040091,
+            "fit_margin": 0.6971427333602326,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.1642332673072815,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0006419608253054321,
+          "cov": 0.7221421003341675
+        },
+        "0.5": {
+          "rgb_mae": 0.09020568430423737,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0004270165809430182,
+          "cov": 0.4633335471153259
+        },
+        "2.0": {
+          "rgb_mae": 0.09984572231769562,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0005765582900494337,
+          "cov": 0.7740568518638611
+        },
+        "4.0": {
+          "rgb_mae": 0.18131956458091736,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0012029262725263834,
+          "cov": 2.2860333919525146
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.18131956458091736,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch4|L^0": {
+      "channel": 4,
+      "hypothesized_exponent": 0,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 3,
+          "contract_name": "DepthSplat Gaussian metric-size output",
+          "repair_group": "depthsplat_gaussian_size",
+          "module_path": "gaussian_adapter",
+          "side": "output.covariances",
+          "label": "covariances",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 2,
+          "best_fit_gap": 1.1778219542691435,
+          "semantic_gap": 1.1778219542691435
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch4:L^0",
+            "contract_name": "joint input ch4:L^0",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch4:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001677862969414673,
+            "semantic_gap": 0.0001677862969414673,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.644119075139677,
+            "fit_margin": 1.6439512888427357,
+            "failed": false
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.1778219542691435,
+            "semantic_gap": 1.1778219542691435,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.05154773479213,
+            "fit_margin": 3.873725780522986,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.4560724582932983,
+            "semantic_gap": 0.9446059094373931,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9446059094373931,
+            "fit_margin": 0.4885334511440948,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.20347337424755096,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0004013779398519546,
+          "cov": 0.7857344746589661
+        },
+        "0.5": {
+          "rgb_mae": 0.11839460581541061,
+          "depth": 8.99137812666595e-05,
+          "means": 0.00031073292484506965,
+          "cov": 0.5297057032585144
+        },
+        "2.0": {
+          "rgb_mae": 0.12276958674192429,
+          "depth": 9.753237100085244e-05,
+          "means": 0.00035488454159349203,
+          "cov": 0.8703584671020508
+        },
+        "4.0": {
+          "rgb_mae": 0.19207727909088135,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0005645549390465021,
+          "cov": 2.0665712356567383
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.20347337424755096,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch4|L^1": {
+      "channel": 4,
+      "hypothesized_exponent": 1,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch4:L^1",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch4:L^1",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0001677862969414673,
+          "semantic_gap": 1.644119075139677
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch4:L^1",
+            "contract_name": "joint input ch4:L^1",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch4:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001677862969414673,
+            "semantic_gap": 1.644119075139677,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.644119075139677,
+            "fit_margin": 1.6439512888427357,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.3329612086597307,
+            "semantic_gap": 1.3329612086597307,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 5.436308832759833,
+            "fit_margin": 4.103347624100103,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.6462142214418977,
+            "semantic_gap": 0.9748510245732701,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9748510245732701,
+            "fit_margin": 0.32863680313137245,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.347061425447464,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0013649940956383944,
+          "cov": 0.9332887530326843
+        },
+        "0.5": {
+          "rgb_mae": 0.17479641735553741,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0005982591537758708,
+          "cov": 0.6623541116714478
+        },
+        "2.0": {
+          "rgb_mae": 0.13698042929172516,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0004339353181421757,
+          "cov": 1.007079005241394
+        },
+        "4.0": {
+          "rgb_mae": 0.19282487034797668,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0006483527831733227,
+          "cov": 2.255772352218628
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.347061425447464,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    },
+    "ch4|L^2": {
+      "channel": 4,
+      "hypothesized_exponent": 2,
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 2,
+          "contract_name": "joint input ch4:L^2",
+          "repair_group": "joint_input_candidate",
+          "module_path": "gaussian_regressor",
+          "side": "input:arg0",
+          "label": "ch4:L^2",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0001677862969414673,
+          "semantic_gap": 7.672058985452515
+        },
+        "failed_typed_ports": 3,
+        "total_typed_ports": 5,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.upsampler|c0|input:kw:depth|coarse inverse depth",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "input:kw:depth",
+            "label": "coarse inverse depth",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 2.4376515245114595e-05,
+            "semantic_gap": 2.4376515245114595e-05,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441082308740913,
+            "fit_margin": 1.6440838543588463,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.upsampler|c0|output|inverse-depth residual",
+            "contract_name": "DepthSplat inverse-depth residual upsampler",
+            "repair_group": "depthsplat_inverse_depth_refiner",
+            "module_path": "depth_predictor.upsampler",
+            "side": "output",
+            "label": "inverse-depth residual",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.00017207224104214938,
+            "semantic_gap": 0.00017207224104214938,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6441198862964177,
+            "fit_margin": 1.6439478140553756,
+            "failed": false
+          },
+          {
+            "execution_index": 2,
+            "key": "gaussian_regressor|c0|input:arg0|ch4:L^2",
+            "contract_name": "joint input ch4:L^2",
+            "repair_group": "joint_input_candidate",
+            "module_path": "gaussian_regressor",
+            "side": "input:arg0",
+            "label": "ch4:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0001677862969414673,
+            "semantic_gap": 7.672058985452515,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.644119075139677,
+            "fit_margin": 1.6439512888427357,
+            "failed": true
+          },
+          {
+            "execution_index": 3,
+            "key": "gaussian_adapter|c0|output.covariances|covariances",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.covariances",
+            "label": "covariances",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 6.253848956660504,
+            "semantic_gap": 11.612989427019844,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 11.612989427019844,
+            "fit_margin": 5.35914047035934,
+            "failed": true
+          },
+          {
+            "execution_index": 4,
+            "key": "gaussian_adapter|c0|output.scales|scales",
+            "contract_name": "DepthSplat Gaussian metric-size output",
+            "repair_group": "depthsplat_gaussian_size",
+            "module_path": "gaussian_adapter",
+            "side": "output.scales",
+            "label": "scales",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 4.979084603462548,
+            "semantic_gap": 6.580052232866236,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 6.580052232866236,
+            "fit_margin": 1.600967629403688,
+            "failed": true
+          }
+        ]
+      },
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "unit_ratios": {
+        "1.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 2.0,
+        "2.0": 0.5,
+        "4.0": 0.25
+      },
+      "boundary": {
+        "0.25": {
+          "rgb_mae": 0.4242182672023773,
+          "depth": 8.885221905075014e-05,
+          "means": 0.0028101634234189987,
+          "cov": 23.543743133544922
+        },
+        "0.5": {
+          "rgb_mae": 0.2955494821071625,
+          "depth": 8.99137812666595e-05,
+          "means": 0.0012836696114391088,
+          "cov": 0.8012499213218689
+        },
+        "2.0": {
+          "rgb_mae": 0.14382831752300262,
+          "depth": 9.753237100085244e-05,
+          "means": 0.0005061812698841095,
+          "cov": 1.0879077911376953
+        },
+        "4.0": {
+          "rgb_mae": 0.19256126880645752,
+          "depth": 9.176514140563086e-05,
+          "means": 0.0006834087544120848,
+          "cov": 2.31016206741333
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.4242182672023773,
+            "threshold": 0.002,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0"
+        ]
+      }
+    }
+  }
+}
