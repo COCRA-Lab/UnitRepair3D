@@ -735,6 +735,16 @@ def main() -> None:
         and annotation_burden["joint_contract_synthesis_evidence"]["wrong_hypotheses_accepted"] == 0
         and annotation_burden["joint_contract_synthesis_evidence"]["candidate_generator_isolated"]
         and not annotation_burden["joint_contract_synthesis_evidence"]["reads_expected_target"]
+        and annotation_burden["joint_contract_synthesis_evidence"]["architectures_with_joint_synthesis"] == 2
+        and len(annotation_burden["joint_contract_synthesis_evidence"]["interface_forms"]) == 2
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_scene_searches"] == 8
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_successes"] == 8
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_hypotheses"] == 160
+        and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_development_joint_hypotheses"] == 15
+        and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_unique_selected_contract"] == "ch3|L^1"
+        and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_raw_empirical_exponent_mismatch_scenes"] == 4
+        and annotation_burden["joint_contract_synthesis_evidence"]["all_prospective_candidates_native_exact"]
+        and annotation_burden["joint_contract_synthesis_evidence"]["all_prospective_runners_answer_free"]
         and annotation_burden["trace_bracket_cegis_evidence"]["prospective_search_heldout_runs"] == annotation_burden["trace_bracket_cegis_evidence"]["closed_runs"] == 8
         and annotation_burden["trace_bracket_cegis_evidence"]["starts_from_zero_learned_contracts"]
         and not annotation_burden["trace_bracket_cegis_evidence"]["reads_repair_group_fields"]
@@ -1360,6 +1370,46 @@ def main() -> None:
             "experiments/f4splat_joint_contract_replication.py",
             "results/f4splat_joint_contract_replication/*.json",
             "results/f4splat_joint_contract_replication_summary.json",
+        ],
+        checks,
+    )
+
+    ds_joint_rep = load(R / "depthsplat_joint_input_replication_summary.json")
+    ds_joint_agg = ds_joint_rep["aggregate"]
+    check(
+        "Prospectively frozen answer-free DepthSplat joint input-channel and physical-exponent synthesis replicates on 4/4 task-held-out scenes, uniquely recovering ch3:L^1 from 60 total channel-by-exponent hypotheses even though raw unit-orbit fitting predicts L^2 on all four scenes",
+        ds_joint_rep["all_pass"]
+        and ds_joint_agg["scene_searches"] == ds_joint_agg["successful_replications"] == 4
+        and ds_joint_agg["candidate_searches"] == 60
+        and ds_joint_agg["distinct_chunks"] == 4
+        and ds_joint_agg["raw_empirical_exponent_differs_from_selected_semantic_exponent"] == 4
+        and ds_joint_rep["metadata"]["expected_selection"] == "ch3|L^1"
+        and ds_joint_rep["metadata"]["expected_selection_absent_from_execution_protocol_and_runner"]
+        and all(row["generated_candidate_channels"] == [2, 3, 4] for row in ds_joint_rep["rows"])
+        and all(row["candidate_count"] == 15 for row in ds_joint_rep["rows"])
+        and all(row["selection"]["unique"] for row in ds_joint_rep["rows"])
+        and all(row["selection"]["accepted_labels"] == ["ch3|L^1"] for row in ds_joint_rep["rows"])
+        and all(row["selection"]["selected_label"] == "ch3|L^1" for row in ds_joint_rep["rows"])
+        and all(row["anomaly_center_channel"] == 3 and row["anomaly_raw_best_fit_exponent"] == 2 for row in ds_joint_rep["rows"])
+        and all(row["raw_empirical_exponent_differs_from_selected_semantic_exponent"] for row in ds_joint_rep["rows"])
+        and all(row["all_candidates_native_exact"] for row in ds_joint_rep["rows"])
+        and all(row["no_semantic_answer_leakage"] for row in ds_joint_rep["rows"])
+        and all(row["full_generated_channel_by_exponent_grid"] for row in ds_joint_rep["rows"])
+        and all(row["selected_certificate_passes"] and row["replication_success"] for row in ds_joint_rep["rows"]),
+        {
+            "aggregate": ds_joint_agg,
+            "selections": [row["selection"] for row in ds_joint_rep["rows"]],
+            "generated_channels": [row["generated_candidate_channels"] for row in ds_joint_rep["rows"]],
+            "raw_empirical_exponents": [row["anomaly_raw_best_fit_exponent"] for row in ds_joint_rep["rows"]],
+            "anomaly_gap_ratios": [row["anomaly_gap_ratio"] for row in ds_joint_rep["rows"]],
+            "claim_boundary": ds_joint_rep["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/depthsplat_joint_input_replication_prereg.json",
+            "experiments/depthsplat_joint_input_replication_protocol.json",
+            "experiments/depthsplat_joint_input_replication.py",
+            "results/depthsplat_joint_input_replication/*.json",
+            "results/depthsplat_joint_input_replication_summary.json",
         ],
         checks,
     )

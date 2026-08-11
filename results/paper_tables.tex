@@ -124,15 +124,15 @@ F4Splat & output attribute & 4 & 4/4 & scales selected \\
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{llrrrl}
 \toprule
-Model & Locations & Exponents & Joint hypotheses & Unique accepted \\
+Model & Interface & Loc. & Exp. & Dev. hyp. & Blind replication \\
 \midrule
-F4Splat & 5 & 5 & 25 & scales|L^1 \\
-F4Splat blind repl. & 5 & 5 & 100 & 4/4 scales|L^1 \\
+F4Splat & output attr. & 5 & 5 & 25 & 4/4 scales|L^1, 100 hyp. \\
+DepthSplat & input ch. & 3 & 5 & 15 & 4/4 ch3|L^1, 60 hyp. \\
 \bottomrule
 \end{tabular}
-\caption{Joint output-location and physical-exponent synthesis inside the declared F4Splat postprocess boundary. The development search accepts exactly one of 25 location-by-type hypotheses. A separately preregistered answer-free replication evaluates 100 additional hypotheses over four task-held-out scenes and uniquely recovers the same contract on 4/4.}
+\caption{Joint physical contract synthesis across two interface forms inside declared learned boundaries. F4Splat prospectively recovers an output attribute and exponent on 4/4 scenes (100 hypotheses). DepthSplat prospectively recovers an input channel and exponent on 4/4 scenes (60 hypotheses); its raw anomaly fits $L^2$ on all four scenes while the independent certificate uniquely selects semantic $L^1$, showing that orbit fitting alone is not semantic typing.}
 \label{tab:joint_contract_synthesis}
 \end{table}
 

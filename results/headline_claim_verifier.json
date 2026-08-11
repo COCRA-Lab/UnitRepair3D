@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 52,
-  "total": 52,
+  "passed": 53,
+  "total": 53,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1354,8 +1354,26 @@
           "wrong_hypotheses_accepted": 0,
           "candidate_generator_isolated": true,
           "reads_expected_target": false,
-          "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
-          "evidence": "results/f4splat_joint_contract_synthesis.json"
+          "architectures_with_joint_synthesis": 2,
+          "interface_forms": [
+            "structured output attribute",
+            "mixed input channel"
+          ],
+          "prospective_replication_scene_searches": 8,
+          "prospective_replication_successes": 8,
+          "prospective_replication_hypotheses": 160,
+          "depthsplat_development_joint_hypotheses": 15,
+          "depthsplat_unique_selected_contract": "ch3|L^1",
+          "depthsplat_raw_empirical_exponent_mismatch_scenes": 4,
+          "all_prospective_candidates_native_exact": true,
+          "all_prospective_runners_answer_free": true,
+          "scope": "joint location + integer L^k synthesis inside declared learned boundaries for F4Splat structured outputs and DepthSplat mixed input channels",
+          "evidence": [
+            "results/f4splat_joint_contract_synthesis.json",
+            "results/f4splat_joint_contract_replication_summary.json",
+            "results/depthsplat_joint_input_contract_synthesis.json",
+            "results/depthsplat_joint_input_replication_summary.json"
+          ]
         },
         "trace_bracket_cegis_evidence": {
           "architectures": 2,
@@ -1385,7 +1403,7 @@
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+          "discover complete learned method boundaries and assign semantic physical meaning outside the tested F4Splat-output/DepthSplat-input joint-synthesis scopes",
           "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
           "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
         ],
@@ -2835,6 +2853,91 @@
         "experiments/f4splat_joint_contract_replication.py",
         "results/f4splat_joint_contract_replication/*.json",
         "results/f4splat_joint_contract_replication_summary.json"
+      ]
+    },
+    {
+      "name": "Prospectively frozen answer-free DepthSplat joint input-channel and physical-exponent synthesis replicates on 4/4 task-held-out scenes, uniquely recovering ch3:L^1 from 60 total channel-by-exponent hypotheses even though raw unit-orbit fitting predicts L^2 on all four scenes",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "scene_searches": 4,
+          "successful_replications": 4,
+          "candidate_searches": 60,
+          "distinct_chunks": 4,
+          "raw_empirical_exponent_differs_from_selected_semantic_exponent": 4
+        },
+        "selections": [
+          {
+            "accepted_labels": [
+              "ch3|L^1"
+            ],
+            "unique": true,
+            "selected_label": "ch3|L^1"
+          },
+          {
+            "accepted_labels": [
+              "ch3|L^1"
+            ],
+            "unique": true,
+            "selected_label": "ch3|L^1"
+          },
+          {
+            "accepted_labels": [
+              "ch3|L^1"
+            ],
+            "unique": true,
+            "selected_label": "ch3|L^1"
+          },
+          {
+            "accepted_labels": [
+              "ch3|L^1"
+            ],
+            "unique": true,
+            "selected_label": "ch3|L^1"
+          }
+        ],
+        "generated_channels": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "raw_empirical_exponents": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "anomaly_gap_ratios": [
+          60899.555493138934,
+          121924.58250584795,
+          63217.60931776375,
+          133893.3589438284
+        ],
+        "claim_boundary": "Success supports prospective joint input-channel location and physical-exponent synthesis at an already-declared learned input boundary, including a development case where empirical orbit fitting itself predicts the wrong exponent. Other previously validated contracts remain fixed, so this is not arbitrary whole-program semantic inference."
+      },
+      "evidence": [
+        "experiments/depthsplat_joint_input_replication_prereg.json",
+        "experiments/depthsplat_joint_input_replication_protocol.json",
+        "experiments/depthsplat_joint_input_replication.py",
+        "results/depthsplat_joint_input_replication/*.json",
+        "results/depthsplat_joint_input_replication_summary.json"
       ]
     }
   ]

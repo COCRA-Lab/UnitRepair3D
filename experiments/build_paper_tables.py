@@ -64,6 +64,8 @@ def main() -> None:
     ecosystem = load("physical_convention_ecosystem_inventory.json")
     joint = load("f4splat_joint_contract_synthesis.json")
     joint_rep = load("f4splat_joint_contract_replication_summary.json")
+    ds_joint = load("depthsplat_joint_input_contract_synthesis.json")
+    ds_joint_rep = load("depthsplat_joint_input_replication_summary.json")
     dose = load("mvsplat_re10k_default_preprocessor_dose_summary.json")
     cegis = load("trace_bracket_cegis_summary.json")
 
@@ -168,7 +170,41 @@ def main() -> None:
         "unit_abi_extension": abi_ext,
         "natural_repository_configuration_abi": natural_cfg,
         "world_gauge_ecosystem": ecosystem,
-        "joint_contract_synthesis": joint,
+        "joint_contract_synthesis": {
+            "f4splat_development": {
+                "generated_locations": joint["generated_reliable_attributes"],
+                "candidate_exponents": joint["candidate_exponents"],
+                "candidate_count": joint["candidate_count"],
+                "selection": joint["selection"],
+            },
+            "f4splat_replication": {
+                "aggregate": joint_rep["aggregate"],
+                "expected_selection": joint_rep["metadata"]["expected_selection"],
+                "selections": [row["selection"] for row in joint_rep["rows"]],
+            },
+            "depthsplat_development": {
+                "generated_channels": ds_joint["generated_candidate_channels"],
+                "candidate_exponents": ds_joint["metadata"]["candidate_exponents"],
+                "candidate_count": ds_joint["candidate_count"],
+                "anomaly": ds_joint["metadata"]["anomaly"],
+                "selection": ds_joint["selection"],
+            },
+            "depthsplat_replication": {
+                "aggregate": ds_joint_rep["aggregate"],
+                "expected_selection": ds_joint_rep["metadata"]["expected_selection"],
+                "rows": [
+                    {
+                        "scene": row["scene"],
+                        "chunk": row["chunk"],
+                        "candidate_count": row["candidate_count"],
+                        "selection": row["selection"],
+                        "anomaly_raw_best_fit_exponent": row["anomaly_raw_best_fit_exponent"],
+                        "anomaly_gap_ratio": row["anomaly_gap_ratio"],
+                    }
+                    for row in ds_joint_rep["rows"]
+                ],
+            },
+        },
         "repository_default_dose_response": dose,
         "trace_bracket_cegis": cegis,
     }
@@ -253,7 +289,7 @@ def main() -> None:
         "",
         f"Current declarative burden across four typed adapters: {annotation['totals']['anchors']} anchors, {annotation['totals']['symbolic_constraints']} symbolic relations, {annotation['totals']['semantic_type_attachments']} semantic attachments, {annotation['totals']['derived_physical_types']} derived physical types, and {annotation['totals']['explicit_compiled_factor_fields']} explicit compiled-factor fields.",
         "",
-        "The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. The later F4Splat joint study withholds both output location and integer exponent, while prospective trace-bracket CEGIS removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.",
+        "The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. Joint location-plus-type synthesis is now prospectively replicated in two interface forms: F4Splat structured outputs and DepthSplat mixed input channels. The DepthSplat case is deliberately stronger than orbit fitting: the anomaly channel fits empirical L^2 on all four replication scenes, while independent native/typed/RGB certificates uniquely select semantic L^1. Prospective trace-bracket CEGIS separately removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.",
         "",
         "## Table 6 — Prospectively replicated semantic-port location selection",
         "",
@@ -320,13 +356,14 @@ def main() -> None:
         "",
         "Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses; the next table tests whether a finite location-by-type hypothesis space can be resolved executably.",
         "",
-        "## Table 10b — Joint output-location + physical-type synthesis",
+        "## Table 10b — Joint location + physical-type synthesis across interface forms",
         "",
-        "| Model | Runtime-generated locations | Frozen exponent hypotheses | Joint hypotheses | Accepted | Wrong hypotheses accepted | Native/typed/boundary checks |",
-        "| --- | ---: | ---: | ---: | --- | ---: | --- |",
-        f"| F4Splat | {len(joint['generated_reliable_attributes'])} | {len(joint['candidate_exponents'])} | {joint['candidate_count']} | `{joint['selection']['selected_label']}` | {sum(1 for label, row in joint['candidates'].items() if label != joint['selection']['selected_label'] and row['certificate']['accepted'])} | PASS |",
+        "| Model | Interface form | Generated locations | Exponents | Development hypotheses | Unique accepted | Prospective replication | Orbit-only diagnostic |",
+        "| --- | --- | ---: | ---: | ---: | --- | --- | --- |",
+        f"| F4Splat | structured output attribute | {len(joint['generated_reliable_attributes'])} | {len(joint['candidate_exponents'])} | {joint['candidate_count']} | `{joint['selection']['selected_label']}` | {joint_rep['aggregate']['successful_replications']}/4, {joint_rep['aggregate']['candidate_searches']} hypotheses | empirical orbit generates candidates; independent laws select semantics |",
+        f"| DepthSplat | mixed input channel | {len(ds_joint['generated_candidate_channels'])} | {len(ds_joint['metadata']['candidate_exponents'])} | {ds_joint['candidate_count']} | `{ds_joint['selection']['selected_label']}` | {ds_joint_rep['aggregate']['successful_replications']}/4, {ds_joint_rep['aggregate']['candidate_searches']} hypotheses | raw anomaly fits L^2 on {ds_joint_rep['aggregate']['raw_empirical_exponent_differs_from_selected_semantic_exponent']}/4; certificate selects L^1 |",
         "",
-        "The process-isolated generator does not import UnitRepair semantic contracts or read the expected candidate set. Exactly `scales : L^1` survives 25 frozen location-by-exponent hypotheses. The complete F4Splat postprocess method boundary is still declared in advance.",
+        "Both prospective runners hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input boundary and shows why empirical orbit fitting cannot be treated as semantic typing. The enclosing learned method boundary is still declared in advance in both cases.",
         "",
         "## Table 11 — Internal unit-ABI mismatch versus global compensation",
         "",
@@ -533,15 +570,15 @@ def main() -> None:
         r"\begin{table}[t]",
         r"\centering",
         r"\small",
-        r"\begin{tabular}{lrrrr}",
+        r"\begin{tabular}{llrrrl}",
         r"\toprule",
-        r"Model & Locations & Exponents & Joint hypotheses & Unique accepted \\",
+        r"Model & Interface & Loc. & Exp. & Dev. hyp. & Blind replication \\",
         r"\midrule",
-        f"F4Splat & {len(joint['generated_reliable_attributes'])} & {len(joint['candidate_exponents'])} & {joint['candidate_count']} & {tex_escape(joint['selection']['selected_label'])} " + r"\\",
-        f"F4Splat blind repl. & 5 & 5 & {joint_rep['aggregate']['candidate_searches']} & {joint_rep['aggregate']['successful_replications']}/4 {tex_escape(joint_rep['metadata']['expected_selection'])} " + r"\\",
+        f"F4Splat & output attr. & {len(joint['generated_reliable_attributes'])} & {len(joint['candidate_exponents'])} & {joint['candidate_count']} & {joint_rep['aggregate']['successful_replications']}/4 {tex_escape(joint_rep['metadata']['expected_selection'])}, {joint_rep['aggregate']['candidate_searches']} hyp. " + r"\\",
+        f"DepthSplat & input ch. & {len(ds_joint['generated_candidate_channels'])} & {len(ds_joint['metadata']['candidate_exponents'])} & {ds_joint['candidate_count']} & {ds_joint_rep['aggregate']['successful_replications']}/4 {tex_escape(ds_joint_rep['metadata']['expected_selection'])}, {ds_joint_rep['aggregate']['candidate_searches']} hyp. " + r"\\",
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{Joint output-location and physical-exponent synthesis inside the declared F4Splat postprocess boundary. The development search accepts exactly one of 25 location-by-type hypotheses. A separately preregistered answer-free replication evaluates 100 additional hypotheses over four task-held-out scenes and uniquely recovers the same contract on 4/4.}",
+        r"\caption{Joint physical contract synthesis across two interface forms inside declared learned boundaries. F4Splat prospectively recovers an output attribute and exponent on 4/4 scenes (100 hypotheses). DepthSplat prospectively recovers an input channel and exponent on 4/4 scenes (60 hypotheses); its raw anomaly fits $L^2$ on all four scenes while the independent certificate uniquely selects semantic $L^1$, showing that orbit fitting alone is not semantic typing.}",
         r"\label{tab:joint_contract_synthesis}",
         r"\end{table}",
         "",

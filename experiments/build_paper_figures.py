@@ -385,6 +385,8 @@ def figure_unit_abi() -> tuple[dict, dict]:
 
 def figure_contract_synthesis() -> tuple[dict, dict]:
     joint = load(R / "f4splat_joint_contract_synthesis.json")
+    joint_rep = load(R / "f4splat_joint_contract_replication_summary.json")
+    ds_joint_rep = load(R / "depthsplat_joint_input_replication_summary.json")
     cegis = load(R / "trace_bracket_cegis_summary.json")
 
     attrs = list(joint["generated_reliable_attributes"])
@@ -415,8 +417,17 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
     ax.set_title("(a) Joint location × type synthesis")
     ax.grid(axis="y", which="both", alpha=0.18)
     ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper center")
-    ax.text(0.02, 0.02, f"unique accepted: {selected_attr}, L^{selected_exp}\n1/25 accepted; 24/25 rejected",
-            transform=ax.transAxes, va="bottom", fontsize=7.4)
+    ax.text(
+        0.02,
+        0.02,
+        f"dev: unique {selected_attr}, L^{selected_exp} (1/25)\n"
+        f"blind: F4 output {joint_rep['aggregate']['successful_replications']}/4; "
+        f"Depth input {ds_joint_rep['aggregate']['successful_replications']}/4\n"
+        f"Depth raw orbit k=2 -> semantic k=1 on {ds_joint_rep['aggregate']['raw_empirical_exponent_differs_from_selected_semantic_exponent']}/4",
+        transform=ax.transAxes,
+        va="bottom",
+        fontsize=7.0,
+    )
 
     # (b) The prospective CEGIS runs all begin with zero learned contracts.
     # All four held-out scenes/model share the same contract-count trajectory;
@@ -454,6 +465,11 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
             "selected_label": selected,
             "accepted_labels": list(joint["selection"]["accepted_labels"]),
             "wrong_hypotheses_accepted": wrong_accepted,
+            "f4splat_replication_successes": int(joint_rep["aggregate"]["successful_replications"]),
+            "f4splat_replication_hypotheses": int(joint_rep["aggregate"]["candidate_searches"]),
+            "depthsplat_replication_successes": int(ds_joint_rep["aggregate"]["successful_replications"]),
+            "depthsplat_replication_hypotheses": int(ds_joint_rep["aggregate"]["candidate_searches"]),
+            "depthsplat_raw_orbit_exponent_mismatch_scenes": int(ds_joint_rep["aggregate"]["raw_empirical_exponent_differs_from_selected_semantic_exponent"]),
         },
         "cegis": {
             "runs": int(cegis["aggregate"]["runs"]),
@@ -470,8 +486,8 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
 
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 52 or verifier["total"] != 52:
-        raise RuntimeError(f"strict verifier must be exactly 52/52 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 53 or verifier["total"] != 53:
+        raise RuntimeError(f"strict verifier must be exactly 53/53 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
@@ -497,7 +513,7 @@ def main() -> None:
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "52/52",
+        "strict_verifier": "53/53",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

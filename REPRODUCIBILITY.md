@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 87/87 tests, 52/52 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 87/87 tests, 53/53 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -171,6 +171,27 @@ experiments/f4splat_joint_contract_replication_protocol.json
 results/f4splat_joint_contract_replication/scene{0,1,2,3}.json
 results/f4splat_joint_contract_replication_summary.json
 ```
+
+DepthSplat then tests the same synthesis principle on a different interface form: a mixed learned input channel at the declared `gaussian_regressor` boundary. A process-isolated generator scans all input channels under the passive unit orbit and emits only the strongest anomaly plus its immediate siblings. The execution protocol contains no expected channel or exponent; the expected `ch3 : L^1` outcome exists only in the separate preregistration.
+
+```bash
+python experiments/depthsplat_joint_input_replication.py --scene-index 0 --device cuda:0
+python experiments/depthsplat_joint_input_replication.py --scene-index 1 --device cuda:1
+python experiments/depthsplat_joint_input_replication.py --scene-index 2 --device cuda:2
+python experiments/depthsplat_joint_input_replication.py --scene-index 3 --device cuda:3
+python experiments/summarize_depthsplat_joint_input_replication.py
+```
+
+```text
+experiments/depthsplat_joint_input_replication_prereg.json
+experiments/depthsplat_joint_input_replication_protocol.json
+results/depthsplat_joint_input_replication/scene{0,1,2,3}.json
+results/depthsplat_joint_input_replication_summary.json
+```
+
+All **4/4** task-held-out searches uniquely recover `ch3 : L^1` from three runtime-generated sibling channels crossed with five frozen exponents (**60 total replication hypotheses**). Every candidate is checkpoint-native exact. The selected candidate passes typed re-audit closure and rendered-RGB `L^0` at all four unit actions. A key diagnostic is intentionally preserved: the anomaly channel's raw empirical orbit fit is `L^2` on all four scenes, so orbit fitting alone would assign the wrong semantic exponent.
+
+Together, the F4Splat and DepthSplat studies prospectively replicate joint location-plus-type synthesis across structured-output and mixed-input interfaces. Both still require a declared learned method boundary; neither claims arbitrary whole-program semantic inference.
 
 ### Prospective trace-bracket CEGIS closure synthesis
 

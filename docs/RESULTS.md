@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **52/52 checks pass**.
+Publication snapshot result: **53/53 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -133,7 +133,7 @@ The prospective result is **8/8 closed**. DepthSplat closes in exactly two brack
 
 This removes the supplied repair-group/subset-enumeration requirement for the tested **already-typed** execution traces. It does not by itself discover semantic locations or physical exponents.
 
-## Joint output-location + physical-type synthesis
+## Joint location + physical-type synthesis across interface forms
 
 Primary artifacts:
 
@@ -149,7 +149,23 @@ Exactly one hypothesis passes exact native identity, typed closure, rendered-RGB
 
 This was then prospectively replicated on four task-held-out scenes from four distinct chunks (`000018`, `000023`, `000026`, `000028`). The expected selection is absent from the execution protocol and GPU runner; it appears only in the separate preregistration. Each scene evaluates all 25 generated location-by-exponent hypotheses, for **100 total candidate evaluations**. All **4/4** searches uniquely select **`scales : L^1`**, every candidate is native exact at the checkpoint convention, and the deterministic summarizer reports zero semantic-answer leakage.
 
-This is a stronger automation result than the earlier fixed-exponent sibling selection, and the prospective 4/4 replication shows that the joint location/type result is not a single-scene artifact. Its boundary is still important: the complete `encoder.postprocess_3dgs` method boundary is declared in advance. The experiment does not claim arbitrary whole-program semantic inference.
+This is a stronger automation result than the earlier fixed-exponent sibling selection, and the prospective 4/4 replication shows that the joint location/type result is not a single-scene artifact. Its boundary is still important: the complete `encoder.postprocess_3dgs` method boundary is declared in advance.
+
+DepthSplat provides a second, qualitatively different joint-synthesis result on a **mixed learned input channel**. A process-isolated generator scans all 101 channels at the declared `gaussian_regressor` input, emits only the strongest unit-orbit anomaly and its immediate siblings (`[2,3,4]`), and does not read the expected channel or exponent. The development search crosses those three generated channels with `{-2,-1,0,1,2}` (**15 hypotheses**) and uniquely selects **`ch3 : L^1`**.
+
+A separately committed prospective protocol freezes four task-held-out scenes from chunks `000031`, `000033`, `000036`, and `000039` before joint evaluation. Every scene evaluates the complete 3×5 grid (**60 total replication hypotheses**). All **4/4** searches uniquely select **`ch3 : L^1`**, every tested candidate is checkpoint-native exact, and the selected candidate passes typed re-audit closure plus rendered-RGB `L^0` on all four unit actions. Importantly, the anomaly channel's raw empirical orbit fit is **`L^2` on all four scenes**, so the result directly demonstrates that observed scale behavior is a candidate-generation signal rather than a semantic-type oracle.
+
+Primary DepthSplat artifacts:
+
+```text
+experiments/depthsplat_joint_input_replication_prereg.json
+experiments/depthsplat_joint_input_replication_protocol.json
+experiments/depthsplat_joint_input_replication.py
+results/depthsplat_joint_input_replication/scene{0,1,2,3}.json
+results/depthsplat_joint_input_replication_summary.json
+```
+
+Together, the F4Splat and DepthSplat prospective studies establish joint location-plus-`L^k` synthesis in **two interface forms** (structured output attribute and mixed input channel), while retaining the important boundary that the enclosing learned method/interface is declared in advance. The experiments do not claim arbitrary whole-program semantic inference.
 
 ## Instant-NuRec positive control
 

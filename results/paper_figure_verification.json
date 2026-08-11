@@ -9,17 +9,17 @@
       "pass": true,
       "observed": {
         "figure_summary": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         },
         "headline": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       },
       "expected": {
-        "passed": 52,
-        "total": 52
+        "passed": 53,
+        "total": 53
       }
     },
     {
@@ -213,7 +213,7 @@
       "expected": "12/12 candidate generation; 4/4 ABI replication/model; Depth local max 0; MVS local max <0.02; dev MVS strict gate remains FAIL"
     },
     {
-      "name": "contract-synthesis figure preserves unique 1/25 F4 location-by-type recovery and 8/8 prospective trace-bracket CEGIS closure",
+      "name": "contract-synthesis figure preserves unique F4 development recovery, 4/4 prospective F4 output synthesis, 4/4 prospective DepthSplat input synthesis with raw-L2/semantic-L1 mismatch, and 8/8 trace-bracket CEGIS closure",
       "pass": true,
       "observed": {
         "joint": {
@@ -236,7 +236,12 @@
           "accepted_labels": [
             "scales|L^1"
           ],
-          "wrong_hypotheses_accepted": 0
+          "wrong_hypotheses_accepted": 0,
+          "f4splat_replication_successes": 4,
+          "f4splat_replication_hypotheses": 100,
+          "depthsplat_replication_successes": 4,
+          "depthsplat_replication_hypotheses": 60,
+          "depthsplat_raw_orbit_exponent_mismatch_scenes": 4
         },
         "cegis": {
           "runs": 8,
@@ -265,7 +270,7 @@
           "no_repair_group_or_expected_closure_inputs": true
         }
       },
-      "expected": "joint: 25 hypotheses, unique scales|L^1, zero wrong accepts; CEGIS: 8/8 closed, DS 2 iterations, MV 1, no grouping-answer inputs"
+      "expected": "joint: F4 dev 25 unique scales|L^1; F4 blind 4/4 over 100; Depth blind 4/4 over 60 with raw k=2 vs semantic k=1 on 4/4; CEGIS: 8/8 closed"
     },
     {
       "name": "all ten final figure files exist, are nontrivial, and match recorded hashes",
@@ -356,9 +361,9 @@
           "format": "pdf",
           "path": "paper_assets/figures/fig_contract_synthesis_cegis.pdf",
           "exists": true,
-          "bytes": 25385,
-          "sha256": "0148ae4758c5171e26571c0049d45bbfc537b5cd35bd15297aa1fe5463865c25",
-          "expected_sha256": "0148ae4758c5171e26571c0049d45bbfc537b5cd35bd15297aa1fe5463865c25",
+          "bytes": 25769,
+          "sha256": "1405ffadaab47e2be175c744ceadda0b3b5da2369805c7053ae8bb5661bc4034",
+          "expected_sha256": "1405ffadaab47e2be175c744ceadda0b3b5da2369805c7053ae8bb5661bc4034",
           "pass": true
         },
         {
@@ -366,9 +371,9 @@
           "format": "png",
           "path": "paper_assets/figures/fig_contract_synthesis_cegis.png",
           "exists": true,
-          "bytes": 202183,
-          "sha256": "b523b4b886480fc6e08b8f3d91c8c329259c05260677e2ec01e97d398992cf6b",
-          "expected_sha256": "b523b4b886480fc6e08b8f3d91c8c329259c05260677e2ec01e97d398992cf6b",
+          "bytes": 209983,
+          "sha256": "3fbc0b6b4f23c14d4bd41577a408bd7bf5c01f6ba2cb5e7c8262ecdaac226921",
+          "expected_sha256": "3fbc0b6b4f23c14d4bd41577a408bd7bf5c01f6ba2cb5e7c8262ecdaac226921",
           "pass": true
         }
       ],

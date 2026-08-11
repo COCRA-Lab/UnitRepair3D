@@ -148,12 +148,17 @@ def main() -> None:
         "reads_known_target_location_during_candidate_generation": False,
         "output_role": "candidate location generation only; empirical exponents are not semantic type certificates",
         "scope": "DepthSplat/MVSplat mixed-input interface+channel generation and F4Splat output-attribute generation inside an already-declared complete postprocess interface",
-        "still_not_automatic": ["semantic L^k assignment outside the tested joint F4Splat scope", "complete method-boundary discovery for structured outputs", "scalar/literal candidate generation outside current scanner scopes"],
+        "still_not_automatic": ["semantic L^k assignment outside the tested F4Splat-output and DepthSplat-input joint scopes", "complete learned method-boundary discovery", "scalar/literal candidate generation outside current scanner scopes"],
         "evidence": "results/unit_abi_extension_summary.json",
     }
 
     joint = json.loads((ROOT / "results" / "f4splat_joint_contract_synthesis.json").read_text())
+    joint_rep = json.loads((ROOT / "results" / "f4splat_joint_contract_replication_summary.json").read_text())
+    ds_joint = json.loads((ROOT / "results" / "depthsplat_joint_input_contract_synthesis.json").read_text())
+    ds_joint_rep = json.loads((ROOT / "results" / "depthsplat_joint_input_replication_summary.json").read_text())
     joint_evidence = {
+        # Legacy F4 fields retained because the strict verifier has consumed this
+        # schema since the first joint-synthesis result.
         "architecture": "F4Splat",
         "declared_complete_method_boundary_required": True,
         "runtime_generated_locations": len(joint["generated_reliable_attributes"]),
@@ -167,8 +172,24 @@ def main() -> None:
         ),
         "candidate_generator_isolated": bool(joint["metadata"]["candidate_generator_isolated"]),
         "reads_expected_target": bool(joint["metadata"]["expected_target_visible_to_runner"]),
-        "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
-        "evidence": "results/f4splat_joint_contract_synthesis.json",
+        # Cross-interface prospective evidence.
+        "architectures_with_joint_synthesis": 2,
+        "interface_forms": ["structured output attribute", "mixed input channel"],
+        "prospective_replication_scene_searches": int(joint_rep["aggregate"]["scene_searches"] + ds_joint_rep["aggregate"]["scene_searches"]),
+        "prospective_replication_successes": int(joint_rep["aggregate"]["successful_replications"] + ds_joint_rep["aggregate"]["successful_replications"]),
+        "prospective_replication_hypotheses": int(joint_rep["aggregate"]["candidate_searches"] + ds_joint_rep["aggregate"]["candidate_searches"]),
+        "depthsplat_development_joint_hypotheses": int(ds_joint["candidate_count"]),
+        "depthsplat_unique_selected_contract": ds_joint["selection"]["selected_label"],
+        "depthsplat_raw_empirical_exponent_mismatch_scenes": int(ds_joint_rep["aggregate"]["raw_empirical_exponent_differs_from_selected_semantic_exponent"]),
+        "all_prospective_candidates_native_exact": all(row["all_candidates_native_exact"] for row in joint_rep["rows"]) and all(row["all_candidates_native_exact"] for row in ds_joint_rep["rows"]),
+        "all_prospective_runners_answer_free": all(row["no_semantic_answer_leakage"] for row in joint_rep["rows"]) and all(row["no_semantic_answer_leakage"] for row in ds_joint_rep["rows"]),
+        "scope": "joint location + integer L^k synthesis inside declared learned boundaries for F4Splat structured outputs and DepthSplat mixed input channels",
+        "evidence": [
+            "results/f4splat_joint_contract_synthesis.json",
+            "results/f4splat_joint_contract_replication_summary.json",
+            "results/depthsplat_joint_input_contract_synthesis.json",
+            "results/depthsplat_joint_input_replication_summary.json",
+        ],
     }
 
     closure_single = json.loads((ROOT / "results" / "repair_group_hypothesis_summary.json").read_text())
@@ -226,7 +247,7 @@ def main() -> None:
                 "solve symbolic L^k exponents from anchors and physical relations",
                 "resolve declared dynamic channel bounds from frozen model attributes",
                 "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
-                "jointly synthesize F4Splat output location and integer L^k type inside a declared complete postprocess boundary by unique native/typed/physical certificates",
+                "jointly synthesize location and integer L^k type inside declared learned boundaries for both F4Splat structured outputs and DepthSplat mixed input channels by unique native/typed/physical certificates",
                 "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
                 "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
                 "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
@@ -235,7 +256,7 @@ def main() -> None:
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+                "discover complete learned method boundaries and assign semantic physical meaning outside the tested F4Splat-output/DepthSplat-input joint-synthesis scopes",
                 "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
                 "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions",
             ],
@@ -253,6 +274,9 @@ def main() -> None:
             "untyped_candidate_generation_uses_no_semantic_specs": not untyped_evidence["reads_contract_specs_during_candidate_generation"] and not untyped_evidence["reads_known_target_location_during_candidate_generation"],
             "joint_location_type_synthesis_unique_1_of_25": joint_evidence["joint_hypotheses"] == 25 and joint_evidence["unique_selected_contract"] == "scales|L^1" and joint_evidence["wrong_hypotheses_accepted"] == 0,
             "joint_candidate_generation_isolated_and_target_hidden": joint_evidence["candidate_generator_isolated"] and not joint_evidence["reads_expected_target"],
+            "joint_location_type_synthesis_two_interfaces_8_of_8": joint_evidence["architectures_with_joint_synthesis"] == 2 and len(joint_evidence["interface_forms"]) == 2 and joint_evidence["prospective_replication_scene_searches"] == joint_evidence["prospective_replication_successes"] == 8 and joint_evidence["prospective_replication_hypotheses"] == 160,
+            "joint_depthsplat_orbit_fit_is_not_semantic_typing": joint_evidence["depthsplat_development_joint_hypotheses"] == 15 and joint_evidence["depthsplat_unique_selected_contract"] == "ch3|L^1" and joint_evidence["depthsplat_raw_empirical_exponent_mismatch_scenes"] == 4,
+            "joint_prospective_candidates_native_exact_and_answer_free": joint_evidence["all_prospective_candidates_native_exact"] and joint_evidence["all_prospective_runners_answer_free"],
             "closure_replication_is_8_of_8": closure_evidence["prospective_multiscene_replication_searches"] == 8 and closure_evidence["prospective_multiscene_correct_closure_recoveries"] == 8,
             "closure_search_rejects_all_improper_candidates": closure_evidence["improper_candidates_accepted"] == 0,
             "closure_search_preserves_native_identity": closure_evidence["all_candidates_native_exact"],

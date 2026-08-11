@@ -148,8 +148,8 @@
     "output_role": "candidate location generation only; empirical exponents are not semantic type certificates",
     "scope": "DepthSplat/MVSplat mixed-input interface+channel generation and F4Splat output-attribute generation inside an already-declared complete postprocess interface",
     "still_not_automatic": [
-      "semantic L^k assignment outside the tested joint F4Splat scope",
-      "complete method-boundary discovery for structured outputs",
+      "semantic L^k assignment outside the tested F4Splat-output and DepthSplat-input joint scopes",
+      "complete learned method-boundary discovery",
       "scalar/literal candidate generation outside current scanner scopes"
     ],
     "evidence": "results/unit_abi_extension_summary.json"
@@ -170,8 +170,26 @@
     "wrong_hypotheses_accepted": 0,
     "candidate_generator_isolated": true,
     "reads_expected_target": false,
-    "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
-    "evidence": "results/f4splat_joint_contract_synthesis.json"
+    "architectures_with_joint_synthesis": 2,
+    "interface_forms": [
+      "structured output attribute",
+      "mixed input channel"
+    ],
+    "prospective_replication_scene_searches": 8,
+    "prospective_replication_successes": 8,
+    "prospective_replication_hypotheses": 160,
+    "depthsplat_development_joint_hypotheses": 15,
+    "depthsplat_unique_selected_contract": "ch3|L^1",
+    "depthsplat_raw_empirical_exponent_mismatch_scenes": 4,
+    "all_prospective_candidates_native_exact": true,
+    "all_prospective_runners_answer_free": true,
+    "scope": "joint location + integer L^k synthesis inside declared learned boundaries for F4Splat structured outputs and DepthSplat mixed input channels",
+    "evidence": [
+      "results/f4splat_joint_contract_synthesis.json",
+      "results/f4splat_joint_contract_replication_summary.json",
+      "results/depthsplat_joint_input_contract_synthesis.json",
+      "results/depthsplat_joint_input_replication_summary.json"
+    ]
   },
   "closure_hypothesis_evidence": {
     "architectures_with_executable_closure_search": 2,
@@ -220,7 +238,7 @@
       "solve symbolic L^k exponents from anchors and physical relations",
       "resolve declared dynamic channel bounds from frozen model attributes",
       "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
-      "jointly synthesize F4Splat output location and integer L^k type inside a declared complete postprocess boundary by unique native/typed/physical certificates",
+      "jointly synthesize location and integer L^k type inside declared learned boundaries for both F4Splat structured outputs and DepthSplat mixed input channels by unique native/typed/physical certificates",
       "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
       "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
       "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
@@ -229,7 +247,7 @@
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
-      "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+      "discover complete learned method boundaries and assign semantic physical meaning outside the tested F4Splat-output/DepthSplat-input joint-synthesis scopes",
       "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
       "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
     ],
@@ -247,6 +265,9 @@
     "untyped_candidate_generation_uses_no_semantic_specs": true,
     "joint_location_type_synthesis_unique_1_of_25": true,
     "joint_candidate_generation_isolated_and_target_hidden": true,
+    "joint_location_type_synthesis_two_interfaces_8_of_8": true,
+    "joint_depthsplat_orbit_fit_is_not_semantic_typing": true,
+    "joint_prospective_candidates_native_exact_and_answer_free": true,
     "closure_replication_is_8_of_8": true,
     "closure_search_rejects_all_improper_candidates": true,
     "closure_search_preserves_native_identity": true,

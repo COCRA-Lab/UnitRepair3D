@@ -58,7 +58,7 @@ The strongest version of the contribution is the following combination, not any 
 
 The main remaining risk is **problem significance**, not algebra. The internal meter/centimeter benchmark deliberately injects a realistic integration-fault class rather than documenting a naturally occurring meter/centimeter bug in the upstream repositories. A reviewer may regard this as a systems-style stress test unless the paper makes clear why frozen learned 3D components are actually composed across coordinate/unit conventions in deployment.
 
-The second risk is **scope**. Candidate generation now has 12/12 replication across three architectures and two location forms, but it does not infer semantic `L^k` types from arbitrary source, discover the complete F4Splat method boundary, generate scalar-attribute candidates, or propose repair-group partitions. Claims must remain inside that boundary.
+The second risk is **scope**. Candidate generation has 12/12 replication across three architectures and two location forms, and prospective joint location-plus-`L^k` synthesis now replicates on both F4Splat structured outputs (4/4; 100 blind hypotheses) and DepthSplat mixed inputs (4/4; 60 blind hypotheses). The DepthSplat result is explicitly not orbit-type copying: the anomaly fits empirical `L^2` on all four scenes while the executable certificate uniquely selects semantic `L^1`. The remaining major manual assumption is the enclosing learned method boundary; arbitrary whole-program boundary discovery, scalar/literal candidate discovery, and unconstrained source semantics remain open. Repair grouping is separately automated only after typed interfaces are available via prospective trace-bracket CEGIS.
 
 ## Recommended headline
 

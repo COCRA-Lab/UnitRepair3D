@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "preregistration": "experiments/depthsplat_joint_input_replication_prereg.json",
+    "preregistration_sha256": "00b79009a4de39aded72779bca2fc7198dd23614902e1097b4a1152a2d63fb50",
+    "execution_protocol": "experiments/depthsplat_joint_input_replication_protocol.json",
+    "execution_protocol_sha256": "1122329353379cdae6e2008b379bbcc6c41385e13404d24ac821711609b30356",
+    "runner": "experiments/depthsplat_joint_input_replication.py",
+    "runner_sha256": "208623ee467274b5b33bbc751037d967fc8a339f1ae9dbbed389ff2d67a5abbe",
+    "candidate_generator": "experiments/depthsplat_untyped_regressor_generate.py",
+    "candidate_generator_sha256": "eb2e2ae26ab6b7b8ac86a970476cdbbe0579fd8dc32e0d819bda39144365528e",
+    "expected_selection": "ch3|L^1",
+    "expected_selection_absent_from_execution_protocol_and_runner": true,
+    "claim_boundary": "Success supports prospective joint input-channel location and physical-exponent synthesis at an already-declared learned input boundary, including a development case where empirical orbit fitting itself predicts the wrong exponent. Other previously validated contracts remain fixed, so this is not arbitrary whole-program semantic inference."
+  },
+  "aggregate": {
+    "scene_searches": 4,
+    "successful_replications": 4,
+    "candidate_searches": 60,
+    "distinct_chunks": 4,
+    "raw_empirical_exponent_differs_from_selected_semantic_exponent": 4
+  },
+  "rows": [
+    {
+      "scene_index": 0,
+      "scene": "adf35184a12d4cfa3f4248b87aa5adb4f39f179df460d6d76136e13d37299a2a",
+      "chunk": "000031.torch",
+      "generated_candidate_channels": [
+        2,
+        3,
+        4
+      ],
+      "candidate_count": 15,
+      "selection": {
+        "accepted_labels": [
+          "ch3|L^1"
+        ],
+        "unique": true,
+        "selected_label": "ch3|L^1"
+      },
+      "anomaly_center_channel": 3,
+      "anomaly_raw_best_fit_exponent": 2,
+      "anomaly_l0_gap": 12.447035505607625,
+      "anomaly_gap_ratio": 60899.555493138934,
+      "raw_empirical_exponent_differs_from_selected_semantic_exponent": true,
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_generated_channel_by_exponent_grid": true,
+      "selected_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 1,
+      "scene": "b92b499c9bf92327d5f3a44c9db49bde3400dcb1cfec48d6488831e2b304d0bb",
+      "chunk": "000033.torch",
+      "generated_candidate_channels": [
+        2,
+        3,
+        4
+      ],
+      "candidate_count": 15,
+      "selection": {
+        "accepted_labels": [
+          "ch3|L^1"
+        ],
+        "unique": true,
+        "selected_label": "ch3|L^1"
+      },
+      "anomaly_center_channel": 3,
+      "anomaly_raw_best_fit_exponent": 2,
+      "anomaly_l0_gap": 14.897329330089995,
+      "anomaly_gap_ratio": 121924.58250584795,
+      "raw_empirical_exponent_differs_from_selected_semantic_exponent": true,
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_generated_channel_by_exponent_grid": true,
+      "selected_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 2,
+      "scene": "d1b3a0b37acc72207295b05e8c359f8b43bf879eb882c60747cfc6d3c7d8efa3",
+      "chunk": "000036.torch",
+      "generated_candidate_channels": [
+        2,
+        3,
+        4
+      ],
+      "candidate_count": 15,
+      "selection": {
+        "accepted_labels": [
+          "ch3|L^1"
+        ],
+        "unique": true,
+        "selected_label": "ch3|L^1"
+      },
+      "anomaly_center_channel": 3,
+      "anomaly_raw_best_fit_exponent": 2,
+      "anomaly_l0_gap": 11.975919521840698,
+      "anomaly_gap_ratio": 63217.60931776375,
+      "raw_empirical_exponent_differs_from_selected_semantic_exponent": true,
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_generated_channel_by_exponent_grid": true,
+      "selected_certificate_passes": true,
+      "replication_success": true
+    },
+    {
+      "scene_index": 3,
+      "scene": "dac9796dd69e1c25277e29d7e30af4f21e3b575d62a0a208c2b3d1211e2d5d77",
+      "chunk": "000039.torch",
+      "generated_candidate_channels": [
+        2,
+        3,
+        4
+      ],
+      "candidate_count": 15,
+      "selection": {
+        "accepted_labels": [
+          "ch3|L^1"
+        ],
+        "unique": true,
+        "selected_label": "ch3|L^1"
+      },
+      "anomaly_center_channel": 3,
+      "anomaly_raw_best_fit_exponent": 2,
+      "anomaly_l0_gap": 17.47799474717922,
+      "anomaly_gap_ratio": 133893.3589438284,
+      "raw_empirical_exponent_differs_from_selected_semantic_exponent": true,
+      "all_candidates_native_exact": true,
+      "no_semantic_answer_leakage": true,
+      "full_generated_channel_by_exponent_grid": true,
+      "selected_certificate_passes": true,
+      "replication_success": true
+    }
+  ],
+  "checks": {
+    "all_four_results_present": true,
+    "four_of_four_unique_expected_selection": true,
+    "all_answer_free": true,
+    "all_full_grids": true,
+    "all_candidates_native_exact": true,
+    "all_selected_certificates_pass": true,
+    "distinct_chunks": true
+  },
+  "all_pass": true
+}

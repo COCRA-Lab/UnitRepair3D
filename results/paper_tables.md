@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **52/52 PASS**.
+Generated only after strict verifier **53/53 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -80,7 +80,7 @@ Executable unknown-exponent recovery:
 
 Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
 
-The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. The later F4Splat joint study withholds both output location and integer exponent, while prospective trace-bracket CEGIS removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.
+The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. Joint location-plus-type synthesis is now prospectively replicated in two interface forms: F4Splat structured outputs and DepthSplat mixed input channels. The DepthSplat case is deliberately stronger than orbit fitting: the anomaly channel fits empirical L^2 on all four replication scenes, while independent native/typed/RGB certificates uniquely select semantic L^1. Prospective trace-bracket CEGIS separately removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.
 
 ## Table 6 — Prospectively replicated semantic-port location selection
 
@@ -143,13 +143,14 @@ The F4Splat negative delta is timing noise, not a speedup claim. The timing stud
 
 Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses; the next table tests whether a finite location-by-type hypothesis space can be resolved executably.
 
-## Table 10b — Joint output-location + physical-type synthesis
+## Table 10b — Joint location + physical-type synthesis across interface forms
 
-| Model | Runtime-generated locations | Frozen exponent hypotheses | Joint hypotheses | Accepted | Wrong hypotheses accepted | Native/typed/boundary checks |
-| --- | ---: | ---: | ---: | --- | ---: | --- |
-| F4Splat | 5 | 5 | 25 | `scales|L^1` | 0 | PASS |
+| Model | Interface form | Generated locations | Exponents | Development hypotheses | Unique accepted | Prospective replication | Orbit-only diagnostic |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| F4Splat | structured output attribute | 5 | 5 | 25 | `scales|L^1` | 4/4, 100 hypotheses | empirical orbit generates candidates; independent laws select semantics |
+| DepthSplat | mixed input channel | 3 | 5 | 15 | `ch3|L^1` | 4/4, 60 hypotheses | raw anomaly fits L^2 on 4/4; certificate selects L^1 |
 
-The process-isolated generator does not import UnitRepair semantic contracts or read the expected candidate set. Exactly `scales : L^1` survives 25 frozen location-by-exponent hypotheses. The complete F4Splat postprocess method boundary is still declared in advance.
+Both prospective runners hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input boundary and shows why empirical orbit fitting cannot be treated as semantic typing. The enclosing learned method boundary is still declared in advance in both cases.
 
 ## Table 11 — Internal unit-ABI mismatch versus global compensation
 
