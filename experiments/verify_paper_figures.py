@@ -54,11 +54,11 @@ def main() -> None:
     add(
         checks,
         "figure generation is anchored to a fully passing strict verifier",
-        strict == {"passed": 47, "total": 47}
-        and headline.get("passed") == 47
-        and headline.get("total") == 47,
+        strict == {"passed": 50, "total": 50}
+        and headline.get("passed") == 50
+        and headline.get("total") == 50,
         {"figure_summary": strict, "headline": {"passed": headline.get("passed"), "total": headline.get("total")}},
-        {"passed": 47, "total": 47},
+        {"passed": 50, "total": 50},
     )
 
     f1 = summary["figures"]["dl3dv99_raw_vs_compiled"]["numbers"]
@@ -147,6 +147,24 @@ def main() -> None:
         "12/12 candidate generation; 4/4 ABI replication/model; Depth local max 0; MVS local max <0.02; dev MVS strict gate remains FAIL",
     )
 
+    f5 = summary["figures"]["contract_synthesis_cegis"]["numbers"]
+    add(
+        checks,
+        "contract-synthesis figure preserves unique 1/25 F4 location-by-type recovery and 8/8 prospective trace-bracket CEGIS closure",
+        int(f5["joint"]["candidate_count"]) == 25
+        and f5["joint"]["accepted_labels"] == ["scales|L^1"]
+        and f5["joint"]["selected_label"] == "scales|L^1"
+        and int(f5["joint"]["wrong_hypotheses_accepted"]) == 0
+        and int(f5["cegis"]["runs"]) == int(f5["cegis"]["closed"]) == 8
+        and f5["cegis"]["depthsplat_iterations"] == [2, 2, 2, 2]
+        and f5["cegis"]["mvsplat_iterations"] == [1, 1, 1, 1]
+        and f5["cegis"]["depthsplat_contract_count_trajectory"] == [0, 1, 3]
+        and f5["cegis"]["mvsplat_contract_count_trajectory"] == [0, 2]
+        and f5["cegis"]["no_repair_group_or_expected_closure_inputs"],
+        f5,
+        "joint: 25 hypotheses, unique scales|L^1, zero wrong accepts; CEGIS: 8/8 closed, DS 2 iterations, MV 1, no grouping-answer inputs",
+    )
+
     file_checks = []
     for fig_name, fig in summary["figures"].items():
         files = fig["files"]
@@ -169,10 +187,10 @@ def main() -> None:
             })
     add(
         checks,
-        "all eight final figure files exist, are nontrivial, and match recorded hashes",
-        all(x["pass"] for x in file_checks) and len(file_checks) == 8,
+        "all ten final figure files exist, are nontrivial, and match recorded hashes",
+        all(x["pass"] for x in file_checks) and len(file_checks) == 10,
         file_checks,
-        "8 files; each >10kB; exact recorded SHA256",
+        "10 files; each >10kB; exact recorded SHA256",
     )
 
     passed = sum(1 for x in checks if x["pass"])

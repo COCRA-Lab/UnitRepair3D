@@ -76,6 +76,23 @@ Aggregate & 8 & 8/8 & 0 & yes \\
 \begin{table}[t]
 \centering
 \small
+\begin{tabular}{lrrl}
+\toprule
+Model & Scenes & Iterations & Certificate \\
+\midrule
+DepthSplat & 4 & 2/2/2/2 & 4/4 pass \\
+MVSplat & 4 & 1/1/1/1 & 4/4 pass \\
+\midrule
+Aggregate & 8 & -- & 8/8 closed \\
+\bottomrule
+\end{tabular}
+\caption{Prospective trace-bracket CEGIS from zero learned contracts. The runner reads neither repair-group labels nor an expected closure and does not enumerate subsets; all eight search-held-out runs reach native-exact, typed-closed, boundary-valid certificates.}
+\label{tab:trace_bracket_cegis}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
 \begin{tabular}{lrrrrr}
 \toprule
 Model & Targets & Raw PSNR & Comp. PSNR & Raw SSIM & Comp. SSIM \\
@@ -100,8 +117,22 @@ MVSplat & input channel & 4 & 4/4 & ch. 35, $L^{-1}$ \\
 F4Splat & output attribute & 4 & 4/4 & scales selected \\
 \bottomrule
 \end{tabular}
-\caption{Runtime unit-orbit candidate generation on 12 search-held-out model/scene replications across three architectures. Candidate generation does not read the target semantic location; empirical unit orbits do not certify semantics.}
+\caption{Runtime unit-orbit candidate generation on 12 search-held-out model/scene replications across three architectures. Candidate generation does not read the target semantic location; empirical unit orbits do not by themselves certify semantics.}
 \label{tab:untyped_interface_scan}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Locations & Exponents & Joint hypotheses & Unique accepted \\
+\midrule
+F4Splat & 5 & 5 & 25 & scales|L^1 \\
+\bottomrule
+\end{tabular}
+\caption{Joint output-location and physical-exponent synthesis inside the declared F4Splat postprocess boundary. A process-isolated runtime generator supplies locations; exactly one of 25 frozen location-by-type hypotheses survives all certificates.}
+\label{tab:joint_contract_synthesis}
 \end{table}
 
 \begin{table}[t]
@@ -133,6 +164,26 @@ RE10K sequence & Baseline & Raw RGB & Comp. RGB & Raw geom. & Comp. geom. & Raw 
 \caption{Natural MVSplat repository-configuration compatibility. The released experiment intentionally disables the dataset-default baseline normalization. UnitRepair restores the released mapping on 2/2 real sequences; the frozen raw material-change gate remains mixed at 1/2.}
 \label{tab:natural_config_abi}
 \end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrl}
+\toprule
+Dose-response evidence & Value & Outcome \\
+\midrule
+Independent sequences & 2 & repeated-measures \\
+Far baseline raw material & 23/23 & PASS \\
+Near-1 non-material ctrl. & 4/4 & PASS \\
+Spearman RGB / geom. & 0.910/0.807 & dose response \\
+Median geom. improvement & 992.8x & compiled \\
+Outer adapter max RGB & 5.173e-05 & $10^{-5}$ gate FAIL \\
+Study status & -- & MIXED \\
+\bottomrule
+\end{tabular}
+\caption{Repository-default preprocessing dose response over 36 legal context pairs from two independent RE10K sequences. The strict outer-adapter gate remains a preserved negative; known global unit transport is a strong baseline rather than the nontrivial local-ABI target.}
+\label{tab:repository_default_dose}
+\end{table}
 
 \begin{table}[t]
 \centering

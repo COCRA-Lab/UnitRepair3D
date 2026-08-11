@@ -382,10 +382,96 @@ def figure_unit_abi() -> tuple[dict, dict]:
     }
     return files, numbers
 
+
+def figure_contract_synthesis() -> tuple[dict, dict]:
+    joint = load(R / "f4splat_joint_contract_synthesis.json")
+    cegis = load(R / "trace_bracket_cegis_summary.json")
+
+    attrs = list(joint["generated_reliable_attributes"])
+    exponents = [int(x) for x in joint["candidate_exponents"]]
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.45), gridspec_kw={"width_ratios": [1.25, 1.0]})
+
+    # (a) Every F4 location-by-type hypothesis. Rendered RGB is an independent
+    # observable law used by the frozen certificate; exact zero is displayed at
+    # a small floor solely for the log axis.
+    ax = axes[0]
+    floor = 1e-7
+    for attr in attrs:
+        vals = []
+        for k in exponents:
+            row = joint["candidates"][f"{attr}|L^{k}"]
+            vals.append(max(max(float(v) for v in row["boundary"]["rgb_mae"].values()), floor))
+        ax.plot(exponents, vals, marker="o", linewidth=1.0, alpha=0.78, label=attr)
+    selected = joint["selection"]["selected_label"]
+    selected_attr, selected_exp = selected.split("|L^")
+    selected_exp = int(selected_exp)
+    selected_rgb = max(max(float(v) for v in joint["candidates"][selected]["boundary"]["rgb_mae"].values()), floor)
+    ax.scatter([selected_exp], [selected_rgb], marker="*", s=150, edgecolors="black", linewidths=0.7, zorder=5)
+    ax.axhline(1e-5, linestyle="--", linewidth=0.9, color="black")
+    ax.set_yscale("log")
+    ax.set_xticks(exponents)
+    ax.set_xlabel("hypothesized length exponent k")
+    ax.set_ylabel("max rendered-RGB MAE")
+    ax.set_title("(a) Joint location × type synthesis")
+    ax.grid(axis="y", which="both", alpha=0.18)
+    ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper center")
+    ax.text(0.02, 0.02, f"unique accepted: {selected_attr}, L^{selected_exp}\n1/25 accepted; 24/25 rejected",
+            transform=ax.transAxes, va="bottom", fontsize=7.4)
+
+    # (b) The prospective CEGIS runs all begin with zero learned contracts.
+    # All four held-out scenes/model share the same contract-count trajectory;
+    # plot one representative path per architecture and state the replication.
+    ax = axes[1]
+    ds_rows = [r for r in cegis["rows"] if r["model"] == "depthsplat"]
+    mv_rows = [r for r in cegis["rows"] if r["model"] == "mvsplat"]
+    ds_counts = [len(x) for x in ds_rows[0]["trajectory_contract_sets"]]
+    mv_counts = [len(x) for x in mv_rows[0]["trajectory_contract_sets"]]
+    ax.plot(range(len(ds_counts)), ds_counts, marker="o", linewidth=2.0, label="DepthSplat (4/4)")
+    ax.plot(range(len(mv_counts)), mv_counts, marker="s", linewidth=2.0, label="MVSplat (4/4)")
+    ax.set_xticks([0, 1, 2])
+    ax.set_yticks([0, 1, 2, 3])
+    ax.set_xlabel("CEGIS bracket iteration")
+    ax.set_ylabel("installed learned contracts")
+    ax.set_title("(b) Prospective closure synthesis")
+    ax.grid(alpha=0.2)
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.text(0.03, 0.96, "start: zero learned contracts\nno repair_group / expected closure / subset enumeration",
+            transform=ax.transAxes, va="top", fontsize=7.2)
+
+    fig.suptitle("Executable contract synthesis: locate/type, then grow complete physical closure", fontsize=10.5, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    files = save(fig, "fig_contract_synthesis_cegis")
+    wrong_accepted = sum(
+        int(row["certificate"]["accepted"])
+        for label, row in joint["candidates"].items()
+        if label != selected
+    )
+    numbers = {
+        "joint": {
+            "generated_attributes": attrs,
+            "candidate_exponents": exponents,
+            "candidate_count": int(joint["candidate_count"]),
+            "selected_label": selected,
+            "accepted_labels": list(joint["selection"]["accepted_labels"]),
+            "wrong_hypotheses_accepted": wrong_accepted,
+        },
+        "cegis": {
+            "runs": int(cegis["aggregate"]["runs"]),
+            "closed": int(cegis["aggregate"]["closed"]),
+            "depthsplat_iterations": list(cegis["aggregate"]["depthsplat_iterations"]),
+            "mvsplat_iterations": list(cegis["aggregate"]["mvsplat_iterations"]),
+            "depthsplat_contract_count_trajectory": ds_counts,
+            "mvsplat_contract_count_trajectory": mv_counts,
+            "no_repair_group_or_expected_closure_inputs": bool(cegis["aggregate"]["no_repair_group_or_expected_closure_inputs"]),
+        },
+    }
+    return files, numbers
+
+
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 47 or verifier["total"] != 47:
-        raise RuntimeError(f"strict verifier must be exactly 47/47 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 50 or verifier["total"] != 50:
+        raise RuntimeError(f"strict verifier must be exactly 50/50 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
@@ -393,6 +479,7 @@ def main() -> None:
     acid_files, acid_stats = figure_acid(acid)
     closure_files, closure_stats = figure_closure()
     abi_files, abi_stats = figure_unit_abi()
+    synthesis_files, synthesis_stats = figure_contract_synthesis()
 
     payload = {
         "metadata": {
@@ -405,11 +492,12 @@ def main() -> None:
             "acid_visual_vs_geometry": {"files": acid_files, "numbers": acid_stats},
             "repair_closure_selection": {"files": closure_files, "numbers": closure_stats},
             "unit_abi_discovery_and_linking": {"files": abi_files, "numbers": abi_stats},
+            "contract_synthesis_cegis": {"files": synthesis_files, "numbers": synthesis_stats},
         },
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "47/47",
+        "strict_verifier": "50/50",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

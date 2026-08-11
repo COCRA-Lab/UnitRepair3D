@@ -152,10 +152,14 @@ passes all of:
 The two tested F4Splat scenes uniquely recover Gaussian scale `L^1`; the two
 tested MVSplat scenes uniquely recover the learned disparity-refiner type
 `L^-1`.  Zero accepted candidates and multiple accepted candidates both fail
-closed.  This is **not** arbitrary semantic discovery from Python source: the
-semantic port/path is still supplied by the model adapter.  What is now
-executable rather than duplicated by hand is the physical exponent derivation,
-candidate testing, and acceptance/rejection decision.
+closed. In these **baseline exponent-hypothesis experiments**, the semantic
+port/path is still supplied by the model adapter. A later F4Splat joint-synthesis
+protocol removes that particular location assumption *inside a declared complete
+postprocess boundary*: a contract-free runtime generator supplies five output
+locations, the evaluator crosses them with the five integer exponents, and
+exactly one of 25 hypotheses (`scales : L^1`) passes. This is still **not**
+arbitrary semantic discovery from Python source because the complete method
+boundary and external physical laws remain supplied.
 
 A real F4Splat mutation control makes the distinction observable.  Correct
 `L^1` is accepted, while a missing scale contract and wrong `L^0`/`L^2`
@@ -170,21 +174,27 @@ Machine evidence:
 - `results/contract_spec_summary.json`;
 - `results/f4splat_contract_hypothesis_search_scene{0,1}.json`;
 - `results/mvsplat_contract_hypothesis_search_scene{0,1}_2v.json`;
-- `results/f4splat_contract_robustness_scene{0,1}.json`.
+- `results/f4splat_contract_robustness_scene{0,1}.json`;
+- `results/f4splat_joint_contract_synthesis.json`;
+- `results/trace_bracket_cegis_summary.json`.
 
 ## Falsifiable assumptions and non-claims
 
-1. **Semantic ports are required.** UnitRepair does not infer from arbitrary
-   Python alone that a particular tensor/path is depth, inverse depth,
-   covariance, or Gaussian scale. Once the semantic port and physical relations
-   are supplied, exponents can be constraint-derived or executable-hypothesis
-   tested as described above.
+1. **Semantic physical meaning and a trustworthy search scope are required.**
+   UnitRepair does not infer from arbitrary Python alone that an unconstrained
+   tensor is depth, inverse depth, covariance, or Gaussian scale. Runtime orbit
+   scanners can generate locations, and the F4Splat joint study can select both
+   location and integer exponent inside a declared complete method boundary,
+   but arbitrary whole-program boundary/semantic discovery is not claimed.
 2. **The boundary must be complete.** Wrapping only an internal linear/conv layer
    while leaving a following non-homogeneous activation outside invalidates the
    proposition for the intended learned map.
 3. **All relevant carriers must be closed for whole-pipeline equivariance.** A
    first-leak repair is a causal intervention, not automatically a complete
-   pipeline repair.
+   pipeline repair. Prospectively frozen trace-bracket CEGIS synthesizes the
+   complete learned closure on 8/8 tested already-typed DepthSplat/MVSplat runs,
+   but this is evidence for that trace structure rather than a universal graph
+   partition theorem.
 4. **Deterministic geometry must itself implement the stated unit action.** A
    hidden absolute clamp, rasterizer literal, or external convention is another
    typed boundary/literal and must be declared if it becomes active.

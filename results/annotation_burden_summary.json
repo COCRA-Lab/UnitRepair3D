@@ -148,11 +148,30 @@
     "output_role": "candidate location generation only; empirical exponents are not semantic type certificates",
     "scope": "DepthSplat/MVSplat mixed-input interface+channel generation and F4Splat output-attribute generation inside an already-declared complete postprocess interface",
     "still_not_automatic": [
-      "semantic L^k assignment from arbitrary source",
-      "complete method-boundary discovery for F4Splat",
-      "repair-group/partition generation"
+      "semantic L^k assignment outside the tested joint F4Splat scope",
+      "complete method-boundary discovery for structured outputs",
+      "scalar/literal candidate generation outside current scanner scopes"
     ],
     "evidence": "results/unit_abi_extension_summary.json"
+  },
+  "joint_contract_synthesis_evidence": {
+    "architecture": "F4Splat",
+    "declared_complete_method_boundary_required": true,
+    "runtime_generated_locations": 5,
+    "candidate_exponents": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "joint_hypotheses": 25,
+    "unique_selected_contract": "scales|L^1",
+    "wrong_hypotheses_accepted": 0,
+    "candidate_generator_isolated": true,
+    "reads_expected_target": false,
+    "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
+    "evidence": "results/f4splat_joint_contract_synthesis.json"
   },
   "closure_hypothesis_evidence": {
     "architectures_with_executable_closure_search": 2,
@@ -170,20 +189,49 @@
       "results/repair_group_multiscene_summary.json"
     ]
   },
+  "trace_bracket_cegis_evidence": {
+    "architectures": 2,
+    "prospective_search_heldout_runs": 8,
+    "closed_runs": 8,
+    "starts_from_zero_learned_contracts": true,
+    "reads_repair_group_fields": false,
+    "reads_expected_closure": false,
+    "enumerates_all_subsets": false,
+    "all_native_exact": true,
+    "all_typed_closed": true,
+    "all_boundary_checks_pass": true,
+    "depthsplat_iterations": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "mvsplat_iterations": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "scope": "repair grouping/partition synthesis from already-typed execution traces; semantic location/type discovery remains separate",
+    "evidence": "results/trace_bracket_cegis_summary.json"
+  },
   "automation_boundary": {
     "automatic": [
       "solve symbolic L^k exponents from anchors and physical relations",
       "resolve declared dynamic channel bounds from frozen model attributes",
       "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
+      "jointly synthesize F4Splat output location and integer L^k type inside a declared complete postprocess boundary by unique native/typed/physical certificates",
       "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
       "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
+      "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
       "synthesize checkpoint-unit conversion powers/factors",
       "install native-identity wrappers and re-audit typed ports"
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
-      "semantically certify scanner-generated candidates; discover complete method boundaries for structured outputs; generate scalar-attribute candidates or locations outside the current scanner scopes",
-      "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space"
+      "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+      "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
+      "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
     ],
     "zero_annotation_claim_supported": false
   },
@@ -197,12 +245,17 @@
     "candidate_generation_not_overclaimed_as_automatic": true,
     "untyped_candidate_generation_blind_8_of_8": true,
     "untyped_candidate_generation_uses_no_semantic_specs": true,
+    "joint_location_type_synthesis_unique_1_of_25": true,
+    "joint_candidate_generation_isolated_and_target_hidden": true,
     "closure_replication_is_8_of_8": true,
     "closure_search_rejects_all_improper_candidates": true,
     "closure_search_preserves_native_identity": true,
     "closure_candidate_generation_not_overclaimed": true,
     "closure_subset_enumeration_and_selection_automatic": true,
-    "closure_ambiguity_fails_closed": true
+    "closure_ambiguity_fails_closed": true,
+    "trace_bracket_cegis_is_8_of_8": true,
+    "trace_bracket_cegis_uses_no_grouping_answers_or_subset_enumeration": true,
+    "trace_bracket_cegis_certificates_all_pass": true
   },
   "all_pass": true
 }

@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **47/47 checks pass**.
+Publication snapshot result: **50/50 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -113,7 +113,41 @@ results/repair_group_multiscene_summary.json
 
 Across eight prospective replication scenes, the complete repair closure is recovered in 8/8 cases and no incomplete/improper closure is accepted. The generic selector enumerates subsets, checks typed/native/boundary certificates, selects a unique inclusion-minimal accepted closure, and fails closed when no closure or multiple incomparable minimal closures exist.
 
-The atomic grouping space remains model-informed.
+The atomic grouping space in this earlier subset-enumeration study remains model-informed.
+
+## Prospective trace-bracket CEGIS closure synthesis
+
+Primary artifacts:
+
+```text
+src/trace_bracket.py
+experiments/trace_bracket_cegis_protocol.json
+results/trace_bracket_cegis/depthsplat_scene{0,1,2,3}.json
+results/trace_bracket_cegis/mvsplat_scene{0,1,2,3}.json
+results/trace_bracket_cegis_summary.json
+```
+
+The trace-bracket rule was developed first by an explicitly retrospective replay over prior prospective closure artifacts, committed separately, and then frozen before inference on eight new search-held-out scene/model runs. The prospective search starts with zero learned module contracts. It does **not** read `repair_group` labels, does not store/read an expected final closure for acceptance, and does not enumerate all subsets. After a failed full certificate, it brackets the first failing typed output with the nearest preceding reliable dimensionful typed input(s) and adds the attached semantic contracts atomically.
+
+The prospective result is **8/8 closed**. DepthSplat closes in exactly two bracket iterations on 4/4 scenes; MVSplat closes in one on 4/4. Every final state is native exact, typed closed, and passes the frozen RGB/depth/means/covariance laws. The final contract sets descriptively coincide across the four scenes per model, but that coincidence is not used as an acceptance target.
+
+This removes the supplied repair-group/subset-enumeration requirement for the tested **already-typed** execution traces. It does not by itself discover semantic locations or physical exponents.
+
+## Joint output-location + physical-type synthesis
+
+Primary artifacts:
+
+```text
+experiments/f4splat_joint_contract_synthesis_protocol.json
+experiments/f4splat_untyped_output_generate.py
+results/f4splat_joint_contract_synthesis.json
+```
+
+For F4Splat, a process-isolated runtime generator that does not import UnitRepair semantic contracts yields five reliable direct Gaussian tensor attributes: `harmonics`, `means`, `opacities`, `rotations`, and `scales`. The frozen evaluator crosses these with integer exponents `{-2,-1,0,1,2}`, giving **25 location-by-type hypotheses** without revealing the target attribute or expected exponent to the runner.
+
+Exactly one hypothesis passes exact native identity, typed closure, rendered-RGB `L^0`, and Gaussian-means `L^1`: **`scales : L^1`**. The other 24/24 hypotheses are rejected. For the accepted hypothesis the tested rendered-RGB and means boundary errors are exactly zero.
+
+This is a stronger automation result than the earlier fixed-exponent sibling selection, but its boundary is important: the complete `encoder.postprocess_3dgs` method boundary is declared in advance. The experiment does not claim arbitrary whole-program semantic inference.
 
 ## Instant-NuRec positive control
 
@@ -173,6 +207,24 @@ On the sequence whose official context baseline is `2.00007`, repository-default
 
 GT PSNR/SSIM do **not** support a monotonic quality-improvement claim: on the first sequence raw default preprocessing raises PSNR by about `0.31 dB` while lowering SSIM. The supported claim is physical/released-checkpoint mapping compatibility.
 
+## Repository-default preprocessing dose response
+
+Primary artifacts:
+
+```text
+experiments/mvsplat_re10k_default_preprocessor_dose_protocol.json
+results/mvsplat_re10k_default_preprocessor_dose/pair_*.json
+results/mvsplat_re10k_default_preprocessor_dose_summary.json
+```
+
+Before model inference, 36 legal context pairs were frozen across the same **two independent RE10K sequences** to vary the naturally occurring context baseline while staying inside the upstream bounded-sampler separation range. These 36 pairs are repeated measures and are never counted as 36 independent scenes.
+
+The mechanism is sharply dose dependent. Among pairs whose official baseline differs from one by at least `1.5x`, **23/23** exceed the raw RGB material-change gate; among the four pairs whose baseline lies within 10% of one, **4/4** remain non-material. Across all pairs, `|log baseline|` has Spearman correlation `0.910` with raw RGB MAE and `0.807` with the maximum raw geometry relative-L2. The median raw-to-compiled geometry improvement in the far-baseline group is about **993x**.
+
+UnitRepair keeps all 36 compiled RGB MAEs below `5.58e-5` and all compiled maximum geometry errors below `0.00411`. Raw PSNR can fall by as much as `4.29 dB`; compiled PSNR remains within roughly `±0.00132 dB` of the released-checkpoint mapping.
+
+The frozen study status is deliberately **`MIXED`**, not PASS: a simple whole-model outer unit adapter recovers the known global convention to about the same numerical floor, but misses its intentionally strict `1e-5` RGB gate (`max ≈ 5.17e-5`). This negative is preserved by the strict claim verifier. It reinforces the intended method boundary: known global unit transport is a baseline; the nontrivial contribution is discovering, typing, grouping, and linking hidden local/internal physical ABIs while preserving the native checkpoint function.
+
 ## World-gauge convention ecosystem
 
 Primary artifact:
@@ -201,6 +253,8 @@ Generated figures:
 paper_assets/figures/fig_dl3dv99_raw_vs_compiled.{pdf,png}
 paper_assets/figures/fig_acid_visual_vs_geometry.{pdf,png}
 paper_assets/figures/fig_repair_closure_selection.{pdf,png}
+paper_assets/figures/fig_unit_abi_discovery_and_linking.{pdf,png}
+paper_assets/figures/fig_contract_synthesis_cegis.{pdf,png}
 results/paper_figure_numbers.json
 results/paper_figure_verification.json
 ```
@@ -228,7 +282,7 @@ Across the DepthSplat/MVSplat input scanner, the rank-1 mixed-dimensional candid
 
 A separate F4Splat output-tree generator recursively enumerates reliable `L^0` Gaussian siblings in a process isolated from UnitRepair semantic contracts and without reading the target scale path. On 4/4 search-held-out replication scenes it generates the same four attributes (`harmonics`, `opacities`, `rotations`, `scales`), after which the unchanged native-identity + typed-closure + independent RGB/means certificate uniquely accepts `scales`. The combined automatic candidate-generation result is therefore **12/12 searches across three architectures and two location forms**.
 
-This is **automatic candidate generation, not automatic semantic typing**. Empirical exponents generate location hypotheses; physical meaning, the shared semantic `L^k` hypothesis, complete method-boundary discovery for structured outputs, and repair grouping remain separate proof obligations.
+The later joint-synthesis experiment strengthens this boundary on F4Splat by withholding the exponent as well as the output location and uniquely recovering `scales : L^1` from 25 hypotheses. Separately, prospective trace-bracket CEGIS removes manual repair grouping for the tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain open proof obligations rather than hidden assumptions.
 
 ## Internal physical unit-ABI mismatch
 

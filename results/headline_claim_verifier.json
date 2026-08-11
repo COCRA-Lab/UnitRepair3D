@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 47,
-  "total": 47,
+  "passed": 50,
+  "total": 50,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1266,10 +1266,56 @@
             "results/repair_group_multiscene_summary.json"
           ]
         },
+        "joint_contract_synthesis_evidence": {
+          "architecture": "F4Splat",
+          "declared_complete_method_boundary_required": true,
+          "runtime_generated_locations": 5,
+          "candidate_exponents": [
+            -2,
+            -1,
+            0,
+            1,
+            2
+          ],
+          "joint_hypotheses": 25,
+          "unique_selected_contract": "scales|L^1",
+          "wrong_hypotheses_accepted": 0,
+          "candidate_generator_isolated": true,
+          "reads_expected_target": false,
+          "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
+          "evidence": "results/f4splat_joint_contract_synthesis.json"
+        },
+        "trace_bracket_cegis_evidence": {
+          "architectures": 2,
+          "prospective_search_heldout_runs": 8,
+          "closed_runs": 8,
+          "starts_from_zero_learned_contracts": true,
+          "reads_repair_group_fields": false,
+          "reads_expected_closure": false,
+          "enumerates_all_subsets": false,
+          "all_native_exact": true,
+          "all_typed_closed": true,
+          "all_boundary_checks_pass": true,
+          "depthsplat_iterations": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "mvsplat_iterations": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "scope": "repair grouping/partition synthesis from already-typed execution traces; semantic location/type discovery remains separate",
+          "evidence": "results/trace_bracket_cegis_summary.json"
+        },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "semantically certify scanner-generated candidates; discover complete method boundaries for structured outputs; generate scalar-attribute candidates or locations outside the current scanner scopes",
-          "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space"
+          "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+          "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
+          "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
         ],
         "zero_annotation_claim_supported": false
       },
@@ -2381,6 +2427,280 @@
         "claim_boundary": "source anchors establish explicit numerical world-scale conventions, not runtime failure prevalence or upstream bugs"
       },
       "evidence": "results/physical_convention_ecosystem_inventory.json"
+    },
+    {
+      "name": "Process-isolated F4Splat joint contract synthesis uniquely recovers both the physical output location and L^1 exponent from 25 frozen location-by-type hypotheses",
+      "pass": true,
+      "observed": {
+        "generated_attributes": [
+          "harmonics",
+          "means",
+          "opacities",
+          "rotations",
+          "scales"
+        ],
+        "candidate_exponents": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "candidate_count": 25,
+        "selection": {
+          "accepted_labels": [
+            "scales|L^1"
+          ],
+          "unique": true,
+          "selected_label": "scales|L^1"
+        },
+        "correct_candidate_boundary": {
+          "rgb_mae": {
+            "0.5": 0.0,
+            "2.0": 0.0
+          },
+          "means_rel_l2": {
+            "0.5": 0.0,
+            "2.0": 0.0
+          }
+        },
+        "claim_boundary": "This joint search withholds the target output attribute and its physical exponent, but it still assumes a declared complete F4Splat postprocess method boundary and external physical laws for RGB and Gaussian means. It is contract synthesis inside a declared boundary, not arbitrary whole-program semantic inference."
+      },
+      "evidence": [
+        "experiments/f4splat_joint_contract_synthesis_protocol.json",
+        "experiments/f4splat_joint_contract_synthesis.py",
+        "results/f4splat_joint_contract_synthesis.json"
+      ]
+    },
+    {
+      "name": "Real MVSplat repository-default preprocessing exhibits a preregistered within-sequence dose-response across 36 context pairs while UnitRepair restores every mapping and the overly strict outer-adapter 1e-5 gate remains a preserved negative",
+      "pass": true,
+      "observed": {
+        "status": "MIXED",
+        "independent_sequences": 2,
+        "far": {
+          "definition": "abs(log baseline) >= log(1.5)",
+          "pairs": 23,
+          "raw_material_rgb": 23,
+          "raw_material_fraction": 1.0,
+          "geometry_improvement": {
+            "min": 241.48574564672126,
+            "q25": 718.4171266953856,
+            "median": 992.7859814009593,
+            "q75": 1337.561043477895,
+            "max": 7243.387473143031
+          }
+        },
+        "near": {
+          "definition": "abs(log baseline) <= log(1.1)",
+          "pairs": 4,
+          "raw_nonmaterial_rgb": 4,
+          "raw_nonmaterial_fraction": 1.0
+        },
+        "dose_response": {
+          "spearman_abs_log_baseline_vs_raw_geometry_max": 0.8074646074646075,
+          "spearman_abs_log_baseline_vs_raw_rgb_mae": 0.9101673101673101
+        },
+        "mapping_metrics": {
+          "raw_rgb_mae": {
+            "min": 0.0012922268360853195,
+            "q25": 0.01102254493162036,
+            "median": 0.0195534136146307,
+            "q75": 0.028048309963196516,
+            "max": 0.07400421053171158
+          },
+          "raw_geometry_max_rel_l2": {
+            "min": 0.14973612129688263,
+            "q25": 0.6105093061923981,
+            "median": 0.8701901733875275,
+            "q75": 0.9937114268541336,
+            "max": 2.8113789558410645
+          },
+          "compiled_rgb_mae": {
+            "min": 2.1832220227224752e-05,
+            "q25": 3.344008655403741e-05,
+            "median": 3.885711521434132e-05,
+            "q75": 4.499808255786775e-05,
+            "max": 5.576899275183678e-05
+          },
+          "compiled_geometry_max_rel_l2": {
+            "min": 0.0001187590605695732,
+            "q25": 0.0005953753570793197,
+            "median": 0.0009986324002966285,
+            "q75": 0.0018358839442953467,
+            "max": 0.004108344670385122
+          },
+          "outer_adapter_rgb_mae": {
+            "min": 7.258095990891889e-08,
+            "q25": 4.3007668892869333e-07,
+            "median": 3.3623407944105566e-05,
+            "q75": 4.226379496685695e-05,
+            "max": 5.1729984988924116e-05
+          }
+        },
+        "gt_quality_deltas": {
+          "raw_psnr_delta_db": {
+            "min": -4.285053253173828,
+            "q25": -1.2107739448547363,
+            "median": -0.4817342758178711,
+            "q75": -0.12306451797485352,
+            "max": 0.3091564178466797
+          },
+          "compiled_psnr_delta_db": {
+            "min": -0.000865936279296875,
+            "q25": -0.00014925003051757812,
+            "median": -9.34600830078125e-05,
+            "q75": 2.2411346435546875e-05,
+            "max": 0.00131988525390625
+          },
+          "raw_ssim_delta": {
+            "min": -0.10702210664749146,
+            "q25": -0.04862520098686218,
+            "median": -0.023189008235931396,
+            "q75": -0.006549239158630371,
+            "max": 0.004142940044403076
+          },
+          "compiled_ssim_delta": {
+            "min": -1.6391277313232422e-05,
+            "q25": -7.256865501403809e-06,
+            "median": -1.6987323760986328e-06,
+            "q75": 2.250075340270996e-06,
+            "max": 1.150369644165039e-05
+          },
+          "interpretation": "descriptive only; no monotonic reconstruction-quality improvement claim"
+        },
+        "preserved_negative": "outer_adapter_all_below_gate is false at the frozen 1e-5 RGB threshold",
+        "claim_boundary": "This tests a real configuration-composition surface in the pinned MVSplat repository. The official experiment intentionally disables the dataset default, so this is not an upstream bug claim. The dose-response experiment tests compatibility when independently reused default preprocessing is composed with the released checkpoint."
+      },
+      "evidence": [
+        "experiments/mvsplat_re10k_default_preprocessor_dose_protocol.json",
+        "results/mvsplat_re10k_default_preprocessor_dose/*.json",
+        "results/mvsplat_re10k_default_preprocessor_dose_summary.json"
+      ]
+    },
+    {
+      "name": "Prospectively frozen trace-bracket CEGIS synthesizes complete repair closures on 8/8 search-held-out DepthSplat/MVSplat scenes without repair-group labels, expected closures, or subset enumeration",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "runs": 8,
+          "closed": 8,
+          "no_repair_group_or_expected_closure_inputs": true,
+          "all_within_iteration_budget": true,
+          "all_native_exact": true,
+          "all_typed_closed": true,
+          "all_boundary_checks_pass": true,
+          "depthsplat_iterations": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "mvsplat_iterations": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "depthsplat_final_contract_sets": [
+            [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel",
+              "DepthSplat inverse-depth residual upsampler"
+            ],
+            [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel",
+              "DepthSplat inverse-depth residual upsampler"
+            ],
+            [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel",
+              "DepthSplat inverse-depth residual upsampler"
+            ],
+            [
+              "DepthSplat Gaussian metric-size output",
+              "DepthSplat Gaussian regressor metric-depth channel",
+              "DepthSplat inverse-depth residual upsampler"
+            ]
+          ],
+          "mvsplat_final_contract_sets": [
+            [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ],
+            [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ],
+            [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ],
+            [
+              "MVSplat disparity-refiner output head",
+              "MVSplat full-resolution disparity-refiner input"
+            ]
+          ]
+        },
+        "scenes": [
+          {
+            "model": "depthsplat",
+            "scene": "1da888bdedfc9629c0fa9f82cf3f5d96f8103baee0ff64d9311aea1224a9f2ae",
+            "chunk": "000006.torch",
+            "iterations": 2
+          },
+          {
+            "model": "depthsplat",
+            "scene": "d9f4c746e6fa456323601b8ca05357c5585d34663c765107d901b4fd929d784b",
+            "chunk": "000039.torch",
+            "iterations": 2
+          },
+          {
+            "model": "depthsplat",
+            "scene": "9cbc5548643ca9cfe797f871bac58bccd02f0510c49b7cb3697b38dfd780a508",
+            "chunk": "000028.torch",
+            "iterations": 2
+          },
+          {
+            "model": "depthsplat",
+            "scene": "183dd248f6a86e07c5adf9de8ee2d0abe45b1216331c03678e89634c2e9b1c7f",
+            "chunk": "000005.torch",
+            "iterations": 2
+          },
+          {
+            "model": "mvsplat",
+            "scene": "b6d1134cb03c855d246f916beaa2d3d01290cf47937a5176011ff39b850ec615",
+            "chunk": "000033.torch",
+            "iterations": 1
+          },
+          {
+            "model": "mvsplat",
+            "scene": "457e9a1ae777b0c72be723aaeec971b39cc6d5d413d922f981ec9785395f7ca9",
+            "chunk": "000014.torch",
+            "iterations": 1
+          },
+          {
+            "model": "mvsplat",
+            "scene": "3bb894d1933f3081134ad2d40e54de5f0636bd8b502b0a8561873bb63b0dce85",
+            "chunk": "000013.torch",
+            "iterations": 1
+          },
+          {
+            "model": "mvsplat",
+            "scene": "918c8dad730c3b804306c5da8486124be4aa0612e85fb825338fd350c912e1b0",
+            "chunk": "000026.torch",
+            "iterations": 1
+          }
+        ],
+        "claim_boundary": "If successful, this supports automatic repair grouping/partition synthesis from already-typed execution traces for the tested DepthSplat/MVSplat interfaces. It does not by itself discover semantic port locations or L^k types; those are attacked separately by runtime candidate generation and joint contract synthesis."
+      },
+      "evidence": [
+        "experiments/trace_bracket_cegis_protocol.json",
+        "src/trace_bracket.py",
+        "results/trace_bracket_cegis/*.json",
+        "results/trace_bracket_cegis_summary.json"
+      ]
     }
   ]
 }

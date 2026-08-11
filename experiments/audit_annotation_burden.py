@@ -148,8 +148,27 @@ def main() -> None:
         "reads_known_target_location_during_candidate_generation": False,
         "output_role": "candidate location generation only; empirical exponents are not semantic type certificates",
         "scope": "DepthSplat/MVSplat mixed-input interface+channel generation and F4Splat output-attribute generation inside an already-declared complete postprocess interface",
-        "still_not_automatic": ["semantic L^k assignment from arbitrary source", "complete method-boundary discovery for F4Splat", "repair-group/partition generation"],
+        "still_not_automatic": ["semantic L^k assignment outside the tested joint F4Splat scope", "complete method-boundary discovery for structured outputs", "scalar/literal candidate generation outside current scanner scopes"],
         "evidence": "results/unit_abi_extension_summary.json",
+    }
+
+    joint = json.loads((ROOT / "results" / "f4splat_joint_contract_synthesis.json").read_text())
+    joint_evidence = {
+        "architecture": "F4Splat",
+        "declared_complete_method_boundary_required": True,
+        "runtime_generated_locations": len(joint["generated_reliable_attributes"]),
+        "candidate_exponents": list(joint["candidate_exponents"]),
+        "joint_hypotheses": int(joint["candidate_count"]),
+        "unique_selected_contract": joint["selection"]["selected_label"],
+        "wrong_hypotheses_accepted": sum(
+            int(row["certificate"]["accepted"])
+            for label, row in joint["candidates"].items()
+            if label != joint["selection"]["selected_label"]
+        ),
+        "candidate_generator_isolated": bool(joint["metadata"]["candidate_generator_isolated"]),
+        "reads_expected_target": bool(joint["metadata"]["expected_target_visible_to_runner"]),
+        "scope": "joint output-location + integer L^k synthesis inside an already-declared complete F4Splat postprocess boundary",
+        "evidence": "results/f4splat_joint_contract_synthesis.json",
     }
 
     closure_single = json.loads((ROOT / "results" / "repair_group_hypothesis_summary.json").read_text())
@@ -171,6 +190,24 @@ def main() -> None:
         ],
     }
 
+    cegis = json.loads((ROOT / "results" / "trace_bracket_cegis_summary.json").read_text())
+    cegis_evidence = {
+        "architectures": 2,
+        "prospective_search_heldout_runs": int(cegis["aggregate"]["runs"]),
+        "closed_runs": int(cegis["aggregate"]["closed"]),
+        "starts_from_zero_learned_contracts": all(row["trajectory_contract_sets"][0] == [] for row in cegis["rows"]),
+        "reads_repair_group_fields": any(row["reads_repair_group_fields"] for row in cegis["rows"]),
+        "reads_expected_closure": any(row["reads_expected_closure"] for row in cegis["rows"]),
+        "enumerates_all_subsets": any(row["enumerates_all_subsets"] for row in cegis["rows"]),
+        "all_native_exact": bool(cegis["aggregate"]["all_native_exact"]),
+        "all_typed_closed": bool(cegis["aggregate"]["all_typed_closed"]),
+        "all_boundary_checks_pass": bool(cegis["aggregate"]["all_boundary_checks_pass"]),
+        "depthsplat_iterations": list(cegis["aggregate"]["depthsplat_iterations"]),
+        "mvsplat_iterations": list(cegis["aggregate"]["mvsplat_iterations"]),
+        "scope": "repair grouping/partition synthesis from already-typed execution traces; semantic location/type discovery remains separate",
+        "evidence": "results/trace_bracket_cegis_summary.json",
+    }
+
     payload = {
         "scope": {
             "models": list(MODELS),
@@ -181,21 +218,26 @@ def main() -> None:
         "totals": totals,
         "location_hypothesis_evidence": location_evidence,
         "untyped_candidate_generation_evidence": untyped_evidence,
+        "joint_contract_synthesis_evidence": joint_evidence,
         "closure_hypothesis_evidence": closure_evidence,
+        "trace_bracket_cegis_evidence": cegis_evidence,
         "automation_boundary": {
             "automatic": [
                 "solve symbolic L^k exponents from anchors and physical relations",
                 "resolve declared dynamic channel bounds from frozen model attributes",
                 "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
+                "jointly synthesize F4Splat output location and integer L^k type inside a declared complete postprocess boundary by unique native/typed/physical certificates",
                 "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
                 "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
+                "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
                 "synthesize checkpoint-unit conversion powers/factors",
                 "install native-identity wrappers and re-audit typed ports",
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "semantically certify scanner-generated candidates; discover complete method boundaries for structured outputs; generate scalar-attribute candidates or locations outside the current scanner scopes",
-                "propose atomic typed-interface/group candidates and a trustworthy finite grouping/partition search space",
+                "discover complete method boundaries for structured outputs and assign semantic physical meaning outside the tested joint-synthesis scope",
+                "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
+                "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions",
             ],
             "zero_annotation_claim_supported": False,
         },
@@ -209,12 +251,17 @@ def main() -> None:
             "candidate_generation_not_overclaimed_as_automatic": not location_evidence["candidate_generation_automatic"],
             "untyped_candidate_generation_blind_8_of_8": untyped_evidence["blind_scene_model_searches"] == 12 and untyped_evidence["successful_candidate_searches"] == 12,
             "untyped_candidate_generation_uses_no_semantic_specs": not untyped_evidence["reads_contract_specs_during_candidate_generation"] and not untyped_evidence["reads_known_target_location_during_candidate_generation"],
+            "joint_location_type_synthesis_unique_1_of_25": joint_evidence["joint_hypotheses"] == 25 and joint_evidence["unique_selected_contract"] == "scales|L^1" and joint_evidence["wrong_hypotheses_accepted"] == 0,
+            "joint_candidate_generation_isolated_and_target_hidden": joint_evidence["candidate_generator_isolated"] and not joint_evidence["reads_expected_target"],
             "closure_replication_is_8_of_8": closure_evidence["prospective_multiscene_replication_searches"] == 8 and closure_evidence["prospective_multiscene_correct_closure_recoveries"] == 8,
             "closure_search_rejects_all_improper_candidates": closure_evidence["improper_candidates_accepted"] == 0,
             "closure_search_preserves_native_identity": closure_evidence["all_candidates_native_exact"],
             "closure_candidate_generation_not_overclaimed": not closure_evidence["candidate_grouping_generation_automatic"],
             "closure_subset_enumeration_and_selection_automatic": closure_evidence["subset_enumeration_automatic"] and closure_evidence["certificate_evaluation_and_minimal_selection_automatic"],
             "closure_ambiguity_fails_closed": closure_evidence["ambiguity_fails_closed"],
+            "trace_bracket_cegis_is_8_of_8": cegis_evidence["prospective_search_heldout_runs"] == cegis_evidence["closed_runs"] == 8,
+            "trace_bracket_cegis_uses_no_grouping_answers_or_subset_enumeration": not cegis_evidence["reads_repair_group_fields"] and not cegis_evidence["reads_expected_closure"] and not cegis_evidence["enumerates_all_subsets"],
+            "trace_bracket_cegis_certificates_all_pass": cegis_evidence["all_native_exact"] and cegis_evidence["all_typed_closed"] and cegis_evidence["all_boundary_checks_pass"],
         },
     }
     payload["all_pass"] = all(payload["checks"].values())

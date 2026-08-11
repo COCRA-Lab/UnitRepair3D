@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "protocol": "experiments/mvsplat_re10k_default_preprocessor_dose_protocol.json",
+    "protocol_sha256": "dbf722726514eaec8924bd028c6ba058c5e3f840581c6a59b865e7332bb00edc",
+    "pair_index": 11,
+    "scene": "000c3ab189999a83",
+    "chunk": "000000.torch",
+    "context": [
+      129,
+      264
+    ],
+    "target": [
+      163,
+      196,
+      230
+    ],
+    "separation": 135,
+    "start_fraction": 0.9
+  },
+  "preprocessing": {
+    "baseline_official_units": 1.7459720373153687,
+    "abs_log_baseline": 0.5573114420058705,
+    "repo_default_world_scale": 0.5727468588429481,
+    "compiled_unit_ratio_a": 1.7459720072120126
+  },
+  "mapping_to_official_native": {
+    "repo_default_raw": {
+      "rgb_mae_to_official_native": 0.031449511647224426,
+      "rgb_max_abs_to_official_native": 0.6177155375480652,
+      "depth_rel_l2_to_official_unit": 0.33522671461105347,
+      "means_rel_l2_to_official_unit": 0.18707218766212463,
+      "cov_rel_l2_to_official_unit": 0.9465699791908264,
+      "opacity_rel_l2": 0.06697302311658859,
+      "geometry_max_rel_l2": 0.9465699791908264
+    },
+    "repo_default_compiled": {
+      "rgb_mae_to_official_native": 4.550688390736468e-05,
+      "rgb_max_abs_to_official_native": 0.01679825782775879,
+      "depth_rel_l2_to_official_unit": 0.0004197555244900286,
+      "means_rel_l2_to_official_unit": 0.00023430146393366158,
+      "cov_rel_l2_to_official_unit": 0.0017721508629620075,
+      "opacity_rel_l2": 0.00010350066440878436,
+      "geometry_max_rel_l2": 0.0017721508629620075
+    },
+    "outer_unit_adapter": {
+      "rgb_mae_to_official_native": 4.850108234677464e-05,
+      "rgb_max_abs_to_official_native": 0.06513646245002747,
+      "depth_rel_l2_to_official_unit": 0.0002576533006504178,
+      "means_rel_l2_to_official_unit": 0.00014522933633998036,
+      "cov_rel_l2_to_official_unit": 0.000864868052303791,
+      "opacity_rel_l2": 0.00010258753900416195,
+      "geometry_max_rel_l2": 0.000864868052303791
+    }
+  },
+  "gt_quality": {
+    "official_native": {
+      "psnr_mean": 18.824121475219727,
+      "ssim_mean": 0.7346992492675781
+    },
+    "repo_default_raw": {
+      "psnr_mean": 18.36012840270996,
+      "ssim_mean": 0.685594916343689
+    },
+    "repo_default_compiled": {
+      "psnr_mean": 18.824064254760742,
+      "ssim_mean": 0.7346848845481873
+    },
+    "outer_unit_adapter": {
+      "psnr_mean": 18.824079513549805,
+      "ssim_mean": 0.7346860766410828
+    },
+    "raw_psnr_delta_db": -0.4639930725097656,
+    "compiled_psnr_delta_db": -5.7220458984375e-05,
+    "raw_ssim_delta": -0.04910433292388916,
+    "compiled_ssim_delta": -1.436471939086914e-05
+  },
+  "raw_material_rgb": true,
+  "checks": {
+    "unit_ratio_matches_baseline": true,
+    "compiled_rgb_recovers": true,
+    "compiled_geometry_recovers": true,
+    "compiled_quality_recovers": true,
+    "outer_adapter_rgb_recovers": false
+  },
+  "all_recovery_checks_pass": false
+}

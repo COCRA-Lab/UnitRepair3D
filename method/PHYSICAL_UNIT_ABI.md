@@ -104,12 +104,58 @@ sibling attributes `{harmonics, opacities, rotations, scales}` without reading
 the semantic scale path. On 4/4 search-held-out replication scenes the unchanged
 native/typed/RGB certificate uniquely selects `scales` under a shared `L^1`
 hypothesis. Thus the current candidate-generation evidence is 12/12 searches
-across three architectures and two location forms. Semantic typing, complete
-method-boundary discovery for structured outputs, and repair grouping remain
-non-automatic.
+across three architectures and two location forms.
 
-Machine evidence: `results/unit_abi_extension_summary.json` and the eight
-`results/untyped_interface_scan_*_blind*.json` files.
+Machine evidence: `results/unit_abi_extension_summary.json` and the blind
+`results/untyped_interface_scan_*_blind*.json` / F4 output-candidate artifacts.
+
+## Joint location + physical-type synthesis
+
+Candidate generation alone does not assign semantic physical type. The stronger
+F4Splat protocol in `experiments/f4splat_joint_contract_synthesis_protocol.json`
+therefore withholds **both** the target output attribute and its integer length
+exponent. A process-isolated runtime generator supplies every reliable direct
+Gaussian tensor attribute, while the evaluator crosses those locations with
+`k in {-2,-1,0,1,2}` and applies exact native identity, typed closure, rendered
+RGB `L^0`, and Gaussian-means `L^1` laws.
+
+The generated location set is `{harmonics, means, opacities, rotations, scales}`,
+so the frozen Cartesian product contains 25 hypotheses. Exactly one is
+accepted: **`scales : L^1`**; all 24 alternatives are rejected. The evaluator
+does not expose the expected target to the runner, and the candidate-generation
+subprocess does not import UnitRepair semantic contracts.
+
+This is executable **contract synthesis inside a declared complete method
+boundary**, not arbitrary whole-program semantic inference. The
+`encoder.postprocess_3dgs` boundary is still supplied as a trustworthy scope.
+Machine evidence: `results/f4splat_joint_contract_synthesis.json`.
+
+## Counterexample-guided repair-closure synthesis
+
+The original closure study enumerated a supplied finite grouping space. The
+stronger `trace-bracket` path removes that requirement for the tested already-
+typed DepthSplat/MVSplat traces. `src/trace_bracket.py` uses only execution order
+and typed audit outcomes: the earliest failed typed output is bracketed with the
+nearest preceding reliable dimensionful typed input(s), and the attached
+semantic contracts are added atomically. Ambiguity, missing upstream input,
+unknown contracts, no progress, and iteration-budget exhaustion all fail
+closed.
+
+The rule was first developed by an explicitly retrospective replay and committed
+separately. A later public protocol then froze eight search-held-out scene/model
+runs **before model inference**. Every prospective search starts from zero
+learned contracts, reads neither `repair_group` labels nor an expected final
+closure, and never enumerates all subsets. Results:
+
+- **DepthSplat 4/4:** two CEGIS brackets, contract-count trajectory `0 -> 1 -> 3`;
+- **MVSplat 4/4:** one bracket, trajectory `0 -> 2`;
+- **8/8:** exact native identity, typed closure, and frozen RGB/depth/means/
+  covariance boundary certificates all pass.
+
+This establishes automatic repair grouping/partition synthesis for these
+**already-typed** execution traces. It does not replace location/type discovery;
+the joint F4Splat experiment and runtime scanners address that separate proof
+obligation. Machine evidence: `results/trace_bracket_cegis_summary.json`.
 
 ## Real-checkpoint internal ABI fault benchmark
 
@@ -156,6 +202,9 @@ the combination of:
 - metamorphic unit-orbit auditing of frozen feed-forward 3D reconstruction;
 - runtime localization of mixed-dimensional learned interfaces, including a
   contract-free candidate generator;
+- executable location-by-type contract synthesis inside a declared learned
+  boundary and prospective counterexample-guided repair-closure synthesis on
+  already-typed traces;
 - executable physical contracts and fail-closed semantic certificates;
 - minimal/native-preserving repair of released checkpoints when a global gauge
   is the deployment action; and
@@ -167,7 +216,8 @@ paper claims "first" or "novel."
 
 ## Current limitations
 
-- Automatic candidate generation is replicated across three architectures and two location forms, but it still generates candidates rather than complete semantic contracts. F4Splat output-attribute generation assumes an already-declared complete postprocess interface.
+- Automatic candidate generation is replicated across three architectures and two location forms. Joint location/type synthesis is demonstrated for F4Splat, but still assumes an already-declared complete postprocess interface; arbitrary method-boundary discovery and general source semantics are not solved.
+- Trace-bracket CEGIS removes supplied grouping/subset enumeration on tested already-typed DepthSplat/MVSplat traces, but an end-to-end arbitrary-architecture pipeline that discovers boundaries, semantic types, scalar/literal carriers, grouping, and repair without model-specific assumptions is not yet established.
 - The internal ABI benchmark injects a realistic class of integration fault; it
   does **not** claim the upstream repositories currently exchange centimeters
   and meters incorrectly.

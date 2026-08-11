@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 82/82 tests, 47/47 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 87/87 tests, 50/50 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -127,6 +127,59 @@ python experiments/summarize_mvsplat_re10k_default_preprocessor_abi.py
 ```
 
 The frozen result is mixed by design: the raw material-change gate fires on 1/2 real sequences, while the compiled mapping-recovery gate passes on 2/2. Standard PSNR/SSIM are reported descriptively and do not support a monotonic quality-improvement claim.
+
+### Repository-default preprocessing dose response
+
+A second protocol freezes 36 legal context pairs on those same **two independent RE10K sequences** before model inference. The pairs span the released bounded-sampler separation range and are repeated-measures mechanism probes, not 36 independent scenes.
+
+```bash
+python experiments/mvsplat_re10k_default_preprocessor_dose.py --indices $(seq 0 35) --device cuda:0
+python experiments/summarize_mvsplat_re10k_default_preprocessor_dose.py
+```
+
+Protocol and summary:
+
+```text
+experiments/mvsplat_re10k_default_preprocessor_dose_protocol.json
+results/mvsplat_re10k_default_preprocessor_dose_summary.json
+```
+
+The frozen summary is intentionally `MIXED`: all 23 pairs whose baseline differs from one by at least 1.5x exceed the raw RGB material-change gate, while all four pairs within 10% of baseline one remain non-material. Absolute log-baseline deviation correlates with raw RGB/geometry error (Spearman about `0.910/0.807`), and UnitRepair passes the compiled RGB and geometry gates on all 36 pairs. A deliberately strict `1e-5` RGB gate for the simple whole-model outer unit adapter fails (`max ≈ 5.17e-5`) and must remain reported as a negative result. This global adapter is a strong baseline: the nontrivial method claim is the handling and synthesis of hidden local/internal physical ABIs, not that known global unit transport requires UnitRepair.
+
+### Joint location + physical-type synthesis
+
+The F4Splat study withholds both the target Gaussian output attribute and its integer length exponent. A process-isolated runtime generator supplies reliable direct Gaussian attributes without importing UnitRepair semantic contracts; the evaluator then tests the Cartesian product of five generated attributes and five frozen exponents.
+
+```bash
+python experiments/f4splat_joint_contract_synthesis.py --device cuda:0
+```
+
+Protocol and result:
+
+```text
+experiments/f4splat_joint_contract_synthesis_protocol.json
+results/f4splat_joint_contract_synthesis.json
+```
+
+Exactly one of 25 hypotheses is accepted: `scales : L^1`. The other 24 are rejected by the unchanged native-identity, typed-closure, rendered-RGB `L^0`, and Gaussian-means `L^1` certificates. This is joint contract synthesis **inside an already-declared complete F4Splat postprocess boundary**, not arbitrary whole-program semantic inference.
+
+### Prospective trace-bracket CEGIS closure synthesis
+
+The trace-bracket rule was first developed retrospectively over previously collected closure artifacts, committed separately, and then frozen before inference on eight new search-held-out scenes. The prospective runner starts from zero learned module contracts, never reads `repair_group` labels or an expected final closure, does not enumerate subsets, and grows one atomic bracket from each first typed counterexample.
+
+```bash
+python experiments/run_trace_bracket_cegis.py
+python experiments/summarize_trace_bracket_cegis.py
+```
+
+Protocol and result:
+
+```text
+experiments/trace_bracket_cegis_protocol.json
+results/trace_bracket_cegis_summary.json
+```
+
+All 8/8 searches close within the frozen budget with exact native identity and all typed/RGB/depth/means/covariance checks passing. DepthSplat closes in two bracket steps on 4/4 scenes and MVSplat in one step on 4/4. This automates repair grouping/partition synthesis from **already typed** execution traces; semantic location/type discovery remains a separate obligation addressed by the runtime candidate and joint-synthesis experiments.
 
 ### A. 99 independent DL3DV scenes
 
@@ -246,7 +299,7 @@ Expected aggregate:
 results/repair_group_multiscene_summary.json
 ```
 
-The finite atomic grouping space is model-informed. Enumeration, typed certificates, inclusion-minimal selection, and ambiguity failure are automated by `src/repair_validation.py`.
+The finite atomic grouping space in this earlier study is model-informed. Enumeration, typed certificates, inclusion-minimal selection, and ambiguity failure are automated by `src/repair_validation.py`. The stronger prospective trace-bracket CEGIS study above removes the supplied grouping/subset-enumeration requirement for the tested already-typed DepthSplat/MVSplat traces.
 
 ### F. Native NVS quality preservation
 

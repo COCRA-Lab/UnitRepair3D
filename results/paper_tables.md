@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **47/47 PASS**.
+Generated only after strict verifier **50/50 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -77,7 +77,7 @@ Executable unknown-exponent recovery:
 
 Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
 
-The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation now replicates across three architectures: mixed input interfaces/channels for DepthSplat/MVSplat and structured output attributes inside the declared F4Splat postprocess interface. Semantic typing, complete structured method-boundary discovery, and repair grouping remain nonzero-annotation.
+The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. The later F4Splat joint study withholds both output location and integer exponent, while prospective trace-bracket CEGIS removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.
 
 ## Table 6 — Prospectively replicated semantic-port location selection
 
@@ -98,7 +98,17 @@ All location candidates share the preregistered physical exponent within each ar
 | MVSplat | none / input / output / both | 4 | 4/4 | 0 | yes |
 | **Aggregate** | — | **8** | **8/8** | **0** | **yes** |
 
-The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation remains model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.
+The search varies only closure membership among already-typed, already-located learned interfaces; projective literals stay correct in every candidate. Candidate grouping/partition generation in this earlier experiment is model-informed, while subset enumeration, certificate evaluation, and inclusion-minimal closure selection are generic and fail closed on ambiguity.
+
+## Table 7b — Prospective counterexample-guided closure synthesis
+
+| Architecture | Search-held-out scenes | Start state | Closure synthesis | Iterations | Native/typed/boundary certificate |
+| --- | ---: | --- | --- | --- | --- |
+| DepthSplat | 4 | zero learned contracts | trace bracket; no `repair_group`, expected closure, or subset enumeration | [2, 2, 2, 2] | 4/4 pass |
+| MVSplat | 4 | zero learned contracts | trace bracket; no `repair_group`, expected closure, or subset enumeration | [1, 1, 1, 1] | 4/4 pass |
+| **Aggregate** | **8** | — | — | — | **8/8 closed** |
+
+The trace-bracket rule was committed after an explicitly retrospective algorithm replay and then prospectively frozen before these eight runs. Acceptance is certificate closure itself; no expected final contract set is stored or read by the runner.
 
 ## Table 8 — Standard native NVS quality preserved exactly
 
@@ -128,7 +138,15 @@ The F4Splat negative delta is timing noise, not a speedup claim. The timing stud
 | F4Splat | output attribute | 4 | 4/4 | four generated siblings; certificate uniquely selects `scales` | no |
 | **Aggregate** | — | **12** | **12/12** | — | **no** |
 
-Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses only; semantic type, complete method boundaries for structured outputs, and repair grouping are not inferred automatically.
+Candidate generation does not read the target semantic location. Empirical unit orbits generate location hypotheses; the next table tests whether a finite location-by-type hypothesis space can be resolved executably.
+
+## Table 10b — Joint output-location + physical-type synthesis
+
+| Model | Runtime-generated locations | Frozen exponent hypotheses | Joint hypotheses | Accepted | Wrong hypotheses accepted | Native/typed/boundary checks |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| F4Splat | 5 | 5 | 25 | `scales|L^1` | 0 | PASS |
+
+The process-isolated generator does not import UnitRepair semantic contracts or read the expected candidate set. Exactly `scales : L^1` survives 25 frozen location-by-exponent hypotheses. The complete F4Splat postprocess method boundary is still declared in advance.
 
 ## Table 11 — Internal unit-ABI mismatch versus global compensation
 
@@ -147,6 +165,22 @@ The MVSplat centimeter/meter gate is intentionally negative. The separately labe
 | 6ca4076fadf3200e | 0.987590 | 5.750e-04 | 3.927e-05 | 0.016007 | 2.214e-04 | FAIL | +0.0031 | -0.000088 |
 
 The upstream released experiment intentionally disables the repository dataset default, so this table is a configuration-compatibility study rather than an upstream-bug claim. Compiler recovery is 2/2 while the frozen raw material-change gate is 1/2. GT quality is descriptive and non-monotonic.
+
+## Table 12b — Repository-default preprocessing dose response
+
+| Evidence | Count / value | Frozen outcome |
+| --- | ---: | --- |
+| Independent RE10K sequences | 2 | repeated-measures mechanism study |
+| Legal context pairs | 36 | never counted as independent scenes |
+| Far-baseline raw material RGB | 23/23 | PASS |
+| Near-1 raw non-material control | 4/4 | PASS |
+| Spearman `|log b|` vs raw RGB / geometry | 0.910 / 0.807 | dose response |
+| Far-group median geometry improvement | 992.8x | compiled recovery |
+| Compiled max RGB / geometry error | 5.577e-05 / 0.004108 | PASS / PASS |
+| Whole-model outer adapter max RGB | 5.173e-05 | frozen `1e-5` gate **FAIL** |
+| **Study status** | — | **MIXED** |
+
+The negative outer-adapter gate is preserved intentionally. A known global unit mismatch admits a simple outer transport baseline; UnitRepair's nontrivial target is hidden local/internal ABI discovery, typing, closure synthesis, and native-identity linking.
 
 ## Table 13 — World-gauge conventions across the fixed six-repository audit scope
 

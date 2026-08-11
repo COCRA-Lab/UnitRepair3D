@@ -657,11 +657,26 @@ def main() -> None:
         and annotation_burden["closure_hypothesis_evidence"]["subset_enumeration_automatic"]
         and annotation_burden["closure_hypothesis_evidence"]["certificate_evaluation_and_minimal_selection_automatic"]
         and annotation_burden["closure_hypothesis_evidence"]["ambiguity_fails_closed"]
+        and annotation_burden["joint_contract_synthesis_evidence"]["joint_hypotheses"] == 25
+        and annotation_burden["joint_contract_synthesis_evidence"]["unique_selected_contract"] == "scales|L^1"
+        and annotation_burden["joint_contract_synthesis_evidence"]["wrong_hypotheses_accepted"] == 0
+        and annotation_burden["joint_contract_synthesis_evidence"]["candidate_generator_isolated"]
+        and not annotation_burden["joint_contract_synthesis_evidence"]["reads_expected_target"]
+        and annotation_burden["trace_bracket_cegis_evidence"]["prospective_search_heldout_runs"] == annotation_burden["trace_bracket_cegis_evidence"]["closed_runs"] == 8
+        and annotation_burden["trace_bracket_cegis_evidence"]["starts_from_zero_learned_contracts"]
+        and not annotation_burden["trace_bracket_cegis_evidence"]["reads_repair_group_fields"]
+        and not annotation_burden["trace_bracket_cegis_evidence"]["reads_expected_closure"]
+        and not annotation_burden["trace_bracket_cegis_evidence"]["enumerates_all_subsets"]
+        and annotation_burden["trace_bracket_cegis_evidence"]["all_native_exact"]
+        and annotation_burden["trace_bracket_cegis_evidence"]["all_typed_closed"]
+        and annotation_burden["trace_bracket_cegis_evidence"]["all_boundary_checks_pass"]
         and not annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         {
             "totals": annotation_burden["totals"],
             "location_hypothesis_evidence": annotation_burden["location_hypothesis_evidence"],
             "closure_hypothesis_evidence": annotation_burden["closure_hypothesis_evidence"],
+            "joint_contract_synthesis_evidence": annotation_burden["joint_contract_synthesis_evidence"],
+            "trace_bracket_cegis_evidence": annotation_burden["trace_bracket_cegis_evidence"],
             "still_manual": annotation_burden["automation_boundary"]["still_manual"],
             "zero_annotation_claim_supported": annotation_burden["automation_boundary"]["zero_annotation_claim_supported"],
         },
@@ -1093,6 +1108,123 @@ def main() -> None:
             "claim_boundary": ecosystem["metadata"]["claim_boundary"],
         },
         "results/physical_convention_ecosystem_inventory.json",
+        checks,
+    )
+
+    joint = load(R / "f4splat_joint_contract_synthesis.json")
+    joint_selected = joint["selection"]
+    joint_correct = joint["candidates"]["scales|L^1"]
+    check(
+        "Process-isolated F4Splat joint contract synthesis uniquely recovers both the physical output location and L^1 exponent from 25 frozen location-by-type hypotheses",
+        joint["candidate_count"] == 25
+        and joint["generated_reliable_attributes"] == ["harmonics", "means", "opacities", "rotations", "scales"]
+        and joint["candidate_exponents"] == [-2, -1, 0, 1, 2]
+        and joint_selected["unique"]
+        and joint_selected["accepted_labels"] == ["scales|L^1"]
+        and joint_selected["selected_label"] == "scales|L^1"
+        and joint["metadata"]["candidate_generator_isolated"]
+        and not joint["metadata"]["candidate_generator_imports_unitrepair_contracts"]
+        and not joint["metadata"]["candidate_generator_reads_expected_candidate_set"]
+        and not joint["metadata"]["expected_target_visible_to_runner"]
+        and joint["metadata"]["evaluator_loaded_forbidden_semantic_modules"] == []
+        and joint_correct["certificate"]["accepted"]
+        and joint_correct["certificate"]["native_identity"]
+        and joint_correct["certificate"]["typed_closure"]
+        and all(x["passed"] for x in joint_correct["certificate"]["boundary_checks"])
+        and all(not row["certificate"]["accepted"] for label, row in joint["candidates"].items() if label != "scales|L^1"),
+        {
+            "generated_attributes": joint["generated_reliable_attributes"],
+            "candidate_exponents": joint["candidate_exponents"],
+            "candidate_count": joint["candidate_count"],
+            "selection": joint_selected,
+            "correct_candidate_boundary": joint_correct["boundary"],
+            "claim_boundary": joint["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/f4splat_joint_contract_synthesis_protocol.json",
+            "experiments/f4splat_joint_contract_synthesis.py",
+            "results/f4splat_joint_contract_synthesis.json",
+        ],
+        checks,
+    )
+
+    dose = load(R / "mvsplat_re10k_default_preprocessor_dose_summary.json")
+    dose_checks = dose["checks"]
+    check(
+        "Real MVSplat repository-default preprocessing exhibits a preregistered within-sequence dose-response across 36 context pairs while UnitRepair restores every mapping and the overly strict outer-adapter 1e-5 gate remains a preserved negative",
+        dose["status"] == "MIXED"
+        and dose["metadata"]["pairs"] == 36
+        and dose["metadata"]["independent_sequences"] == 2
+        and dose["groups"]["far"]["pairs"] == dose["groups"]["far"]["raw_material_rgb"] == 23
+        and dose["groups"]["far"]["raw_material_fraction"] == 1.0
+        and dose["groups"]["near"]["pairs"] == dose["groups"]["near"]["raw_nonmaterial_rgb"] == 4
+        and dose["groups"]["near"]["raw_nonmaterial_fraction"] == 1.0
+        and dose["dose_response"]["spearman_abs_log_baseline_vs_raw_geometry_max"] > 0.8
+        and dose["dose_response"]["spearman_abs_log_baseline_vs_raw_rgb_mae"] > 0.9
+        and dose["groups"]["far"]["geometry_improvement"]["median"] > 900.0
+        and dose["mapping_metrics"]["compiled_rgb_mae"]["max"] < 1e-4
+        and dose["mapping_metrics"]["compiled_geometry_max_rel_l2"]["max"] < 0.005
+        and dose["gt_quality_deltas"]["raw_psnr_delta_db"]["min"] < -4.0
+        and max(abs(dose["gt_quality_deltas"]["compiled_psnr_delta_db"][k]) for k in ("min", "max")) < 0.002
+        and dose_checks["all_36_pairs_present"]
+        and dose_checks["far_raw_material_fraction"]
+        and dose_checks["near_raw_nonmaterial_fraction"]
+        and dose_checks["baseline_deviation_predicts_raw_geometry"]
+        and dose_checks["far_median_geometry_improvement"]
+        and dose_checks["compiled_rgb_all_below_gate"]
+        and dose_checks["compiled_geometry_all_below_gate"]
+        and not dose_checks["outer_adapter_all_below_gate"]
+        and not dose_checks["all_recovery_checks_pass"]
+        and dose["mapping_metrics"]["outer_adapter_rgb_mae"]["max"] > 1e-5,
+        {
+            "status": dose["status"],
+            "independent_sequences": dose["metadata"]["independent_sequences"],
+            "far": dose["groups"]["far"],
+            "near": dose["groups"]["near"],
+            "dose_response": dose["dose_response"],
+            "mapping_metrics": dose["mapping_metrics"],
+            "gt_quality_deltas": dose["gt_quality_deltas"],
+            "preserved_negative": "outer_adapter_all_below_gate is false at the frozen 1e-5 RGB threshold",
+            "claim_boundary": dose["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/mvsplat_re10k_default_preprocessor_dose_protocol.json",
+            "results/mvsplat_re10k_default_preprocessor_dose/*.json",
+            "results/mvsplat_re10k_default_preprocessor_dose_summary.json",
+        ],
+        checks,
+    )
+
+    cegis = load(R / "trace_bracket_cegis_summary.json")
+    cegis_agg = cegis["aggregate"]
+    cegis_runner = (ROOT / "experiments" / "trace_bracket_cegis.py").read_text()
+    check(
+        "Prospectively frozen trace-bracket CEGIS synthesizes complete repair closures on 8/8 search-held-out DepthSplat/MVSplat scenes without repair-group labels, expected closures, or subset enumeration",
+        cegis["status"] == "PASS"
+        and cegis_agg["runs"] == cegis_agg["closed"] == 8
+        and cegis_agg["no_repair_group_or_expected_closure_inputs"]
+        and cegis_agg["all_within_iteration_budget"]
+        and cegis_agg["all_native_exact"]
+        and cegis_agg["all_typed_closed"]
+        and cegis_agg["all_boundary_checks_pass"]
+        and cegis_agg["depthsplat_iterations"] == [2, 2, 2, 2]
+        and cegis_agg["mvsplat_iterations"] == [1, 1, 1, 1]
+        and cegis["metadata"]["no_expected_closure_used_for_acceptance"]
+        and ".repair_group" not in cegis_runner
+        and "enumerate_group_subsets" not in cegis_runner
+        and all(not row["reads_repair_group_fields"] and not row["reads_expected_closure"] and not row["enumerates_all_subsets"] for row in cegis["rows"])
+        and all(row["closed"] and row["final_certificate"]["accepted"] for row in cegis["rows"]),
+        {
+            "aggregate": cegis_agg,
+            "scenes": [{"model": row["model"], "scene": row["scene"], "chunk": row["chunk"], "iterations": row["iterations"]} for row in cegis["rows"]],
+            "claim_boundary": cegis["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/trace_bracket_cegis_protocol.json",
+            "src/trace_bracket.py",
+            "results/trace_bracket_cegis/*.json",
+            "results/trace_bracket_cegis_summary.json",
+        ],
         checks,
     )
 
