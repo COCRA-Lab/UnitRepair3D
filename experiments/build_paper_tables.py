@@ -59,6 +59,8 @@ def main() -> None:
     closure_rep = load("repair_group_multiscene_summary.json")
     native_quality = load("native_quality_21scene_summary.json")
     abi_ext = load("unit_abi_extension_summary.json")
+    natural_cfg = load("mvsplat_re10k_default_preprocessor_abi_summary.json")
+    ecosystem = load("physical_convention_ecosystem_inventory.json")
 
     main_rows = []
     for name, row in multi["checkpoint_instances"].items():
@@ -158,6 +160,8 @@ def main() -> None:
         "hypothesis_recovery": automation,
         "runtime_overhead": overhead,
         "unit_abi_extension": abi_ext,
+        "natural_repository_configuration_abi": natural_cfg,
+        "world_gauge_ecosystem": ecosystem,
     }
     OUT_JSON.write_text(json.dumps(numbers, indent=2) + "\n")
 
@@ -303,6 +307,35 @@ def main() -> None:
         "",
         "The MVSplat centimeter/meter gate is intentionally negative. The separately labeled power-of-two diagnostic is exact on both checkpoints and diagnoses finite-precision round-trip amplification; it does not relabel the centimeter result.",
         "",
+        "## Table 12 — Real repository configuration ABI",
+        "",
+        "| Real RE10K sequence | Official context baseline | Raw default→official RGB MAE | Compiled→official RGB MAE | Raw geometry max rel-L2 | Compiled geometry max rel-L2 | Frozen raw material gate | Raw PSNR Δ | Raw SSIM Δ |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
+    ]
+    for i, row in enumerate(natural_cfg["rows"]):
+        md.append(
+            f"| {row['scene']} | {row['baseline']:.6f} | {fmt(row['raw_rgb_mae'])} | {fmt(row['compiled_rgb_mae'])} | "
+            f"{fmt(natural_cfg['continuous_mapping']['raw_geometry_max_rel_l2'][i])} | {fmt(natural_cfg['continuous_mapping']['compiled_geometry_max_rel_l2'][i])} | "
+            f"{'PASS' if row['raw_material'] else 'FAIL'} | {row['raw_psnr_delta_db']:+.4f} | {row['raw_ssim_delta']:+.6f} |"
+        )
+    md += [
+        "",
+        "The upstream released experiment intentionally disables the repository dataset default, so this table is a configuration-compatibility study rather than an upstream-bug claim. Compiler recovery is 2/2 while the frozen raw material-change gate is 1/2. GT quality is descriptive and non-monotonic.",
+        "",
+        "## Table 13 — World-gauge conventions across the fixed six-repository audit scope",
+        "",
+        "| Repository | Source-level convention category | Source anchors present | Dynamic unit evidence in UnitRepair3D |",
+        "| --- | --- | --- | --- |",
+    ]
+    for model, row in ecosystem["models"].items():
+        md.append(
+            f"| {model} | {row['category']} | {'yes' if row['all_source_anchors_present'] else 'no'} | "
+            f"{'yes' if row['dynamic_evidence_available'] else 'static-only'} |"
+        )
+    md += [
+        "",
+        "The fixed six repositories were selected before this source inventory. Source anchors establish explicit numerical world-scale conventions, not six runtime failures or six upstream bugs; PF3Plat remains static-only.",
+        "",
         "## Separate cross-dataset replication",
         "",
         f"The two-physical-scene RE10K replication contributes {re10k['aggregate']['cases']} evaluations: {re10k['aggregate']['raw_rgb_failures']}/{re10k['aggregate']['cases']} raw failures and {re10k['aggregate']['compiled_rgb_successes']}/{re10k['aggregate']['cases']} compiled successes. It is deliberately reported separately from the fixed-21 count.",
@@ -447,6 +480,46 @@ def main() -> None:
         r"\end{tabular}",
         r"\caption{Internal meter/centimeter unit-ABI fault. The local link dominates the frozen whole-model global-scale grid, but MVSplat intentionally retains its failed strict $10^{-5}$ gate. A separately labeled power-of-two numerical control is exact for both models.}",
         r"\label{tab:internal_unit_abi}",
+        r"\end{table}",
+        "",
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lrrrrll}",
+        r"\toprule",
+        "RE10K sequence & Baseline & Raw RGB & Comp. RGB & Raw geom. & Comp. geom. & Raw gate " + r"\\",
+        r"\midrule",
+    ]
+    for i, row in enumerate(natural_cfg["rows"]):
+        tex.append(
+            f"{tex_escape(row['scene'])} & {row['baseline']:.4f} & {fmt(row['raw_rgb_mae'])} & {fmt(row['compiled_rgb_mae'])} & "
+            f"{fmt(natural_cfg['continuous_mapping']['raw_geometry_max_rel_l2'][i])} & {fmt(natural_cfg['continuous_mapping']['compiled_geometry_max_rel_l2'][i])} & "
+            f"{'PASS' if row['raw_material'] else 'FAIL'} " + r"\\"
+        )
+    tex += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Natural MVSplat repository-configuration compatibility. The released experiment intentionally disables the dataset-default baseline normalization. UnitRepair restores the released mapping on 2/2 real sequences; the frozen raw material-change gate remains mixed at 1/2.}",
+        r"\label{tab:natural_config_abi}",
+        r"\end{table*}",
+        "",
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lll}",
+        r"\toprule",
+        "Repository & Convention category & Dynamic evidence " + r"\\",
+        r"\midrule",
+    ]
+    for model, row in ecosystem["models"].items():
+        tex.append(
+            f"{tex_escape(model)} & {tex_escape(row['category'])} & {'yes' if row['dynamic_evidence_available'] else 'static-only'} " + r"\\"
+        )
+    tex += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Source-level world-gauge conventions across the six repositories fixed before this inventory. Source anchors do not imply that every convention is a runtime bug; PF3Plat remains static-only.}",
+        r"\label{tab:world_gauge_ecosystem}",
         r"\end{table}",
         "",
     ]

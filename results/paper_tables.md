@@ -139,6 +139,28 @@ Candidate generation does not read the target semantic location. Empirical unit 
 
 The MVSplat centimeter/meter gate is intentionally negative. The separately labeled power-of-two diagnostic is exact on both checkpoints and diagnoses finite-precision round-trip amplification; it does not relabel the centimeter result.
 
+## Table 12 — Real repository configuration ABI
+
+| Real RE10K sequence | Official context baseline | Raw default→official RGB MAE | Compiled→official RGB MAE | Raw geometry max rel-L2 | Compiled geometry max rel-L2 | Frozen raw material gate | Raw PSNR Δ | Raw SSIM Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| 000c3ab189999a83 | 2.000072 | 0.025221 | 3.798e-05 | 0.947701 | 0.001066 | PASS | +0.3113 | -0.003927 |
+| 6ca4076fadf3200e | 0.987590 | 5.750e-04 | 3.927e-05 | 0.016007 | 2.214e-04 | FAIL | +0.0031 | -0.000088 |
+
+The upstream released experiment intentionally disables the repository dataset default, so this table is a configuration-compatibility study rather than an upstream-bug claim. Compiler recovery is 2/2 while the frozen raw material-change gate is 1/2. GT quality is descriptive and non-monotonic.
+
+## Table 13 — World-gauge conventions across the fixed six-repository audit scope
+
+| Repository | Source-level convention category | Source anchors present | Dynamic unit evidence in UnitRepair3D |
+| --- | --- | --- | --- |
+| DepthSplat | dimensionful model/geometric constants | yes | yes |
+| MVSplat | preprocessor/checkpoint convention override | yes | yes |
+| F4Splat | absolute learned-output scale literal | yes | yes |
+| TokenGS | multiple camera/world canonicalization modes | yes | yes |
+| Instant-NuRec | explicit sensor-to-checkpoint scene carrier | yes | yes |
+| PF3Plat | preprocessor/checkpoint convention override | yes | static-only |
+
+The fixed six repositories were selected before this source inventory. Source anchors establish explicit numerical world-scale conventions, not six runtime failures or six upstream bugs; PF3Plat remains static-only.
+
 ## Separate cross-dataset replication
 
 The two-physical-scene RE10K replication contributes 16 evaluations: 16/16 raw failures and 16/16 compiled successes. It is deliberately reported separately from the fixed-21 count.

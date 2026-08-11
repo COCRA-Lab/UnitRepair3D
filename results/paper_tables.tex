@@ -118,3 +118,37 @@ MVSplat & 0.992798 & 0.007243 & FAIL & exact \\
 \caption{Internal meter/centimeter unit-ABI fault. The local link dominates the frozen whole-model global-scale grid, but MVSplat intentionally retains its failed strict $10^{-5}$ gate. A separately labeled power-of-two numerical control is exact for both models.}
 \label{tab:internal_unit_abi}
 \end{table}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrll}
+\toprule
+RE10K sequence & Baseline & Raw RGB & Comp. RGB & Raw geom. & Comp. geom. & Raw gate \\
+\midrule
+000c3ab189999a83 & 2.0001 & 0.025221 & 3.798e-05 & 0.947701 & 0.001066 & PASS \\
+6ca4076fadf3200e & 0.9876 & 5.750e-04 & 3.927e-05 & 0.016007 & 2.214e-04 & FAIL \\
+\bottomrule
+\end{tabular}
+\caption{Natural MVSplat repository-configuration compatibility. The released experiment intentionally disables the dataset-default baseline normalization. UnitRepair restores the released mapping on 2/2 real sequences; the frozen raw material-change gate remains mixed at 1/2.}
+\label{tab:natural_config_abi}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Repository & Convention category & Dynamic evidence \\
+\midrule
+DepthSplat & dimensionful model/geometric constants & yes \\
+MVSplat & preprocessor/checkpoint convention override & yes \\
+F4Splat & absolute learned-output scale literal & yes \\
+TokenGS & multiple camera/world canonicalization modes & yes \\
+Instant-NuRec & explicit sensor-to-checkpoint scene carrier & yes \\
+PF3Plat & preprocessor/checkpoint convention override & static-only \\
+\bottomrule
+\end{tabular}
+\caption{Source-level world-gauge conventions across the six repositories fixed before this inventory. Source anchors do not imply that every convention is a runtime bug; PF3Plat remains static-only.}
+\label{tab:world_gauge_ecosystem}
+\end{table}
