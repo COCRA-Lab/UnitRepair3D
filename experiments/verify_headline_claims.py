@@ -1150,6 +1150,7 @@ def main() -> None:
         and expected_mvs_anchors <= observed_mvs_anchors
     )
     mvs_live_ok = all(live_source_anchor_matches(a) for a in mvs_anchors)
+    mvs_live_available = all((ROOT / a["path"]).exists() for a in mvs_anchors)
 
     natural_cfg = load(R / "mvsplat_re10k_default_preprocessor_abi_summary.json")
     natural_outcome = natural_cfg["mixed_confirmatory_outcome"]
@@ -1171,7 +1172,8 @@ def main() -> None:
             "released_experiment_override": {"make_baseline_1": False, "baseline_scale_bounds": False},
             "source_validation": {
                 "committed_inventory_exact": mvs_inventory_ok,
-                "live_third_party_matches_inventory_if_present": mvs_live_ok,
+                "live_third_party_available": mvs_live_available,
+                "live_third_party_matches_inventory": mvs_live_ok,
             },
             "outcome": natural_outcome,
             "continuous_mapping": natural_cont,
