@@ -168,7 +168,19 @@ def render(model, scene, target_c2w, target_intrinsics, unit_scale: float):
 def scene_native_diffs(a, b) -> dict[str, float]:
     ga, gb = a.gaussians[0], b.gaussians[0]
     out = {}
-    for name in ga.__dataclass_fields__:
+    # F4Splat's released ``Gaussians_b`` is a plain Python container rather
+    # than a dataclass.  Traverse its public attributes generically so the
+    # native-identity check depends only on the runtime object shape, not on a
+    # project-specific container implementation detail.
+    if hasattr(ga, "__dataclass_fields__"):
+        names = tuple(ga.__dataclass_fields__)
+    elif hasattr(ga, "_fields"):
+        names = tuple(ga._fields)
+    elif hasattr(ga, "__dict__"):
+        names = tuple(sorted(k for k in vars(ga) if not str(k).startswith("_")))
+    else:
+        raise TypeError(f"unsupported Gaussian container for native identity: {type(ga)!r}")
+    for name in names:
         va, vb = getattr(ga, name), getattr(gb, name)
         if torch.is_tensor(va) and torch.is_tensor(vb):
             out[name] = max_abs(va, vb)
