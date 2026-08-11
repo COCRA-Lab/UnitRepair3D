@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **53/53 checks pass**.
+Publication snapshot result: **54/54 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -165,7 +165,21 @@ results/depthsplat_joint_input_replication/scene{0,1,2,3}.json
 results/depthsplat_joint_input_replication_summary.json
 ```
 
-Together, the F4Splat and DepthSplat prospective studies establish joint location-plus-`L^k` synthesis in **two interface forms** (structured output attribute and mixed input channel), while retaining the important boundary that the enclosing learned method/interface is declared in advance. The experiments do not claim arbitrary whole-program semantic inference.
+MVSplat provides the third and stronger form: **paired residual input/output interface synthesis inside a broad learned scope**. The execution protocol supplies only the broad `depth_predictor` scope, the structural residual relation `k_input == k_output`, five shared integer exponents, and one already-validated non-target projective literal. Process-isolated generators receive no expected input/output location or exponent. The input generator ranks direct-child mixed-dimensional interfaces and emits local siblings; the output generator structurally enumerates every compact direct-child tensor head and every channel. The GPU runner reads neither the separate expected-result preregistration nor source `repair_group` / expected closure fields.
+
+A public preregistration commit precedes all four prospective results. On task-held-out scenes from chunks `000013`, `000014`, `000042`, and `000045`, every search evaluates the complete generated **30-hypothesis** grid. All **4/4** uniquely recover `depth_predictor.refine_unet` channel 35 -> `depth_predictor.to_disparity` channel 0 with shared **`L^-1`**, including the atomic learned residual closure. All 120 tested candidates are checkpoint-native exact. The independent physical-law layer is necessary: on **4/4** scenes, the wrong output-channel-1 `L^-1` interface is also typed-closed under its own contract but is rejected by RGB/depth/means/covariance boundary laws.
+
+Primary MVSplat paired-synthesis artifacts:
+
+```text
+experiments/mvsplat_joint_residual_replication_protocol.json
+experiments/mvsplat_joint_residual_replication_prereg.json
+experiments/mvsplat_joint_residual_replication.py
+results/mvsplat_joint_residual_replication/scene{0,1,2,3}.json
+results/mvsplat_joint_residual_replication_summary.json
+```
+
+Together, the F4Splat, DepthSplat, and MVSplat prospective studies establish **12/12 answer-free joint-synthesis replications over 280 blind hypotheses across three architectures and three interface forms**. DepthSplat shows empirical orbit fitting is not a semantic oracle; MVSplat shows typed closure is not a semantic oracle and additionally synthesizes the atomic learned residual closure. The broad learned scope and fixed projective literal remain supplied in the MVSplat experiment, so arbitrary whole-program boundary discovery, scalar/literal discovery, and zero-annotation semantics are not claimed.
 
 ## Instant-NuRec positive control
 

@@ -130,9 +130,10 @@ Model & Interface & Loc. & Exp. & Dev. hyp. & Blind replication \\
 \midrule
 F4Splat & output attr. & 5 & 5 & 25 & 4/4 scales|L^1, 100 hyp. \\
 DepthSplat & input ch. & 3 & 5 & 15 & 4/4 ch3|L^1, 60 hyp. \\
+MVSplat & paired I/O & 6 & 5 & 30 & 4/4 residual interface, 120 hyp. \\
 \bottomrule
 \end{tabular}
-\caption{Joint physical contract synthesis across two interface forms inside declared learned boundaries. F4Splat prospectively recovers an output attribute and exponent on 4/4 scenes (100 hypotheses). DepthSplat prospectively recovers an input channel and exponent on 4/4 scenes (60 hypotheses); its raw anomaly fits $L^2$ on all four scenes while the independent certificate uniquely selects semantic $L^1$, showing that orbit fitting alone is not semantic typing.}
+\caption{Prospective joint physical contract synthesis across three architectures and interface forms. F4Splat recovers an output attribute/type on 4/4 scenes (100 hypotheses); DepthSplat recovers an input channel/type on 4/4 (60 hypotheses), despite raw orbit fitting the selected channel as $L^2$; MVSplat recovers a paired learned residual input/output interface, shared type, and atomic closure from only a broad predictor scope on 4/4 (120 hypotheses). A typed-closed but physically wrong MVSplat output interface is rejected on all four scenes.}
 \label{tab:joint_contract_synthesis}
 \end{table}
 

@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "protocol": "experiments/mvsplat_joint_residual_replication_protocol.json",
+    "protocol_sha256": "1d6e07a8b7adf94efd4ec45b8047856fefa739146251639b9d7f079bf0ea62bc",
+    "expected_preregistration": "experiments/mvsplat_joint_residual_replication_prereg.json",
+    "expected_preregistration_sha256": "a809bc53bd94f9528fea1a4df886d2147fb60d8f0f8382d92b91bc5d5a97d0e0",
+    "gpu_runner": "experiments/mvsplat_joint_residual_replication.py",
+    "gpu_runner_sha256": "f48d760c4980413042079d3da4cfe1458c1f6b8a5cffdab8a2f975474185efeb",
+    "claim_boundary": "If successful, this supports answer-free synthesis of one learned residual interface's input location, output location, shared integer physical type, and atomic repair closure inside a declared broad MVSplat depth_predictor scope. It does not discover the broad scope itself or the fixed projective literal, and it is not arbitrary whole-program semantic inference."
+  },
+  "rows": [
+    {
+      "scene_index": 0,
+      "scene": "444da1b4a3f1ca019d4c9c1b405a579427746ccc96cab6dab7dcba5cb4fc998c",
+      "chunk": "000013.torch",
+      "candidate_count": 30,
+      "selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+      "wrong_typed_closed_but_boundary_rejected": [
+        "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+      ],
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "answer_separation": true,
+        "generated_input_module": true,
+        "generated_input_channels": true,
+        "generated_output_frontiers": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_certificate": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 1,
+      "scene": "493816813d2d6d248eb3c2b0b77b63e54235266e9a06e270fd0d282f13960493",
+      "chunk": "000014.torch",
+      "candidate_count": 30,
+      "selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+      "wrong_typed_closed_but_boundary_rejected": [
+        "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+      ],
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "answer_separation": true,
+        "generated_input_module": true,
+        "generated_input_channels": true,
+        "generated_output_frontiers": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_certificate": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 2,
+      "scene": "e8ce51b6abfe05bf8dca47e29c8be6c1e6de27a8c9fece7a121400b931b2ca0f",
+      "chunk": "000042.torch",
+      "candidate_count": 30,
+      "selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+      "wrong_typed_closed_but_boundary_rejected": [
+        "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+      ],
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "answer_separation": true,
+        "generated_input_module": true,
+        "generated_input_channels": true,
+        "generated_output_frontiers": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_certificate": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 3,
+      "scene": "f477ffc4b398bed8e0d921f0fba9825ca63f317381c535c84be23be991ae1d7a",
+      "chunk": "000045.torch",
+      "candidate_count": 30,
+      "selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+      "wrong_typed_closed_but_boundary_rejected": [
+        "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+      ],
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "answer_separation": true,
+        "generated_input_module": true,
+        "generated_input_channels": true,
+        "generated_output_frontiers": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_certificate": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    }
+  ],
+  "aggregate": {
+    "scene_searches": 4,
+    "successful_replications": 4,
+    "candidate_searches": 120,
+    "wrong_typed_closed_but_boundary_rejected_total": 4,
+    "distinct_chunks": 4,
+    "all_answer_free": true,
+    "all_candidates_native_exact": true
+  },
+  "all_pass": true
+}

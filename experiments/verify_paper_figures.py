@@ -54,11 +54,11 @@ def main() -> None:
     add(
         checks,
         "figure generation is anchored to a fully passing strict verifier",
-        strict == {"passed": 53, "total": 53}
-        and headline.get("passed") == 53
-        and headline.get("total") == 53,
+        strict == {"passed": 54, "total": 54}
+        and headline.get("passed") == 54
+        and headline.get("total") == 54,
         {"figure_summary": strict, "headline": {"passed": headline.get("passed"), "total": headline.get("total")}},
-        {"passed": 53, "total": 53},
+        {"passed": 54, "total": 54},
     )
 
     f1 = summary["figures"]["dl3dv99_raw_vs_compiled"]["numbers"]
@@ -150,7 +150,7 @@ def main() -> None:
     f5 = summary["figures"]["contract_synthesis_cegis"]["numbers"]
     add(
         checks,
-        "contract-synthesis figure preserves unique F4 development recovery, 4/4 prospective F4 output synthesis, 4/4 prospective DepthSplat input synthesis with raw-L2/semantic-L1 mismatch, and 8/8 trace-bracket CEGIS closure",
+        "contract-synthesis figure preserves unique F4 development recovery, 12/12 prospective joint-synthesis scenes across F4Splat/DepthSplat/MVSplat, the two semantic-oracle counterexamples, and 8/8 trace-bracket CEGIS closure",
         int(f5["joint"]["candidate_count"]) == 25
         and f5["joint"]["accepted_labels"] == ["scales|L^1"]
         and f5["joint"]["selected_label"] == "scales|L^1"
@@ -160,6 +160,11 @@ def main() -> None:
         and int(f5["joint"]["depthsplat_replication_successes"]) == 4
         and int(f5["joint"]["depthsplat_replication_hypotheses"]) == 60
         and int(f5["joint"]["depthsplat_raw_orbit_exponent_mismatch_scenes"]) == 4
+        and int(f5["joint"]["mvsplat_residual_replication_successes"]) == 4
+        and int(f5["joint"]["mvsplat_residual_replication_hypotheses"]) == 120
+        and int(f5["joint"]["mvsplat_typed_closed_wrong_interface_rejections"]) == 4
+        and int(f5["joint"]["prospective_joint_synthesis_total_successes"]) == 12
+        and int(f5["joint"]["prospective_joint_synthesis_total_hypotheses"]) == 280
         and int(f5["cegis"]["runs"]) == int(f5["cegis"]["closed"]) == 8
         and f5["cegis"]["depthsplat_iterations"] == [2, 2, 2, 2]
         and f5["cegis"]["mvsplat_iterations"] == [1, 1, 1, 1]
@@ -167,7 +172,7 @@ def main() -> None:
         and f5["cegis"]["mvsplat_contract_count_trajectory"] == [0, 2]
         and f5["cegis"]["no_repair_group_or_expected_closure_inputs"],
         f5,
-        "joint: F4 dev 25 unique scales|L^1; F4 blind 4/4 over 100; Depth blind 4/4 over 60 with raw k=2 vs semantic k=1 on 4/4; CEGIS: 8/8 closed",
+        "joint: F4 dev 25 unique scales|L^1; prospective 12/12 across F4/Depth/MVS over 280 hypotheses; Depth raw k=2 vs semantic k=1 on 4/4; MVS typed-closed wrong I/O rejected on 4/4; CEGIS: 8/8 closed",
     )
 
     file_checks = []

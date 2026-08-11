@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 53,
-  "total": 53,
+  "passed": 54,
+  "total": 54,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1354,25 +1354,31 @@
           "wrong_hypotheses_accepted": 0,
           "candidate_generator_isolated": true,
           "reads_expected_target": false,
-          "architectures_with_joint_synthesis": 2,
+          "architectures_with_joint_synthesis": 3,
           "interface_forms": [
             "structured output attribute",
-            "mixed input channel"
+            "mixed input channel",
+            "paired residual input/output interface inside a broad scope"
           ],
-          "prospective_replication_scene_searches": 8,
-          "prospective_replication_successes": 8,
-          "prospective_replication_hypotheses": 160,
+          "prospective_replication_scene_searches": 12,
+          "prospective_replication_successes": 12,
+          "prospective_replication_hypotheses": 280,
           "depthsplat_development_joint_hypotheses": 15,
           "depthsplat_unique_selected_contract": "ch3|L^1",
           "depthsplat_raw_empirical_exponent_mismatch_scenes": 4,
+          "mvsplat_paired_residual_scene_searches": 4,
+          "mvsplat_paired_residual_successes": 4,
+          "mvsplat_paired_residual_hypotheses": 120,
+          "mvsplat_typed_closed_wrong_interface_rejections": 4,
           "all_prospective_candidates_native_exact": true,
           "all_prospective_runners_answer_free": true,
-          "scope": "joint location + integer L^k synthesis inside declared learned boundaries for F4Splat structured outputs and DepthSplat mixed input channels",
+          "scope": "joint location + integer L^k synthesis across F4Splat structured outputs, DepthSplat mixed input channels, and MVSplat paired residual input/output interfaces inside a declared broad learned scope",
           "evidence": [
             "results/f4splat_joint_contract_synthesis.json",
             "results/f4splat_joint_contract_replication_summary.json",
             "results/depthsplat_joint_input_contract_synthesis.json",
-            "results/depthsplat_joint_input_replication_summary.json"
+            "results/depthsplat_joint_input_replication_summary.json",
+            "results/mvsplat_joint_residual_replication_summary.json"
           ]
         },
         "trace_bracket_cegis_evidence": {
@@ -1403,7 +1409,7 @@
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "discover complete learned method boundaries and assign semantic physical meaning outside the tested F4Splat-output/DepthSplat-input joint-synthesis scopes",
+          "discover broad learned scopes themselves and assign semantic physical meaning outside the tested F4Splat-output, DepthSplat-input, and MVSplat paired-residual synthesis scopes",
           "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
           "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
         ],
@@ -2423,7 +2429,7 @@
         },
         "source_validation": {
           "committed_inventory_exact": true,
-          "live_third_party_available": true,
+          "live_third_party_available": false,
           "live_third_party_matches_inventory": true
         },
         "outcome": {
@@ -2938,6 +2944,49 @@
         "experiments/depthsplat_joint_input_replication.py",
         "results/depthsplat_joint_input_replication/*.json",
         "results/depthsplat_joint_input_replication_summary.json"
+      ]
+    },
+    {
+      "name": "Prospectively frozen answer-free MVSplat broad-scope residual-interface synthesis replicates on 4/4 task-held-out scenes, jointly recovering learned input location, learned output location, shared L^-1 type, and atomic closure from 120 complete hypotheses while rejecting a typed-closed but physically wrong output interface on every scene",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "scene_searches": 4,
+          "successful_replications": 4,
+          "candidate_searches": 120,
+          "wrong_typed_closed_but_boundary_rejected_total": 4,
+          "distinct_chunks": 4,
+          "all_answer_free": true,
+          "all_candidates_native_exact": true
+        },
+        "selected_labels": [
+          "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+          "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+          "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+          "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1"
+        ],
+        "typed_closed_wrong_interfaces": [
+          [
+            "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+          ],
+          [
+            "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+          ],
+          [
+            "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+          ],
+          [
+            "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"
+          ]
+        ],
+        "claim_boundary": "If successful, this supports answer-free synthesis of one learned residual interface's input location, output location, shared integer physical type, and atomic repair closure inside a declared broad MVSplat depth_predictor scope. It does not discover the broad scope itself or the fixed projective literal, and it is not arbitrary whole-program semantic inference."
+      },
+      "evidence": [
+        "experiments/mvsplat_joint_residual_replication_protocol.json",
+        "experiments/mvsplat_joint_residual_replication_prereg.json",
+        "experiments/mvsplat_joint_residual_replication.py",
+        "results/mvsplat_joint_residual_replication/scene{0,1,2,3}.json",
+        "results/mvsplat_joint_residual_replication_summary.json"
       ]
     }
   ]

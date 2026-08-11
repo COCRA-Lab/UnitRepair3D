@@ -143,16 +143,39 @@ raw anomaly channel fits empirical **`L^2` on all four scenes**; independent
 physical laws nevertheless select semantic `L^1`. Runtime scaling behavior is
 therefore useful for generating hypotheses but is not itself semantic typing.
 
-Together, F4Splat output synthesis and DepthSplat input synthesis provide **8/8
-prospective location-plus-type recoveries across two interface forms**, with
-160 blind location-by-exponent hypotheses evaluated. This is executable
-**contract synthesis inside declared learned boundaries**, not arbitrary
-whole-program semantic inference. The enclosing method/interface scope is still
-supplied as trustworthy. Machine evidence:
+MVSplat then tests a stronger **paired residual-interface** form. The prospective
+runner receives only the broad `depth_predictor` scope, a structural residual
+relation `k_input == k_output`, five shared integer exponents, and one already-
+validated non-target projective literal. A process-isolated direct-child input
+scanner generates the top mixed-dimensional interface and sibling channels;
+a separate structural generator enumerates every compact direct-child output
+head and every channel. Neither generator reads the expected learned location,
+exponent, source `repair_group`, or expected closure, and the GPU runner never
+reads the separate expected-result preregistration.
+
+On four task-held-out scenes, the complete generated grid contains 30 hypotheses
+per scene. All **4/4** uniquely select
+`depth_predictor.refine_unet ch35 -> depth_predictor.to_disparity ch0 : L^-1`,
+including the atomic learned residual closure. Every one of the 120 candidates
+is checkpoint-native exact. A useful identifiability control also replicates:
+on **4/4** scenes, the wrong `to_disparity` channel-1 interface at the same
+`L^-1` exponent is typed-closed under its own contract but fails independent
+RGB/depth/means/covariance laws. Thus typed self-consistency, like empirical
+orbit fitting, is not a semantic oracle.
+
+Together, F4Splat output synthesis, DepthSplat input synthesis, and MVSplat
+paired residual synthesis provide **12/12 prospective recoveries across three
+architectures and three interface forms**, with **280 blind hypotheses**
+evaluated. This is executable **contract/interface synthesis inside supplied
+learned scopes**, not arbitrary whole-program semantic inference. MVSplat no
+longer receives the exact learned input/output boundary or repair grouping, but
+the broad predictor scope and fixed projective literal remain supplied. Machine
+evidence:
 `results/f4splat_joint_contract_synthesis.json`,
 `results/f4splat_joint_contract_replication_summary.json`,
-`results/depthsplat_joint_input_contract_synthesis.json`, and
-`results/depthsplat_joint_input_replication_summary.json`.
+`results/depthsplat_joint_input_contract_synthesis.json`,
+`results/depthsplat_joint_input_replication_summary.json`, and
+`results/mvsplat_joint_residual_replication_summary.json`.
 
 ## Counterexample-guided repair-closure synthesis
 
@@ -240,8 +263,8 @@ paper claims "first" or "novel."
 
 ## Current limitations
 
-- Automatic candidate generation is replicated across three architectures and two location forms. Joint location/type synthesis is prospectively replicated for both an F4Splat structured output and a DepthSplat mixed input, but still assumes an already-declared enclosing learned boundary and fixed previously validated surrounding contracts; arbitrary method-boundary discovery and general source semantics are not solved.
-- Trace-bracket CEGIS removes supplied grouping/subset enumeration on tested already-typed DepthSplat/MVSplat traces, but an end-to-end arbitrary-architecture pipeline that connects boundary discovery, semantic synthesis, scalar/literal carriers, grouping, and repair without model-specific assumptions is not yet established.
+- Automatic candidate generation is replicated across three architectures and two location forms. Prospective joint synthesis now spans F4Splat structured output, DepthSplat mixed input, and MVSplat paired residual input/output interfaces. The MVSplat runner receives only a broad predictor scope rather than the exact learned boundary, but the broad scope itself, the residual structural relation, and a fixed previously validated projective literal remain supplied; arbitrary whole-program scope discovery and general source semantics are not solved.
+- Trace-bracket CEGIS removes supplied grouping/subset enumeration on tested already-typed DepthSplat/MVSplat traces, and the MVSplat paired study synthesizes one atomic learned closure together with its locations/type. An end-to-end arbitrary-architecture pipeline that connects whole-model scope discovery, scalar/literal carriers, semantic relations, grouping, and repair without model-specific assumptions is still not established.
 - The internal ABI benchmark injects a realistic class of integration fault; it
   does **not** claim the upstream repositories currently exchange centimeters
   and meters incorrectly.

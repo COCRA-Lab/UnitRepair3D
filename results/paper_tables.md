@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **53/53 PASS**.
+Generated only after strict verifier **54/54 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -80,7 +80,7 @@ Executable unknown-exponent recovery:
 
 Current declarative burden across four typed adapters: 4 anchors, 13 symbolic relations, 12 semantic attachments, 19 derived physical types, and 0 explicit compiled-factor fields.
 
-The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. Joint location-plus-type synthesis is now prospectively replicated in two interface forms: F4Splat structured outputs and DepthSplat mixed input channels. The DepthSplat case is deliberately stronger than orbit fitting: the anomaly channel fits empirical L^2 on all four replication scenes, while independent native/typed/RGB certificates uniquely select semantic L^1. Prospective trace-bracket CEGIS separately removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Complete method-boundary discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.
+The legacy semantic-port candidate sets remain model/source-informed. Separately, runtime unit-orbit candidate generation replicates across three architectures. Prospective joint synthesis now spans three architectures/forms: F4Splat structured output, DepthSplat mixed input, and MVSplat paired residual input/output from a broad predictor scope (12/12 scenes, 280 blind hypotheses total). DepthSplat shows empirical orbit fitting is not semantic typing (raw L^2 versus certified L^1 on 4/4); MVSplat shows typed closure is not a semantic oracle (a wrong output interface is typed-closed but physically rejected on 4/4) and synthesizes the atomic learned residual closure. Prospective trace-bracket CEGIS separately removes supplied repair-group labels/subset enumeration on tested already-typed DepthSplat/MVSplat traces. Broad-scope discovery, arbitrary source semantics, and scalar/literal discovery remain nonzero-annotation.
 
 ## Table 6 — Prospectively replicated semantic-port location selection
 
@@ -149,8 +149,9 @@ Candidate generation does not read the target semantic location. Empirical unit 
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | F4Splat | structured output attribute | 5 | 5 | 25 | `scales|L^1` | 4/4, 100 hypotheses | empirical orbit generates candidates; independent laws select semantics |
 | DepthSplat | mixed input channel | 3 | 5 | 15 | `ch3|L^1` | 4/4, 60 hypotheses | raw anomaly fits L^2 on 4/4; certificate selects L^1 |
+| MVSplat | paired residual input/output inside broad `depth_predictor` scope | 3 input channels × 2 output channels | 5 shared exponents | 30 | `in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1` | 4/4, 120 hypotheses | typed-closed wrong output interface rejected by physical laws on 4/4 |
 
-Both prospective runners hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input boundary and shows why empirical orbit fitting cannot be treated as semantic typing. The enclosing learned method boundary is still declared in advance in both cases.
+All three prospective studies hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input and shows why empirical orbit fitting is not semantic typing; MVSplat starts from only a broad `depth_predictor` scope and jointly synthesizes the learned input location, learned output location, shared exponent, and atomic residual closure. Its wrong `ch1` output interface is typed-closed but physically rejected on every scene, showing that typed closure is also not a semantic oracle.
 
 ## Table 11 — Internal unit-ABI mismatch versus global compensation
 

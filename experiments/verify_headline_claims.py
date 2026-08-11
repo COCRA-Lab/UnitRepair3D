@@ -735,11 +735,15 @@ def main() -> None:
         and annotation_burden["joint_contract_synthesis_evidence"]["wrong_hypotheses_accepted"] == 0
         and annotation_burden["joint_contract_synthesis_evidence"]["candidate_generator_isolated"]
         and not annotation_burden["joint_contract_synthesis_evidence"]["reads_expected_target"]
-        and annotation_burden["joint_contract_synthesis_evidence"]["architectures_with_joint_synthesis"] == 2
-        and len(annotation_burden["joint_contract_synthesis_evidence"]["interface_forms"]) == 2
-        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_scene_searches"] == 8
-        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_successes"] == 8
-        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_hypotheses"] == 160
+        and annotation_burden["joint_contract_synthesis_evidence"]["architectures_with_joint_synthesis"] == 3
+        and len(annotation_burden["joint_contract_synthesis_evidence"]["interface_forms"]) == 3
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_scene_searches"] == 12
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_successes"] == 12
+        and annotation_burden["joint_contract_synthesis_evidence"]["prospective_replication_hypotheses"] == 280
+        and annotation_burden["joint_contract_synthesis_evidence"]["mvsplat_paired_residual_scene_searches"] == 4
+        and annotation_burden["joint_contract_synthesis_evidence"]["mvsplat_paired_residual_successes"] == 4
+        and annotation_burden["joint_contract_synthesis_evidence"]["mvsplat_paired_residual_hypotheses"] == 120
+        and annotation_burden["joint_contract_synthesis_evidence"]["mvsplat_typed_closed_wrong_interface_rejections"] == 4
         and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_development_joint_hypotheses"] == 15
         and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_unique_selected_contract"] == "ch3|L^1"
         and annotation_burden["joint_contract_synthesis_evidence"]["depthsplat_raw_empirical_exponent_mismatch_scenes"] == 4
@@ -1410,6 +1414,38 @@ def main() -> None:
             "experiments/depthsplat_joint_input_replication.py",
             "results/depthsplat_joint_input_replication/*.json",
             "results/depthsplat_joint_input_replication_summary.json",
+        ],
+        checks,
+    )
+
+    mvs_residual = load(R / "mvsplat_joint_residual_replication_summary.json")
+    mvs_residual_agg = mvs_residual["aggregate"]
+    expected_mvs_residual = "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1"
+    check(
+        "Prospectively frozen answer-free MVSplat broad-scope residual-interface synthesis replicates on 4/4 task-held-out scenes, jointly recovering learned input location, learned output location, shared L^-1 type, and atomic closure from 120 complete hypotheses while rejecting a typed-closed but physically wrong output interface on every scene",
+        mvs_residual["all_pass"]
+        and mvs_residual_agg["scene_searches"] == mvs_residual_agg["successful_replications"] == 4
+        and mvs_residual_agg["candidate_searches"] == 120
+        and mvs_residual_agg["distinct_chunks"] == 4
+        and mvs_residual_agg["wrong_typed_closed_but_boundary_rejected_total"] == 4
+        and mvs_residual_agg["all_answer_free"]
+        and mvs_residual_agg["all_candidates_native_exact"]
+        and all(row["candidate_count"] == 30 for row in mvs_residual["rows"])
+        and all(row["selected_label"] == expected_mvs_residual for row in mvs_residual["rows"])
+        and all(row["pass"] and all(row["checks"].values()) for row in mvs_residual["rows"])
+        and all(row["wrong_typed_closed_but_boundary_rejected"] == ["in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1"] for row in mvs_residual["rows"]),
+        {
+            "aggregate": mvs_residual_agg,
+            "selected_labels": [row["selected_label"] for row in mvs_residual["rows"]],
+            "typed_closed_wrong_interfaces": [row["wrong_typed_closed_but_boundary_rejected"] for row in mvs_residual["rows"]],
+            "claim_boundary": mvs_residual["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/mvsplat_joint_residual_replication_protocol.json",
+            "experiments/mvsplat_joint_residual_replication_prereg.json",
+            "experiments/mvsplat_joint_residual_replication.py",
+            "results/mvsplat_joint_residual_replication/scene{0,1,2,3}.json",
+            "results/mvsplat_joint_residual_replication_summary.json",
         ],
         checks,
     )

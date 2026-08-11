@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 87/87 tests, 53/53 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 87/87 tests, 54/54 strict headline checks, and 8/8 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -191,7 +191,27 @@ results/depthsplat_joint_input_replication_summary.json
 
 All **4/4** task-held-out searches uniquely recover `ch3 : L^1` from three runtime-generated sibling channels crossed with five frozen exponents (**60 total replication hypotheses**). Every candidate is checkpoint-native exact. The selected candidate passes typed re-audit closure and rendered-RGB `L^0` at all four unit actions. A key diagnostic is intentionally preserved: the anomaly channel's raw empirical orbit fit is `L^2` on all four scenes, so orbit fitting alone would assign the wrong semantic exponent.
 
-Together, the F4Splat and DepthSplat studies prospectively replicate joint location-plus-type synthesis across structured-output and mixed-input interfaces. Both still require a declared learned method boundary; neither claims arbitrary whole-program semantic inference.
+MVSplat then raises the automation bar from a single location/type to a **paired learned residual interface**. The answer-free execution protocol supplies only the broad `depth_predictor` scope, a residual structural relation `k_input == k_output`, five shared integer exponents, and the already-validated non-target projective minimum-Z literal. A process-isolated input generator selects the mixed direct-child interface and sibling channels; a separate structural generator enumerates every compact direct-child output head and every channel. The GPU runner never reads the separate expected-result preregistration, source `repair_group`, expected closure, input/output target locations, or exponent.
+
+```bash
+python experiments/mvsplat_joint_residual_replication.py --scene-index 0 --device cuda:0
+python experiments/mvsplat_joint_residual_replication.py --scene-index 1 --device cuda:1
+python experiments/mvsplat_joint_residual_replication.py --scene-index 2 --device cuda:2
+python experiments/mvsplat_joint_residual_replication.py --scene-index 3 --device cuda:3
+python experiments/summarize_mvsplat_joint_residual_replication.py
+```
+
+```text
+experiments/mvsplat_joint_residual_replication_protocol.json
+experiments/mvsplat_joint_residual_replication_prereg.json
+experiments/mvsplat_joint_residual_replication.py
+results/mvsplat_joint_residual_replication/scene{0,1,2,3}.json
+results/mvsplat_joint_residual_replication_summary.json
+```
+
+All **4/4** task-held-out searches evaluate the complete generated 30-hypothesis grid and uniquely recover `depth_predictor.refine_unet` channel 35 -> `depth_predictor.to_disparity` channel 0 with shared `L^-1`, including the atomic learned closure. Every candidate is checkpoint-native exact. On every scene, the semantically wrong output-channel-1 candidate at the same `L^-1` exponent is also typed-closed under its own contract but is rejected by independent RGB/depth/means/covariance laws. This is a direct identifiability control: typed closure, like empirical orbit fitting, is not a semantic oracle.
+
+Together, the F4Splat, DepthSplat, and MVSplat prospective studies give **12/12 joint-synthesis replications over 280 blind hypotheses across three architectures and three interface forms**. The MVSplat study additionally synthesizes the atomic learned residual closure from a broad predictor scope. The broad scope itself and the fixed projective literal remain supplied, so this is not arbitrary whole-program semantic inference or zero annotation.
 
 ### Prospective trace-bracket CEGIS closure synthesis
 
