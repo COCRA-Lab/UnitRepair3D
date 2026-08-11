@@ -303,7 +303,7 @@ def main() -> None:
                 "hypothesized_exponent": exponent,
                 "empirical_raw_best_fit_exponent": observed_k,
                 "repair_installed": bool(selected),
-                "plan_conversion_count": len(plan.conversions),
+                "plan_conversion_count": plan.conversion_count,
                 "repaired_empirical_fit": {"best_fit_exponent": fit.exponent, "aggregate_gap": fit.aggregate_gap, "margin": fit.margin},
                 "native_identity_max_abs": native,
                 "boundary": {"rgb_mae": rgb, "means_rel_l2": means},
