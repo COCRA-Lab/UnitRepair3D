@@ -1,0 +1,27 @@
+{
+  "name": "Expected outcomes for prospective MVSplat answer-free paired residual-interface synthesis replication",
+  "status": "frozen before any replication-scene paired synthesis inference; stored separately from the GPU execution protocol and never read by the GPU runner",
+  "date": "2026-08-11",
+  "execution_protocol": "experiments/mvsplat_joint_residual_replication_protocol.json",
+  "execution_protocol_sha256": "1d6e07a8b7adf94efd4ec45b8047856fefa739146251639b9d7f079bf0ea62bc",
+  "gpu_runner": "experiments/mvsplat_joint_residual_replication.py",
+  "gpu_runner_sha256": "f48d760c4980413042079d3da4cfe1458c1f6b8a5cffdab8a2f975474185efeb",
+  "development_evidence": "results/mvsplat_joint_residual_interface_synthesis.json",
+  "development_role_only": true,
+  "expected_per_scene": {
+    "generated_input_module": "depth_predictor.refine_unet",
+    "generated_input_channels": [34, 35, 36],
+    "generated_output_frontiers": [
+      {"module_path": "depth_predictor.to_disparity", "candidate_channels": [0, 1]}
+    ],
+    "candidate_count": 30,
+    "expected_unique_selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1",
+    "all_candidates_native_exact": true,
+    "selected_typed_closure": true,
+    "selected_all_boundary_gates": true,
+    "wrong_candidates_accepted": 0
+  },
+  "aggregate_acceptance": "4/4 independently selected scenes must generate the frozen structural search shape, evaluate the complete 30-hypothesis grid, uniquely select the preregistered learned residual interface, preserve exact native mapping for every candidate, and pass all selected typed/boundary certificates at all four unit scales. No scene may be dropped, thresholds may not be changed, and a failed scene remains a failed replication.",
+  "secondary_prediction_not_required_for_primary_success": "Based on development, at least one semantically wrong output-channel candidate may satisfy its own typed orbit while being rejected by independent physical boundary laws; this is reported as an identifiability diagnostic rather than required for the primary 4/4 replication claim.",
+  "claim_boundary": "A positive result supports synthesis of learned input location, learned output location, shared L^k type, and atomic learned-interface closure inside a declared broad depth_predictor scope. The broad scope and already-validated projective literal remain supplied."
+}

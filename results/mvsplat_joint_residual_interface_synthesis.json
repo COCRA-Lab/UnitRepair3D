@@ -1,0 +1,3720 @@
+{
+  "metadata": {
+    "role": "development study; not prospective",
+    "chunk": "000034.torch",
+    "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+    "declared_broad_learned_scope": "depth_predictor",
+    "input_generator": "experiments/mvsplat_untyped_scope_input_generate.py",
+    "input_generator_metadata": {
+      "model": "MVSplat released DL3DV checkpoint",
+      "chunk": "000034.torch",
+      "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+      "declared_scope_prefix": "depth_predictor",
+      "scales": [
+        0.5,
+        2.0
+      ],
+      "direct_children_only": true,
+      "imports_unitrepair_contracts": false,
+      "reads_semantic_spec": false,
+      "reads_expected_input_module": false,
+      "reads_expected_input_channel": false,
+      "reads_expected_exponent": false,
+      "reads_repair_group": false,
+      "reads_expected_closure": false,
+      "selection_role": "input-interface and sibling-channel candidate generation only"
+    },
+    "output_generator": "experiments/mvsplat_untyped_scope_output_generate.py",
+    "output_generator_metadata": {
+      "model": "MVSplat released DL3DV checkpoint",
+      "chunk": "000034.torch",
+      "scene": "c076929db6501cf7ebe386c70e6d77ea3af844a745e794f2ec17c981c465a69b",
+      "declared_scope_prefix": "depth_predictor",
+      "scales": [
+        0.5,
+        2.0
+      ],
+      "direct_children_only": true,
+      "compact_head_channel_range": [
+        2,
+        16
+      ],
+      "imports_unitrepair_contracts": false,
+      "reads_semantic_spec": false,
+      "reads_expected_output_module": false,
+      "reads_expected_output_channel": false,
+      "reads_expected_exponent": false,
+      "orbit_statistics_select_location": false,
+      "selection_role": "structural output-frontier candidate generation only"
+    },
+    "learned_target_contract_spec_read": false,
+    "source_repair_group_read": false,
+    "expected_closure_read": false,
+    "expected_input_location_read": false,
+    "expected_output_location_read": false,
+    "expected_exponent_read": false,
+    "residual_template_relation": "k_input == k_output",
+    "fixed_non_target_carriers": [
+      "projective minimum-Z literal L^1"
+    ],
+    "claim_boundary": "joint learned residual-interface location/type/closure synthesis inside a declared depth_predictor scope; projective literal remains an established fixed carrier"
+  },
+  "generated_input_interface": {
+    "module_path": "depth_predictor.refine_unet",
+    "input_port": "arg0",
+    "shape": [
+      2,
+      37,
+      256,
+      448
+    ],
+    "mixed_dimension_score": 0.7905319839228424,
+    "reliable_nonzero_channels": [
+      {
+        "channel": 35,
+        "best_fit_exponent": -1,
+        "best_fit_gap": 2.3407782759233795e-05,
+        "fit_margin": 0.7905319839228424,
+        "l0_gap": 0.7905638735753858
+      }
+    ]
+  },
+  "generated_input_channels": [
+    34,
+    35,
+    36
+  ],
+  "generated_output_frontiers": [
+    {
+      "module_path": "depth_predictor.to_disparity",
+      "candidate_channels": [
+        0,
+        1
+      ],
+      "anomaly_channel": 0,
+      "anomaly_l0_gap": 1.1076307033530255
+    }
+  ],
+  "candidate_exponents": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "candidate_count": 30,
+  "selection": {
+    "accepted_labels": [
+      "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1"
+    ],
+    "unique": true,
+    "selected_label": "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1"
+  },
+  "candidates": {
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch0|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 2.1866069605669876
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 2.1866069605669876,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 1.6076124308324542,
+            "semantic_gap": 1.6076124308324542,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 3.0956570342656438,
+            "fit_margin": 1.4880446034331896,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.054894767701625824,
+          "depth": 5.668532848358154,
+          "means": 5.828424453735352,
+          "cov": 3.4160068035125732
+        },
+        "2.0": {
+          "rgb_mae": 0.05781339108943939,
+          "depth": 0.6619653105735779,
+          "means": 0.6806463003158569,
+          "cov": 0.9535777568817139
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.05781339108943939,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.668532848358154,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.828424453735352,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.4160068035125732,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch0|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 1.1178164594980218,
+            "semantic_gap": 1.6069600207208632,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.6069600207208632,
+            "fit_margin": 0.4891435612228414,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.042441483587026596,
+          "depth": 3.0069737434387207,
+          "means": 3.091872215270996,
+          "cov": 2.205544948577881
+        },
+        "2.0": {
+          "rgb_mae": 0.03653127700090408,
+          "depth": 0.5457495450973511,
+          "means": 0.5611419081687927,
+          "cov": 0.905544638633728
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.042441483587026596,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 3.0069737434387207,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.091872215270996,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 2.205544948577881,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch0|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 1,
+          "contract_name": "synth output depth_predictor.to_disparity:ch0:L^0",
+          "module_path": "depth_predictor.to_disparity",
+          "side": "output",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 1.117745445930823,
+          "semantic_gap": 1.6054676996244732
+        },
+        "failed_typed_ports": 1,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 1.117745445930823,
+            "semantic_gap": 1.6054676996244732,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6054676996244732,
+            "fit_margin": 0.4877222536936503,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch0|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 1.1169150479275896,
+            "semantic_gap": 1.6022874880164955,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.6022874880164955,
+            "fit_margin": 0.4853724400889059,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.06503403931856155,
+          "depth": 0.6555100679397583,
+          "means": 0.6740121245384216,
+          "cov": 0.9065560698509216
+        },
+        "2.0": {
+          "rgb_mae": 0.05913408473134041,
+          "depth": 6.558064937591553,
+          "means": 6.742966175079346,
+          "cov": 2.181872844696045
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06503403931856155,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 6.558064937591553,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 6.742966175079346,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 2.181872844696045,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch0|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 2.1866069605669876
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 2.1866069605669876,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 1.1150541144009576,
+            "semantic_gap": 1.5960940592488029,
+            "runner_up_exponent": 2,
+            "runner_up_gap": 1.5960940592488029,
+            "fit_margin": 0.4810399448478453,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.07512196153402328,
+          "depth": 0.7132257223129272,
+          "means": 0.7333558797836304,
+          "cov": 0.979978621006012
+        },
+        "2.0": {
+          "rgb_mae": 0.06582366675138474,
+          "depth": 7.8048553466796875,
+          "means": 8.024747848510742,
+          "cov": 2.702418565750122
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.07512196153402328,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 7.8048553466796875,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 8.024747848510742,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 2.702418565750122,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch1|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 2.1866069605669876
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 2.1866069605669876,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 0.6692692820183328,
+            "semantic_gap": 0.6692692820183329,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.2057412714034508,
+            "fit_margin": 0.536471989385118,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.10052159428596497,
+          "depth": 0.6058354377746582,
+          "means": 0.6229276061058044,
+          "cov": 0.9339137077331543
+        },
+        "2.0": {
+          "rgb_mae": 0.049280088394880295,
+          "depth": 2.975572347640991,
+          "means": 3.0595903396606445,
+          "cov": 1.1700180768966675
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.10052159428596497,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.975572347640991,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0595903396606445,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1700180768966675,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch1|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.6699334006916444,
+            "semantic_gap": 0.6699334006916444,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.9501318402091091,
+            "fit_margin": 0.2801984395174647,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.06405822187662125,
+          "depth": 0.6045928001403809,
+          "means": 0.621650755405426,
+          "cov": 0.9310620427131653
+        },
+        "2.0": {
+          "rgb_mae": 0.04753079637885094,
+          "depth": 2.9570956230163574,
+          "means": 3.040592908859253,
+          "cov": 1.1672248840332031
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06405822187662125,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.9570956230163574,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.040592908859253,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1672248840332031,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch1|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 1,
+          "contract_name": "synth output depth_predictor.to_disparity:ch1:L^0",
+          "module_path": "depth_predictor.to_disparity",
+          "side": "output",
+          "semantic_exponent": 0,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.6710061773795075,
+          "semantic_gap": 0.6710061773795076
+        },
+        "failed_typed_ports": 1,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.0,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.6710061773795075,
+            "semantic_gap": 0.6710061773795076,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.948429180194362,
+            "fit_margin": 0.27742300281485444,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch1|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 0.7905694150420949
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 0.7905694150420949,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.6727533514874129,
+            "semantic_gap": 0.6727533514874129,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.947860666764417,
+            "fit_margin": 0.27510731527700416,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0505901575088501,
+          "depth": 0.5998786091804504,
+          "means": 0.6168034076690674,
+          "cov": 0.9229767918586731
+        },
+        "2.0": {
+          "rgb_mae": 0.051188934594392776,
+          "depth": 2.9438254833221436,
+          "means": 3.026949882507324,
+          "cov": 1.1707615852355957
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.051188934594392776,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.9438254833221436,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.026949882507324,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1707615852355957,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch34|out:depth_predictor.to_disparity:ch1|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 34,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch34:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.0,
+          "semantic_gap": 2.1866069605669876
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch34:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch34:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch34:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.0,
+            "semantic_gap": 2.1866069605669876,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905694150420948,
+            "fit_margin": 0.7905694150420948,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 0.6765731881977015,
+            "semantic_gap": 0.6765731881977015,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 0.9481756639055124,
+            "fit_margin": 0.27160247570781093,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.054299525916576385,
+          "depth": 0.5946202874183655,
+          "means": 0.6113965511322021,
+          "cov": 0.9133710265159607
+        },
+        "2.0": {
+          "rgb_mae": 0.06468737125396729,
+          "depth": 2.9413790702819824,
+          "means": 3.0244343280792236,
+          "cov": 1.1700248718261719
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06468737125396729,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.9413790702819824,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0244343280792236,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1700248718261719,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 0.7905585017155556
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 0.7905585017155556,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 1.1177581540181547,
+            "semantic_gap": 1.60550284449144,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 1.60550284449144,
+            "fit_margin": 0.4877446904732854,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.046481091529130936,
+          "depth": 2.9484031200408936,
+          "means": 3.031656265258789,
+          "cov": 1.16871178150177
+        },
+        "2.0": {
+          "rgb_mae": 0.047409676015377045,
+          "depth": 0.6032258868217468,
+          "means": 0.6202451586723328,
+          "cov": 0.9285872578620911
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047409676015377045,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.9484031200408936,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.031656265258789,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.16871178150177,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": null,
+        "failed_typed_ports": 0,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 3.393155029849468e-05,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.0006302019908425893,
+            "semantic_gap": 0.0006302019908425893,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905453077489019,
+            "fit_margin": 0.7899151057580592,
+            "failed": false
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0001560975651955232,
+          "depth": 0.003872502129524946,
+          "means": 0.003981851506978273,
+          "cov": 0.010873276740312576
+        },
+        "2.0": {
+          "rgb_mae": 0.00014952986384741962,
+          "depth": 0.0034064047504216433,
+          "means": 0.0035023873206228018,
+          "cov": 0.009280338883399963
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": true,
+            "value": 0.0001560975651955232,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": true,
+            "value": 0.003872502129524946,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": true,
+            "value": 0.003981851506978273,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": true,
+            "value": 0.010873276740312576,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": true,
+        "rejection_reasons": []
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^0",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 0.7905635342929551
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 0.7905635342929551,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 1.117745445930823,
+            "semantic_gap": 1.6054676996244732,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6054676996244732,
+            "fit_margin": 0.4877222536936503,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 2.1865911776330647
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 2.1865911776330647,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 1.4800726652398486,
+            "semantic_gap": 2.9505817898734286,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.7239394560319048,
+            "fit_margin": 0.2438667907920562,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.07012824714183807,
+          "depth": 0.6810069680213928,
+          "means": 0.7002235054969788,
+          "cov": 0.9723452925682068
+        },
+        "2.0": {
+          "rgb_mae": 0.05817878991365433,
+          "depth": 6.113811016082764,
+          "means": 6.286237716674805,
+          "cov": 1.6996567249298096
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.07012824714183807,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 6.113811016082764,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 6.286237716674805,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.6996567249298096,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 4.988234461599762
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 4.988234461599762,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 1.300362861421422,
+            "semantic_gap": 2.3479356928204713,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.4750913876212222,
+            "fit_margin": 0.17472852619980017,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0933283343911171,
+          "depth": 0.7363252639770508,
+          "means": 0.75710529088974,
+          "cov": 0.9983980059623718
+        },
+        "2.0": {
+          "rgb_mae": 0.06412403285503387,
+          "depth": 7.125572681427002,
+          "means": 7.3263630867004395,
+          "cov": 1.8354787826538086
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0933283343911171,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 7.125572681427002,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 7.3263630867004395,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.8354787826538086,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 0.7905585017155556
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 0.7905585017155556,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 0.6710059326659927,
+            "semantic_gap": 0.6710059326659927,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.9484281790743564,
+            "fit_margin": 0.27742224640836366,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.08294714242219925,
+          "depth": 0.661583423614502,
+          "means": 0.6802536249160767,
+          "cov": 0.9526168704032898
+        },
+        "2.0": {
+          "rgb_mae": 0.05263495445251465,
+          "depth": 5.671167373657227,
+          "means": 5.831132888793945,
+          "cov": 3.41044282913208
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.08294714242219925,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.671167373657227,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.831132888793945,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.41044282913208,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": null,
+        "failed_typed_ports": 0,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 3.393155029849468e-05,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.0005686968029916949,
+            "semantic_gap": 0.000568696802991695,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 0.7905603300129663,
+            "fit_margin": 0.7899916332099747,
+            "failed": false
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.05667608976364136,
+          "depth": 0.575066328048706,
+          "means": 0.5912990570068359,
+          "cov": 0.8148495554924011
+        },
+        "2.0": {
+          "rgb_mae": 0.04946502298116684,
+          "depth": 4.679255485534668,
+          "means": 4.811323642730713,
+          "cov": 1.8152471780776978
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": true,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.05667608976364136,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 4.679255485534668,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 4.811323642730713,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.8152471780776978,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^0",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 0.7905635342929551
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 0.7905635342929551,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.6710061773795075,
+            "semantic_gap": 0.6710061773795076,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.948429180194362,
+            "fit_margin": 0.27742300281485444,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 2.1865911776330647
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 2.1865911776330647,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.971031660364161,
+            "semantic_gap": 0.971031660364161,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.0446821904081223,
+            "fit_margin": 0.07365053004396127,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.061867937445640564,
+          "depth": 1.336920142173767,
+          "means": 1.3745973110198975,
+          "cov": 1.6647335290908813
+        },
+        "2.0": {
+          "rgb_mae": 0.05580830201506615,
+          "depth": 2.037247896194458,
+          "means": 2.0947465896606445,
+          "cov": 1.0178440809249878
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.061867937445640564,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.037247896194458,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 2.0947465896606445,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.6647335290908813,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch1|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 35,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch35:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 3.393155029849468e-05,
+          "semantic_gap": 4.988234461599762
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch35:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch35:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch35:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 3.393155029849468e-05,
+            "semantic_gap": 4.988234461599762,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 0.7905585017155556,
+            "fit_margin": 0.7905245701652571,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.05838171214853,
+            "semantic_gap": 1.0583817121485302,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.0842960769520613,
+            "fit_margin": 0.025914364803531376,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.08065194636583328,
+          "depth": 1.309896469116211,
+          "means": 1.3468332290649414,
+          "cov": 1.4679450988769531
+        },
+        "2.0": {
+          "rgb_mae": 0.07085093855857849,
+          "depth": 1.9420223236083984,
+          "means": 1.9968223571777344,
+          "cov": 1.0038284063339233
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.08065194636583328,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 1.9420223236083984,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 1.9968223571777344,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.4679450988769531,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch0|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 2.18660243217136
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 2.18660243217136,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 2.523955360471723,
+            "semantic_gap": 2.523955360471723,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 4.929777983730246,
+            "fit_margin": 2.405822623258523,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.05593808740377426,
+          "depth": 6.383152008056641,
+          "means": 6.56320333480835,
+          "cov": 4.32957124710083
+        },
+        "2.0": {
+          "rgb_mae": 0.07880137115716934,
+          "depth": 0.690744161605835,
+          "means": 0.7102372050285339,
+          "cov": 0.9989373683929443
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.07880137115716934,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 6.383152008056641,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 6.56320333480835,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 4.32957124710083,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch0|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 0.7905669647184413
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.7905669647184413,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 1.3366926226128644,
+            "semantic_gap": 2.234014685485283,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 2.234014685485283,
+            "fit_margin": 0.8973220628724186,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.04841531440615654,
+          "depth": 3.556778907775879,
+          "means": 3.657179594039917,
+          "cov": 3.126649856567383
+        },
+        "2.0": {
+          "rgb_mae": 0.04980047419667244,
+          "depth": 0.594683825969696,
+          "means": 0.6114588975906372,
+          "cov": 0.9563889503479004
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.04980047419667244,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 3.556778907775879,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.657179594039917,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.126649856567383,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch0|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 1,
+          "contract_name": "synth output depth_predictor.to_disparity:ch0:L^0",
+          "module_path": "depth_predictor.to_disparity",
+          "side": "output",
+          "semantic_exponent": 0,
+          "best_fit_exponent": -1,
+          "best_fit_gap": 1.117745445930823,
+          "semantic_gap": 1.6054676996244732
+        },
+        "failed_typed_ports": 1,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.00013192920867230952,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 1.117745445930823,
+            "semantic_gap": 1.6054676996244732,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.6054676996244732,
+            "fit_margin": 0.4877222536936503,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch0|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 0.7905729208905717
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.7905729208905717,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 1.1930450375372914,
+            "semantic_gap": 1.2212977887267655,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.2212977887267653,
+            "fit_margin": 0.0282527511894739,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0844518318772316,
+          "depth": 0.6711856126785278,
+          "means": 0.6901295781135559,
+          "cov": 0.9295333027839661
+        },
+        "2.0": {
+          "rgb_mae": 0.05877400562167168,
+          "depth": 6.814596176147461,
+          "means": 7.006664276123047,
+          "cov": 2.8341434001922607
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0844518318772316,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 6.814596176147461,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 7.006664276123047,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 2.8341434001922607,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch0|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 0,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 2.1866140547134103
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 2.1866140547134103,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch0:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch0:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch0:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.085740124749144,
+            "semantic_gap": 1.0857401247491443,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.3952913074403335,
+            "fit_margin": 0.3095511826911894,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.10504252463579178,
+          "depth": 0.7276347875595093,
+          "means": 0.7481709718704224,
+          "cov": 0.9966892600059509
+        },
+        "2.0": {
+          "rgb_mae": 0.06569584459066391,
+          "depth": 8.447006225585938,
+          "means": 8.685012817382812,
+          "cov": 3.9013636112213135
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.10504252463579178,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 8.447006225585938,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 8.685012817382812,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 3.9013636112213135,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch1|L^-2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 2.18660243217136
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^-2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 2.18660243217136,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-2",
+            "semantic_exponent": -2,
+            "best_fit_exponent": -2,
+            "best_fit_gap": 0.8149081297153474,
+            "semantic_gap": 0.8149081297153474,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 1.3045482525195833,
+            "fit_margin": 0.48964012280423586,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.05253699794411659,
+          "depth": 1.2186164855957031,
+          "means": 1.2529287338256836,
+          "cov": 1.9328866004943848
+        },
+        "2.0": {
+          "rgb_mae": 0.054520126432180405,
+          "depth": 1.8151426315307617,
+          "means": 1.86637282371521,
+          "cov": 1.0490045547485352
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.054520126432180405,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 1.8151426315307617,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 1.86637282371521,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.9328866004943848,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch1|L^-1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": -1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": -1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 0.7905669647184413
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^-1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.7905669647184413,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^-1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^-1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^-1",
+            "semantic_exponent": -1,
+            "best_fit_exponent": -1,
+            "best_fit_gap": 0.7067218755980712,
+            "semantic_gap": 0.7067218755980712,
+            "runner_up_exponent": -2,
+            "runner_up_gap": 1.0322854677765005,
+            "fit_margin": 0.32556359217842934,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0490446574985981,
+          "depth": 1.0170753002166748,
+          "means": 1.0457258224487305,
+          "cov": 1.622961163520813
+        },
+        "2.0": {
+          "rgb_mae": 0.0484243743121624,
+          "depth": 2.003051519393921,
+          "means": 2.0595996379852295,
+          "cov": 1.0930824279785156
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0490446574985981,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.003051519393921,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 2.0595996379852295,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.622961163520813,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch1|L^0": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 0,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 1,
+          "contract_name": "synth output depth_predictor.to_disparity:ch1:L^0",
+          "module_path": "depth_predictor.to_disparity",
+          "side": "output",
+          "semantic_exponent": 0,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.6710061773795075,
+          "semantic_gap": 0.6710061773795076
+        },
+        "failed_typed_ports": 1,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^0",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.00013192920867230952,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": false
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^0",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^0",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^0",
+            "semantic_exponent": 0,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.6710061773795075,
+            "semantic_gap": 0.6710061773795076,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.948429180194362,
+            "fit_margin": 0.27742300281485444,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.047408755868673325,
+          "depth": 0.6031972169876099,
+          "means": 0.6202155947685242,
+          "cov": 0.928252100944519
+        },
+        "2.0": {
+          "rgb_mae": 0.04648257791996002,
+          "depth": 2.948488712310791,
+          "means": 3.0317437648773193,
+          "cov": 1.1686726808547974
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.047408755868673325,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 2.948488712310791,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.0317437648773193,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.1686726808547974,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch1|L^1": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 1,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^1",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 1,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 0.7905729208905717
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^1",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 0.7905729208905717,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^1",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^1",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^1",
+            "semantic_exponent": 1,
+            "best_fit_exponent": 1,
+            "best_fit_gap": 0.8480562490331024,
+            "semantic_gap": 0.8480562490331024,
+            "runner_up_exponent": 0,
+            "runner_up_gap": 1.0667361730760658,
+            "fit_margin": 0.21867992404296344,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.06407614052295685,
+          "depth": 0.5573075413703918,
+          "means": 0.5730387568473816,
+          "cov": 0.823962926864624
+        },
+        "2.0": {
+          "rgb_mae": 0.048596348613500595,
+          "depth": 3.8776497840881348,
+          "means": 3.9870874881744385,
+          "cov": 1.7832207679748535
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.06407614052295685,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 3.8776497840881348,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 3.9870874881744385,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 1.7832207679748535,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    },
+    "in:depth_predictor.refine_unet:ch36|out:depth_predictor.to_disparity:ch1|L^2": {
+      "input_module": "depth_predictor.refine_unet",
+      "input_channel": 36,
+      "output_module": "depth_predictor.to_disparity",
+      "output_channel": 1,
+      "shared_hypothesized_exponent": 2,
+      "residual_template_relation": "k_input == k_output",
+      "native_identity": {
+        "depth": 0.0,
+        "means": 0.0,
+        "cov": 0.0,
+        "opacity": 0.0,
+        "rgb": 0.0
+      },
+      "typed_reaudit": {
+        "first_failure": {
+          "execution_index": 0,
+          "contract_name": "synth input depth_predictor.refine_unet:ch36:L^2",
+          "module_path": "depth_predictor.refine_unet",
+          "side": "input:arg0",
+          "semantic_exponent": 2,
+          "best_fit_exponent": 0,
+          "best_fit_gap": 0.00013192920867230952,
+          "semantic_gap": 2.1866140547134103
+        },
+        "failed_typed_ports": 2,
+        "total_typed_ports": 2,
+        "rows": [
+          {
+            "execution_index": 0,
+            "key": "depth_predictor.refine_unet|c0|input:arg0|generated input ch36:L^2",
+            "contract_name": "synth input depth_predictor.refine_unet:ch36:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.refine_unet",
+            "side": "input:arg0",
+            "label": "generated input ch36:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 0,
+            "best_fit_gap": 0.00013192920867230952,
+            "semantic_gap": 2.1866140547134103,
+            "runner_up_exponent": -1,
+            "runner_up_gap": 0.7905669647184412,
+            "fit_margin": 0.7904350355097689,
+            "failed": true
+          },
+          {
+            "execution_index": 1,
+            "key": "depth_predictor.to_disparity|c0|output|generated output ch1:L^2",
+            "contract_name": "synth output depth_predictor.to_disparity:ch1:L^2",
+            "repair_group": "synthesized_residual_pair",
+            "module_path": "depth_predictor.to_disparity",
+            "side": "output",
+            "label": "generated output ch1:L^2",
+            "semantic_exponent": 2,
+            "best_fit_exponent": 2,
+            "best_fit_gap": 1.0223023829791456,
+            "semantic_gap": 1.0223023829791456,
+            "runner_up_exponent": 1,
+            "runner_up_gap": 1.3254636003769333,
+            "fit_margin": 0.3031612173977878,
+            "failed": true
+          }
+        ]
+      },
+      "boundary": {
+        "0.5": {
+          "rgb_mae": 0.0711299404501915,
+          "depth": 0.6250699162483215,
+          "means": 0.642710268497467,
+          "cov": 0.9140265583992004
+        },
+        "2.0": {
+          "rgb_mae": 0.056449055671691895,
+          "depth": 5.076700687408447,
+          "means": 5.219959259033203,
+          "cov": 2.4879329204559326
+        }
+      },
+      "certificate": {
+        "native_identity": true,
+        "typed_closure": false,
+        "boundary_checks": [
+          {
+            "name": "rendered_RGB_L0",
+            "passed": false,
+            "value": 0.0711299404501915,
+            "threshold": 0.005,
+            "detail": ""
+          },
+          {
+            "name": "depth_L1",
+            "passed": false,
+            "value": 5.076700687408447,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_means_L1",
+            "passed": false,
+            "value": 5.219959259033203,
+            "threshold": 0.02,
+            "detail": ""
+          },
+          {
+            "name": "Gaussian_covariance_L2",
+            "passed": false,
+            "value": 2.4879329204559326,
+            "threshold": 0.03,
+            "detail": ""
+          }
+        ],
+        "accepted": false,
+        "rejection_reasons": [
+          "typed_reaudit_failed",
+          "boundary_law_failed:rendered_RGB_L0",
+          "boundary_law_failed:depth_L1",
+          "boundary_law_failed:Gaussian_means_L1",
+          "boundary_law_failed:Gaussian_covariance_L2"
+        ]
+      }
+    }
+  }
+}
