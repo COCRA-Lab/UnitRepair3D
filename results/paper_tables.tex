@@ -131,9 +131,10 @@ Model & Interface & Loc. & Exp. & Dev. hyp. & Blind replication \\
 F4Splat & output attr. & 5 & 5 & 25 & 4/4 scales|L^1, 100 hyp. \\
 DepthSplat & input ch. & 3 & 5 & 15 & 4/4 ch3|L^1, 60 hyp. \\
 MVSplat & paired I/O & 6 & 5 & 30 & 4/4 residual interface, 120 hyp. \\
+DepthSplat & whole-model->input & 14 & 5 & 70/scene & 4/4 gaussian\_regressor|arg0|ch3|L^1, 280 hyp. \\
 \bottomrule
 \end{tabular}
-\caption{Prospective joint physical contract synthesis across three architectures and interface forms. F4Splat recovers an output attribute/type on 4/4 scenes (100 hypotheses); DepthSplat recovers an input channel/type on 4/4 (60 hypotheses), despite raw orbit fitting the selected channel as $L^2$; MVSplat recovers a paired learned residual input/output interface, shared type, and atomic closure from only a broad predictor scope on 4/4 (120 hypotheses). A typed-closed but physically wrong MVSplat output interface is rejected on all four scenes.}
+\caption{Prospective physical contract synthesis. F4Splat recovers an output attribute/type on 4/4 scenes (100 hypotheses); DepthSplat recovers an input channel/type on 4/4 (60 hypotheses), despite raw orbit fitting the selected channel as $L^2$; MVSplat recovers a paired learned residual input/output interface, shared type, and atomic closure from a broad predictor scope on 4/4 (120 hypotheses). A separate DepthSplat whole-model search removes the supplied target module path and recovers module/channel/type on 4/4 scenes from 280 hypotheses. A typed-closed but physically wrong MVSplat output interface is rejected on all four scenes.}
 \label{tab:joint_contract_synthesis}
 \end{table}
 

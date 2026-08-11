@@ -177,6 +177,36 @@ evidence:
 `results/depthsplat_joint_input_replication_summary.json`, and
 `results/mvsplat_joint_residual_replication_summary.json`.
 
+## Prospective whole-model module -> channel -> type synthesis
+
+The next DepthSplat experiment removes the supplied target-module path for one
+previously validated learned input. `experiments/untyped_boundary_anomaly_scan.py`
+observes the **full runtime module graph** and scores each tensor-input boundary
+using only a sparse empirical-exponent histogram: a strong dominant channel
+behavior plus a small dissenting set is treated as a candidate signal. Module
+names, semantic contracts, the expected channel, and the expected exponent are
+not used for ranking. The frozen protocol keeps the first five positive
+deduplicated module candidates, generates the maximum-`L^0`-residual channel
+and immediate siblings within each, and crosses every generated location with
+`k in {-2,-1,0,1,2}`.
+
+A public protocol/expected-result preregistration precedes inference on four
+task-held-out DL3DV scenes from distinct chunks. In the preregistration parent
+state, all four scenes had zero references in targeted semantic/location/closure/
+joint/boundary-ranking artifacts; prior use in the broad DL3DV-99 prevalence
+study was allowed. Results are **4/4**: `gaussian_regressor` is whole-model rank
+1 on every scene, 14 module/channel locations are generated per scene, all 70
+location-by-exponent hypotheses are evaluated, and the unique accepted contract
+is `gaussian_regressor|arg0|ch3|L^1`. Thus the prospective study evaluates **280
+complete hypotheses**, every candidate is native exact, and every wrong
+hypothesis is rejected.
+
+This removes a supplied *module path* for this tested interface, but it is not a
+universal whole-program result. Previously validated surrounding contracts remain
+fixed, the scanner's sparse-histogram signature need not characterize every
+physical interface, and scalar/literal carriers remain outside this synthesis.
+Machine evidence: `results/depthsplat_whole_module_joint_summary.json`.
+
 ## Counterexample-guided repair-closure synthesis
 
 The original closure study enumerated a supplied finite grouping space. The
@@ -249,9 +279,7 @@ the combination of:
 - metamorphic unit-orbit auditing of frozen feed-forward 3D reconstruction;
 - runtime localization of mixed-dimensional learned interfaces, including a
   contract-free candidate generator;
-- executable location-by-type contract synthesis inside a declared learned
-  boundary and prospective counterexample-guided repair-closure synthesis on
-  already-typed traces;
+- executable location-by-type contract synthesis inside learned boundaries, plus a prospective DepthSplat whole-model module-to-channel-to-type synthesis that removes one supplied target-module path, and counterexample-guided repair-closure synthesis on already-typed traces;
 - executable physical contracts and fail-closed semantic certificates;
 - minimal/native-preserving repair of released checkpoints when a global gauge
   is the deployment action; and
@@ -263,7 +291,7 @@ paper claims "first" or "novel."
 
 ## Current limitations
 
-- Automatic candidate generation is replicated across three architectures and two location forms. Prospective joint synthesis now spans F4Splat structured output, DepthSplat mixed input, and MVSplat paired residual input/output interfaces. The MVSplat runner receives only a broad predictor scope rather than the exact learned boundary, but the broad scope itself, the residual structural relation, and a fixed previously validated projective literal remain supplied; arbitrary whole-program scope discovery and general source semantics are not solved.
+- Automatic candidate generation is replicated across three architectures and two location forms. Prospective joint synthesis spans F4Splat structured output, DepthSplat mixed input, and MVSplat paired residual input/output interfaces. A separate DepthSplat prospective whole-model study removes the supplied target-module path and recovers the tested module/channel/type on 4/4 scenes from 280 complete hypotheses. This does not establish universal scope discovery: MVSplat still receives a broad predictor scope in its paired study, surrounding contracts remain fixed in the whole-model DepthSplat experiment, and arbitrary source semantics are not solved.
 - Trace-bracket CEGIS removes supplied grouping/subset enumeration on tested already-typed DepthSplat/MVSplat traces, and the MVSplat paired study synthesizes one atomic learned closure together with its locations/type. An end-to-end arbitrary-architecture pipeline that connects whole-model scope discovery, scalar/literal carriers, semantic relations, grouping, and repair without model-specific assumptions is still not established.
 - The internal ABI benchmark injects a realistic class of integration fault; it
   does **not** claim the upstream repositories currently exchange centimeters

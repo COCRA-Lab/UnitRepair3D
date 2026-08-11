@@ -1,8 +1,8 @@
 {
   "metadata": {
     "strict_verifier": {
-      "passed": 54,
-      "total": 54
+      "passed": 55,
+      "total": 55
     },
     "generator": "experiments/build_paper_figures.py",
     "scientific_policy": "derived visualization only; no new model inference, thresholds, scene selection, or acceptance criteria"
@@ -258,8 +258,8 @@
       "files": {
         "pdf": "paper_assets/figures/fig_contract_synthesis_cegis.pdf",
         "png": "paper_assets/figures/fig_contract_synthesis_cegis.png",
-        "pdf_sha256": "284c05c2d96e7a50a06a321dc9dd22e5118bd5018f4a95e115b4de29238321c2",
-        "png_sha256": "08f04a62bab855af8d67db8575ff5bfebb3e69fee75110f0a8e1e56aab658cbb"
+        "pdf_sha256": "db645ded22c48b5d5a4326d41a2185760b553640ad439bd0959ae5278860db3c",
+        "png_sha256": "9571ea37588e95a508ec5ad7817a601694a11f564f4d6cc0c5e573dbc74ebcca"
       },
       "numbers": {
         "joint": {
@@ -291,6 +291,10 @@
           "mvsplat_residual_replication_successes": 4,
           "mvsplat_residual_replication_hypotheses": 120,
           "mvsplat_typed_closed_wrong_interface_rejections": 4,
+          "depthsplat_whole_model_successes": 4,
+          "depthsplat_whole_model_hypotheses": 280,
+          "depthsplat_whole_model_target_rank_max": 1,
+          "depthsplat_whole_model_expected_selection": "gaussian_regressor|arg0|ch3|L^1",
           "prospective_joint_synthesis_total_successes": 12,
           "prospective_joint_synthesis_total_hypotheses": 280
         },

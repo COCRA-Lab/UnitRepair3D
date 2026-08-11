@@ -9,17 +9,17 @@
       "pass": true,
       "observed": {
         "figure_summary": {
-          "passed": 54,
-          "total": 54
+          "passed": 55,
+          "total": 55
         },
         "headline": {
-          "passed": 54,
-          "total": 54
+          "passed": 55,
+          "total": 55
         }
       },
       "expected": {
-        "passed": 54,
-        "total": 54
+        "passed": 55,
+        "total": 55
       }
     },
     {
@@ -213,7 +213,7 @@
       "expected": "12/12 candidate generation; 4/4 ABI replication/model; Depth local max 0; MVS local max <0.02; dev MVS strict gate remains FAIL"
     },
     {
-      "name": "contract-synthesis figure preserves unique F4 development recovery, 12/12 prospective joint-synthesis scenes across F4Splat/DepthSplat/MVSplat, the two semantic-oracle counterexamples, and 8/8 trace-bracket CEGIS closure",
+      "name": "contract-synthesis figure preserves 12/12 cross-architecture joint synthesis, 4/4 DepthSplat whole-model module-to-type synthesis, the two semantic-oracle counterexamples, and 8/8 trace-bracket CEGIS closure",
       "pass": true,
       "observed": {
         "joint": {
@@ -245,6 +245,10 @@
           "mvsplat_residual_replication_successes": 4,
           "mvsplat_residual_replication_hypotheses": 120,
           "mvsplat_typed_closed_wrong_interface_rejections": 4,
+          "depthsplat_whole_model_successes": 4,
+          "depthsplat_whole_model_hypotheses": 280,
+          "depthsplat_whole_model_target_rank_max": 1,
+          "depthsplat_whole_model_expected_selection": "gaussian_regressor|arg0|ch3|L^1",
           "prospective_joint_synthesis_total_successes": 12,
           "prospective_joint_synthesis_total_hypotheses": 280
         },
@@ -275,7 +279,7 @@
           "no_repair_group_or_expected_closure_inputs": true
         }
       },
-      "expected": "joint: F4 dev 25 unique scales|L^1; prospective 12/12 across F4/Depth/MVS over 280 hypotheses; Depth raw k=2 vs semantic k=1 on 4/4; MVS typed-closed wrong I/O rejected on 4/4; CEGIS: 8/8 closed"
+      "expected": "joint: 12/12 across F4/Depth/MVS over 280 hypotheses; whole-model Depth 4/4 over 280 hypotheses with target rank 1; Depth raw k=2 vs semantic k=1 on 4/4; MVS typed-closed wrong I/O rejected on 4/4; CEGIS: 8/8 closed"
     },
     {
       "name": "all ten final figure files exist, are nontrivial, and match recorded hashes",
@@ -366,9 +370,9 @@
           "format": "pdf",
           "path": "paper_assets/figures/fig_contract_synthesis_cegis.pdf",
           "exists": true,
-          "bytes": 26362,
-          "sha256": "284c05c2d96e7a50a06a321dc9dd22e5118bd5018f4a95e115b4de29238321c2",
-          "expected_sha256": "284c05c2d96e7a50a06a321dc9dd22e5118bd5018f4a95e115b4de29238321c2",
+          "bytes": 27516,
+          "sha256": "db645ded22c48b5d5a4326d41a2185760b553640ad439bd0959ae5278860db3c",
+          "expected_sha256": "db645ded22c48b5d5a4326d41a2185760b553640ad439bd0959ae5278860db3c",
           "pass": true
         },
         {
@@ -376,9 +380,9 @@
           "format": "png",
           "path": "paper_assets/figures/fig_contract_synthesis_cegis.png",
           "exists": true,
-          "bytes": 218425,
-          "sha256": "08f04a62bab855af8d67db8575ff5bfebb3e69fee75110f0a8e1e56aab658cbb",
-          "expected_sha256": "08f04a62bab855af8d67db8575ff5bfebb3e69fee75110f0a8e1e56aab658cbb",
+          "bytes": 228331,
+          "sha256": "9571ea37588e95a508ec5ad7817a601694a11f564f4d6cc0c5e573dbc74ebcca",
+          "expected_sha256": "9571ea37588e95a508ec5ad7817a601694a11f564f4d6cc0c5e573dbc74ebcca",
           "pass": true
         }
       ],

@@ -1450,6 +1450,42 @@ def main() -> None:
         checks,
     )
 
+    ds_whole = load(R / "depthsplat_whole_module_joint_summary.json")
+    ds_whole_agg = ds_whole["aggregate"]
+    expected_ds_whole = "gaussian_regressor|arg0|ch3|L^1"
+    check(
+        "Prospectively frozen answer-free DepthSplat whole-model boundary-to-channel-to-type synthesis recovers gaussian_regressor:arg0:ch3:L^1 on 4/4 task-held-out scenes after 280 complete hypotheses, removing the supplied target module path for this tested interface",
+        ds_whole["all_pass"]
+        and ds_whole_agg["scene_searches"] == ds_whole_agg["successful_replications"] == 4
+        and ds_whole_agg["candidate_searches"] == 280
+        and ds_whole_agg["distinct_chunks"] == 4
+        and ds_whole_agg["target_module_rank_max"] == 1
+        and ds_whole_agg["all_candidates_native_exact"]
+        and ds_whole_agg["all_answer_free"]
+        and ds_whole["metadata"]["expected_selection"] == expected_ds_whole
+        and all(row["candidate_count"] == 70 for row in ds_whole["rows"])
+        and all(row["generated_location_count"] == 14 for row in ds_whole["rows"])
+        and all(row["target_module_ranks"] == [1] for row in ds_whole["rows"])
+        and all(row["selected_label"] == expected_ds_whole for row in ds_whole["rows"])
+        and all(row["pass"] and all(row["checks"].values()) for row in ds_whole["rows"]),
+        {
+            "aggregate": ds_whole_agg,
+            "selected_labels": [row["selected_label"] for row in ds_whole["rows"]],
+            "target_module_ranks": [row["target_module_ranks"] for row in ds_whole["rows"]],
+            "generated_location_counts": [row["generated_location_count"] for row in ds_whole["rows"]],
+            "claim_boundary": ds_whole["metadata"]["claim_boundary"],
+        },
+        [
+            "experiments/depthsplat_whole_module_joint_protocol.json",
+            "experiments/depthsplat_whole_module_joint_prereg.json",
+            "experiments/depthsplat_whole_module_joint.py",
+            "experiments/summarize_depthsplat_whole_module_joint.py",
+            "results/depthsplat_whole_module_joint/scene{0,1,2,3}.json",
+            "results/depthsplat_whole_module_joint_summary.json",
+        ],
+        checks,
+    )
+
     passed = sum(x["pass"] for x in checks)
     result = {"status": "PASS" if passed == len(checks) else "FAIL", "passed": passed, "total": len(checks), "checks": checks}
     out = ROOT / args.out

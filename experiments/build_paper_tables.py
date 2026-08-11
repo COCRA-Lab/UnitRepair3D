@@ -68,6 +68,7 @@ def main() -> None:
     ds_joint_rep = load("depthsplat_joint_input_replication_summary.json")
     mvs_residual_dev = load("mvsplat_joint_residual_interface_synthesis.json")
     mvs_residual_rep = load("mvsplat_joint_residual_replication_summary.json")
+    ds_whole = load("depthsplat_whole_module_joint_summary.json")
     dose = load("mvsplat_re10k_default_preprocessor_dose_summary.json")
     cegis = load("trace_bracket_cegis_summary.json")
 
@@ -216,6 +217,11 @@ def main() -> None:
             "mvsplat_paired_residual_replication": {
                 "aggregate": mvs_residual_rep["aggregate"],
                 "rows": mvs_residual_rep["rows"],
+            },
+            "depthsplat_whole_model_replication": {
+                "aggregate": ds_whole["aggregate"],
+                "rows": ds_whole["rows"],
+                "expected_selection": ds_whole["metadata"]["expected_selection"],
             },
         },
         "repository_default_dose_response": dose,
@@ -376,8 +382,9 @@ def main() -> None:
         f"| F4Splat | structured output attribute | {len(joint['generated_reliable_attributes'])} | {len(joint['candidate_exponents'])} | {joint['candidate_count']} | `{joint['selection']['selected_label']}` | {joint_rep['aggregate']['successful_replications']}/4, {joint_rep['aggregate']['candidate_searches']} hypotheses | empirical orbit generates candidates; independent laws select semantics |",
         f"| DepthSplat | mixed input channel | {len(ds_joint['generated_candidate_channels'])} | {len(ds_joint['metadata']['candidate_exponents'])} | {ds_joint['candidate_count']} | `{ds_joint['selection']['selected_label']}` | {ds_joint_rep['aggregate']['successful_replications']}/4, {ds_joint_rep['aggregate']['candidate_searches']} hypotheses | raw anomaly fits L^2 on {ds_joint_rep['aggregate']['raw_empirical_exponent_differs_from_selected_semantic_exponent']}/4; certificate selects L^1 |",
         f"| MVSplat | paired residual input/output inside broad `depth_predictor` scope | 3 input channels × 2 output channels | 5 shared exponents | {mvs_residual_dev['candidate_count']} | `{mvs_residual_dev['selection']['selected_label']}` | {mvs_residual_rep['aggregate']['successful_replications']}/4, {mvs_residual_rep['aggregate']['candidate_searches']} hypotheses | typed-closed wrong output interface rejected by physical laws on {mvs_residual_rep['aggregate']['wrong_typed_closed_but_boundary_rejected_total']}/4 |",
+        f"| DepthSplat whole-model | full runtime model -> mixed input | {ds_whole['rows'][0]['generated_location_count']} generated module/channel locations | 5 exponents | 70/scene | `{ds_whole['metadata']['expected_selection']}` | {ds_whole['aggregate']['successful_replications']}/4, {ds_whole['aggregate']['candidate_searches']} hypotheses | target module rank <= {ds_whole['aggregate']['target_module_rank_max']} on all scenes; supplied target module path removed |",
         "",
-        "All three prospective studies hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input and shows why empirical orbit fitting is not semantic typing; MVSplat starts from only a broad `depth_predictor` scope and jointly synthesizes the learned input location, learned output location, shared exponent, and atomic residual closure. Its wrong `ch1` output interface is typed-closed but physically rejected on every scene, showing that typed closure is also not a semantic oracle.",
+        "The three cross-architecture prospective studies hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input and shows why empirical orbit fitting is not semantic typing; MVSplat starts from only a broad `depth_predictor` scope and jointly synthesizes learned input/output locations, shared exponent, and atomic residual closure. The additional DepthSplat whole-model study removes the supplied target module path for one interface: a full-runtime top-five proposal plus local channel/type search recovers the same semantic contract on 4/4 scenes from 280 hypotheses. This remains scoped because surrounding contracts are fixed.",
         "",
         "## Table 11 — Internal unit-ABI mismatch versus global compensation",
         "",
@@ -591,9 +598,10 @@ def main() -> None:
         f"F4Splat & output attr. & {len(joint['generated_reliable_attributes'])} & {len(joint['candidate_exponents'])} & {joint['candidate_count']} & {joint_rep['aggregate']['successful_replications']}/4 {tex_escape(joint_rep['metadata']['expected_selection'])}, {joint_rep['aggregate']['candidate_searches']} hyp. " + r"\\",
         f"DepthSplat & input ch. & {len(ds_joint['generated_candidate_channels'])} & {len(ds_joint['metadata']['candidate_exponents'])} & {ds_joint['candidate_count']} & {ds_joint_rep['aggregate']['successful_replications']}/4 {tex_escape(ds_joint_rep['metadata']['expected_selection'])}, {ds_joint_rep['aggregate']['candidate_searches']} hyp. " + r"\\",
         f"MVSplat & paired I/O & 6 & 5 & {mvs_residual_dev['candidate_count']} & {mvs_residual_rep['aggregate']['successful_replications']}/4 residual interface, {mvs_residual_rep['aggregate']['candidate_searches']} hyp. " + r"\\",
+        f"DepthSplat & whole-model->input & {ds_whole['rows'][0]['generated_location_count']} & 5 & 70/scene & {ds_whole['aggregate']['successful_replications']}/4 {tex_escape(ds_whole['metadata']['expected_selection'])}, {ds_whole['aggregate']['candidate_searches']} hyp. " + r"\\",
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{Prospective joint physical contract synthesis across three architectures and interface forms. F4Splat recovers an output attribute/type on 4/4 scenes (100 hypotheses); DepthSplat recovers an input channel/type on 4/4 (60 hypotheses), despite raw orbit fitting the selected channel as $L^2$; MVSplat recovers a paired learned residual input/output interface, shared type, and atomic closure from only a broad predictor scope on 4/4 (120 hypotheses). A typed-closed but physically wrong MVSplat output interface is rejected on all four scenes.}",
+        r"\caption{Prospective physical contract synthesis. F4Splat recovers an output attribute/type on 4/4 scenes (100 hypotheses); DepthSplat recovers an input channel/type on 4/4 (60 hypotheses), despite raw orbit fitting the selected channel as $L^2$; MVSplat recovers a paired learned residual input/output interface, shared type, and atomic closure from a broad predictor scope on 4/4 (120 hypotheses). A separate DepthSplat whole-model search removes the supplied target module path and recovers module/channel/type on 4/4 scenes from 280 hypotheses. A typed-closed but physically wrong MVSplat output interface is rejected on all four scenes.}",
         r"\label{tab:joint_contract_synthesis}",
         r"\end{table}",
         "",

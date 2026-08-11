@@ -1,6 +1,6 @@
 # UnitRepair3D — verifier-generated paper tables
 
-Generated only after strict verifier **54/54 PASS**.
+Generated only after strict verifier **55/55 PASS**.
 
 > Counting note: independent physical scenes and repeated model/checkpoint/scale evaluations are reported separately. DL3DV contributes 99 independent scenes and ACID contributes 94 independent scenes; repeated unit actions do not create new scenes.
 
@@ -150,8 +150,9 @@ Candidate generation does not read the target semantic location. Empirical unit 
 | F4Splat | structured output attribute | 5 | 5 | 25 | `scales|L^1` | 4/4, 100 hypotheses | empirical orbit generates candidates; independent laws select semantics |
 | DepthSplat | mixed input channel | 3 | 5 | 15 | `ch3|L^1` | 4/4, 60 hypotheses | raw anomaly fits L^2 on 4/4; certificate selects L^1 |
 | MVSplat | paired residual input/output inside broad `depth_predictor` scope | 3 input channels × 2 output channels | 5 shared exponents | 30 | `in:depth_predictor.refine_unet:ch35|out:depth_predictor.to_disparity:ch0|L^-1` | 4/4, 120 hypotheses | typed-closed wrong output interface rejected by physical laws on 4/4 |
+| DepthSplat whole-model | full runtime model -> mixed input | 14 generated module/channel locations | 5 exponents | 70/scene | `gaussian_regressor|arg0|ch3|L^1` | 4/4, 280 hypotheses | target module rank <= 1 on all scenes; supplied target module path removed |
 
-All three prospective studies hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input and shows why empirical orbit fitting is not semantic typing; MVSplat starts from only a broad `depth_predictor` scope and jointly synthesizes the learned input location, learned output location, shared exponent, and atomic residual closure. Its wrong `ch1` output interface is typed-closed but physically rejected on every scene, showing that typed closure is also not a semantic oracle.
+The three cross-architecture prospective studies hide the expected target from execution and preserve native identity for every candidate. F4Splat tests a structured output boundary; DepthSplat tests a mixed learned input and shows why empirical orbit fitting is not semantic typing; MVSplat starts from only a broad `depth_predictor` scope and jointly synthesizes learned input/output locations, shared exponent, and atomic residual closure. The additional DepthSplat whole-model study removes the supplied target module path for one interface: a full-runtime top-five proposal plus local channel/type search recovers the same semantic contract on 4/4 scenes from 280 hypotheses. This remains scoped because surrounding contracts are fixed.
 
 ## Table 11 — Internal unit-ABI mismatch versus global compensation
 

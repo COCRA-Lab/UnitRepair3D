@@ -388,6 +388,7 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
     joint_rep = load(R / "f4splat_joint_contract_replication_summary.json")
     ds_joint_rep = load(R / "depthsplat_joint_input_replication_summary.json")
     mv_residual_rep = load(R / "mvsplat_joint_residual_replication_summary.json")
+    ds_whole = load(R / "depthsplat_whole_module_joint_summary.json")
     cegis = load(R / "trace_bracket_cegis_summary.json")
 
     attrs = list(joint["generated_reliable_attributes"])
@@ -425,6 +426,8 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
         f"blind: F4 output {joint_rep['aggregate']['successful_replications']}/4; "
         f"Depth input {ds_joint_rep['aggregate']['successful_replications']}/4; "
         f"MVS paired I/O {mv_residual_rep['aggregate']['successful_replications']}/4\n"
+        f"whole-model Depth {ds_whole['aggregate']['successful_replications']}/4, "
+        f"target rank <= {ds_whole['aggregate']['target_module_rank_max']}, {ds_whole['aggregate']['candidate_searches']} hyp.\n"
         f"Depth orbit k=2 -> semantic k=1: {ds_joint_rep['aggregate']['raw_empirical_exponent_differs_from_selected_semantic_exponent']}/4; "
         f"MVS typed-closed wrong I/O rejected: {mv_residual_rep['aggregate']['wrong_typed_closed_but_boundary_rejected_total']}/4",
         transform=ax.transAxes,
@@ -452,7 +455,7 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
     ax.text(0.03, 0.96, "start: zero learned contracts\nno repair_group / expected closure / subset enumeration",
             transform=ax.transAxes, va="top", fontsize=7.2)
 
-    fig.suptitle("Executable contract synthesis: locate/type, then grow complete physical closure", fontsize=10.5, y=0.995)
+    fig.suptitle("Executable contract synthesis: whole-model proposal, locate/type, then close physical interfaces", fontsize=10.5, y=0.995)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     files = save(fig, "fig_contract_synthesis_cegis")
     wrong_accepted = sum(
@@ -476,6 +479,10 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
             "mvsplat_residual_replication_successes": int(mv_residual_rep["aggregate"]["successful_replications"]),
             "mvsplat_residual_replication_hypotheses": int(mv_residual_rep["aggregate"]["candidate_searches"]),
             "mvsplat_typed_closed_wrong_interface_rejections": int(mv_residual_rep["aggregate"]["wrong_typed_closed_but_boundary_rejected_total"]),
+            "depthsplat_whole_model_successes": int(ds_whole["aggregate"]["successful_replications"]),
+            "depthsplat_whole_model_hypotheses": int(ds_whole["aggregate"]["candidate_searches"]),
+            "depthsplat_whole_model_target_rank_max": int(ds_whole["aggregate"]["target_module_rank_max"]),
+            "depthsplat_whole_model_expected_selection": ds_whole["metadata"]["expected_selection"],
             "prospective_joint_synthesis_total_successes": int(
                 joint_rep["aggregate"]["successful_replications"]
                 + ds_joint_rep["aggregate"]["successful_replications"]
@@ -502,8 +509,8 @@ def figure_contract_synthesis() -> tuple[dict, dict]:
 
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 54 or verifier["total"] != 54:
-        raise RuntimeError(f"strict verifier must be exactly 54/54 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 55 or verifier["total"] != 55:
+        raise RuntimeError(f"strict verifier must be exactly 55/55 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
@@ -529,7 +536,7 @@ def main() -> None:
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "54/54",
+        "strict_verifier": "55/55",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

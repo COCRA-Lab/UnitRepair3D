@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "protocol": "experiments/depthsplat_whole_module_joint_protocol.json",
+    "protocol_sha256": "b1d171f910a09c1090eddb7a15334c020a20b106bb038f01ab9c393359939e5c",
+    "expected_preregistration": "experiments/depthsplat_whole_module_joint_prereg.json",
+    "expected_preregistration_sha256": "04311543c89cd82264d0bc0b5adbe888417bbfa6bafe1153b1c583639e02d408",
+    "gpu_runner": "experiments/depthsplat_whole_module_joint.py",
+    "gpu_runner_sha256": "a993c176966e6c13612da2a9417c83dd6eca97134b582ff535cc334f5d77b369",
+    "expected_selection": "gaussian_regressor|arg0|ch3|L^1",
+    "claim_boundary": "This tests prospective whole-model learned-input discovery plus joint channel/type synthesis for one previously validated DepthSplat physical interface while other surrounding contracts remain fixed in a target-free spec. It removes the supplied target module path for this tested interface; it is not arbitrary whole-program semantic inference, scalar/literal discovery, or a claim that every physical interface must have a sparse channel-histogram signature."
+  },
+  "rows": [
+    {
+      "scene_index": 0,
+      "chunk": "000011.torch",
+      "scene": "374ffd0c5ff8e544f588f1da3ce0d5b69dc39ff3af95d7ccec480fe5e533c45e",
+      "target_module_ranks": [
+        1
+      ],
+      "generated_location_count": 14,
+      "candidate_count": 70,
+      "selected_label": "gaussian_regressor|arg0|ch3|L^1",
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "expected_target_hidden_from_runner": true,
+        "top_k_complete": true,
+        "target_module_in_frozen_top_k": true,
+        "target_channel_generated": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_boundary_accepted": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 1,
+      "chunk": "000013.torch",
+      "scene": "41036716da7efda334c1d434c4141d15642e0e02f881a01b6c8c36f8bea64c45",
+      "target_module_ranks": [
+        1
+      ],
+      "generated_location_count": 14,
+      "candidate_count": 70,
+      "selected_label": "gaussian_regressor|arg0|ch3|L^1",
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "expected_target_hidden_from_runner": true,
+        "top_k_complete": true,
+        "target_module_in_frozen_top_k": true,
+        "target_channel_generated": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_boundary_accepted": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 2,
+      "chunk": "000014.torch",
+      "scene": "484c0aca40c1087f196d2caf3c8cb463864c08e60b98326ca02eb6dae8ce4984",
+      "target_module_ranks": [
+        1
+      ],
+      "generated_location_count": 14,
+      "candidate_count": 70,
+      "selected_label": "gaussian_regressor|arg0|ch3|L^1",
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "expected_target_hidden_from_runner": true,
+        "top_k_complete": true,
+        "target_module_in_frozen_top_k": true,
+        "target_channel_generated": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_boundary_accepted": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "scene_index": 3,
+      "chunk": "000042.torch",
+      "scene": "e78f8cebd2bd93d960bfaeac18fac0bb2524f15c44288903cd20b73e599e8a81",
+      "target_module_ranks": [
+        1
+      ],
+      "generated_location_count": 14,
+      "candidate_count": 70,
+      "selected_label": "gaussian_regressor|arg0|ch3|L^1",
+      "checks": {
+        "protocol_hash": true,
+        "scene_identity": true,
+        "expected_target_hidden_from_runner": true,
+        "top_k_complete": true,
+        "target_module_in_frozen_top_k": true,
+        "target_channel_generated": true,
+        "complete_grid": true,
+        "unique_expected_selection": true,
+        "all_candidates_native_exact": true,
+        "selected_typed_closed": true,
+        "selected_boundary_accepted": true,
+        "wrong_candidates_rejected": true
+      },
+      "pass": true
+    }
+  ],
+  "aggregate": {
+    "scene_searches": 4,
+    "successful_replications": 4,
+    "candidate_searches": 280,
+    "distinct_chunks": 4,
+    "target_module_rank_max": 1,
+    "all_candidates_native_exact": true,
+    "all_answer_free": true
+  },
+  "all_pass": true
+}

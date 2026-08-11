@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "passed": 54,
-  "total": 54,
+  "passed": 55,
+  "total": 55,
   "checks": [
     {
       "name": "DepthSplat raw RGB fails 42/42 fixed scene-scale cases",
@@ -1409,7 +1409,7 @@
         },
         "still_manual": [
           "choose trustworthy physical anchors/relations",
-          "discover broad learned scopes themselves and assign semantic physical meaning outside the tested F4Splat-output, DepthSplat-input, and MVSplat paired-residual synthesis scopes",
+          "generalize whole-model learned-boundary discovery beyond the demonstrated DepthSplat interface; MVSplat and arbitrary unseen architectures still require broader validation",
           "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
           "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
         ],
@@ -2987,6 +2987,56 @@
         "experiments/mvsplat_joint_residual_replication.py",
         "results/mvsplat_joint_residual_replication/scene{0,1,2,3}.json",
         "results/mvsplat_joint_residual_replication_summary.json"
+      ]
+    },
+    {
+      "name": "Prospectively frozen answer-free DepthSplat whole-model boundary-to-channel-to-type synthesis recovers gaussian_regressor:arg0:ch3:L^1 on 4/4 task-held-out scenes after 280 complete hypotheses, removing the supplied target module path for this tested interface",
+      "pass": true,
+      "observed": {
+        "aggregate": {
+          "scene_searches": 4,
+          "successful_replications": 4,
+          "candidate_searches": 280,
+          "distinct_chunks": 4,
+          "target_module_rank_max": 1,
+          "all_candidates_native_exact": true,
+          "all_answer_free": true
+        },
+        "selected_labels": [
+          "gaussian_regressor|arg0|ch3|L^1",
+          "gaussian_regressor|arg0|ch3|L^1",
+          "gaussian_regressor|arg0|ch3|L^1",
+          "gaussian_regressor|arg0|ch3|L^1"
+        ],
+        "target_module_ranks": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "generated_location_counts": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "claim_boundary": "This tests prospective whole-model learned-input discovery plus joint channel/type synthesis for one previously validated DepthSplat physical interface while other surrounding contracts remain fixed in a target-free spec. It removes the supplied target module path for this tested interface; it is not arbitrary whole-program semantic inference, scalar/literal discovery, or a claim that every physical interface must have a sparse channel-histogram signature."
+      },
+      "evidence": [
+        "experiments/depthsplat_whole_module_joint_protocol.json",
+        "experiments/depthsplat_whole_module_joint_prereg.json",
+        "experiments/depthsplat_whole_module_joint.py",
+        "experiments/summarize_depthsplat_whole_module_joint.py",
+        "results/depthsplat_whole_module_joint/scene{0,1,2,3}.json",
+        "results/depthsplat_whole_module_joint_summary.json"
       ]
     }
   ]

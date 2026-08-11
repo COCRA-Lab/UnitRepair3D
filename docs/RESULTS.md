@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **54/54 checks pass**.
+Publication snapshot result: **55/55 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -180,6 +180,25 @@ results/mvsplat_joint_residual_replication_summary.json
 ```
 
 Together, the F4Splat, DepthSplat, and MVSplat prospective studies establish **12/12 answer-free joint-synthesis replications over 280 blind hypotheses across three architectures and three interface forms**. DepthSplat shows empirical orbit fitting is not a semantic oracle; MVSplat shows typed closure is not a semantic oracle and additionally synthesizes the atomic learned residual closure. The broad learned scope and fixed projective literal remain supplied in the MVSplat experiment, so arbitrary whole-program boundary discovery, scalar/literal discovery, and zero-annotation semantics are not claimed.
+
+## Prospective whole-model DepthSplat boundary-to-type synthesis
+
+Primary artifacts:
+
+```text
+experiments/depthsplat_whole_module_joint_protocol.json
+experiments/depthsplat_whole_module_joint_prereg.json
+experiments/depthsplat_whole_module_joint.py
+experiments/summarize_depthsplat_whole_module_joint.py
+results/depthsplat_whole_module_joint/scene{0,1,2,3}.json
+results/depthsplat_whole_module_joint_summary.json
+```
+
+This study removes the supplied target module path for one previously validated DepthSplat learned input. The execution runner starts from the **full runtime model**, ranks modules without using module names or semantic contracts, keeps a frozen top five, generates a local channel neighborhood around each module's strongest `L^0` residual anomaly, and crosses every generated location with five integer `L^k` hypotheses. The target semantic contract is absent from the runner; fixed surrounding contracts are stored separately and intentionally exclude the tested `gaussian_regressor` input.
+
+The public preregistration precedes all four held-out results. On four task-held-out scenes from distinct chunks (`000011`, `000013`, `000014`, `000042`), `gaussian_regressor` is whole-model **rank 1 on 4/4**. Each scene generates 14 module/channel locations and evaluates the complete 14×5 grid (**70 hypotheses/scene; 280 total**). All **4/4** uniquely select **`gaussian_regressor|arg0|ch3|L^1`**; all 280 candidates are checkpoint-native exact and all incorrect hypotheses are rejected by the typed/native/RGB certificate.
+
+The held-out criterion is task-specific rather than dataset-naive: these scenes had ordinary DL3DV-99 breadth/raw/compiled results, but zero references in targeted semantic, location, closure, joint-synthesis, first-leak, or boundary-ranking artifacts at freeze time. The claim is correspondingly scoped. This is prospective evidence that a supplied module path can be removed for this interface, **not** universal whole-program semantic inference; surrounding contracts are still fixed and MVSplat whole-model discovery has only retrospective/development evidence.
 
 ## Instant-NuRec positive control
 

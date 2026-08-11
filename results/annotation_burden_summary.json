@@ -197,6 +197,22 @@
       "results/mvsplat_joint_residual_replication_summary.json"
     ]
   },
+  "whole_model_boundary_synthesis_evidence": {
+    "architectures": 1,
+    "model": "DepthSplat",
+    "prospective_task_heldout_scenes": 4,
+    "successful_syntheses": 4,
+    "complete_hypotheses": 280,
+    "distinct_chunks": 4,
+    "target_module_rank_max": 1,
+    "all_candidates_native_exact": true,
+    "all_answer_free": true,
+    "expected_selection": "gaussian_regressor|arg0|ch3|L^1",
+    "removes_supplied_target_module_path": true,
+    "surrounding_contracts_still_fixed": true,
+    "scope": "prospective whole-model module proposal followed by local channel-by-L^k synthesis for one previously validated DepthSplat learned input; not arbitrary whole-program semantic inference",
+    "evidence": "results/depthsplat_whole_module_joint_summary.json"
+  },
   "closure_hypothesis_evidence": {
     "architectures_with_executable_closure_search": 2,
     "initial_real_checkpoint_studies_pass": true,
@@ -245,6 +261,7 @@
       "resolve declared dynamic channel bounds from frozen model attributes",
       "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
       "jointly synthesize location and integer L^k type across F4Splat structured outputs, DepthSplat mixed inputs, and MVSplat paired residual input/output interfaces; the MVSplat study also synthesizes the atomic learned closure inside a broad depth_predictor scope",
+      "for one DepthSplat learned input, remove the supplied target module path by ranking the full runtime model, proposing the frozen top five modules, generating local channel neighborhoods, and jointly certifying module/channel/L^k",
       "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
       "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
       "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
@@ -253,7 +270,7 @@
     ],
     "still_manual": [
       "choose trustworthy physical anchors/relations",
-      "discover broad learned scopes themselves and assign semantic physical meaning outside the tested F4Splat-output, DepthSplat-input, and MVSplat paired-residual synthesis scopes",
+      "generalize whole-model learned-boundary discovery beyond the demonstrated DepthSplat interface; MVSplat and arbitrary unseen architectures still require broader validation",
       "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
       "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions"
     ],
@@ -275,6 +292,8 @@
     "joint_mvsplat_paired_residual_synthesis_4_of_4": true,
     "joint_depthsplat_orbit_fit_is_not_semantic_typing": true,
     "joint_prospective_candidates_native_exact_and_answer_free": true,
+    "whole_model_depthsplat_synthesis_4_of_4": true,
+    "whole_model_claim_remains_scoped": true,
     "closure_replication_is_8_of_8": true,
     "closure_search_rejects_all_improper_candidates": true,
     "closure_search_preserves_native_identity": true,

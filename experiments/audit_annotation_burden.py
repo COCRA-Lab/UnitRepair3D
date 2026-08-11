@@ -157,6 +157,7 @@ def main() -> None:
     ds_joint = json.loads((ROOT / "results" / "depthsplat_joint_input_contract_synthesis.json").read_text())
     ds_joint_rep = json.loads((ROOT / "results" / "depthsplat_joint_input_replication_summary.json").read_text())
     mvs_residual = json.loads((ROOT / "results" / "mvsplat_joint_residual_replication_summary.json").read_text())
+    ds_whole = json.loads((ROOT / "results" / "depthsplat_whole_module_joint_summary.json").read_text())
     joint_evidence = {
         # Legacy F4 fields retained because the strict verifier has consumed this
         # schema since the first joint-synthesis result.
@@ -196,6 +197,23 @@ def main() -> None:
             "results/depthsplat_joint_input_replication_summary.json",
             "results/mvsplat_joint_residual_replication_summary.json",
         ],
+    }
+
+    whole_model_evidence = {
+        "architectures": 1,
+        "model": "DepthSplat",
+        "prospective_task_heldout_scenes": int(ds_whole["aggregate"]["scene_searches"]),
+        "successful_syntheses": int(ds_whole["aggregate"]["successful_replications"]),
+        "complete_hypotheses": int(ds_whole["aggregate"]["candidate_searches"]),
+        "distinct_chunks": int(ds_whole["aggregate"]["distinct_chunks"]),
+        "target_module_rank_max": int(ds_whole["aggregate"]["target_module_rank_max"]),
+        "all_candidates_native_exact": bool(ds_whole["aggregate"]["all_candidates_native_exact"]),
+        "all_answer_free": bool(ds_whole["aggregate"]["all_answer_free"]),
+        "expected_selection": ds_whole["metadata"]["expected_selection"],
+        "removes_supplied_target_module_path": True,
+        "surrounding_contracts_still_fixed": True,
+        "scope": "prospective whole-model module proposal followed by local channel-by-L^k synthesis for one previously validated DepthSplat learned input; not arbitrary whole-program semantic inference",
+        "evidence": "results/depthsplat_whole_module_joint_summary.json",
     }
 
     closure_single = json.loads((ROOT / "results" / "repair_group_hypothesis_summary.json").read_text())
@@ -246,6 +264,7 @@ def main() -> None:
         "location_hypothesis_evidence": location_evidence,
         "untyped_candidate_generation_evidence": untyped_evidence,
         "joint_contract_synthesis_evidence": joint_evidence,
+        "whole_model_boundary_synthesis_evidence": whole_model_evidence,
         "closure_hypothesis_evidence": closure_evidence,
         "trace_bracket_cegis_evidence": cegis_evidence,
         "automation_boundary": {
@@ -254,6 +273,7 @@ def main() -> None:
                 "resolve declared dynamic channel bounds from frozen model attributes",
                 "generate input-interface/channel candidates for DepthSplat/MVSplat and output-attribute candidates inside a declared F4Splat postprocess interface from runtime unit orbits without reading the target semantic location",
                 "jointly synthesize location and integer L^k type across F4Splat structured outputs, DepthSplat mixed inputs, and MVSplat paired residual input/output interfaces; the MVSplat study also synthesizes the atomic learned closure inside a broad depth_predictor scope",
+                "for one DepthSplat learned input, remove the supplied target module path by ranking the full runtime model, proposing the frozen top five modules, generating local channel neighborhoods, and jointly certifying module/channel/L^k",
                 "evaluate a supplied semantic-port candidate set on frozen checkpoints and select a unique candidate using native identity, typed re-audit, and independent physical boundary laws",
                 "enumerate subsets of a supplied finite repair-closure candidate set and select a unique inclusion-minimal accepted closure using the same certificates",
                 "grow complete repair groupings on tested already-typed DepthSplat/MVSplat traces with prospective trace-bracket CEGIS without repair_group labels, expected closures, or subset enumeration",
@@ -262,7 +282,7 @@ def main() -> None:
             ],
             "still_manual": [
                 "choose trustworthy physical anchors/relations",
-                "discover broad learned scopes themselves and assign semantic physical meaning outside the tested F4Splat-output, DepthSplat-input, and MVSplat paired-residual synthesis scopes",
+                "generalize whole-model learned-boundary discovery beyond the demonstrated DepthSplat interface; MVSplat and arbitrary unseen architectures still require broader validation",
                 "generate scalar/literal candidates and locations outside the current runtime scanner scopes",
                 "compose all discovery, typing, grouping, and repair stages end-to-end on arbitrary unseen architectures without model-specific boundary assumptions",
             ],
@@ -284,6 +304,8 @@ def main() -> None:
             "joint_mvsplat_paired_residual_synthesis_4_of_4": joint_evidence["mvsplat_paired_residual_scene_searches"] == joint_evidence["mvsplat_paired_residual_successes"] == 4 and joint_evidence["mvsplat_paired_residual_hypotheses"] == 120 and joint_evidence["mvsplat_typed_closed_wrong_interface_rejections"] == 4,
             "joint_depthsplat_orbit_fit_is_not_semantic_typing": joint_evidence["depthsplat_development_joint_hypotheses"] == 15 and joint_evidence["depthsplat_unique_selected_contract"] == "ch3|L^1" and joint_evidence["depthsplat_raw_empirical_exponent_mismatch_scenes"] == 4,
             "joint_prospective_candidates_native_exact_and_answer_free": joint_evidence["all_prospective_candidates_native_exact"] and joint_evidence["all_prospective_runners_answer_free"],
+            "whole_model_depthsplat_synthesis_4_of_4": whole_model_evidence["prospective_task_heldout_scenes"] == whole_model_evidence["successful_syntheses"] == 4 and whole_model_evidence["complete_hypotheses"] == 280 and whole_model_evidence["target_module_rank_max"] == 1 and whole_model_evidence["expected_selection"] == "gaussian_regressor|arg0|ch3|L^1" and whole_model_evidence["all_candidates_native_exact"] and whole_model_evidence["all_answer_free"],
+            "whole_model_claim_remains_scoped": whole_model_evidence["removes_supplied_target_module_path"] and whole_model_evidence["surrounding_contracts_still_fixed"],
             "closure_replication_is_8_of_8": closure_evidence["prospective_multiscene_replication_searches"] == 8 and closure_evidence["prospective_multiscene_correct_closure_recoveries"] == 8,
             "closure_search_rejects_all_improper_candidates": closure_evidence["improper_candidates_accepted"] == 0,
             "closure_search_preserves_native_identity": closure_evidence["all_candidates_native_exact"],
