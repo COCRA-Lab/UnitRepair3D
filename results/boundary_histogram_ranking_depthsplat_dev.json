@@ -1,0 +1,844 @@
+{
+  "metadata": {
+    "role": "retrospective development replay; not prospective evidence",
+    "algorithm": "experiments/replay_boundary_histogram_ranking.py",
+    "algorithm_sha256": "7720f784443bc80517b09b3859995ec590fe057f4ea4648ac276d1da74d528ea",
+    "source_scan": "results/untyped_interface_scan_depthsplat_gaussian_dev_full.json",
+    "source_scan_sha256": "be418cfa2c5bd8003cc4cd75dce70b395a5306172b86db7c0b04ab49170abb0f",
+    "source_scan_role": "candidate generation only; empirical exponents are not semantic type certificates",
+    "captured_modules": 558,
+    "stored_modules": 558,
+    "reads_semantic_contracts": false,
+    "reads_expected_module": false,
+    "reads_expected_channel": false,
+    "reads_expected_exponent": false,
+    "score_requires_reliable_exponent": false,
+    "score_uses_module_name": false,
+    "claim_boundary": "development-only module candidate ranking from an existing full runtime scan; no semantic type or repair is certified"
+  },
+  "ranked_candidates": [
+    {
+      "execution_index": 550,
+      "module_path": "gaussian_regressor",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        101,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 100,
+        "2": 1
+      },
+      "reliable_exponent_counts": {
+        "0": 100
+      },
+      "boundary_histogram_score": 5.0307445222079386,
+      "score_diagnostics": {
+        "channels": 101,
+        "dominant_exponent": 0,
+        "dominant_channels": 100,
+        "minority_channels": 1,
+        "dominant_fraction": 0.9900990099009901,
+        "mean_exponent_disagreement": 2.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 446,
+      "module_path": "depth_predictor.upsampler.concat_projects.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        353,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 352
+      },
+      "reliable_exponent_counts": {
+        "-1": 1,
+        "0": 352
+      },
+      "boundary_histogram_score": 4.056761715969317,
+      "score_diagnostics": {
+        "channels": 353,
+        "dominant_exponent": 0,
+        "dominant_channels": 352,
+        "minority_channels": 1,
+        "dominant_fraction": 0.9971671388101983,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 475,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.skip_add.activation_post_process",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "0": 47,
+        "1": 1
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 2.6414041779879853,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 47,
+        "minority_channels": 1,
+        "dominant_fraction": 0.9791666666666666,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 480,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.out_conv",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        128,
+        224
+      ],
+      "best_fit_exponent_counts": {
+        "0": 46,
+        "1": 2
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 2.5852040890946237,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 46,
+        "minority_channels": 2,
+        "dominant_fraction": 0.9583333333333334,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 492,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet1.out_conv",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 1,
+        "0": 45,
+        "1": 2
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 2.5290040002012626,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 45,
+        "minority_channels": 3,
+        "dominant_fraction": 0.9375,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 493,
+      "module_path": "depth_predictor.upsampler.scratch.output_conv",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 45,
+        "1": 3
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 2.5290040002012626,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 45,
+        "minority_channels": 3,
+        "dominant_fraction": 0.9375,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 495,
+      "module_path": "depth_predictor.upsampler.scratch.output_conv.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        24,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 21,
+        "1": 3
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 1.9522603647574663,
+      "score_diagnostics": {
+        "channels": 24,
+        "dominant_exponent": 0,
+        "dominant_channels": 21,
+        "minority_channels": 3,
+        "dominant_fraction": 0.875,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 497,
+      "module_path": "depth_predictor.upsampler.scratch.output_conv.3",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        16,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 3,
+        "0": 13
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 1.5956149961028716,
+      "score_diagnostics": {
+        "channels": 16,
+        "dominant_exponent": 0,
+        "dominant_channels": 13,
+        "minority_channels": 3,
+        "dominant_fraction": 0.8125,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 1.0
+      }
+    },
+    {
+      "execution_index": 474,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit1.skip_add.activation_post_process",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 2,
+        "0": 42,
+        "1": 4
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 1.5736024890141187,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 42,
+        "minority_channels": 6,
+        "dominant_fraction": 0.875,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.6666666666666666
+      }
+    },
+    {
+      "execution_index": 557,
+      "module_path": "gaussian_head.2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 29,
+        "1": 6,
+        "2": 2
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 1.1560138837751466,
+      "score_diagnostics": {
+        "channels": 37,
+        "dominant_exponent": 0,
+        "dominant_channels": 29,
+        "minority_channels": 8,
+        "dominant_fraction": 0.7837837837837838,
+        "mean_exponent_disagreement": 1.25,
+        "sparse_factor": 0.5
+      }
+    },
+    {
+      "execution_index": 498,
+      "module_path": "depth_predictor.upsampler.scratch.output_conv.4",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        16,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 6,
+        "0": 10
+      },
+      "reliable_exponent_counts": {
+        "0": 1
+      },
+      "boundary_histogram_score": 0.8182641005655752,
+      "score_diagnostics": {
+        "channels": 16,
+        "dominant_exponent": 0,
+        "dominant_channels": 10,
+        "minority_channels": 6,
+        "dominant_fraction": 0.625,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.6666666666666666
+      }
+    },
+    {
+      "execution_index": 496,
+      "module_path": "depth_predictor.upsampler.scratch.output_conv.2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        24,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 15,
+        "0": 7,
+        "1": 2
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.7139714220351628,
+      "score_diagnostics": {
+        "channels": 24,
+        "dominant_exponent": -1,
+        "dominant_channels": 15,
+        "minority_channels": 9,
+        "dominant_fraction": 0.625,
+        "mean_exponent_disagreement": 1.2222222222222223,
+        "sparse_factor": 0.4444444444444444
+      }
+    },
+    {
+      "execution_index": 478,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit2.conv2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-2": 2,
+        "-1": 11,
+        "0": 34,
+        "2": 1
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.6261108545724271,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 34,
+        "minority_channels": 14,
+        "dominant_fraction": 0.7083333333333334,
+        "mean_exponent_disagreement": 1.2142857142857142,
+        "sparse_factor": 0.2857142857142857
+      }
+    },
+    {
+      "execution_index": 489,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet1.resConfUnit2.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        128,
+        224
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 11,
+        "0": 32,
+        "1": 5
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.44960071114689104,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 32,
+        "minority_channels": 16,
+        "dominant_fraction": 0.6666666666666666,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.25
+      }
+    },
+    {
+      "execution_index": 556,
+      "module_path": "gaussian_head.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        37,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 22,
+        "1": 14,
+        "2": 1
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.4186989889690691,
+      "score_diagnostics": {
+        "channels": 37,
+        "dominant_exponent": 0,
+        "dominant_channels": 22,
+        "minority_channels": 15,
+        "dominant_fraction": 0.5945945945945946,
+        "mean_exponent_disagreement": 1.0666666666666667,
+        "sparse_factor": 0.26666666666666666
+      }
+    },
+    {
+      "execution_index": 477,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit2.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 12,
+        "0": 29,
+        "1": 7
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.3431163321910484,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 29,
+        "minority_channels": 19,
+        "dominant_fraction": 0.6041666666666666,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.21052631578947367
+      }
+    },
+    {
+      "execution_index": 472,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit1.conv1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-2": 3,
+        "-1": 23,
+        "0": 16,
+        "1": 5,
+        "2": 1
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "boundary_histogram_score": 0.24591160839079132,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": -1,
+        "dominant_channels": 23,
+        "minority_channels": 25,
+        "dominant_fraction": 0.4791666666666667,
+        "mean_exponent_disagreement": 1.28,
+        "sparse_factor": 0.16
+      }
+    },
+    {
+      "execution_index": 473,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit1.conv2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-2": 2,
+        "-1": 20,
+        "0": 24,
+        "1": 1,
+        "2": 1
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.24446203338598566,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 24,
+        "minority_channels": 24,
+        "dominant_fraction": 0.5,
+        "mean_exponent_disagreement": 1.125,
+        "sparse_factor": 0.16666666666666666
+      }
+    },
+    {
+      "execution_index": 448,
+      "module_path": "depth_predictor.upsampler.scratch.layer2_rn",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        192,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 46,
+        "0": 146
+      },
+      "reliable_exponent_counts": {
+        "0": 19
+      },
+      "boundary_histogram_score": 0.2412054141864069,
+      "score_diagnostics": {
+        "channels": 192,
+        "dominant_exponent": 0,
+        "dominant_channels": 146,
+        "minority_channels": 46,
+        "dominant_fraction": 0.7604166666666666,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.08695652173913043
+      }
+    },
+    {
+      "execution_index": 470,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet2.resConfUnit1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "-1": 24,
+        "0": 24
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "boundary_histogram_score": 0.22480035557344552,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 24,
+        "minority_channels": 24,
+        "dominant_fraction": 0.5,
+        "mean_exponent_disagreement": 1.0,
+        "sparse_factor": 0.16666666666666666
+      }
+    },
+    {
+      "execution_index": 490,
+      "module_path": "depth_predictor.upsampler.scratch.refinenet1.resConfUnit2.conv2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        48,
+        128,
+        224
+      ],
+      "best_fit_exponent_counts": {
+        "-2": 1,
+        "-1": 23,
+        "0": 23,
+        "1": 1
+      },
+      "reliable_exponent_counts": {
+        "-1": 1
+      },
+      "boundary_histogram_score": 0.21272489425405464,
+      "score_diagnostics": {
+        "channels": 48,
+        "dominant_exponent": 0,
+        "dominant_channels": 23,
+        "minority_channels": 25,
+        "dominant_fraction": 0.4791666666666667,
+        "mean_exponent_disagreement": 1.04,
+        "sparse_factor": 0.16
+      }
+    },
+    {
+      "execution_index": 553,
+      "module_path": "gaussian_regressor.2",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "-2": 5,
+        "-1": 9,
+        "0": 31,
+        "1": 16,
+        "2": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 1
+      },
+      "boundary_histogram_score": 0.19792195887503547,
+      "score_diagnostics": {
+        "channels": 64,
+        "dominant_exponent": 0,
+        "dominant_channels": 31,
+        "minority_channels": 33,
+        "dominant_fraction": 0.484375,
+        "mean_exponent_disagreement": 1.2424242424242424,
+        "sparse_factor": 0.12121212121212122
+      }
+    },
+    {
+      "execution_index": 552,
+      "module_path": "gaussian_regressor.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 19,
+        "1": 18,
+        "2": 27
+      },
+      "reliable_exponent_counts": {},
+      "boundary_histogram_score": 0.17547518264780942,
+      "score_diagnostics": {
+        "channels": 64,
+        "dominant_exponent": 2,
+        "dominant_channels": 27,
+        "minority_channels": 37,
+        "dominant_fraction": 0.421875,
+        "mean_exponent_disagreement": 1.5135135135135136,
+        "sparse_factor": 0.10810810810810811
+      }
+    },
+    {
+      "execution_index": 554,
+      "module_path": "gaussian_head",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        164,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 103,
+        "1": 56,
+        "2": 5
+      },
+      "reliable_exponent_counts": {
+        "0": 100
+      },
+      "boundary_histogram_score": 0.15420172123659917,
+      "score_diagnostics": {
+        "channels": 164,
+        "dominant_exponent": 0,
+        "dominant_channels": 103,
+        "minority_channels": 61,
+        "dominant_fraction": 0.6280487804878049,
+        "mean_exponent_disagreement": 1.0819672131147542,
+        "sparse_factor": 0.06557377049180328
+      }
+    },
+    {
+      "execution_index": 0,
+      "module_path": "depth_predictor",
+      "input_port": "arg0",
+      "shape": [
+        1,
+        2,
+        3,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 2
+      },
+      "reliable_exponent_counts": {
+        "0": 2
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 2,
+        "dominant_exponent": 0,
+        "dominant_channels": 2,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    },
+    {
+      "execution_index": 1,
+      "module_path": "depth_predictor.backbone",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        3,
+        256,
+        448
+      ],
+      "best_fit_exponent_counts": {
+        "0": 3
+      },
+      "reliable_exponent_counts": {
+        "0": 3
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 3,
+        "dominant_exponent": 0,
+        "dominant_channels": 3,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    },
+    {
+      "execution_index": 3,
+      "module_path": "depth_predictor.backbone.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        128,
+        224
+      ],
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 64,
+        "dominant_exponent": 0,
+        "dominant_channels": 64,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    },
+    {
+      "execution_index": 21,
+      "module_path": "depth_predictor.backbone.layer2.0.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        96,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "0": 96
+      },
+      "reliable_exponent_counts": {
+        "0": 96
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 96,
+        "dominant_exponent": 0,
+        "dominant_channels": 96,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    },
+    {
+      "execution_index": 37,
+      "module_path": "depth_predictor.backbone.layer3.0.norm1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        128,
+        32,
+        56
+      ],
+      "best_fit_exponent_counts": {
+        "0": 128
+      },
+      "reliable_exponent_counts": {
+        "0": 128
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 128,
+        "dominant_exponent": 0,
+        "dominant_channels": 128,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    },
+    {
+      "execution_index": 55,
+      "module_path": "depth_predictor.mv_pyramid.stages.1.1",
+      "input_port": "arg0",
+      "shape": [
+        2,
+        64,
+        64,
+        112
+      ],
+      "best_fit_exponent_counts": {
+        "0": 64
+      },
+      "reliable_exponent_counts": {
+        "0": 64
+      },
+      "boundary_histogram_score": 0.0,
+      "score_diagnostics": {
+        "channels": 64,
+        "dominant_exponent": 0,
+        "dominant_channels": 64,
+        "minority_channels": 0,
+        "dominant_fraction": 1.0,
+        "mean_exponent_disagreement": 0.0
+      }
+    }
+  ],
+  "deduplicated_count": 58
+}
