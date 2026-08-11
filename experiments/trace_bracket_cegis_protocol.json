@@ -1,0 +1,116 @@
+{
+  "name": "Prospective trace-bracket CEGIS physical repair closure synthesis",
+  "status": "frozen after an explicitly retrospective 8-artifact algorithm replay and before any trace-bracket CEGIS model inference on these eight scenes",
+  "date": "2026-08-11",
+  "algorithm": {
+    "path": "src/trace_bracket.py",
+    "sha256": "083d98811224929c7ba8d3c0439fe6540c87ebc6069de222b28ce06c9f6faa42",
+    "rule": "earliest failed typed output + nearest preceding reliable dimensionful typed input(s) at the latest execution index form one atomic complete-interface bracket; add all attached semantic contracts; fail closed on ambiguity, missing upstream input, unknown contract, no progress, or iteration-budget exhaustion",
+    "retrospective_development_evidence": "results/trace_bracket_closure_replay.json",
+    "retrospective_role_only": true,
+    "retrospective_development_sha256": "b81a17ad03558a5d17e2892b1ebc1e653cd14859485e6b33c80999a5c39cca20"
+  },
+  "selection_rule": "Starting from the frozen 99-scene DL3DV manifest order, exclude the original seven 21-scene chunks (000021/000041/000009/000043/000019/000002/000025) and every chunk used by prior targeted semantic-port, repair-closure, untyped-candidate, internal-ABI, or joint-synthesis development/replication (000034/000015/000022/000000/000032/000035/000044/000012/000017/000036). Take the next eight remaining manifest chunks in order: 000006, 000039, 000028, 000005, 000033, 000014, 000013, 000026; within each take the lexicographically first scene using only manifest/index metadata. Allocate the first four to DepthSplat and the next four to MVSplat. No model output is used for this selection. These scenes belong to the pre-existing 99-scene breadth cohort but are outside the original 21-scene cohort and outside every prior targeted method-search protocol.",
+  "scenes": {
+    "depthsplat": [
+      {
+        "chunk": "000006.torch",
+        "scene": "1da888bdedfc9629c0fa9f82cf3f5d96f8103baee0ff64d9311aea1224a9f2ae",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      },
+      {
+        "chunk": "000039.torch",
+        "scene": "d9f4c746e6fa456323601b8ca05357c5585d34663c765107d901b4fd929d784b",
+        "official_context_indices": [
+          4,
+          49
+        ]
+      },
+      {
+        "chunk": "000028.torch",
+        "scene": "9cbc5548643ca9cfe797f871bac58bccd02f0510c49b7cb3697b38dfd780a508",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      },
+      {
+        "chunk": "000005.torch",
+        "scene": "183dd248f6a86e07c5adf9de8ee2d0abe45b1216331c03678e89634c2e9b1c7f",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      }
+    ],
+    "mvsplat": [
+      {
+        "chunk": "000033.torch",
+        "scene": "b6d1134cb03c855d246f916beaa2d3d01290cf47937a5176011ff39b850ec615",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      },
+      {
+        "chunk": "000014.torch",
+        "scene": "457e9a1ae777b0c72be723aaeec971b39cc6d5d413d922f981ec9785395f7ca9",
+        "official_context_indices": [
+          5,
+          49
+        ]
+      },
+      {
+        "chunk": "000013.torch",
+        "scene": "3bb894d1933f3081134ad2d40e54de5f0636bd8b502b0a8561873bb63b0dce85",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      },
+      {
+        "chunk": "000026.torch",
+        "scene": "918c8dad730c3b804306c5da8486124be4aa0612e85fb825338fd350c912e1b0",
+        "official_context_indices": [
+          0,
+          49
+        ]
+      }
+    ]
+  },
+  "unit_scales": [
+    0.25,
+    0.5,
+    2.0,
+    4.0
+  ],
+  "typed_semantic_gap_threshold": 0.05,
+  "semantic_input_policy": "Use the already validated ModuleContract locations and L^k exponents, but ignore every repair_group value. Established nonzero-dimensional literal contracts remain enabled in every iteration as in the prior frozen closure study.",
+  "search_policy": "Start with zero learned module contracts. Do not enumerate closure subsets. After each failed full certificate, generate exactly one structural trace bracket and add its attached contract names atomically. No expected final contract names are stored in this protocol or read by the runner.",
+  "max_iterations": 4,
+  "thresholds": {
+    "depthsplat": {
+      "rendered_rgb_mae_lt": 0.002,
+      "depth_rel_l2_after_undo_lt": 0.01,
+      "means_rel_l2_after_undo_lt": 0.01,
+      "covariance_rel_l2_after_undo_lt": 0.03,
+      "source": "experiments/repair_group_hypothesis_prereg.json; unchanged"
+    },
+    "mvsplat": {
+      "rendered_rgb_mae_lt": 0.005,
+      "depth_rel_l2_after_undo_lt": 0.02,
+      "means_rel_l2_after_undo_lt": 0.02,
+      "covariance_rel_l2_after_undo_lt": 0.03,
+      "source": "experiments/repair_group_hypothesis_prereg.json; unchanged"
+    }
+  },
+  "acceptance": {
+    "per_scene": "CEGIS must reach a full native-identity + typed-closure + RGB/depth/means/covariance certificate within the frozen iteration budget without ambiguity, unknown contracts, subset enumeration, or repair_group access.",
+    "aggregate": "8/8 search-held-out scene/model runs close successfully; preserve every trajectory and any failure without changing algorithm, scenes, iteration budget, scales, semantics, or thresholds.",
+    "no_expected_closure_comparison": "Success is certificate closure itself. The protocol intentionally contains no expected final contract set; any post-hoc comparison to earlier human-defined closures is descriptive only."
+  },
+  "claim_boundary": "If successful, this supports automatic repair grouping/partition synthesis from already-typed execution traces for the tested DepthSplat/MVSplat interfaces. It does not by itself discover semantic port locations or L^k types; those are attacked separately by runtime candidate generation and joint contract synthesis."
+}
