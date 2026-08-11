@@ -2,7 +2,7 @@
 
 **Executable physical types for auditing and repairing frozen feed-forward 3D reconstruction.**
 
-UnitRepair3D treats passive changes of world length unit as a metamorphic test for frozen 3D reconstruction systems. `UnitTrace` measures scale-orbit behavior at typed intermediate boundaries; `UnitRepair` compiles checkpoint-reference-unit conversions around dimensionful learned interfaces, scalar carriers, and literals without retraining or editing checkpoint weights. At the checkpoint-native unit (`a = 1`), every compiled conversion is the identity by construction.
+UnitRepair3D treats **world gauge as a software ABI** for frozen feed-forward 3D reconstruction. Passive changes of world length unit provide executable metamorphic probes of that ABI. `UnitTrace` measures scale-orbit behavior at typed intermediate boundaries; `UnitRepair` compiles checkpoint-reference-unit conversions around dimensionful learned interfaces, scalar carriers, and literals without retraining or editing checkpoint weights. At the checkpoint-native unit (`a = 1`), every compiled conversion is the identity by construction.
 
 <p align="center">
   <img src="paper_assets/figures/fig_dl3dv99_raw_vs_compiled.png" width="760" alt="Raw versus compiled passive-unit error on 99 DL3DV scenes">
@@ -32,7 +32,9 @@ Large datasets, released model checkpoints, and third-party source trees are del
 | Native NVS preservation | DepthSplat + MVSplat, 1008 novel targets/model | every model tensor, pixel, PSNR and SSIM value unchanged at native unit |
 | Contract-free interface discovery | 12 blind replication searches, 3 architectures | 12/12 automatic candidate searches succeed: input channels for DepthSplat/MVSplat and output attributes for F4Splat, without reading the target semantic location |
 | Internal unit-ABI mismatch | DepthSplat + MVSplat, meter/centimeter fault | local link dominates frozen global-scale compensation; DepthSplat exact, MVSplat strict 1e-5 gate remains negative |
-| Strict executable claim ledger | committed artifacts | 45/45 checks pass |
+| Real repository configuration ABI | MVSplat released RE10K checkpoint, 2 real RE10K sequences | repo-default baseline normalization changes the released mapping materially on 1/2 sequences; compiler restores 2/2 to <4e-5 RGB MAE, with no monotonic GT-quality claim |
+| World-gauge convention ecosystem | 6 pre-existing pinned 3D repositories | 6/6 contain explicit source-level world-scale conventions; dynamic unit evidence exists for 5/6, PF3Plat remains static-only |
+| Strict executable claim ledger | committed artifacts | 47/47 checks pass |
 
 The ACID raw-RGB prevalence preregistration is intentionally preserved as a **negative result** for the posed models: DepthSplat exceeds the frozen `0.01` raw-RGB threshold in 123/188 cases and MVSplat in 130/188, below the preregistered 90% prevalence gate. The post-hoc typed-geometry analysis does not relabel those cases; it shows that small RGB drift can coexist with large depth/mean/covariance unit-law error. See `paper_assets/figures/fig_acid_visual_vs_geometry.png` and the frozen JSON artifacts.
 
@@ -54,7 +56,7 @@ Expected top-level outcomes:
 
 ```text
 79 passed
-headline claims: 45 / 45
+headline claims: 47 / 47
 paper figure verification: 7 / 7
 ```
 
@@ -112,7 +114,7 @@ This rebuilds the tables/figures and re-runs their integrity verifier. The quant
 
 ## Claim boundary
 
-UnitRepair3D does **not** claim arbitrary source-code semantic inference, zero annotation, universal correctness for all reconstruction systems, metric-scale estimation, or that projective geometry is intrinsically unit-incorrect. Current candidate generation and atomic repair grouping are model/source-informed; once a trustworthy finite candidate space is supplied, candidate evaluation, typed closure checking, inclusion-minimal selection, and ambiguity rejection are executable.
+UnitRepair3D does **not** claim arbitrary source-code semantic inference, zero annotation, universal correctness for all reconstruction systems, metric-scale estimation, or that projective geometry is intrinsically unit-incorrect. Current candidate-location generation is automatic on the replicated DepthSplat/MVSplat input-channel and F4Splat structured-output scopes, but semantic physical typing, complete structured method-boundary discovery, scalar/literal discovery, and atomic repair-group proposal are not yet universal. Once a trustworthy finite hypothesis space is available, candidate evaluation, typed closure checking, inclusion-minimal selection, and ambiguity rejection are executable.
 
 The native NVS experiment is a checkpoint-preservation test, not a quality-improvement claim. Repeated scale/checkpoint evaluations are never relabeled as independent physical scenes.
 

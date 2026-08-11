@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "protocol": "experiments/mvsplat_re10k_default_preprocessor_abi_protocol.json",
+    "protocol_sha256": "f02bdeebc3ecbd59790a6bd15fda6fe1e49d7ef6f62fc0761d8c91a36d52ae9d",
+    "independent_real_re10k_sequences": 2,
+    "upstream_default_config": "third_party/mvsplat/config/dataset/re10k.yaml",
+    "official_experiment_config": "third_party/mvsplat/config/experiment/re10k.yaml",
+    "upstream_dataset_implementation": "third_party/mvsplat/src/dataset/dataset_re10k.py",
+    "claim_boundary": "This is a real configuration-compatibility surface inside the pinned MVSplat repository, not a claim that the upstream project contains a bug: the official released experiment intentionally overrides the dataset default. The experiment tests what happens when independently reused repository preprocessing and checkpoint configuration are composed without honoring that override."
+  },
+  "mixed_confirmatory_outcome": {
+    "unit_ratio_matches_baseline": 2,
+    "repo_default_material_raw_rgb": 1,
+    "compiled_mapping_recovery": 2,
+    "total": 2,
+    "raw_material_gate_is_not_universal": true
+  },
+  "continuous_mapping": {
+    "baselines": [
+      2.0000720024108887,
+      0.9875903129577637
+    ],
+    "raw_rgb_mae": [
+      0.025220734998583794,
+      0.0005749994306825101
+    ],
+    "compiled_rgb_mae": [
+      3.7977330066496506e-05,
+      3.926998397218995e-05
+    ],
+    "raw_geometry_max_rel_l2": [
+      0.9477011561393738,
+      0.016007354483008385
+    ],
+    "compiled_geometry_max_rel_l2": [
+      0.00106617936398834,
+      0.0002213796688010916
+    ],
+    "raw_to_compiled_geometry_improvement": [
+      888.8759135181856,
+      72.3072474075788
+    ]
+  },
+  "gt_quality": {
+    "raw_psnr_delta_db": [
+      0.31133270263671875,
+      0.0030727386474609375
+    ],
+    "compiled_psnr_delta_db": [
+      0.00019073486328125,
+      -0.000461578369140625
+    ],
+    "raw_ssim_delta": [
+      -0.003926873207092285,
+      -8.803606033325195e-05
+    ],
+    "compiled_ssim_delta": [
+      1.5079975128173828e-05,
+      -6.556510925292969e-07
+    ],
+    "monotonic_quality_improvement_claim_supported": false,
+    "interpretation": "the target claim is released-checkpoint physical/mapping compatibility, not monotonic GT quality improvement"
+  },
+  "rows": [
+    {
+      "scene": "000c3ab189999a83",
+      "baseline": 2.0000720024108887,
+      "raw_rgb_mae": 0.025220734998583794,
+      "compiled_rgb_mae": 3.7977330066496506e-05,
+      "raw_material": true,
+      "compiled_recovers": true,
+      "raw_psnr_delta_db": 0.31133270263671875,
+      "raw_ssim_delta": -0.003926873207092285
+    },
+    {
+      "scene": "6ca4076fadf3200e",
+      "baseline": 0.9875903129577637,
+      "raw_rgb_mae": 0.0005749994306825101,
+      "compiled_rgb_mae": 3.926998397218995e-05,
+      "raw_material": false,
+      "compiled_recovers": true,
+      "raw_psnr_delta_db": 0.0030727386474609375,
+      "raw_ssim_delta": -8.803606033325195e-05
+    }
+  ],
+  "all_integrity_checks_pass": true
+}

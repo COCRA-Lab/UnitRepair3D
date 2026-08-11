@@ -1038,6 +1038,64 @@ def main() -> None:
         checks,
     )
 
+    natural_cfg = load(R / "mvsplat_re10k_default_preprocessor_abi_summary.json")
+    dataset_cfg = (ROOT / "third_party" / "mvsplat" / "config" / "dataset" / "re10k.yaml").read_text()
+    experiment_cfg = (ROOT / "third_party" / "mvsplat" / "config" / "experiment" / "re10k.yaml").read_text()
+    natural_outcome = natural_cfg["mixed_confirmatory_outcome"]
+    natural_cont = natural_cfg["continuous_mapping"]
+    check(
+        "Pinned MVSplat repository defaults expose a real preprocessing/checkpoint convention compatibility surface: UnitRepair restores 2/2 released-checkpoint mappings while the preregistered raw material-change gate remains mixed at 1/2 and no monotonic GT-quality improvement is claimed",
+        natural_cfg["all_integrity_checks_pass"]
+        and "make_baseline_1: true" in dataset_cfg
+        and "baseline_scale_bounds: true" in dataset_cfg
+        and "make_baseline_1: false" in experiment_cfg
+        and "baseline_scale_bounds: false" in experiment_cfg
+        and natural_outcome["unit_ratio_matches_baseline"] == natural_outcome["compiled_mapping_recovery"] == natural_outcome["total"] == 2
+        and natural_outcome["repo_default_material_raw_rgb"] == 1
+        and natural_outcome["raw_material_gate_is_not_universal"]
+        and max(natural_cont["compiled_rgb_mae"]) < 5e-5
+        and natural_cont["raw_to_compiled_geometry_improvement"][0] > 100.0
+        and natural_cont["raw_to_compiled_geometry_improvement"][1] > 20.0
+        and not natural_cfg["gt_quality"]["monotonic_quality_improvement_claim_supported"],
+        {
+            "upstream_default": {"make_baseline_1": True, "baseline_scale_bounds": True},
+            "released_experiment_override": {"make_baseline_1": False, "baseline_scale_bounds": False},
+            "outcome": natural_outcome,
+            "continuous_mapping": natural_cont,
+            "gt_quality": natural_cfg["gt_quality"],
+            "claim_boundary": natural_cfg["metadata"]["claim_boundary"],
+        },
+        [
+            "third_party/mvsplat/config/dataset/re10k.yaml",
+            "third_party/mvsplat/config/experiment/re10k.yaml",
+            "results/mvsplat_re10k_default_preprocessor_abi_scene0.json",
+            "results/mvsplat_re10k_default_preprocessor_abi_scene1.json",
+            "results/mvsplat_re10k_default_preprocessor_abi_summary.json",
+        ],
+        checks,
+    )
+
+    ecosystem = load(R / "physical_convention_ecosystem_inventory.json")
+    eco_agg = ecosystem["aggregate"]
+    check(
+        "All six pre-existing pinned reconstruction repositories expose source-level numerical world-scale conventions, with dynamic unit evidence available for five and PF3Plat kept explicitly static-only",
+        ecosystem["all_pass"]
+        and eco_agg["repositories"] == eco_agg["repositories_with_source_convention_anchor"] == 6
+        and eco_agg["repositories_with_dynamic_unit_evidence_in_current_project"] == 5
+        and eco_agg["static_only_repositories"] == ["PF3Plat"]
+        and eco_agg["all_pinned_commits_match"]
+        and eco_agg["all_required_source_anchors_present"]
+        and all(v["commit_matches"] and v["all_source_anchors_present"] for v in ecosystem["models"].values()),
+        {
+            "aggregate": eco_agg,
+            "categories": {k: v["category"] for k, v in ecosystem["models"].items()},
+            "dynamic_evidence": {k: v["dynamic_evidence_available"] for k, v in ecosystem["models"].items()},
+            "claim_boundary": ecosystem["metadata"]["claim_boundary"],
+        },
+        "results/physical_convention_ecosystem_inventory.json",
+        checks,
+    )
+
     passed = sum(x["pass"] for x in checks)
     result = {"status": "PASS" if passed == len(checks) else "FAIL", "passed": passed, "total": len(checks), "checks": checks}
     out = ROOT / args.out

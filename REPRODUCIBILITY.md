@@ -29,7 +29,7 @@ python experiments/verify_headline_claims.py --require-compiled-84
 python experiments/verify_paper_figures.py
 ```
 
-For the current canonical repository state, the expected results are 79/79 tests, 45/45 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
+For the current canonical repository state, the expected results are 79/79 tests, 47/47 strict headline checks, and 7/7 figure checks. These checks operate on source/specs plus the committed machine-readable result artifacts; they do not pretend to rerun the neural networks.
 
 ## 2. External source trees
 
@@ -115,6 +115,18 @@ The core method and artifact verifiers do not require CUDA. Full neural-network 
 ## 6. Major GPU experiment matrix
 
 All commands below are run from the repository root. Protocol JSON files are part of the scientific record; do not change thresholds, manifests, scale sets, or checkpoint identities and then compare the new run to the frozen headline result as if it were the same protocol.
+
+### Repository-configuration compatibility control
+
+The completed two-sequence MVSplat study composes the pinned repository's default RE10K baseline-normalizing dataset convention with the released checkpoint whose official experiment disables that convention. The official override is intentional; this is a compatibility-surface experiment, not an upstream-bug claim.
+
+```bash
+python experiments/mvsplat_re10k_default_preprocessor_abi.py --scene-index 0 --device cuda:0
+python experiments/mvsplat_re10k_default_preprocessor_abi.py --scene-index 1 --device cuda:0
+python experiments/summarize_mvsplat_re10k_default_preprocessor_abi.py
+```
+
+The frozen result is mixed by design: the raw material-change gate fires on 1/2 real sequences, while the compiled mapping-recovery gate passes on 2/2. Standard PSNR/SSIM are reported descriptively and do not support a monotonic quality-improvement claim.
 
 ### A. 99 independent DL3DV scenes
 

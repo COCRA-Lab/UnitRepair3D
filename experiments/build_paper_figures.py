@@ -384,8 +384,8 @@ def figure_unit_abi() -> tuple[dict, dict]:
 
 def main() -> None:
     verifier = load(R / "headline_claim_verifier.json")
-    if verifier["status"] != "PASS" or verifier["passed"] != 45 or verifier["total"] != 45:
-        raise RuntimeError(f"strict verifier must be exactly 45/45 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
+    if verifier["status"] != "PASS" or verifier["passed"] != 47 or verifier["total"] != 47:
+        raise RuntimeError(f"strict verifier must be exactly 47/47 PASS, got {verifier['status']} {verifier['passed']}/{verifier['total']}")
 
     dl = collect_dl3dv99()
     dl_files, dl_stats = figure_dl3dv99(dl)
@@ -409,7 +409,7 @@ def main() -> None:
     }
     SUMMARY.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps({
-        "strict_verifier": "45/45",
+        "strict_verifier": "47/47",
         "figure_dir": str(OUT.relative_to(ROOT)),
         "summary": str(SUMMARY.relative_to(ROOT)),
         "figures": [x["files"] for x in payload["figures"].values()],

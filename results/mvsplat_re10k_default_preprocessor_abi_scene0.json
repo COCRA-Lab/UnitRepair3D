@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "protocol": "experiments/mvsplat_re10k_default_preprocessor_abi_protocol.json",
+    "protocol_sha256": "f02bdeebc3ecbd59790a6bd15fda6fe1e49d7ef6f62fc0761d8c91a36d52ae9d",
+    "scene_index": 0,
+    "scene": "000c3ab189999a83",
+    "checkpoint": "third_party/mvsplat/checkpoints/re10k-hf-mirror.ckpt",
+    "checkpoint_sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a",
+    "upstream_default_config": "third_party/mvsplat/config/dataset/re10k.yaml",
+    "official_experiment_config": "third_party/mvsplat/config/experiment/re10k.yaml",
+    "claim_boundary": "This is a real configuration-compatibility surface inside the pinned MVSplat repository, not a claim that the upstream project contains a bug: the official released experiment intentionally overrides the dataset default. The experiment tests what happens when independently reused repository preprocessing and checkpoint configuration are composed without honoring that override."
+  },
+  "preprocessing": {
+    "context_baseline_official_units": 2.0000720024108887,
+    "repository_default_world_scale": 0.4999820000452979,
+    "compiled_unit_ratio_a": 2.0000720264935734,
+    "official_near_far": [
+      1.0,
+      100.0
+    ],
+    "repo_default_near_far": [
+      0.49998199939727783,
+      49.998199462890625
+    ]
+  },
+  "mapping_to_official_native": {
+    "repo_default_raw": {
+      "rgb_mae_to_official_native": 0.025220734998583794,
+      "rgb_max_abs_to_official_native": 0.5468763113021851,
+      "depth_rel_l2_to_official_unit": 0.2678702771663666,
+      "means_rel_l2_to_official_unit": 0.20350977778434753,
+      "cov_rel_l2_to_official_unit": 0.9477011561393738,
+      "opacity_rel_l2": 0.0878336951136589
+    },
+    "repo_default_compiled": {
+      "rgb_mae_to_official_native": 3.7977330066496506e-05,
+      "rgb_max_abs_to_official_native": 0.03508767485618591,
+      "depth_rel_l2_to_official_unit": 0.00029235173133201897,
+      "means_rel_l2_to_official_unit": 0.0002222046023234725,
+      "cov_rel_l2_to_official_unit": 0.00106617936398834,
+      "opacity_rel_l2": 9.586469241185114e-05
+    }
+  },
+  "gt_quality": {
+    "official_native": {
+      "psnr_mean": 19.864566802978516,
+      "ssim_mean": 0.745566725730896
+    },
+    "repo_default_raw": {
+      "psnr_mean": 20.175899505615234,
+      "ssim_mean": 0.7416398525238037
+    },
+    "repo_default_compiled": {
+      "psnr_mean": 19.864757537841797,
+      "ssim_mean": 0.7455818057060242
+    },
+    "raw_minus_official_psnr": 0.31133270263671875,
+    "compiled_minus_official_psnr": 0.00019073486328125,
+    "raw_minus_official_ssim": -0.003926873207092285,
+    "compiled_minus_official_ssim": 1.5079975128173828e-05
+  },
+  "checks": {
+    "baseline_ratio_matches_unit_state": true,
+    "repo_default_materially_changes_native_mapping": true,
+    "compiled_recovers_native_mapping": true
+  },
+  "all_primary_checks_pass": true
+}

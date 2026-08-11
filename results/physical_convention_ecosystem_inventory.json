@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "scope": "the six pre-existing pinned UnitRepair3D audit repositories",
+    "selection_policy": "fixed before this ecosystem inventory; no repository was added or removed based on convention-scan outcome",
+    "claim_boundary": "source anchors establish explicit numerical world-scale conventions, not runtime failure prevalence or upstream bugs"
+  },
+  "models": {
+    "DepthSplat": {
+      "repo": "third_party/depthsplat",
+      "expected_commit": "2dad25a7b9ba7c5537aba08463ef88d8511a06be",
+      "observed_commit": "2dad25a7b9ba7c5537aba08463ef88d8511a06be",
+      "commit_matches": true,
+      "category": "dimensionful model/geometric constants",
+      "source_anchors": [
+        {
+          "path": "third_party/depthsplat/config/model/encoder/depthsplat.yaml",
+          "sha256": "4b531f49c135b83f9e371b1676842b3522c808873ca0f17c537d8fb0acaccdf9",
+          "required_snippet": "gaussian_scale_max: 3.",
+          "matching_lines": [
+            10
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/depthsplat/src/model/encoder/unimatch/matching.py",
+          "sha256": "dfc7c938045e236e79ebfdbcc66a1074ba04e79f0d3ee3e5e51dea4c6c7a8bf5",
+          "required_snippet": "clamp_min_depth=1e-3",
+          "matching_lines": [
+            29
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/depthsplat/config/experiment/dl3dv.yaml",
+          "sha256": "cd3cf9e55745a65ea5e7c6954c7c0a53fa54f936a8259c5819df34902985b888",
+          "required_snippet": "near: 0.5",
+          "matching_lines": [
+            40
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/depthsplat/config/experiment/dl3dv.yaml",
+          "sha256": "cd3cf9e55745a65ea5e7c6954c7c0a53fa54f936a8259c5819df34902985b888",
+          "required_snippet": "far: 200.",
+          "matching_lines": [
+            41
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "released checkpoint path contains fixed numerical length-scale bounds/literals",
+      "dynamic_evidence_available": true,
+      "dynamic_evidence": "released-checkpoint UnitTrace/UnitRepair on DL3DV/ACID and multi-checkpoint protocols"
+    },
+    "MVSplat": {
+      "repo": "third_party/mvsplat",
+      "expected_commit": "01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01",
+      "observed_commit": "01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01",
+      "commit_matches": true,
+      "category": "preprocessor/checkpoint convention override",
+      "source_anchors": [
+        {
+          "path": "third_party/mvsplat/config/dataset/re10k.yaml",
+          "sha256": "829c1608320c46be1c630cb0c323d4030f0af1772f04af42e842d49bd108b6a7",
+          "required_snippet": "make_baseline_1: true",
+          "matching_lines": [
+            6
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/mvsplat/config/dataset/re10k.yaml",
+          "sha256": "829c1608320c46be1c630cb0c323d4030f0af1772f04af42e842d49bd108b6a7",
+          "required_snippet": "baseline_scale_bounds: true",
+          "matching_lines": [
+            19
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/mvsplat/config/experiment/re10k.yaml",
+          "sha256": "588e67f9af4b64a9aad9e67f0212160e1bcf42468adf2d50512672a6c631ad29",
+          "required_snippet": "make_baseline_1: false",
+          "matching_lines": [
+            43
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/mvsplat/config/experiment/re10k.yaml",
+          "sha256": "588e67f9af4b64a9aad9e67f0212160e1bcf42468adf2d50512672a6c631ad29",
+          "required_snippet": "baseline_scale_bounds: false",
+          "matching_lines": [
+            42
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "repository dataset default and released RE10K experiment intentionally use different world-scale preprocessing conventions",
+      "dynamic_evidence_available": true,
+      "dynamic_evidence": "two-sequence frozen natural configuration-compatibility study plus broader UnitRepair protocols"
+    },
+    "F4Splat": {
+      "repo": "third_party/f4splat",
+      "expected_commit": "127ed096c1ab7c4aa65431dc659bc08592adbb22",
+      "observed_commit": "127ed096c1ab7c4aa65431dc659bc08592adbb22",
+      "commit_matches": true,
+      "category": "absolute learned-output scale literal",
+      "source_anchors": [
+        {
+          "path": "third_party/f4splat/src/model/encoder/encoder_f4splat.py",
+          "sha256": "51d02b4d811df4382a8736b0f3b8869252de400eb73debb3ef660681b6c381d5",
+          "required_snippet": "gs_scales = 0.001 * F.softplus(gs_scales)",
+          "matching_lines": [
+            63
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "Gaussian size head contains an absolute numerical world-size multiplier",
+      "dynamic_evidence_available": true,
+      "dynamic_evidence": "released-checkpoint predicted-world gauge repair and automatic output-candidate studies"
+    },
+    "TokenGS": {
+      "repo": "third_party/tokengs",
+      "expected_commit": "b16269c500a8894cda342bc9cf406e31169541e3",
+      "observed_commit": "b16269c500a8894cda342bc9cf406e31169541e3",
+      "commit_matches": true,
+      "category": "multiple camera/world canonicalization modes",
+      "source_anchors": [
+        {
+          "path": "third_party/tokengs/tokengs/options.py",
+          "sha256": "79b6b16c105fd113bbc3a386e68832b00a7f4f0132407cb2f6262e87e2a6e006",
+          "required_snippet": "camera_scale_method: Literal[\"constant\", \"distance\", \"bound\", \"pointmap\"] = \"constant\"",
+          "matching_lines": [
+            75
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/tokengs/tokengs/data/provider.py",
+          "sha256": "d0d187b020f7f8ddb37165955a45fede475eadb7628f30e68d2f3417b60908e7",
+          "required_snippet": "final_scene_scale = self.scene_scale/dist",
+          "matching_lines": [
+            193
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/tokengs/tokengs/data/provider.py",
+          "sha256": "d0d187b020f7f8ddb37165955a45fede475eadb7628f30e68d2f3417b60908e7",
+          "required_snippet": "final_scene_scale = self.scene_scale / avg_dist",
+          "matching_lines": [
+            199
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "one released codebase exposes several mutually different scene-scale conventions",
+      "dynamic_evidence_available": true,
+      "dynamic_evidence": "21-scene boundary control: distance canonicalization closes orbit but materially changes the released native mapping"
+    },
+    "Instant-NuRec": {
+      "repo": "third_party/instant_nurec",
+      "expected_commit": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+      "observed_commit": "1ce2288e646548e61fea6100bc58de3acd4bc8d0",
+      "commit_matches": true,
+      "category": "explicit sensor-to-checkpoint scene carrier",
+      "source_anchors": [
+        {
+          "path": "third_party/instant_nurec/instant_nurec/config_schema/models.py",
+          "sha256": "d8751448f53e1716abfb077766119d33665852f1cf109af198e6b8dac2a7e399",
+          "required_snippet": "scene_rescale: float = Field(default=0.15, description=\"Rescale scenes for model input and output\")",
+          "matching_lines": [
+            153
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/instant_nurec/instant_nurec/model/inference.py",
+          "sha256": "588f56ab70e439147cfa3e7d57002f62e812ae02484156a02cdfc7c78205c667",
+          "required_snippet": "c2w[:, :3, 3] *= self.scene_rescale",
+          "matching_lines": [
+            124
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/instant_nurec/instant_nurec/model/backbone/decoders.py",
+          "sha256": "639730fae19cf60fc9fa3447a9afcc51c64383080069758c39b77b8334169500",
+          "required_snippet": "- math.log(scene_rescale)",
+          "matching_lines": [
+            317
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/instant_nurec/instant_nurec/model/backbone/decoders.py",
+          "sha256": "639730fae19cf60fc9fa3447a9afcc51c64383080069758c39b77b8334169500",
+          "required_snippet": "context_prev_flow = context_prev_flow / scene_rescale",
+          "matching_lines": [
+            362
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "released driving inference explicitly links physical camera translations and predicted physical outputs through one checkpoint-scale carrier",
+      "dynamic_evidence_available": true,
+      "dynamic_evidence": "strict-load PA-front checkpoint positive control with generic L^-1 scalar carrier compilation"
+    },
+    "PF3Plat": {
+      "repo": "third_party/pf3plat",
+      "expected_commit": "ec4d1b294a3b9d54ed2123019214eed736858660",
+      "observed_commit": "ec4d1b294a3b9d54ed2123019214eed736858660",
+      "commit_matches": true,
+      "category": "preprocessor/checkpoint convention override",
+      "source_anchors": [
+        {
+          "path": "third_party/pf3plat/config/dataset/re10k.yaml",
+          "sha256": "52dde60e5a5778f6edcbefdf2895993a98b5a1484b05fde511998d98f56619c9",
+          "required_snippet": "make_baseline_1: true",
+          "matching_lines": [
+            6
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/pf3plat/config/dataset/re10k.yaml",
+          "sha256": "52dde60e5a5778f6edcbefdf2895993a98b5a1484b05fde511998d98f56619c9",
+          "required_snippet": "baseline_scale_bounds: true",
+          "matching_lines": [
+            19
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/pf3plat/config/experiment/re10k.yaml",
+          "sha256": "760df53db82c53064ef602df75715f376962c0208e28c623fbc7142135c1f4e0",
+          "required_snippet": "make_baseline_1: false",
+          "matching_lines": [
+            44
+          ],
+          "present": true
+        },
+        {
+          "path": "third_party/pf3plat/config/experiment/re10k.yaml",
+          "sha256": "760df53db82c53064ef602df75715f376962c0208e28c623fbc7142135c1f4e0",
+          "required_snippet": "baseline_scale_bounds: false",
+          "matching_lines": [
+            43
+          ],
+          "present": true
+        }
+      ],
+      "all_source_anchors_present": true,
+      "interpretation": "repository dataset default and experiment config expose different world-scale preprocessing conventions",
+      "dynamic_evidence_available": false,
+      "dynamic_evidence": "none in UnitRepair3D: no local released PF3Plat checkpoint; static audit only"
+    }
+  },
+  "aggregate": {
+    "repositories": 6,
+    "repositories_with_source_convention_anchor": 6,
+    "repositories_with_dynamic_unit_evidence_in_current_project": 5,
+    "static_only_repositories": [
+      "PF3Plat"
+    ],
+    "all_pinned_commits_match": true,
+    "all_required_source_anchors_present": true
+  },
+  "all_pass": true
+}

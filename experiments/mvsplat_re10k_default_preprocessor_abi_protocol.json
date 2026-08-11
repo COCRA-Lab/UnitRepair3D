@@ -1,0 +1,39 @@
+{
+  "name": "MVSplat repository-default RE10K preprocessor versus released-checkpoint convention",
+  "status": "frozen before any released-checkpoint inference under make_baseline_1=true on the two local RE10K scenes",
+  "scientific_question": "Does using the MVSplat repository's dataset-default baseline-normalizing preprocessing with a released RE10K checkpoint whose official experiment overrides that preprocessing change the checkpoint mapping, and can the existing physical-unit compiler bridge the convention without weight edits?",
+  "upstream_configuration_provenance": {
+    "dataset_default": "third_party/mvsplat/config/dataset/re10k.yaml",
+    "dataset_default_make_baseline_1": true,
+    "dataset_default_baseline_scale_bounds": true,
+    "implementation": "third_party/mvsplat/src/dataset/dataset_re10k.py",
+    "official_released_experiment": "third_party/mvsplat/config/experiment/re10k.yaml",
+    "official_make_baseline_1": false,
+    "official_baseline_scale_bounds": false,
+    "official_near": 1.0,
+    "official_far": 100.0,
+    "official_image_shape": [256, 256]
+  },
+  "checkpoint": "third_party/mvsplat/checkpoints/re10k-hf-mirror.ckpt",
+  "scenes": [
+    {"scene": "000c3ab189999a83", "chunk": "000000.torch", "context": [9, 126], "target": [29, 30, 46]},
+    {"scene": "6ca4076fadf3200e", "chunk": "000001.torch", "context": [66, 170], "target": [67, 92, 129]}
+  ],
+  "conditions": {
+    "official_native": "released checkpoint under official experiment convention: no baseline normalization; near/far=1/100",
+    "repo_default_raw": "same released checkpoint after applying the repository dataset default: divide all camera translations and near/far by the two-context baseline",
+    "repo_default_compiled": "same repo-default-preprocessed tensors with the existing declarative MVSplat UnitRepair compiler; unit ratio is derived from near/far exactly as in prior frozen protocols"
+  },
+  "primary_mapping_metric": "rendered RGB MAE to official_native on the same three target views",
+  "inherited_threshold_provenance": "experiments/re10k_checkpoint_dl3dv_21scene_prereg.json",
+  "inherited_thresholds": {
+    "material_mapping_change_rgb_mae_gt": 0.01,
+    "compiled_mapping_recovery_rgb_mae_lt": 0.005
+  },
+  "secondary_metrics": [
+    "depth/means/covariance relative L2 after converting repo-default outputs back to the official numeric unit",
+    "GT PSNR and SSIM for official_native, repo_default_raw, and repo_default_compiled"
+  ],
+  "reporting_policy": "report both scenes and all continuous metrics even if the raw mapping-change gate or compiled recovery gate fails; do not tune thresholds or drop scenes after inference",
+  "claim_boundary": "This is a real configuration-compatibility surface inside the pinned MVSplat repository, not a claim that the upstream project contains a bug: the official released experiment intentionally overrides the dataset default. The experiment tests what happens when independently reused repository preprocessing and checkpoint configuration are composed without honoring that override."
+}

@@ -8,7 +8,7 @@ This page is a reviewer/reproducer-oriented map from the main quantitative state
 python experiments/verify_headline_claims.py --require-compiled-84
 ```
 
-Publication snapshot result: **45/45 checks pass**.
+Publication snapshot result: **47/47 checks pass**.
 
 The verifier intentionally includes integrity checks for negative/boundary results; “all checks pass” means the repository faithfully preserves the frozen scientific outcomes, not that every preregistered scientific prediction was positive.
 
@@ -155,6 +155,35 @@ Descriptive native means:
 - MVSplat: 16.2518 dB PSNR, 0.47554 SSIM.
 
 This is a standard-metric presentation of exact checkpoint preservation, **not a quality-improvement result**. LPIPS is not claimed by this frozen protocol.
+
+## Natural repository-configuration ABI
+
+Primary artifacts:
+
+```text
+experiments/mvsplat_re10k_default_preprocessor_abi_protocol.json
+results/mvsplat_re10k_default_preprocessor_abi_scene0.json
+results/mvsplat_re10k_default_preprocessor_abi_scene1.json
+results/mvsplat_re10k_default_preprocessor_abi_summary.json
+```
+
+The pinned MVSplat RE10K dataset default enables `make_baseline_1` and `baseline_scale_bounds`, while the released RE10K experiment explicitly disables both. This is an intentional upstream override, not an upstream-bug claim; the experiment asks what happens when independently reused default preprocessing is composed with the released checkpoint without that override.
+
+On the sequence whose official context baseline is `2.00007`, repository-default preprocessing changes the released mapping by RGB MAE `0.02522` and maximum geometry relative-L2 `0.9477`; UnitRepair restores them to `3.80e-5` and `0.001066`, respectively (about `889x` reduction in the maximum geometry error). On the near-control sequence with baseline `0.98759`, the frozen raw `0.01` RGB material-change gate remains negative (`5.75e-4`), while compiler recovery is again below `4e-5` RGB MAE. Thus compiled mapping recovery is 2/2 but raw material change is deliberately preserved as 1/2.
+
+GT PSNR/SSIM do **not** support a monotonic quality-improvement claim: on the first sequence raw default preprocessing raises PSNR by about `0.31 dB` while lowering SSIM. The supported claim is physical/released-checkpoint mapping compatibility.
+
+## World-gauge convention ecosystem
+
+Primary artifact:
+
+```text
+results/physical_convention_ecosystem_inventory.json
+```
+
+Across the six repositories already fixed by the UnitRepair3D audit scope, 6/6 pinned source revisions contain explicit numerical world-scale conventions: fixed dimensionful bounds/literals (DepthSplat), dataset/experiment preprocessing overrides (MVSplat and PF3Plat), an absolute Gaussian-size multiplier (F4Splat), multiple scene-scale canonicalizers (TokenGS), and an explicit sensor-to-checkpoint `scene_rescale` carrier (Instant-NuRec). Dynamic unit evidence is available for five repositories; PF3Plat remains explicitly static-only because no released checkpoint is present locally.
+
+This inventory supports the systems-level motivation that world gauge is already a software interface concern across modern 3D codebases. It does **not** claim 6/6 runtime failures or 6/6 upstream bugs.
 
 ## Paper assets
 
