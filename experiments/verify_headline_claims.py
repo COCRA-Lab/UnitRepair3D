@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -24,6 +25,25 @@ def load(path: Path | str):
     if not p.is_absolute():
         p = ROOT / p
     return json.loads(p.read_text())
+
+
+def live_source_anchor_matches(anchor: dict) -> bool:
+    """Revalidate a pinned external-source anchor when its source tree exists.
+
+    Public/CI clones intentionally do not vendor ``third_party`` repositories.
+    In that case the committed source-inventory artifact remains the
+    repository-only evidence. Full reproduction checkouts get a stricter live
+    SHA256 + snippet check automatically.
+    """
+    path = ROOT / anchor["path"]
+    if not path.exists():
+        return True
+    raw = path.read_bytes()
+    text = raw.decode(errors="replace")
+    return (
+        hashlib.sha256(raw).hexdigest() == anchor["sha256"]
+        and anchor["required_snippet"] in text
+    )
 
 
 def check(name: str, ok: bool, observed, evidence, checks: list[dict]):
@@ -1106,18 +1126,39 @@ def main() -> None:
         checks,
     )
 
+    # Repository-only verification must not require ignored third-party trees.
+    # The committed ecosystem inventory stores the exact pinned commit, source
+    # SHA256, snippet, and line anchors. When third_party is present (full
+    # reproduction checkout), we additionally live-revalidate those files.
+    ecosystem = load(R / "physical_convention_ecosystem_inventory.json")
+    mvs_source = ecosystem["models"]["MVSplat"]
+    mvs_anchors = mvs_source["source_anchors"]
+    expected_mvs_anchors = {
+        ("third_party/mvsplat/config/dataset/re10k.yaml", "make_baseline_1: true", "829c1608320c46be1c630cb0c323d4030f0af1772f04af42e842d49bd108b6a7"),
+        ("third_party/mvsplat/config/dataset/re10k.yaml", "baseline_scale_bounds: true", "829c1608320c46be1c630cb0c323d4030f0af1772f04af42e842d49bd108b6a7"),
+        ("third_party/mvsplat/config/experiment/re10k.yaml", "make_baseline_1: false", "588e67f9af4b64a9aad9e67f0212160e1bcf42468adf2d50512672a6c631ad29"),
+        ("third_party/mvsplat/config/experiment/re10k.yaml", "baseline_scale_bounds: false", "588e67f9af4b64a9aad9e67f0212160e1bcf42468adf2d50512672a6c631ad29"),
+    }
+    observed_mvs_anchors = {
+        (a["path"], a["required_snippet"], a["sha256"])
+        for a in mvs_anchors if a["present"]
+    }
+    mvs_inventory_ok = (
+        mvs_source["expected_commit"] == "01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01"
+        and mvs_source["commit_matches"]
+        and mvs_source["all_source_anchors_present"]
+        and expected_mvs_anchors <= observed_mvs_anchors
+    )
+    mvs_live_ok = all(live_source_anchor_matches(a) for a in mvs_anchors)
+
     natural_cfg = load(R / "mvsplat_re10k_default_preprocessor_abi_summary.json")
-    dataset_cfg = (ROOT / "third_party" / "mvsplat" / "config" / "dataset" / "re10k.yaml").read_text()
-    experiment_cfg = (ROOT / "third_party" / "mvsplat" / "config" / "experiment" / "re10k.yaml").read_text()
     natural_outcome = natural_cfg["mixed_confirmatory_outcome"]
     natural_cont = natural_cfg["continuous_mapping"]
     check(
         "Pinned MVSplat repository defaults expose a real preprocessing/checkpoint convention compatibility surface: UnitRepair restores 2/2 released-checkpoint mappings while the preregistered raw material-change gate remains mixed at 1/2 and no monotonic GT-quality improvement is claimed",
         natural_cfg["all_integrity_checks_pass"]
-        and "make_baseline_1: true" in dataset_cfg
-        and "baseline_scale_bounds: true" in dataset_cfg
-        and "make_baseline_1: false" in experiment_cfg
-        and "baseline_scale_bounds: false" in experiment_cfg
+        and mvs_inventory_ok
+        and mvs_live_ok
         and natural_outcome["unit_ratio_matches_baseline"] == natural_outcome["compiled_mapping_recovery"] == natural_outcome["total"] == 2
         and natural_outcome["repo_default_material_raw_rgb"] == 1
         and natural_outcome["raw_material_gate_is_not_universal"]
@@ -1128,14 +1169,19 @@ def main() -> None:
         {
             "upstream_default": {"make_baseline_1": True, "baseline_scale_bounds": True},
             "released_experiment_override": {"make_baseline_1": False, "baseline_scale_bounds": False},
+            "source_validation": {
+                "committed_inventory_exact": mvs_inventory_ok,
+                "live_third_party_matches_inventory_if_present": mvs_live_ok,
+            },
             "outcome": natural_outcome,
             "continuous_mapping": natural_cont,
             "gt_quality": natural_cfg["gt_quality"],
             "claim_boundary": natural_cfg["metadata"]["claim_boundary"],
         },
         [
-            "third_party/mvsplat/config/dataset/re10k.yaml",
-            "third_party/mvsplat/config/experiment/re10k.yaml",
+            "results/physical_convention_ecosystem_inventory.json",
+            "third_party/mvsplat/config/dataset/re10k.yaml (live-revalidated when available)",
+            "third_party/mvsplat/config/experiment/re10k.yaml (live-revalidated when available)",
             "results/mvsplat_re10k_default_preprocessor_abi_scene0.json",
             "results/mvsplat_re10k_default_preprocessor_abi_scene1.json",
             "results/mvsplat_re10k_default_preprocessor_abi_summary.json",
@@ -1143,7 +1189,6 @@ def main() -> None:
         checks,
     )
 
-    ecosystem = load(R / "physical_convention_ecosystem_inventory.json")
     eco_agg = ecosystem["aggregate"]
     check(
         "All six pre-existing pinned reconstruction repositories expose source-level numerical world-scale conventions, with dynamic unit evidence available for five and PF3Plat kept explicitly static-only",

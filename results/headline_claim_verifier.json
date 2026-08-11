@@ -2403,6 +2403,10 @@
           "make_baseline_1": false,
           "baseline_scale_bounds": false
         },
+        "source_validation": {
+          "committed_inventory_exact": true,
+          "live_third_party_matches_inventory_if_present": true
+        },
         "outcome": {
           "unit_ratio_matches_baseline": 2,
           "repo_default_material_raw_rgb": 1,
@@ -2459,8 +2463,9 @@
         "claim_boundary": "This is a real configuration-compatibility surface inside the pinned MVSplat repository, not a claim that the upstream project contains a bug: the official released experiment intentionally overrides the dataset default. The experiment tests what happens when independently reused repository preprocessing and checkpoint configuration are composed without honoring that override."
       },
       "evidence": [
-        "third_party/mvsplat/config/dataset/re10k.yaml",
-        "third_party/mvsplat/config/experiment/re10k.yaml",
+        "results/physical_convention_ecosystem_inventory.json",
+        "third_party/mvsplat/config/dataset/re10k.yaml (live-revalidated when available)",
+        "third_party/mvsplat/config/experiment/re10k.yaml (live-revalidated when available)",
         "results/mvsplat_re10k_default_preprocessor_abi_scene0.json",
         "results/mvsplat_re10k_default_preprocessor_abi_scene1.json",
         "results/mvsplat_re10k_default_preprocessor_abi_summary.json"
